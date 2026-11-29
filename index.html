@@ -1457,10 +1457,23 @@ async function login() {
     );
 
     if (error) {
-        message.textContent = "Unable to start login verification. Please try again.";
-        pendingLogin = null;
-        return;
+    let serverMessage = null;
+
+    try {
+        if (error.context) {
+            const errorData = await error.context.json();
+            serverMessage = errorData?.message;
+        }
+    } catch (e) {
+        console.error("LOGIN ERROR:", e);
     }
+
+    message.textContent =
+        serverMessage || "Unable to start login verification. Please try again.";
+
+    pendingLogin = null;
+    return;
+   }
 
     if (!data || !data.success) {
         message.textContent =
