@@ -410,6 +410,19 @@ footer {
     width: auto;
     margin: 0;
 }
+/* Show/Hide Password */
+.password-eye svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.password-eye {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+} 
     
 </style>
     
@@ -605,9 +618,16 @@ footer {
     >
 
     <span
-        class="password-eye"
-        onclick="togglePassword('password', this)"
-    >👁</span>
+       class="password-eye"
+       onclick="togglePassword('password', this)"
+   >
+       <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+           <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+           <circle cx="12" cy="12" r="3"/>
+         </svg>
+       </span>
 
         </div>
 
@@ -664,9 +684,16 @@ footer {
                 >
 
                 <span
-                    class="password-eye"
-                    onclick="togglePassword('login_password', this)"
-                >👁</span>
+                   class="password-eye"
+                   onclick="togglePassword('login_password', this)"
+                >
+                  <svg viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+             </svg>
+            </span>
 
             </div>
 
@@ -771,9 +798,16 @@ footer {
             >
 
             <span
-                class="password-eye"
-                onclick="togglePassword('new_password', this)"
-            >👁</span>
+              class="password-eye"
+              onclick="togglePassword('new_password', this)"
+            >
+            <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
 
         </div>
 
@@ -787,9 +821,16 @@ footer {
             >
 
             <span
-                class="password-eye"
-                onclick="togglePassword('confirm_password', this)"
-            >👁</span>
+             class="password-eye"
+             onclick="togglePassword('confirm_password', this)"
+>
+             <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+             <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
 
         </div>
 
@@ -1205,13 +1246,30 @@ function togglePassword(inputId, eye) {
     const password = document.getElementById(inputId);
 
     if (password.type === "password") {
-        password.type = "text";
-        eye.textContent = "🙈";
-    } else {
-        password.type = "password";
-        eye.textContent = "👁";
-    }
 
+        password.type = "text";
+
+        eye.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>`;
+
+    } else {
+
+        password.type = "password";
+
+        eye.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+            <path d="M4 4l16 16"/>
+        </svg>`;
+
+    }
 }
     
 // ========================================
