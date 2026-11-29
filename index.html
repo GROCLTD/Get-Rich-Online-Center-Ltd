@@ -1431,9 +1431,7 @@ async function login() {
         message.textContent = "Please enter your email and password.";
         return;
     }
-
-    message.textContent = "Checking login details...";
-
+    
     pendingLogin = {
         email: email,
         password: password,
