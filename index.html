@@ -1558,7 +1558,7 @@ async function verifyLoginOtp() {
     }
 
     message.textContent =
-        serverMessage || "Unable to verify OTP. Please try again.";
+        serverMessage;
 
     return;
    }
