@@ -1546,8 +1546,22 @@ async function verifyLoginOtp() {
     );
 
     if (error) {
-        message.textContent = "Unable to verify OTP. Please try again.";
-        return;
+    let serverMessage = null;
+
+    try {
+        if (error.context) {
+            const errorData = await error.context.json();
+            serverMessage = errorData?.message;
+        }
+    } catch (e) {
+        console.error("OTP VERIFICATION ERROR:", e);
+    }
+
+    message.textContent =
+        serverMessage || "Unable to verify OTP. Please try again.";
+
+    return;
+   }
     }
 
     if (!data || !data.success || !data.verified) {
