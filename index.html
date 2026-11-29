@@ -1697,15 +1697,26 @@ async function resendLoginOtp() {
 
     if (error || !data || !data.success) {
 
-        message.textContent =
-            data?.message || "Unable to resend verification code.";
+    let serverMessage = data?.message || null;
 
-        if (resendButton) {
-            resendButton.disabled = false;
+    try {
+        if (error?.context) {
+            const errorData = await error.context.json();
+            serverMessage = errorData?.message || serverMessage;
         }
-
-        return;
+    } catch (e) {
+        console.error("RESEND OTP ERROR:", e);
     }
+
+    message.textContent =
+        serverMessage || "Unable to resend verification code.";
+
+    if (resendButton) {
+        resendButton.disabled = false;
+    }
+
+    return;
+  }
 
     message.textContent =
         "A new verification code has been sent.";
