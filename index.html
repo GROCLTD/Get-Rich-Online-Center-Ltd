@@ -117,7 +117,7 @@ body {
     left: auto;
     bottom: 0;
     width: 180px;
-    background: #0b192b;
+    background: #ffffff;
     border-left: 1px solid #26364a;
     padding: 20px 12px;
     z-index: 999;
@@ -125,6 +125,61 @@ body {
     gap: 8px;
 }
   
+/* SHOW SIDEBAR */
+#main-menu:not(.hidden) {
+    display: flex;
+}
+
+/* SIDEBAR BUTTONS */
+#main-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 15px;
+    margin: 0;
+    background: transparent;
+    color: white;
+    text-align: left;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* SIDEBAR HOVER */
+#main-menu a:hover {
+    background: #172c45;
+}
+
+section {
+    padding: 50px 20px;
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+/* ALL WEBSITE CARDS */
+.card,
+.section-card {
+    background: #0d1b2d;
+    border: 2px solid #26364a;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+/* CARD SIZES */
+.card {
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+.section-card {
+    max-width: 1000px;
+    margin: 10px auto;
+    min-height: 300px;
+}
 
 
 
