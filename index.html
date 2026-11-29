@@ -79,12 +79,12 @@ body {
     line-height: 1;
 }
 
-.menu-button:hover,
-.menu-button:focus,
-.menu-button:active {
-    background: transparent;
-    box-shadow: none;
-    outline: none;
+#home_menu_button:hover,
+#home_menu_button:focus,
+#home_menu_button:active {
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
 }
 
 @media(max-width:480px) {
@@ -148,8 +148,13 @@ body {
 }
 
 /* SIDEBAR HOVER */
-#main-menu a:hover {
-    background: #172c45;
+#main-menu a:hover,
+#main-menu a:focus,
+#main-menu a:active {
+    background: transparent !important;
+    color: #0b192b;
+    box-shadow: none !important;
+    outline: none !important;
 }
 
 section {
@@ -242,6 +247,14 @@ input {
     color: #cbd5e1;
 }
 
+.password-eye:hover,
+.password-eye:focus,
+.password-eye:active {
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+    
 /* ========================================
    FIX CHROME AUTOFILL YELLOW BACKGROUND
 ======================================== */
