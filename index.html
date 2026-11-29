@@ -625,7 +625,7 @@ footer {
             stroke="currentColor" stroke-width="1.8"
             stroke-linecap="round" stroke-linejoin="round">
            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
-           <circle cx="12" cy="12" r="3"/>
+           <path d="M4 5 Q12 12 20 19"/>
          </svg>
        </span>
 
@@ -691,7 +691,7 @@ footer {
                    stroke="currentColor" stroke-width="1.8"
                    stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
-                <circle cx="12" cy="12" r="3"/>
+                <path d="M4 5 Q12 12 20 19"/>
              </svg>
             </span>
 
@@ -805,7 +805,7 @@ footer {
              stroke="currentColor" stroke-width="1.8"
              stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
-            <circle cx="12" cy="12" r="3"/>
+            <path d="M4 5 Q12 12 20 19"/>
           </svg>
         </span>
 
@@ -828,7 +828,7 @@ footer {
               stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
-            <circle cx="12" cy="12" r="3"/>
+            <path d="M4 5 Q12 12 20 19"/>
           </svg>
         </span>
 
@@ -1243,36 +1243,35 @@ if (!history.state) {
 // ========================================
 function togglePassword(inputId, eye) {
 
-    const password = document.getElementById(inputId);
+const password = document.getElementById(inputId);  
 
-    if (password.type === "password") {
+if (password.type === "password") {  
 
-        password.type = "text";
+    password.type = "text";  
 
-        // SHOW
-        eye.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
-            <circle cx="12" cy="12" r="3"/>
-        </svg>`;
+    eye.innerHTML = `  
+    <svg viewBox="0 0 24 24" fill="none"  
+         stroke="currentColor" stroke-width="1.8"  
+         stroke-linecap="round" stroke-linejoin="round">  
+         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>  
+         <circle cx="12" cy="12" r="3"/>  
+    </svg>`;  
 
-    } else {
+} else {  
 
-        password.type = "password";
+    password.type = "password";  
 
-        // HIDE
-        eye.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
-            <path d="M5 4 Q12 12 19 20"/>
-            <path d="M3 3 L5 5"/>
-        </svg>`;
+    eye.innerHTML = `  
+     <svg viewBox="0 0 24 24" fill="none"  
+       stroke="currentColor" stroke-width="1.8"  
+       stroke-linecap="round" stroke-linejoin="round">  
+       <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>  
+       <circle cx="12" cy="12" r="3"/>  
+       <path d="M4 5 Q12 12 20 19"/>
+     </svg>`;  
 
-    }
+}
+
 }
     
 // ========================================
