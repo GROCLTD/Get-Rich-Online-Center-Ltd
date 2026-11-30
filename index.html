@@ -562,7 +562,7 @@ footer {
     </div>
 
     <!-- RISK DISCLAIMER OUTSIDE THE CARD -->
-    <div class="warning">
+    <div class="warning manual-text-color">
 
         <strong>Risk Disclaimer:</strong>
 
@@ -635,12 +635,15 @@ footer {
 
       <p class="auth-switch">
          Already have an account?
-        <a href="#" onclick="openPage('login_page', 'login_header'); return false;">
-           Login
-        </a>
+        <a href="#"
+          class="manual-text-color"
+          onclick="openPage('login_page', 'login_header'); return false;">
+          Login
+       </a>
+     </a>
      </p>
 
-      <p id="message"></p>
+      <p id="message" class="manual-text-color"></p>
 
     </div>
 
@@ -761,18 +764,20 @@ footer {
         <div id="login_links">
 
             <p>
-                <a href="#" onclick="showForgotPassword(); return false;">
-                    Forgot Password?
-                </a>
+                <a href="#" class="manual-text-color"
+                 onclick="showForgotPassword(); return false;">
+                 Forgot Password?
+                 </a>
             </p>
 
             <p class="auth-switch">
                 Don't have an account?
 
                 <a href="#"
+                   class="manual-text-color"
                    onclick="openPage('account_page', 'account_header'); return false;">
-                    Create Account
-                </a>
+                   Create Account
+               </a>
             </p>
 
         </div>
@@ -1907,7 +1912,6 @@ function cancelOtpLogin() {
 // SHOW FORGOT PASSWORD
 // ========================================
 function showForgotPassword() {
-
     document.getElementById("login_form")
         .classList.add("hidden");
 
