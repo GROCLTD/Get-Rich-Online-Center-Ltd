@@ -52,6 +52,13 @@ input:-webkit-autofill:active {
     z-index: 1000;
     width: 100%;
 }
+.main-header.menu-open {
+    background: #fff !important;
+}
+
+.main-header.menu-open .menu-button {
+    color: #ffffff !important;
+}
 
 .brand-block {
     display: flex;
@@ -1028,6 +1035,11 @@ function toggleMenu(event) {
     const menu = document.getElementById("main-menu");
     menu.classList.toggle("hidden");
 
+    document.querySelector(".main-header").classList.toggle(
+        "menu-open",
+        !menu.classList.contains("hidden")
+    );
+
     updateMenuIcon(
         "home_menu_button",
         !menu.classList.contains("hidden")
@@ -1038,6 +1050,8 @@ function toggleMenu(event) {
 function closeHomeMenu() {
     document.getElementById("main-menu").classList.add("hidden");
     updateMenuIcon("home_menu_button", false);
+
+    document.querySelector('.main-header').classList.remove('menu-open');
 }
 
 // ========================================
