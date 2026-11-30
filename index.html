@@ -76,7 +76,6 @@ body {
     padding: 5px;
     margin: 0;
     cursor: pointer;
-    line-height: 1;
 }
 
 @media(max-width:480px) {
@@ -101,29 +100,44 @@ body {
     font-size: 11px;
 }
 
-/* HOME SIDEBAR */
-#main-menu {
+/* ALL SIDEbars */
+#main-menu,
+#dashboard_sidebar {
     position: fixed;
     top: 80px;
-    right: 0;
-    left: auto;
     bottom: 0;
-    width: 180px;
     background: #ffffff;
-    border-left: 1px solid #26364a;
     padding: 20px 12px;
     z-index: 999;
     flex-direction: column;
     gap: 8px;
 }
-  
-/* SHOW SIDEBAR */
-#main-menu:not(.hidden) {
-    display: flex;
+
+/* HOME SIDEBAR */
+#main-menu {
+    right: 0;
+    left: auto;
+    width: 0px;
+    border-left: 1px solid #26364a;
+}
+    
+/* DASHBOARD SIDEBAR */
+#dashboard_sidebar {
+    left: 0;
+    width: 200px;
+    border-right: 1px solid #26364a;
 }
 
-/* SIDEBAR BUTTONS */
-#main-menu a {
+  
+/* SHOW ALL SIDEBARS */
+#main-menu:not(.hidden),
+#dashboard_sidebar:not(.hidden) {
+    display: flex;
+}
+    
+/* SIDEBAR LINKS BUTTONS */
+#main-menu a,
+#dashboard_sidebar button {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -132,7 +146,7 @@ body {
     padding: 15px;
     margin: 0;
     background: transparent;
-    color: #0b192b;
+    color: white;
     text-align: left;
     font-size: 15px;
     text-decoration: none;
@@ -140,13 +154,8 @@ body {
 }
 
 /* SIDEBAR HOVER */
-#main-menu a:hover,
-#main-menu a:focus,
-#main-menu a:active {
-    background: transparent !important;
-    color: #0b192b;
-    box-shadow: none !important;
-    outline: none !important;
+#main-menu a:hover {
+    background: #172c45;
 }
 
 section {
@@ -154,6 +163,17 @@ section {
     max-width: 1000px;
     margin: auto;
     text-align: center;
+}
+
+/* ========================================
+   CLIENT DASHBOARD
+======================================== */
+#dashboard_page {
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
 }
 
 /* ALL WEBSITE CARDS */
@@ -164,18 +184,10 @@ section {
     border-radius: 20px;
     padding: 30px;
     text-align: center;
-}
-
-/* CARD SIZES */
-.card {
-    max-width: 500px;
-    margin: 20px auto;
-}
-
-.section-card {
     max-width: 1000px;
     margin: 10px auto;
     min-height: 300px;
+
 }
 
 /* LOGIN AND REGISTER SWITCH */
@@ -237,14 +249,6 @@ input {
     cursor: pointer;
     font-size: 18px;
     color: #cbd5e1;
-}
-
-.password-eye:hover,
-.password-eye:focus,
-.password-eye:active {
-    background: transparent !important;
-    box-shadow: none !important;
-    outline: none !important;
 }
     
 /* ========================================
@@ -344,58 +348,6 @@ footer {
 #about p strong {
     display: block;
     text-align: center;
-}
-    
-/* ========================================
-   CLIENT DASHBOARD
-======================================== */
-#dashboard_page {
-    max-width: none;
-    width: 100%;
-    min-height: 100vh;
-    padding: 20px;
-    margin: 0;
-}
-
-/* DASHBOARD SIDEBAR */
-#dashboard_sidebar {
-    position: fixed;
-    top: 80px;
-    left: 0;
-    bottom: 0;
-    width: 200px;
-    background: #0b192b;
-    border-right: 1px solid #26364a;
-    padding: 20px 12px;
-    z-index: 999;
-    flex-direction: column;
-    gap: 8px;
-}
-
-/* SHOW SIDEBAR */
-#dashboard_sidebar:not(.hidden) {
-    display: flex;
-}
-
-/* SIDEBAR BUTTONS */
-#dashboard_sidebar button {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 14px;
-    width: 100%;
-    padding: 15px;
-    margin: 0;
-    background: transparent;
-    color: white;
-    text-align: left;
-    font-size: 15px;
-    border-radius: 8px;
-}
-
-/* SIDEBAR HOVER */
-#dashboard_sidebar button:hover {
-    background: #172c45;
 }
 
 /* LOGOUT AT THE BOTTOM */
