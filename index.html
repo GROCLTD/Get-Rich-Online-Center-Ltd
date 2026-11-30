@@ -55,10 +55,6 @@ input:-webkit-autofill:active {
     background: #fff !important;
 }
 
-.main-header.menu-open .menu-button {
-    color: #ffffff !important;
-}
-
 .brand-block {
     display: flex;
     flex-direction: column;
@@ -825,6 +821,19 @@ footer {
 
 <script>
 
+// ========================================
+// SUPABASE CONNECTION
+// ========================================
+const SUPABASE_URL =
+"https://oagcymvgmxuwcvejtgdw.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_tqEEjhYq9iW9paiXkf89cQ_UAaBh-9A";
+
+const db = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
 
 // ========================================
 // GLOBAL AUTOMATIC TEXT COLOR
@@ -950,20 +959,6 @@ if (document.readyState === "loading") {
 } else {
     initializeAutoTextColor();
 }
-
-// ========================================
-// SUPABASE CONNECTION
-// ========================================
-const SUPABASE_URL =
-"https://oagcymvgmxuwcvejtgdw.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-"sb_publishable_tqEEjhYq9iW9paiXkf89cQ_UAaBh-9A";
-
-const db = supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
 
 // ========================================
 // DETECT PASSWORD RECOVERY AND EMAIL VERIFICATION
