@@ -1021,8 +1021,10 @@ function showMessage(message) {
 // UPDATE MENU ICON
 // ========================================
 function updateMenuIcon(buttonId, isOpen) {
-    document.getElementById(buttonId).textContent =
-        isOpen ? "×" : "☰";
+    const button = document.getElementById(buttonId);
+
+    button.textContent = isOpen ? "×" : "☰";
+    button.style.color = isOpen ? "#07111f" : "#ffffff";
 }
 
 // ========================================
