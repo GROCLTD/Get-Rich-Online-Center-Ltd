@@ -930,9 +930,19 @@ function autoTextColor() {
             brightness > 0.42 ? "#0b192b" : "#ffffff";
 
         element.style.setProperty("color", textColor);
+       
         if (element.classList.contains("menu-button")) {
-            element.style.setProperty("--auto-text-color", textColor);
-        }
+            const headerBackground = getComputedStyle(
+            element.closest(".main-header")
+             ).backgroundColor;
+
+             const isWhite = headerBackground === "rgb(255, 255, 255)";
+
+             element.style.setProperty(
+             "color",
+              isWhite ? "#07111f" : "#ffffff"
+           );
+         }
         element.dataset.autoTextColor = "true";
     });
 }
