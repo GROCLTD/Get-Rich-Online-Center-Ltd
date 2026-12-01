@@ -407,14 +407,22 @@ footer {
 <!-- NAVIGATION MENU -->
 <nav id="main-menu" class="hidden">
 
-    <a href="javascript:void(0)" onclick="closeHomeMenu(); openAccountPage();">
-       Get Started 
-    </a>
-    
-    <a href="#" onclick="closeHomeMenu(); openPage('login_page', 'login_header'); return false;">
-       Login
-    </a>
-    
+    <!-- GET STARTED CARD -->
+    <div class="menu-card get-started-card">
+        <a href="javascript:void(0)"
+           onclick="closeHomeMenu(); openAccountPage();">
+            GET STARTED
+        </a>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="menu-card login-card">
+        <a href="javascript:void(0)"
+           onclick="closeHomeMenu(); openPage('login_page', 'login_header');">
+            LOGIN
+        </a>
+    </div>
+
 </nav>
 
 <!-- HOME SECTION -->
@@ -547,37 +555,6 @@ footer {
 
 </section>
 
-<!-- ACCOUNT ACCESS SECTION -->
-<section class="account-access-section home-section">
-
-    <!-- GET STARTED CARD -->
-    <div class="card get-started-card">
-
-        <h3>GET STARTED</h3>
-
-        <a href="javascript:void(0)"
-           class="button"
-           onclick="openAccountPage()">
-            GET STARTED
-        </a>
-
-    </div>
-
-    <!-- LOGIN CARD -->
-    <div class="card login-card">
-
-        <h3>LOGIN</h3>
-
-        <a href="#"
-           class="button"
-           onclick="openPage('login_page', 'login_header'); return false;">
-            LOGIN
-        </a>
-
-    </div>
-
-</section>
-    
     <!-- ACCOUNT PAGE HEADER -->
 <header class="main-header hidden" id="account_header">
 
