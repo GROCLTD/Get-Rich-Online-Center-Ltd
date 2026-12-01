@@ -89,6 +89,15 @@ input:-webkit-autofill:active {
     margin: 0;
 }
 
+.menu-icon {
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+
+.menu-button.active .menu-icon {
+    transform: rotate(90deg);
+}
+
 /* ALL INPUT */
 input {
     display: block;
@@ -375,9 +384,9 @@ footer {
     <div class="header-actions">
 
         <button class="menu-button manual-text-color"
-        id="home_menu_button"
-        onclick="toggleMenu(event)">
-        ☰
+                id="home_menu_button"
+                onclick="toggleMenu(event)">
+               <span class="menu-icon">☰</span>
         </button>
 
     </div>
@@ -796,12 +805,12 @@ footer {
     <div class="header-actions">
 
     <button
-         class="menu-button"
-         id="dashboard_menu_button"
-         onclick="toggleDashboardMenu(event)"
-     >
-     ☰
-     </button>
+       class="menu-button manual-text-color"
+       id="dashboard_menu_button"
+       onclick="toggleDashboardMenu(event)"
+       >
+       <span class="menu-icon">☰</span>
+    </button>
 
     </div>
 
@@ -1047,14 +1056,19 @@ function showMessage(message) {
 
 }
 
-
 // ========================================
 // UPDATE MENU ICON
 // ========================================
 function updateMenuIcon(buttonId, isOpen) {
     const button = document.getElementById(buttonId);
+    const icon = button.querySelector(".menu-icon");
 
-    button.textContent = isOpen ? "×" : "☰";
+    if (!button || !icon) return;
+
+    icon.textContent = isOpen ? "×" : "☰";
+
+    button.classList.toggle("active", isOpen);
+
     button.style.color = isOpen ? "#07111f" : "#ffffff";
 }
 
