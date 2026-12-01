@@ -115,6 +115,11 @@ input {
     min-height: 300px;
 }
 
+.main-menu-login-card {
+    background: #ffffff;
+    border: 2px solid #0d1b2d;
+}
+
 /* ALL BUTTONS */
 button,
 .button {
@@ -433,18 +438,19 @@ footer {
 <nav id="main-menu" class="hidden">
 
     <!-- GET STARTED CARD -->
-    <div class="menu-card get-started-card">
+    <div class="card">
+        
         <a href="javascript:void(0)"
            onclick="closeHomeMenu(); openAccountPage();">
-            GET STARTED
+            Get Started
         </a>
     </div>
 
     <!-- LOGIN CARD -->
-    <div class="menu-card login-card">
+    <div class="card main-menu-login-card">
         <a href="javascript:void(0)"
            onclick="closeHomeMenu(); openPage('login_page', 'login_header');">
-            LOGIN
+            Login
         </a>
     </div>
 
