@@ -83,7 +83,7 @@ input:-webkit-autofill:active {
 
 .menu-button {
     font-size: 25px;
-    color: inherit;
+    color: var(--auto-text-color, inherit);
     background: transparent;
     border: none;
     padding: 5px;
@@ -930,6 +930,9 @@ function autoTextColor() {
             brightness > 0.42 ? "#0b192b" : "#ffffff";
 
         element.style.setProperty("color", textColor);
+        if (element.classList.contains("menu-button")) {
+            element.style.setProperty("--auto-text-color", textColor);
+        }
         element.dataset.autoTextColor = "true";
     });
 }
