@@ -42,13 +42,16 @@ input:-webkit-autofill:active {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    padding: 10px 15px;
+    padding: 50px var(--page-padding);
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    box-sizing: border-box;
     background: #0b192b;
     gap: 10px;
     position: sticky;
     top: 0;
     z-index: 1000;
-    width: 100%;
 }
 
 .main-header.menu-open {
