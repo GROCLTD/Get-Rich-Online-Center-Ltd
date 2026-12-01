@@ -10,9 +10,353 @@
 
 <style>
 
-    
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: CanvasText;
+    background: Canvas;
+    color-scheme: light dark;
+}
+
+/* FIX CHROME AUTOFILL */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #07111f inset !important;
+    -webkit-text-fill-color: white !important;
+    caret-color: white;
+    transition: background-color 999999s ease-in-out 0s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HEADER */
+.main-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: #0b192b;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.main-header.menu-open {
+    background: #ffffff !important;
+}
+
+.brand-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transform: translateY(-5px);
+}
+
+.company-logo {
+    width: 100px;
+    height: 50px;
+    object-fit: contain;
+    background: transparent;
+    border-radius: 0;
+}
+
+.header-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.menu-button {
+    font-size: 25px;
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    padding: 5px;
+    margin: 0;
+}
+
+/* ALL INPUT */
+input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 7px;
+    border: 1px solid #26364a;
+    background: #07111f;
+    color: white;
+}
+
+/* ALL CARDS */
+.card,
+.section-card {
+    background: #0d1b2d;
+    border: 2px solid #26364a;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    max-width: 1000px;
+    margin: 10px auto;
+    min-height: 300px;
+}
+
+/* ALL BUTTONS */
+button,
+.button {
+    display: inline-block;
+    background: #3b82f6;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    margin: 6px;
+    text-decoration: none;
+}
+
+/* ALL SIDEBARS */
+#main-menu,
+#dashboard_sidebar {
+    position: fixed;
+    bottom: 0;
+    background: #ffffff;
+    z-index: 999;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.3s ease, opacity 0.3s ease,
+                visibility 0s linear 0.3s;
+}
+
+/* HOME SIDEBAR */
+#main-menu {
+    inset: 0;
+    right: 0;
+    left: auto;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 100px 25px 30px;
+    border: none;
+    overflow-y: auto;
+}
+
+/* DASHBOARD SIDEBAR */
+#dashboard_sidebar {
+    top: 0;
+    left: 0;
+    padding: 20px 12px;
+    width: 200px;
+    border-right: 1px solid #26364a;
+}
+
+/* SIDEBAR ANIMATION */
+#main-menu {
+    transform: translateX(100%);
+}
+
+#dashboard_sidebar {
+    transform: translateX(-100%);
+}
+
+/* HIDDEN SIDEBARS */
+#main-menu.hidden,
+#dashboard_sidebar.hidden {
+    display: flex !important;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* OPEN SIDEBARS */
+#main-menu:not(.hidden),
+#dashboard_sidebar:not(.hidden) {
+    display: flex;
+    transform: translateX(0);
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+/* SIDEBAR LINKS */
+#main-menu a,
+#dashboard_sidebar button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 15px;
+    margin: 0;
+    background: transparent;
+    color: white;
+    text-align: left;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* ALL SECTIONS */
+section {
+    padding: 50px 20px;
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+/* CLIENT DASHBOARD */
+#dashboard_page {
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+}
+
+/* LOGIN AND REGISTER SWITCH */
+.auth-switch {
+    margin-top: 20px;
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #3b82f6;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.auth-switch a:hover {
+    text-decoration: none;
+}
+
+/* PASSWORD */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+    width: 100%;
+}
+
+/* SHOW/HIDE PASSWORD */
+.password-eye svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.password-eye {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    color: #cbd5e1;
+}
+
+#message {
+    color: #60a5fa;
+    overflow-wrap: anywhere;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #c3ccd8;
+}
+
+/* WARNING */
+.warning {
+    background: #251e13;
+    border: 1px solid #9c7835;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 6px;
+    color: #f2dcae;
+}
+
+/* FOOTER */
+footer {
+    background: transparent;
+    padding: 15px 10px;
+    text-align: center;
+    line-height: 1.5;
+    border: none;
+}
+
+/* ABOUT AND STRATEGIES */
+#about h2,
+#strategies h2,
+#strategies h3 {
+    text-align: center;
+}
+
+#about p,
+#strategies .card p {
+    text-align: left;
+}
+
+#about p strong {
+    display: block;
+    text-align: center;
+}
+
+/* LOGOUT AT THE BOTTOM */
+#dashboard_sidebar button:last-child {
+    margin-top: auto;
+    border-top: 1px solid #26364a;
+    border-radius: 0;
+    color: #f87171;
+}
+
+/* DASHBOARD CONTENT */
+#dashboard_content {
+    width: 100%;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+/* TRUST DEVICE */
+.trust-device-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.trust-device-option input {
+    width: auto;
+    margin: 0;
+}
+
 </style>
-    
+
 </head>
 
 <body>
