@@ -163,12 +163,46 @@ button,
     width: 200px;
     border-right: 1px solid #26364a;
 }
-
   
 /* SHOW ALL SIDEBARS */
 #main-menu:not(.hidden),
 #dashboard_sidebar:not(.hidden) {
     display: flex;
+}
+/* SIDEBAR OPENING ANIMATION */
+#main-menu,
+#dashboard_sidebar {
+    transition: transform 0.3s ease, opacity 0.3s ease,
+                visibility 0s linear 0.3s;
+}
+
+/* HOME MENU */
+#main-menu {
+    transform: translateX(100%);
+}
+
+/* DASHBOARD MENU */
+#dashboard_sidebar {
+    transform: translateX(-100%);
+}
+
+/* HIDDEN SIDEBARS */
+#main-menu.hidden,
+#dashboard_sidebar.hidden {
+    display: flex !important;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* OPEN SIDEBARS */
+#main-menu:not(.hidden),
+#dashboard_sidebar:not(.hidden) {
+    transform: translateX(0);
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s;
 }
     
 /* SIDEBAR LINKS BUTTONS */
