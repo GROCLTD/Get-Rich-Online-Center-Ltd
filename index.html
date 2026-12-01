@@ -140,6 +140,23 @@ button,
                 visibility 0s linear 0.5s;
 }
 
+/* ALL SECTIONS */
+:root {
+    --page-padding: 20px;
+    --page-max-width: 1000px;
+}
+
+section,
+#dashboard_page {
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 50px var(--page-padding);
+    box-sizing: border-box;
+    text-align: center;
+}
+
 /* HOME SIDEBAR */
 #main-menu {
     inset: 0;
@@ -207,14 +224,6 @@ button,
     font-size: 15px;
     text-decoration: none;
     border-radius: 8px;
-}
-
-/* ALL SECTIONS */
-section {
-    padding: 50px 20px;
-    max-width: 1000px;
-    margin: auto;
-    text-align: center;
 }
 
 /* CLIENT DASHBOARD */
