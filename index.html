@@ -120,7 +120,13 @@ input {
     width: 100%;
     box-sizing: border-box;
 }
-    
+
+/* CENTER MAIN MENU TEXT */
+#main-menu .card a {
+    justify-content: center;
+    text-align: center;
+}
+
 /* LOGIN CARD */
 .main-menu-login-card {
     background: #ffffff;
@@ -427,7 +433,7 @@ footer {
     </div>
 
     <!-- LOGIN MENU -->
-    <div class="card">
+    <div class="card main-menu-login-card">
          <a href="javascript:void(0)"
             onclick="closeHomeMenu(); openPage('login_page', 'login_header');">
             Login
