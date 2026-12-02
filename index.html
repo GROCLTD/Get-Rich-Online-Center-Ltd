@@ -136,6 +136,19 @@ input {
     border: 2px solid #0d1b2d;
 }
 
+.store-logo {
+    width: 42px;
+    height: 42px;
+    padding: 6px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* ALL BUTTONS */
 button,
 .button {
@@ -422,10 +435,37 @@ footer {
 
 </header>
 
-<!-- GET STARTED MENU -->
+<!-- MAIN MENU -->
 <section>
   <nav id="main-menu" class="hidden">
-    
+
+<!-- APP STORE & GOOGLE PLAY -->
+<div class="app-download-row">
+
+    <!-- APP STORE -->
+    <div class="card">
+        <a href="#" target="_blank" rel="noopener">
+            <span class="store-logo"></span>
+            <span>App Store</span>
+        </a>
+    </div>
+
+    <!-- GOOGLE PLAY -->
+    <div class="card">
+        <a href="#" target="_blank" rel="noopener">
+            <svg class="store-logo" viewBox="0 0 48 48">
+                <path fill="#00D7FE" d="M5 3 L27 24 L5 45 Z"/>
+                <path fill="#00F076" d="M5 3 L36 19 L27 24 Z"/>
+                <path fill="#FFCE00" d="M27 24 L36 29 L5 45 Z"/>
+                <path fill="#FF3A44" d="M36 19 L44 23 Q47 24 44 26 L36 29 L27 24 Z"/>
+            </svg>
+            <span>Google Play</span>
+        </a>
+    </div>
+
+</div>
+      
+    <!-- GET STARTED MENU -->
     <div class="card">
         <a href="javascript:void(0)" onclick="closeHomeMenu(); openAccountPage();">
            Get Started 
