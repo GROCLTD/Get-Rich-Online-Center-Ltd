@@ -148,6 +148,21 @@ input {
     margin-bottom: 10px;
 }
 
+.store-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.store-top .store-logo {
+    width: 35px;
+    height: 35px;
+    padding: 4px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
 
 /* ALL BUTTONS */
 button,
@@ -445,23 +460,36 @@ footer {
     <!-- APP STORE -->
     <div class="card store-logo">
         <a href="#" target="_blank" rel="noopener">
-            <span class="store-logo"></span>
-            <span>App Store</span>
+
+            <div class="store-top">
+                <span class="store-logo"></span>
+                <span>Download on the</span>
+            </div>
+
+            <span class="store-name">App Store</span>
         </a>
     </div>
 
     <!-- GOOGLE PLAY -->
     <div class="card store-logo">
         <a href="#" target="_blank" rel="noopener">
-                <path fill="#00D7FE" d="M5 3 L27 24 L5 45 Z"/>
-                <path fill="#00F076" d="M5 3 L36 19 L27 24 Z"/>
-                <path fill="#FFCE00" d="M27 24 L36 29 L5 45 Z"/>
-                <path fill="#FF3A44" d="M36 19 L44 23 Q47 24 44 26 L36 29 L27 24 Z"/>
-            <span>Google Play</span>
-        </a>
-    </div>
 
-</div>
+            <div class="store-top">
+                <svg class="store-logo" viewBox="0 0 48 48">
+                    <path fill="#00D7FE" d="M5 3 L27 24 L5 45 Z"/>
+                    <path fill="#00F076" d="M5 3 L36 19 L27 24 Z"/>
+                    <path fill="#FFCE00" d="M27 24 L36 29 L5 45 Z"/>
+                    <path fill="#FF3A44" d="M36 19 L44 23 Q47 24 44 26 L36 29 L27 24 Z"/>
+                </svg>
+
+                <span>GET IT ON</span>
+            </div>
+
+            <span class="store-name">Google Play</span>
+         </a>
+       </div>
+
+     </div>
       
     <!-- GET STARTED MENU -->
     <div class="card">
