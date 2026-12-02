@@ -122,24 +122,6 @@ input {
     border: 2px solid #0d1b2d;
 }
 
-/* MAIN MENU CARDS */
-#main-menu .card {
-    width: 100%;
-    margin: 10px auto;
-    padding: 10px;
-    min-height: 0;
-    box-sizing: border-box;
-    text-align: center;
-}
-
-/* MAIN MENU TEXT */
-#main-menu a {
-    justify-content: center;
-    text-align: center;
-    font-size: 20px;
-    font-weight: bold;
-}
-
 /* ALL BUTTONS */
 button,
 .button {
@@ -429,27 +411,24 @@ footer {
 
 </header>
 
-<!-- NAVIGATION MENU -->
-<nav id="main-menu" class="hidden">
-
-    <!-- GET STARTED CARD -->
+<!-- GET STARTED MENU -->
+<section id="main-menu" class="hidden">
+    
     <div class="card">
-        
-        <a href="javascript:void(0)"
-           onclick="closeHomeMenu(); openAccountPage();">
-            Get Started
+        <a href="javascript:void(0)" onclick="closeHomeMenu(); openAccountPage();">
+           Get Started 
         </a>
     </div>
 
-    <!-- LOGIN CARD -->
-    <div class="card main-menu-login-card">
-        <a href="javascript:void(0)"
-           onclick="closeHomeMenu(); openPage('login_page', 'login_header');">
+    <!-- LOGIN MENU -->
+    <div class="card">
+         <a href="javascript:void(0)"
+            onclick="closeHomeMenu(); openPage('login_page', 'login_header');">
             Login
-        </a>
+         </a>
     </div>
 
-</nav>
+</section>
 
 <!-- HOME SECTION -->
 <section class="home-section">
