@@ -228,7 +228,6 @@ section,
 /* HOME AND DASHBOARD SIDEBAR */
 #main-menu,
 #dashboard_sidebar {
-    position: fixed;
     top: 0;
     width: 100%;
     max-width: 400px;
@@ -438,6 +437,12 @@ footer {
     margin: 0;
 }
 
+section:has(#main-menu) {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+}
+    
 </style>
 
 </head>
