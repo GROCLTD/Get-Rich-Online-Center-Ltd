@@ -164,7 +164,7 @@ input {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
     white-space: normal;
     text-align: center;
@@ -173,6 +173,14 @@ input {
     font-size: 11px;
 }
 
+.store-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 3px;
+}
+    
 .store-name {
     display: block;
     text-align: center;
@@ -488,21 +496,23 @@ footer {
     <button>💰 Payments</button>
 
  <div class="main-menu-bottom">
-    
+     
     <!-- APP STORE & GOOGLE PLAY -->
-   <div class="app-download-row">
+<div class="app-download-row">
 
     <!-- APP STORE -->
     <div class="card store-logo">
         <a href="#" target="_blank" rel="noopener">
             <div class="store-top">
                 <span class="store-logo"></span>
-                <span>Download on the</span>
+                <div class="store-text">
+                    <span>Download on the</span>
+                    <span class="store-name">App Store</span>
+                </div>
             </div>
-            <span class="store-name">App Store</span>
         </a>
     </div>
-    
+
     <!-- GOOGLE PLAY -->
     <div class="card store-logo">
         <a href="#" target="_blank" rel="noopener">
@@ -513,31 +523,36 @@ footer {
                     <path fill="#FFCE00" d="M27 24 L36 29 L5 45 Z"/>
                     <path fill="#FF3A44" d="M36 19 L44 23 Q47 24 44 26 L36 29 L27 24 Z"/>
                 </svg>
-                <span>GET IT ON</span>
+                <div class="store-text">
+                    <span>GET IT ON</span>
+                    <span class="store-name">Google Play</span>
+                </div>
             </div>
-            <span class="store-name">Google Play</span>
         </a>
     </div>
 
 </div>
 
-<!-- GET STARTED MENU -->
+<!-- GET STARTED -->
 <div class="card">
     <a href="javascript:void(0)" onclick="closeHomeMenu(); openAccountPage();">
         Get Started
     </a>
 </div>
 
-<!-- LOGIN MENU -->
+<!-- LOGIN -->
 <div class="card main-menu-login-card">
     <a href="javascript:void(0)"
        onclick="closeHomeMenu(); openPage('login_page', 'login_header');">
         Login
     </a>
-  </div>
- </div>
+</div>
+
+</div>
+
 </nav>
 
+    
 <!-- HOME SECTION -->
 <section class="home-section">
 
