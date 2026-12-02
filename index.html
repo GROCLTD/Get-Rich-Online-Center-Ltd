@@ -143,14 +143,9 @@ input {
 
 .app-download-row {
     display: flex;
-    gap: 12px;
-    width: 100%;
+    flex: 1;
 }
 
-.app-download-row .card {
-    flex: 1;
-    min-width: 0;
-}
 
 /* ALL BUTTONS */
 button,
@@ -446,7 +441,7 @@ footer {
 <div class="app-download-row">
 
     <!-- APP STORE -->
-    <div class="card">
+    <div class="card store-logo">
         <a href="#" target="_blank" rel="noopener">
             <span class="store-logo"></span>
             <span>App Store</span>
@@ -454,14 +449,12 @@ footer {
     </div>
 
     <!-- GOOGLE PLAY -->
-    <div class="card">
+    <div class="card store-logo">
         <a href="#" target="_blank" rel="noopener">
-            <svg class="store-logo" viewBox="0 0 48 48">
                 <path fill="#00D7FE" d="M5 3 L27 24 L5 45 Z"/>
                 <path fill="#00F076" d="M5 3 L36 19 L27 24 Z"/>
                 <path fill="#FFCE00" d="M27 24 L36 29 L5 45 Z"/>
                 <path fill="#FF3A44" d="M36 19 L44 23 Q47 24 44 26 L36 29 L27 24 Z"/>
-            </svg>
             <span>Google Play</span>
         </a>
     </div>
