@@ -436,12 +436,6 @@ footer {
     width: auto;
     margin: 0;
 }
-
-section:has(#main-menu) {
-    max-width: none;
-    padding: 0;
-    margin: 0;
-}
     
 </style>
 
@@ -1227,6 +1221,20 @@ button.style.color = isOpen ? "#07111f" : "#ffffff";
 
 }
 
+// CONTROL PAGE SCROLL
+function updatePageScroll() {
+    const homeOpen = !document
+        .getElementById("main-menu")
+        .classList.contains("hidden");
+
+    const dashboardOpen = !document
+        .getElementById("dashboard_sidebar")
+        .classList.contains("hidden");
+
+    document.body.style.overflow =
+        (homeOpen || dashboardOpen) ? "hidden" : "";
+}
+    
 // ========================================
 // HOME MENU
 // ========================================
@@ -1245,13 +1253,14 @@ function toggleMenu(event) {
         "home_menu_button",
         !menu.classList.contains("hidden")
     );
+    updatePageScroll();
 }
 
 // CLOSE HOME MENU
 function closeHomeMenu() {
     document.getElementById("main-menu").classList.add("hidden");
     updateMenuIcon("home_menu_button", false);
-
+    updatePageScroll();
     document.querySelector('.main-header').classList.remove('menu-open');
 }
 
@@ -1268,6 +1277,7 @@ function toggleDashboardMenu(event) {
         "dashboard_menu_button",
         !sidebar.classList.contains("hidden")
     );
+    updatePageScroll();
 }
 
 // ========================================
@@ -1297,7 +1307,7 @@ document.addEventListener("click", function(event) {
         dashboardMenu.classList.add("hidden");
         updateMenuIcon("dashboard_menu_button", false);
     }
-
+    updatePageScroll();
 });
     
 // ========================================
