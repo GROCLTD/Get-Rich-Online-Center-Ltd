@@ -277,6 +277,7 @@ section,
 
 /* SIDEBAR LINKS */
 #main-menu a,
+#main-menu button,
 #dashboard_sidebar button {
     display: flex;
     align-items: center;
@@ -410,6 +411,7 @@ footer {
 }
 
 /* LOGOUT AT THE BOTTOM */
+#main-menu button:last-child,
 #dashboard_sidebar button:last-child {
     margin-top: auto;
     border-top: 1px solid #26364a;
@@ -470,6 +472,18 @@ footer {
 <!-- MAIN MENU -->
 <section>
   <nav id="main-menu" class="hidden">
+
+    <button>👤 Profile</button>
+
+    <button>💳 Trading Accounts</button>
+
+    <button>📊 Strategies</button>
+
+    <button>📈 Performance</button>
+
+    <button>💰 Payments</button>
+
+    <button onclick="logout()">🚪 Logout</button>
 
 <!-- APP STORE & GOOGLE PLAY -->
 <div class="app-download-row">
