@@ -122,12 +122,13 @@ input {
     padding: 0 20px;
     margin: 0;
 }
-    
-/* CENTER MAIN MENU TEXT */
-#main-menu .card a {
-    justify-content: center;
+
+/* MAIN MENU, DASHBOARD CONTENT */
+#main-menu,
+#dashboard_content {
+    width: 100%;
     text-align: center;
-    margin: 0;
+    padding: 25px 10px;
 }
 
 /* LOGIN CARD */
@@ -224,25 +225,23 @@ section,
     text-align: center;
 }
 
+/* HOME AND DASHBOARD SIDEBAR */
+#main-menu,
+#dashboard_sidebar {
+    top: 0;
+    padding: 20px 12px;
+    width: 400px;
+}
+
 /* HOME SIDEBAR */
 #main-menu {
-    inset: 0;
     right: 0;
-    left: auto;
-    width: 400px;
-    height: 100vh;
-    height: 100dvh;
-    padding: 100px 25px 30px;
-    border: none;
-    overflow-y: auto;
+    border-left: 1px solid #26364a;
 }
 
 /* DASHBOARD SIDEBAR */
 #dashboard_sidebar {
-    top: 0;
     left: 0;
-    padding: 20px 12px;
-    width: 200px;
     border-right: 1px solid #26364a;
 }
 
@@ -292,6 +291,15 @@ section,
     font-size: 15px;
     text-decoration: none;
     border-radius: 8px;
+}
+
+/* REGISTER, LOGIN, LOGOUT AT THE BOTTOM */
+#main-menu button:last-child,
+#dashboard_sidebar button:last-child {
+    margin-top: auto;
+    border-top: 1px solid #26364a;
+    border-radius: 0;
+    color: #f87171;
 }
 
 /* CLIENT DASHBOARD */
@@ -408,22 +416,6 @@ footer {
 #about p strong {
     display: block;
     text-align: center;
-}
-
-/* LOGOUT AT THE BOTTOM */
-#main-menu button:last-child,
-#dashboard_sidebar button:last-child {
-    margin-top: auto;
-    border-top: 1px solid #26364a;
-    border-radius: 0;
-    color: #f87171;
-}
-
-/* DASHBOARD CONTENT */
-#dashboard_content {
-    width: 100%;
-    text-align: center;
-    padding: 25px 10px;
 }
 
 /* TRUST DEVICE */
