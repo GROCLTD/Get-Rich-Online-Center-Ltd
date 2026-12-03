@@ -1550,33 +1550,35 @@ function openPage(pageId, headerId = "") {
 
 
 
-// ========================================  
-// DISPLAY PAGE  
-// ========================================  
-function displayPage(pageId, headerId = "") {  
-  
-    sessionStorage.setItem("activePage", pageId);  
-    sessionStorage.setItem("activeHeader", headerId);  
-  
-    document.querySelectorAll("body > section").forEach(section => {  
-        section.classList.add("hidden");  
-    });  
-  
-    document.querySelectorAll("body > header").forEach(header => {  
-        header.classList.add("hidden");  
-    });  
-  
-    if (headerId) {  
-        document.getElementById(headerId).classList.remove("hidden");  
-    }  
-  
-    document.getElementById(pageId).classList.remove("hidden");  
-  
-   // HIDE COPYRIGHT ON ALL OTHER PAGES  
-   document.querySelector("footer").classList.add("hidden");  
-      
-    window.scrollTo(0, 0);  
+// ========================================
+// DISPLAY PAGE
+// ========================================
+function displayPage(pageId, headerId = "") {
+
+sessionStorage.setItem("activePage", pageId);  
+sessionStorage.setItem("activeHeader", headerId);  
+
+document.querySelectorAll("body > section").forEach(section => {  
+    section.classList.add("hidden");  
+});  
+
+document.querySelectorAll("body > header").forEach(header => {  
+    header.classList.add("hidden");  
+});  
+
+if (headerId) {  
+document.getElementById(headerId).classList.remove("hidden");  
+} else if (pageId === "language_page") {  
+    document.querySelector(".main-header").classList.remove("hidden");  
 }  
+document.getElementById(pageId).classList.remove("hidden");
+
+// HIDE COPYRIGHT ON ALL OTHER PAGES
+document.querySelector("footer").classList.add("hidden");
+
+window.scrollTo(0, 0);
+
+}
   
 
 // ========================================  
