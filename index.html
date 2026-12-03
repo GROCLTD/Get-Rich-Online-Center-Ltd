@@ -1459,7 +1459,13 @@ function updatePageScroll() {
 // ========================================  
 function toggleMenu(event) {  
     event.stopPropagation();  
-  
+   // CLOSE LANGUAGE PAGE AND MAIN MENU TOGETHER
+   if (!document.getElementById("language_page").classList.contains("hidden")) {
+       history.back();
+       closeHomeMenu();
+       return;
+    }
+    
     const menu = document.getElementById("main-menu");  
     menu.classList.toggle("hidden");  
   
