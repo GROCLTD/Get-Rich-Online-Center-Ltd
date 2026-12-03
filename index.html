@@ -1212,11 +1212,7 @@ function renderLanguageOptions() {
 }  
   
 function openLanguagePage() {
-
-    document.getElementById("main-menu").classList.add("hidden");
-
     renderLanguageOptions();
-
     openPage("language_page");
 }
   
@@ -1457,9 +1453,7 @@ function updatePageScroll() {
     document.body.style.overflow =  
         (homeOpen || dashboardOpen) ? "hidden" : "";  
 }  
-
-
-
+    
 // ========================================  
 // HOME MENU  
 // ========================================  
@@ -1510,6 +1504,11 @@ function toggleDashboardMenu(event) {
 // ========================================  
 document.addEventListener("click", function(event) {  
   
+  // KEEP MAIN MENU OPEN BEHIND LANGUAGE PAGE
+  if (!document.getElementById("language_page").classList.contains("hidden")) {
+         return;
+   }
+    
     // HOME MENU  
     const homeMenu = document.getElementById("main-menu");  
     const homeButton = document.getElementById("home_menu_button");  
