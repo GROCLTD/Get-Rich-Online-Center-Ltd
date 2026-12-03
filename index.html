@@ -2433,12 +2433,12 @@ async function logout() {
         window.location.pathname
     );
 
-    // HIDE ALL SECTIONS
-    document.querySelectorAll("body > section").forEach(section => {
+    // HIDE ALL NON-HOME PAGES
+    document.querySelectorAll("body > section:not(.home-section)").forEach(section => {
         section.classList.add("hidden");
     });
 
-    // SHOW HOME SECTIONS ONLY
+    // SHOW HOME SECTIONS
     document.querySelectorAll("body > section.home-section").forEach(section => {
         section.classList.remove("hidden");
     });
