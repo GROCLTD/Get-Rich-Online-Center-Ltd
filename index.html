@@ -1144,24 +1144,239 @@ footer {
 
 <script>
 
-// ========================================
-// SUPABASE CONNECTION
-// ========================================
-const SUPABASE_URL =
-"https://oagcymvgmxuwcvejtgdw.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY =
-"sb_publishable_tqEEjhYq9iW9paiXkf89cQ_UAaBh-9A";
-
-const db = supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
-
-
+// ========================================  
+// SUPABASE CONNECTION  
+// ========================================  
+const SUPABASE_URL =  
+"https://oagcymvgmxuwcvejtgdw.supabase.co";  
+  
+const SUPABASE_PUBLISHABLE_KEY =  
+"sb_publishable_tqEEjhYq9iW9paiXkf89cQ_UAaBh-9A";  
+  
+const db = supabase.createClient(  
+    SUPABASE_URL,  
+    SUPABASE_PUBLISHABLE_KEY  
+);  
+  
+// ========================================  
+// LANGUAGE SELECTION  
+// ========================================  
+const languages = [  
+    { code: "en", name: "English", flag: "🇬🇧" },  
+    { code: "fr", name: "Français", flag: "🇫🇷" },  
+    { code: "rw", name: "Kinyarwanda", flag: "🇷🇼" },  
+    { code: "es", name: "Español", flag: "🇪🇸" },  
+    { code: "ar", name: "العربية", flag: "🇸🇦" },  
+    { code: "zh", name: "中文", flag: "🇨🇳" }  
+];  
+  
+function getSelectedLanguage() {  
+    return sessionStorage.getItem("selectedLanguage") || "en";  
+}  
+  
+function updateCurrentLanguage() {  
+  
+    const selected = languages.find(  
+        lang => lang.code === getSelectedLanguage()  
+    ) || languages[0];  
+  
+    document.getElementById("currentLanguage").textContent =  
+        selected.flag + " " + selected.name;  
+}  
+  
+function renderLanguageOptions() {  
+  
+    const container = document.getElementById("language_options");  
+    const selectedCode = getSelectedLanguage();  
+  
+    const orderedLanguages = [...languages].sort((a, b) => {  
+        return (a.code === selectedCode ? -1 : 0) -  
+               (b.code === selectedCode ? -1 : 0);  
+    });  
+  
+    container.innerHTML = "";  
+  
+    orderedLanguages.forEach(lang => {  
+  
+        const button = document.createElement("button");  
+  
+        button.type = "button";  
+  
+        button.innerHTML = `  
+            ${lang.flag} ${lang.name}  
+            <span>${lang.code === selectedCode ? "✓" : ""}</span>  
+        `;  
+  
+        button.onclick = () => selectLanguage(lang.code);  
+  
+        container.appendChild(button);  
+    });  
+}  
+  
+function openLanguagePage() {  
+  
+    closeHomeMenu();  
+  
+    renderLanguageOptions();  
+  
+    openPage("language_page");  
+}  
+  
+function closeLanguagePage() {  
+    history.back();  
+}  
+  
+function selectLanguage(code) {  
+  
+    sessionStorage.setItem("selectedLanguage", code);  
+  
+    updateCurrentLanguage();  
+  
+    history.back();  
+}  
+  
+// SHOW CURRENT LANGUAGE  
+updateCurrentLanguage();  
     
 
-
+// ========================================  
+// GLOBAL AUTOMATIC TEXT COLOR  
+// ========================================  
+function autoTextColor() {  
+  
+    // Read and combine transparent backgrounds  
+    function getBackground(element) {  
+  
+        const layers = [];  
+        let current = element;  
+  
+        while (current && current !== document) {  
+            layers.push(getComputedStyle(current).backgroundColor);  
+            current = current.parentElement;  
+        }  
+  
+        let color = { r: 255, g: 255, b: 255 };  
+  
+        layers.reverse().forEach(bg => {  
+  
+            const values = bg.match(/[\d.]+/g);  
+  
+            if (!values || values.length < 3) return;  
+  
+            const r = Number(values[0]);  
+            const g = Number(values[1]);  
+            const b = Number(values[2]);  
+            const a = values.length >= 4 ? Number(values[3]) : 1;  
+  
+            color = {  
+                r: r * a + color.r * (1 - a),  
+                g: g * a + color.g * (1 - a),  
+                b: b * a + color.b * (1 - a)  
+            };  
+        });  
+  
+        return color;  
+    }  
+  
+    // Calculate perceived brightness  
+    function getBrightness(color) {  
+  
+        function convert(value) {  
+            value /= 255;  
+  
+            return value <= 0.04045  
+                ? value / 12.92  
+                : Math.pow((value + 0.055) / 1.055, 2.4);  
+        }  
+  
+        return (  
+            0.2126 * convert(color.r) +  
+            0.7152 * convert(color.g) +  
+            0.0722 * convert(color.b)  
+        );  
+    }  
+  
+    const elements = document.body.querySelectorAll("*");  
+  
+    elements.forEach(element => {  
+  
+        // Preserve manually selected text colors  
+        if (element.closest(".manual-text-color")) {  
+  
+            if (element.dataset.autoTextColor) {  
+                element.style.removeProperty("color");  
+                delete element.dataset.autoTextColor;  
+            }  
+  
+            return;  
+        }  
+  
+        // Ignore elements that do not display normal text  
+        if (  
+            ["SCRIPT", "STYLE", "INPUT", "TEXTAREA",  
+             "SELECT", "OPTION", "NOSCRIPT", "TEMPLATE"].includes(element.tagName)  
+        ) {  
+            return;  
+        }  
+  
+        const hasText = [...element.childNodes].some(node =>  
+            node.nodeType === Node.TEXT_NODE &&  
+            node.textContent.trim()  
+        );  
+  
+        if (!hasText) return;  
+  
+        const background = getBackground(element);  
+        const brightness = getBrightness(background);  
+  
+        const textColor =  
+            brightness > 0.42 ? "#0b192b" : "#ffffff";  
+  
+        element.style.setProperty("color", textColor);  
+         
+        if (element.classList.contains("menu-button")) {  
+            const headerBackground = getComputedStyle(  
+            element.closest(".main-header")  
+             ).backgroundColor;  
+  
+             const isWhite = headerBackground === "rgb(255, 255, 255)";  
+  
+             element.style.setProperty(  
+             "color",  
+              isWhite ? "#07111f" : "#ffffff"  
+           );  
+         }  
+        element.dataset.autoTextColor = "true";  
+    });  
+}  
+  
+// Make function available to other website functions  
+window.refreshAutoTextColor = autoTextColor;  
+  
+// Initialize automatically  
+function initializeAutoTextColor() {  
+  
+    autoTextColor();  
+  
+    const textColorObserver = new MutationObserver(() => {  
+        autoTextColor();  
+    });  
+  
+    textColorObserver.observe(document.body, {  
+        childList: true,  
+        subtree: true  
+    });  
+}  
+  
+if (document.readyState === "loading") {  
+    document.addEventListener(  
+        "DOMContentLoaded",  
+        initializeAutoTextColor  
+    );  
+} else {  
+    initializeAutoTextColor();  
+}  
 
 
 
