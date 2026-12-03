@@ -93,13 +93,6 @@ body {
     font-weight: bold;
 }
 
-#language_page,
-#language_page.hidden,
-#language_page:not(.hidden) {
-    transition: none !important;
-    animation: none !important;
-}
-
 /* FIX CHROME AUTOFILL */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -1249,9 +1242,7 @@ function openLanguagePage() {
 
 // CLOSE LANGUAGE PAGE
 function closeLanguagePage() {
-
     reopenMainMenuAfterLanguageBack = true;
-
     history.back();
 }
 
@@ -1596,6 +1587,54 @@ function displayPage(pageId, headerId = "") {
 // ========================================
 window.addEventListener("popstate", function(event) {
 
+    // RETURNING FROM LANGUAGE PAGE
+    if (reopenMainMenuAfterLanguageBack) {
+
+        reopenMainMenuAfterLanguageBack = false;
+
+        // SHOW HOME PAGE
+        document.querySelectorAll("body > section").forEach(section => {
+            section.classList.add("hidden");
+        });
+
+        document.querySelectorAll("body > section.home-section").forEach(section => {
+            section.classList.remove("hidden");
+        });
+
+        // SHOW MAIN HEADER
+        document.querySelectorAll("body > header").forEach(header => {
+            header.classList.add("hidden");
+        });
+
+        document.querySelector(".main-header").classList.remove("hidden");
+
+        // SHOW FOOTER
+        document.querySelector("footer").classList.remove("hidden");
+
+        // OPEN MAIN MENU WITHOUT ANIMATION
+        const menu = document.getElementById("main-menu");
+
+        menu.style.transition = "none";
+        menu.classList.remove("hidden");
+
+        void menu.offsetHeight;
+
+        document.querySelector(".main-header").classList.add("menu-open");
+
+        updateMenuIcon("home_menu_button", true);
+        updatePageScroll();
+
+        // RESTORE NORMAL MENU ANIMATION
+        requestAnimationFrame(() => {
+            menu.style.removeProperty("transition");
+        });
+
+        window.scrollTo(0, 0);
+
+        return;
+    }
+
+    // NORMAL PAGE NAVIGATION
     if (
         event.state &&
         event.state.pageId &&
@@ -1609,47 +1648,28 @@ window.addEventListener("popstate", function(event) {
 
     } else {
 
-        // HIDE ALL SECTIONS FIRST
         document.querySelectorAll("body > section").forEach(section => {
             section.classList.add("hidden");
         });
 
-        // SHOW ALL HOME SECTIONS
         document.querySelectorAll("body > section.home-section").forEach(section => {
-        section.classList.remove("hidden");
+            section.classList.remove("hidden");
         });
 
-        // HIDE ALL HEADERS
         document.querySelectorAll("body > header").forEach(header => {
             header.classList.add("hidden");
         });
 
-        // SHOW MAIN WEBSITE HEADER
         document.querySelector(".main-header").classList.remove("hidden");
 
-        // SHOW FOOTER
         document.querySelector("footer").classList.remove("hidden");
 
-        // HIDE NAVIGATION MENU
         document.getElementById("main-menu").classList.add("hidden");
 
-        // CLEAR SAVED PAGE
         sessionStorage.removeItem("activePage");
         sessionStorage.removeItem("activeHeader");
 
         window.scrollTo(0, 0);
-    }
-
-    if (reopenMainMenuAfterLanguageBack) {
-    reopenMainMenuAfterLanguageBack = false;
-
-    document.getElementById("main-menu").classList.remove("hidden");
-
-    document.querySelector(".main-header").classList.add("menu-open");
-
-    updateMenuIcon("home_menu_button", true);
-
-    updatePageScroll();
     }
 });
 
