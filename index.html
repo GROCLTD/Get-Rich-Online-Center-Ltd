@@ -543,12 +543,18 @@ footer {
    <!-- LANGUAGE SELECTOR -->
    <div class="language-selector">
     <hr>
-    <button onclick="selectLanguage('en')">🇬🇧 English <span id="check-en">✓</span></button>
-    <button onclick="selectLanguage('fr')">🇫🇷 Français <span id="check-fr"></span></button>
-    <button onclick="selectLanguage('rw')">🇷🇼 Kinyarwanda <span id="check-rw"></span></button>
-    <button onclick="selectLanguage('es')">🇪🇸 Español <span id="check-es"></span></button>
-    <button onclick="selectLanguage('ar')">🇸🇦 العربية <span id="check-ar"></span></button>
-    <button onclick="selectLanguage('zh')">🇨🇳 中文 <span id="check-zh"></span></button>
+    <button id="selectedLanguage" onclick="toggleLanguages()">
+        🇬🇧 English　⌄
+    </button>
+
+    <div id="languageOptions" class="hidden">
+        <button onclick="selectLanguage('en','🇬🇧 English')">🇬🇧 English</button>
+        <button onclick="selectLanguage('fr','🇫🇷 Français')">🇫🇷 Français</button>
+        <button onclick="selectLanguage('rw','🇷🇼 Kinyarwanda')">🇷🇼 Kinyarwanda</button>
+        <button onclick="selectLanguage('es','🇪🇸 Español')">🇪🇸 Español</button>
+        <button onclick="selectLanguage('ar','🇸🇦 العربية')">🇸🇦 العربية</button>
+        <button onclick="selectLanguage('zh','🇨🇳 中文')">🇨🇳 中文</button>
+    </div>
 </div>
 
  <div class="main-menu-bottom">
@@ -1098,12 +1104,13 @@ const db = supabase.createClient(
 // ========================================
 // LANGUAGE SELECT
 // ========================================
-function selectLanguage(lang) {
-    document.querySelectorAll(".language-selector span").forEach(item => {
-        item.textContent = "";
-    });
+function toggleLanguages() {
+    document.getElementById("languageOptions").classList.toggle("hidden");
+}
 
-    document.getElementById("check-" + lang).textContent = "✓";
+function selectLanguage(lang, name) {
+    document.getElementById("selectedLanguage").textContent = name + " ✓";
+    document.getElementById("languageOptions").classList.add("hidden");
 }
 
 // ========================================
