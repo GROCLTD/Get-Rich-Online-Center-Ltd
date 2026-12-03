@@ -99,7 +99,9 @@ input {
     border-radius: 7px;
     background: #07111f;
     color: white;
-    border: none;
+    border: 1px solid #cbd5e1;
+    outline: none;
+    transition: border-color 0.2s ease;
 }
 
 /* ALL CARDS */
@@ -112,6 +114,10 @@ input {
     padding: 20px;
     margin: 20px auto;
     min-height: 0;
+}
+
+input:focus {
+    border-color: #3b82f6;
 }
 
 /* MAIN MENU CARDS */
