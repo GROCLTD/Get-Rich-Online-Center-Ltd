@@ -1255,13 +1255,15 @@ function renderLanguageOptions() {
         container.appendChild(button);
     });
 }
-
 // OPEN LANGUAGE PAGE
 function openLanguagePage() {
     renderLanguageOptions();
+
+    reopenMainMenuAfterLanguageBack = true;
+
     document.getElementById("language_page").classList.remove("hidden");
 }
-
+ 
 function closeLanguagePage() {
     document.getElementById("language_page").classList.add("hidden");
 }
@@ -1488,17 +1490,9 @@ const homeMenu = document.getElementById("main-menu");
 const homeButton = document.getElementById("home_menu_button");
 const languagePage = document.getElementById("language_page");
 
-if (
-    !languagePage.contains(event.target) &&
-    !homeMenu.contains(event.target) &&
-    !homeButton.contains(event.target)
-) {
-    closeHomeMenu();
-}
-
 // CLOSE HOME MENU
 function closeHomeMenu() {
-    closeHomeMenu();
+    document.getElementById("main-menu").classList.add("hidden");
     updateMenuIcon("home_menu_button", false);
     updatePageScroll();
     document.querySelector('.main-header').classList.remove('menu-open');
@@ -1594,6 +1588,8 @@ function displayPage(pageId, headerId = "") {
     window.scrollTo(0, 0);
 }
 
+let reopenMainMenuAfterLanguageBack = false;
+    
 // ========================================
 // PHONE BACK BUTTON
 // ========================================
