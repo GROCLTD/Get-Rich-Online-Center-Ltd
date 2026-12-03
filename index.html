@@ -1213,7 +1213,7 @@ function renderLanguageOptions() {
   
 function openLanguagePage() {
 
-    document.getElementById("main-menu").classList.add("hidden");
+    closeHomeMenu();
 
     renderLanguageOptions();
 
@@ -1221,7 +1221,10 @@ function openLanguagePage() {
 }
   
 function closeLanguagePage() {
+    document.getElementById("language_page").classList.add("hidden");
+
     history.back();
+
     setTimeout(() => {
         document.getElementById("main-menu").classList.remove("hidden");
         updateMenuIcon();
