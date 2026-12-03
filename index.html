@@ -308,19 +308,6 @@ button,
 }
 
 
-/* ALL SIDEBARS */
-#main-menu,
-#dashboard_sidebar {
-    position: fixed;
-    bottom: 0;
-    background: #ffffff;
-    z-index: 999;
-    flex-direction: column;
-    gap: 5px;
-    transition: transform 0.5s ease, opacity 0.5s ease,
-                visibility 0s linear 0.5s;
-}
-
 /* ALL SECTIONS */
 :root {
     --page-padding: clamp(10px, 5vw, 50px);
@@ -339,22 +326,37 @@ section,
 }
 
 /* HOME AND DASHBOARD SIDEBAR */
-#main-menu, 
+#main-menu,
 #dashboard_sidebar {
+    position: fixed;
     top: 0;
+    bottom: 0;
+
     width: 100%;
     max-width: 400px;
     height: 100vh;
     height: 100dvh;
-    padding: 1px 1px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 20px 20px;
     border: none;
     overflow-y: auto;
+
+    background: #ffffff;
+    z-index: 999;
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease,
+        visibility 0s linear 0.5s;
 }
 
 /* HOME SIDEBAR */
 #main-menu {
     right: 0;
-    padding-top: 80px;
 }
 
 /* DASHBOARD SIDEBAR */
