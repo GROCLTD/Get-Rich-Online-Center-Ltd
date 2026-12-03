@@ -46,12 +46,19 @@ body {
     
 /* LANGUAGE PAGE */
 #language_page {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
     max-width: 400px;
-    min-height: 100vh;
+    height: 100vh;
+    overflow-y: auto;
     padding: 20px;
     text-align: left;
     background-color: #ffffff !important;
     color: #07111f !important;
+    z-index: 1000;
 }
 
 #language_page .language-back {
