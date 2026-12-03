@@ -1186,11 +1186,38 @@ function selectLanguage(code) {
     sessionStorage.setItem("selectedLanguage", code);
 
     updateCurrentLanguage();
-    renderLanguageOptions();
 
-    history.back();
+    // CLOSE LANGUAGE PAGE
+    document.getElementById("language_page").classList.add("hidden");
+
+    // RETURN TO HOME
+    document.querySelectorAll("body > section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.querySelectorAll("body > section.home-section").forEach(section => {
+        section.classList.remove("hidden");
+    });
+
+    // SHOW MAIN HEADER
+    document.querySelectorAll("body > header").forEach(header => {
+        header.classList.add("hidden");
+    });
+
+    document.querySelector(".main-header").classList.remove("hidden");
+
+    // SHOW FOOTER
+    document.querySelector("footer").classList.remove("hidden");
+
+    // CLOSE MAIN MENU
+    document.getElementById("main-menu").classList.add("hidden");
+
+    // UPDATE PAGE STATE
+    sessionStorage.removeItem("activePage");
+    sessionStorage.removeItem("activeHeader");
+
+    window.scrollTo(0, 0);
 }
-
 
 // UPDATE CURRENT LANGUAGE
 function updateCurrentLanguage() {
