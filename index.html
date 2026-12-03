@@ -1567,9 +1567,11 @@ function displayPage(pageId, headerId = "") {
 sessionStorage.setItem("activePage", pageId);  
 sessionStorage.setItem("activeHeader", headerId);  
 
-document.querySelectorAll("body > section").forEach(section => {  
-    section.classList.add("hidden");  
-});  
+if (pageId !== "language_page") {
+    document.querySelectorAll("body > section").forEach(section => {
+        section.classList.add("hidden");
+    });
+}
 
 document.querySelectorAll("body > header").forEach(header => {  
     header.classList.add("hidden");  
