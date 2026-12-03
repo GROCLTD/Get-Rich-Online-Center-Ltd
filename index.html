@@ -1552,9 +1552,10 @@ function displayPage(pageId, headerId = "") {
     });
 
     if (headerId) {
-        document.getElementById(headerId).classList.remove("hidden");
+    document.getElementById(headerId).classList.remove("hidden");
+    } else if (pageId === "language_page") {
+        document.querySelector(".main-header").classList.remove("hidden");
     }
-
     document.getElementById(pageId).classList.remove("hidden");
 
    // HIDE COPYRIGHT ON ALL OTHER PAGES
