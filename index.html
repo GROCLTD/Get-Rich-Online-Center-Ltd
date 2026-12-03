@@ -542,16 +542,14 @@ footer {
 
    <!-- LANGUAGE SELECTOR -->
    <div class="language-selector">
-       <hr>
-       <select id="languageSelect">
-           <option value="en">🇬🇧 English</option>
-           <option value="fr">🇫🇷 Français</option>
-           <option value="rw">🇷🇼 Kinyarwanda</option>
-           <option value="es">🇪🇸 Español</option>
-           <option value="ar">🇸🇦 العربية</option>
-           <option value="zh">🇨🇳 中文</option>
-       </select>
-   </div>
+    <hr>
+    <button onclick="selectLanguage('en')">🇬🇧 English <span id="check-en">✓</span></button>
+    <button onclick="selectLanguage('fr')">🇫🇷 Français <span id="check-fr"></span></button>
+    <button onclick="selectLanguage('rw')">🇷🇼 Kinyarwanda <span id="check-rw"></span></button>
+    <button onclick="selectLanguage('es')">🇪🇸 Español <span id="check-es"></span></button>
+    <button onclick="selectLanguage('ar')">🇸🇦 العربية <span id="check-ar"></span></button>
+    <button onclick="selectLanguage('zh')">🇨🇳 中文 <span id="check-zh"></span></button>
+</div>
 
  <div class="main-menu-bottom">
      
@@ -1100,16 +1098,13 @@ const db = supabase.createClient(
 // ========================================
 // LANGUAGE SELECT
 // ========================================
-const languageSelect = document.getElementById("languageSelect");
-
-languageSelect.addEventListener("change", function () {
-    [...this.options].forEach(option => {
-        option.text = option.text.replace(" ✓", "");
+function selectLanguage(lang) {
+    document.querySelectorAll(".language-selector span").forEach(item => {
+        item.textContent = "";
     });
 
-    this.options[this.selectedIndex].text += " ✓";
-});
-
+    document.getElementById("check-" + lang).textContent = "✓";
+}
 
 // ========================================
 // GLOBAL AUTOMATIC TEXT COLOR
