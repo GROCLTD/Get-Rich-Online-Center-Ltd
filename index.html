@@ -36,8 +36,11 @@ body {
 }
 
 .language-selector select {
-    background: #07111f;
-    color: white;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 15px;
 }
 
 /* FIX CHROME AUTOFILL */
@@ -541,25 +544,21 @@ footer {
     <button>🌐 Website Development</button>
 
    <!-- LANGUAGE SELECTOR -->
-   <div class="language-selector">
+<div class="language-selector">
     <hr>
-    <button id="selectedLanguage" onclick="toggleLanguages()">
-        🇬🇧 English　⌄
-    </button>
-
-    <div id="languageOptions" class="hidden">
-        <button onclick="selectLanguage('en','🇬🇧 English')">🇬🇧 English</button>
-        <button onclick="selectLanguage('fr','🇫🇷 Français')">🇫🇷 Français</button>
-        <button onclick="selectLanguage('rw','🇷🇼 Kinyarwanda')">🇷🇼 Kinyarwanda</button>
-        <button onclick="selectLanguage('es','🇪🇸 Español')">🇪🇸 Español</button>
-        <button onclick="selectLanguage('ar','🇸🇦 العربية')">🇸🇦 العربية</button>
-        <button onclick="selectLanguage('zh','🇨🇳 中文')">🇨🇳 中文</button>
-    </div>
+    <select id="languageSelect">
+        <option value="en">🇬🇧 English</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="rw">🇷🇼 Kinyarwanda</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="zh">🇨🇳 中文</option>
+    </select>
 </div>
 
- <div class="main-menu-bottom">
+<div class="main-menu-bottom">
      
-    <!-- APP STORE & GOOGLE PLAY -->
+ <!-- APP STORE & GOOGLE PLAY -->
 <div class="app-download-row">
 
     <!-- APP STORE -->
