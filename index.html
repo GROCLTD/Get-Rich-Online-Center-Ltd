@@ -44,6 +44,45 @@ body {
     font-size: 15px;
 }
 
+
+
+    
+/* LANGUAGE PAGE */
+#language_page {
+    max-width: none;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: left;
+}
+
+#language_page .language-back {
+    width: auto;
+    padding: 8px 12px;
+    margin: 0 0 20px;
+    background: transparent;
+    color: inherit;
+    font-size: 25px;
+}
+
+#language_options button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 16px 10px;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+    border-radius: 0;
+    text-align: left;
+    font-size: 16px;
+}
+
+#language_options button span {
+    color: #3b82f6;
+    font-weight: bold;
+}
+
 /* FIX CHROME AUTOFILL */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -547,14 +586,9 @@ footer {
    <!-- LANGUAGE SELECTOR -->
 <div class="language-selector">
     <hr>
-    <select id="languageSelect">
-        <option value="en">🇬🇧 English</option>
-        <option value="fr">🇫🇷 Français</option>
-        <option value="rw">🇷🇼 Kinyarwanda</option>
-        <option value="es">🇪🇸 Español</option>
-        <option value="ar">🇸🇦 العربية</option>
-        <option value="zh">🇨🇳 中文</option>
-    </select>
+    <button type="button" onclick="openLanguagePage()" id="currentLanguage">
+     🇬🇧 English
+    </button>
 </div>
 
 <div class="main-menu-bottom">
@@ -747,6 +781,21 @@ footer {
 
 </section>
 
+<!-- LANGUAGE PAGE -->
+<section id="language_page" class="hidden">
+
+    <button type="button" class="language-back"
+            onclick="closeLanguagePage()">
+        ←
+    </button>
+
+    <h2>Select Language</h2>
+
+    <div id="language_options"></div>
+
+</section>
+
+    
     <!-- ACCOUNT PAGE HEADER -->
 <header class="main-header hidden" id="account_header">
 
@@ -1102,17 +1151,85 @@ const db = supabase.createClient(
 );
 
 // ========================================
-// LANGUAGE SELECT
+// LANGUAGE SELECTION
 // ========================================
-const languageSelect = document.getElementById("languageSelect");
 
-languageSelect.addEventListener("change", function () {
-    [...this.options].forEach(option => {
-        option.text = option.text.replace(" ✓", "");
+const languages = [
+    { code: "en", name: "English", flag: "🇬🇧" },
+    { code: "fr", name: "Français", flag: "🇫🇷" },
+    { code: "rw", name: "Kinyarwanda", flag: "🇷🇼" },
+    { code: "es", name: "Español", flag: "🇪🇸" },
+    { code: "ar", name: "العربية", flag: "🇸🇦" },
+    { code: "zh", name: "中文", flag: "🇨🇳" }
+];
+
+function getSelectedLanguage() {
+    return sessionStorage.getItem("selectedLanguage") || "en";
+}
+
+function updateCurrentLanguage() {
+
+    const selected = languages.find(
+        lang => lang.code === getSelectedLanguage()
+    ) || languages[0];
+
+    document.getElementById("currentLanguage").textContent =
+        selected.flag + " " + selected.name;
+}
+
+function renderLanguageOptions() {
+
+    const container = document.getElementById("language_options");
+    const selectedCode = getSelectedLanguage();
+
+    const orderedLanguages = [...languages].sort((a, b) => {
+        return (a.code === selectedCode ? -1 : 0) -
+               (b.code === selectedCode ? -1 : 0);
     });
 
-    this.options[this.selectedIndex].text += " ✓";
-});
+    container.innerHTML = "";
+
+    orderedLanguages.forEach(lang => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.innerHTML = `
+            ${lang.flag} ${lang.name}
+            <span>${lang.code === selectedCode ? "✓" : ""}</span>
+        `;
+
+        button.onclick = () => selectLanguage(lang.code);
+
+        container.appendChild(button);
+    });
+}
+
+function openLanguagePage() {
+
+    closeHomeMenu();
+
+    renderLanguageOptions();
+
+    openPage("language_page");
+}
+
+function closeLanguagePage() {
+    history.back();
+}
+
+function selectLanguage(code) {
+
+    sessionStorage.setItem("selectedLanguage", code);
+
+    updateCurrentLanguage();
+
+    history.back();
+}
+
+// SHOW CURRENT LANGUAGE
+updateCurrentLanguage();
 
 // ========================================
 // GLOBAL AUTOMATIC TEXT COLOR
