@@ -2171,9 +2171,272 @@ function resetOtpInputs() {
 }  
 
     
+// ========================================  
+// RESEND LOGIN OTP  
+// ========================================  
+async function resendLoginOtp() {  
+  
+    if (!pendingLogin) {  
+        document.getElementById("login_message").textContent =  
+            "Please start login again.";  
+        return;  
+    }  
+  
+    if (resendOtpSeconds > 0) {  
+        return;  
+    }  
+  
+    const message = document.getElementById("login_message");  
+  
+    const resendButton = document.querySelector(  
+        '#otp_form button[onclick="resendLoginOtp()"]'  
+    );  
+  
+    message.textContent = "Sending a new verification code...";  
+  
+    if (resendButton) {  
+        resendButton.disabled = true;  
+    }  
+  
+    const { data, error } = await db.functions.invoke(  
+        "login-otp",  
+        {  
+            body: {  
+                action: "send",  
+                email: pendingLogin.email,  
+                password: pendingLogin.password,  
+                deviceId: pendingLogin.deviceId  
+            }  
+        }  
+    );  
+  
+    if (error || !data || !data.success) {  
+  
+    let serverMessage = data?.message || null;  
+  
+    try {  
+        if (error?.context) {  
+            const errorData = await error.context.json();  
+            serverMessage = errorData?.message || serverMessage;  
+        }  
+    } catch (e) {  
+        console.error("RESEND OTP ERROR:", e);  
+    }  
+  
+    message.textContent =  
+        serverMessage || "Unable to resend verification code.";  
+  
+    if (resendButton) {  
+        resendButton.disabled = false;  
+    }  
+  
+    return;  
+  }  
+  
+    message.textContent =  
+        "A new verification code has been sent.";  
+  
+    resetOtpInputs();  
+  
+    // START COUNTDOWN  
+    startResendOtpCountdown();  
+}  
+  
+// ========================================  
+// CANCEL OTP LOGIN  
+// ========================================  
+function cancelOtpLogin() {  
+  
+    pendingLogin = null;  
+  
+    document.getElementById("login_otp").value = "";  
+  
+    document.getElementById("otp_form").classList.add("hidden");  
+  
+    document.querySelector("#login_page h2").classList.remove("hidden");  
+  
+    document.getElementById("login_form").classList.remove("hidden");  
+  
+    document.getElementById("login_links").classList.remove("hidden");  
+  
+    document.getElementById("login_message").textContent = "";  
+}  
+  
+// ========================================  
+// SHOW FORGOT PASSWORD  
+// ========================================  
+function showForgotPassword() {  
+    document.getElementById("login_form")  
+        .classList.add("hidden");  
+  
+    document.querySelector("#login_page a")  
+        .parentElement.classList.add("hidden");  
+  
+    document.getElementById("forgot_password_area")  
+        .classList.remove("hidden");  
+  
+    }  
+  
+// ========================================  
+// BACK TO LOGIN  
+// ========================================  
+function backToLogin() {  
+  
+    document.getElementById("forgot_password_area")  
+        .classList.add("hidden");  
+  
+    document.getElementById("login_form")  
+        .classList.remove("hidden");  
+  
+    document.querySelector("#login_page a")  
+        .parentElement.classList.remove("hidden");  
+  
+}  
+  
+// ========================================  
+// FORGOT PASSWORD  
+// ========================================  
+async function forgotPassword() {  
+  
+    const email =  
+        document.getElementById("forgot_email").value.trim();  
+  
+    const message =  
+        document.getElementById("login_message");  
+  
+    if (!email) {  
+        message.textContent = "Please enter your email address.";  
+        return;  
+    }  
+  
+    const { error } = await db.auth.resetPasswordForEmail(email, {  
+        redirectTo: window.location.origin + window.location.pathname  
+    });  
+  
+    if (error) {  
+        message.textContent = error.message;  
+        return;  
+    }  
+  
+    message.textContent =  
+        "Password reset link has been sent to your email.";  
+  
+    }  
+  
+  
+// ========================================  
+// UPDATE PASSWORD  
+// ========================================  
+async function updatePassword() {  
+  
+    const newPassword =  
+        document.getElementById("new_password").value;  
+  
+    const confirmPassword =  
+        document.getElementById("confirm_password").value;  
+  
+    const message =  
+        document.getElementById("reset_message");  
+  
+    if (!newPassword || !confirmPassword) {  
+        message.textContent = "Please fill in both password fields.";  
+        return;  
+    }  
+  
+    if (newPassword !== confirmPassword) {  
+        message.textContent = "Passwords do not match.";  
+        return;  
+    }  
+  
+    if (newPassword.length < 6) {  
+        message.textContent = "Password must be at least 6 characters.";  
+        return;  
+    }  
+  
+    const { error } = await db.auth.updateUser({  
+        password: newPassword  
+    });  
+  
+    if (error) {  
+        message.textContent = error.message;  
+        return;  
+    }  
+  
+    document.getElementById("new_password").value = "";  
+    document.getElementById("confirm_password").value = "";  
+      
+    await db.auth.signOut();  
+  
+    document.getElementById("login_form").classList.remove("hidden");  
+    document.getElementById("forgot_password_area").classList.add("hidden");  
+    document.querySelector("#login_page a")  
+          
+    .parentElement.classList.remove("hidden");  
+  
+    openPage("login_page", "login_header");  
+  
+    document.getElementById("login_message").textContent =  
+        "Password updated successfully. You can now login.";  
+  
+}  
+  
+// ========================================  
+// CLIENT LOGOUT  
+// ========================================  
+async function logout() {  
+  
+    const { error } = await db.auth.signOut();  
+  
+    if (error) {  
+        showMessage(error.message);  
+        return;  
+    }  
+  
+    // HIDE DASHBOARD SIDEBAR  
+    document.getElementById("dashboard_sidebar").classList.add("hidden");  
+  
+    // RETURN TO HOME PAGE  
+    sessionStorage.removeItem("activePage");  
+    sessionStorage.removeItem("activeHeader");  
+  
+    history.pushState(  
+        { pageId: "home", headerId: "" },  
+        "",  
+        window.location.pathname  
+    );  
+  
+    // HIDE ALL SECTIONS  
+    document.querySelectorAll("body > section").forEach(section => {  
+        section.classList.add("hidden");  
+    });  
+  
+    // SHOW PUBLIC HOME SECTIONS  
+    document.querySelectorAll(  
+        "body > section:not(#account_page):not(#login_page):not(#reset_password_page):not(#dashboard_page)"  
+    ).forEach(section => {  
+        section.classList.remove("hidden");  
+    });  
+  
+    // HIDE ALL HEADERS  
+    document.querySelectorAll("body > header").forEach(header => {  
+        header.classList.add("hidden");  
+    });  
+  
+    // SHOW HOME HEADER  
+    document.querySelector(".main-header").classList.remove("hidden");  
+  
+    // SHOW FOOTER  
+    document.querySelector("footer").classList.remove("hidden");  
+  
+    // CLOSE HOME MENU  
+    document.getElementById("main-menu").classList.add("hidden");  
+  
+    window.scrollTo(0, 0);  
+    }  
+  
+</script>  
 
-
-
+    
 
 
     
