@@ -1103,14 +1103,15 @@ const db = supabase.createClient(
 // ========================================
 // LANGUAGE SELECT
 // ========================================
-function toggleLanguages() {
-    document.getElementById("languageOptions").classList.toggle("hidden");
-}
+const languageSelect = document.getElementById("languageSelect");
 
-function selectLanguage(lang, name) {
-    document.getElementById("selectedLanguage").textContent = name + " ✓";
-    document.getElementById("languageOptions").classList.add("hidden");
-}
+languageSelect.addEventListener("change", function () {
+    [...this.options].forEach(option => {
+        option.text = option.text.replace(" ✓", "");
+    });
+
+    this.options[this.selectedIndex].text += " ✓";
+});
 
 // ========================================
 // GLOBAL AUTOMATIC TEXT COLOR
