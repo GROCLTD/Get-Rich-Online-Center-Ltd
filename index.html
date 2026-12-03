@@ -1182,10 +1182,10 @@ function renderLanguageOptions() {
     const container = document.getElementById("language_options");
     const selectedCode = getSelectedLanguage();
 
-    const orderedLanguages = [...languages].sort((a, b) => {
-        return (a.code === selectedCode ? -1 : 0) -
-               (b.code === selectedCode ? -1 : 0);
-    });
+    const orderedLanguages = [
+    ...languages.filter(lang => lang.code === selectedCode),
+    ...languages.filter(lang => lang.code !== selectedCode)
+    ];
 
     container.innerHTML = "";
 
@@ -1216,7 +1216,7 @@ function openLanguagePage() {
 }
 
 function closeLanguagePage() {
-    history.back();
+    window.history.go(-1);
 }
 
 function selectLanguage(code) {
