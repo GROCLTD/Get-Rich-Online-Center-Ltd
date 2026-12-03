@@ -1190,10 +1190,7 @@ function renderLanguageOptions() {
     const container = document.getElementById("language_options");  
     const selectedCode = getSelectedLanguage();  
   
-    const orderedLanguages = [...languages].sort((a, b) => {  
-        return (a.code === selectedCode ? -1 : 0) -  
-               (b.code === selectedCode ? -1 : 0);  
-    });  
+    const orderedLanguages = languages;
   
     container.innerHTML = "";  
   
@@ -1223,9 +1220,14 @@ function openLanguagePage() {
     openPage("language_page");  
 }  
   
-function closeLanguagePage() {  
-    history.back();  
-}  
+function closeLanguagePage() {
+    history.back();
+    setTimeout(() => {
+        document.getElementById("main-menu").classList.remove("hidden");
+        updateMenuIcon();
+        updatePageScroll();
+    }, 0);
+}
   
 function selectLanguage(code) {  
   
