@@ -1548,11 +1548,323 @@ function openPage(pageId, headerId = "") {
 
 
 
+// ========================================  
+// DISPLAY PAGE  
+// ========================================  
+function displayPage(pageId, headerId = "") {  
+  
+    sessionStorage.setItem("activePage", pageId);  
+    sessionStorage.setItem("activeHeader", headerId);  
+  
+    document.querySelectorAll("body > section").forEach(section => {  
+        section.classList.add("hidden");  
+    });  
+  
+    document.querySelectorAll("body > header").forEach(header => {  
+        header.classList.add("hidden");  
+    });  
+  
+    if (headerId) {  
+        document.getElementById(headerId).classList.remove("hidden");  
+    }  
+  
+    document.getElementById(pageId).classList.remove("hidden");  
+  
+   // HIDE COPYRIGHT ON ALL OTHER PAGES  
+   document.querySelector("footer").classList.add("hidden");  
+      
+    window.scrollTo(0, 0);  
+}  
+  
+
+// ========================================  
+// PHONE BACK BUTTON  
+// ========================================  
+window.addEventListener("popstate", function(event) {  
+  
+    if (  
+        event.state &&  
+        event.state.pageId &&  
+        event.state.pageId !== "home"  
+    ) {  
+  
+        displayPage(  
+            event.state.pageId,  
+            event.state.headerId || ""  
+        );  
+  
+    } else {  
+  
+        // HIDE ALL SECTIONS FIRST  
+        document.querySelectorAll("body > section").forEach(section => {  
+            section.classList.add("hidden");  
+        });  
+  
+        // SHOW ALL HOME SECTIONS  
+        document.querySelectorAll("body > section.home-section").forEach(section => {  
+        section.classList.remove("hidden");  
+        });  
+  
+        // HIDE ALL HEADERS  
+        document.querySelectorAll("body > header").forEach(header => {  
+            header.classList.add("hidden");  
+        });  
+  
+        // SHOW MAIN WEBSITE HEADER  
+        document.querySelector(".main-header").classList.remove("hidden");  
+  
+        // SHOW FOOTER  
+        document.querySelector("footer").classList.remove("hidden");  
+  
+        // HIDE NAVIGATION MENU  
+        document.getElementById("main-menu").classList.add("hidden");  
+  
+        // CLEAR SAVED PAGE  
+        sessionStorage.removeItem("activePage");  
+        sessionStorage.removeItem("activeHeader");  
+  
+        window.scrollTo(0, 0);  
+    }  
+  
+});  
+  
+// ========================================  
+// OPEN ACCOUNT PAGE  
+// ========================================  
+function openAccountPage() {  
+  
+    openPage("account_page", "account_header");  
+  
+}  
+  
+  
+// ========================================  
+// BACK TO HOME  
+// ========================================  
+function closeAccountPage() {  
+  
+    history.back();  
+ }  
+  
+// ========================================  
+// RESTORE PAGE AFTER REFRESH  
+// ========================================  
+function restoreLastPage() {  
+  
+    const urlParams = new URLSearchParams(window.location.search);  
+  
+    const hashParams = new URLSearchParams(  
+        window.location.hash.replace("#", "")  
+    );  
+  
+    const requestedPage = urlParams.get("page");  
+  
+    const isAuthCallback =  
+        urlParams.has("code") ||  
+        urlParams.has("error") ||  
+        hashParams.has("access_token") ||  
+        hashParams.has("error");  
+  
+    // EMAIL VERIFICATION  
+    if (requestedPage === "login_page") {  
+  
+        displayPage("login_page", "login_header");  
+  
+        // Preserve Supabase authentication callback URL  
+        if (isAuthCallback) return;  
+  
+        history.replaceState(  
+            { pageId: "login_page", headerId: "login_header" },  
+            "",  
+            "#login_page"  
+        );  
+  
+        return;  
+    }  
+  
+    // PRESERVE PASSWORD RECOVERY CALLBACK  
+    if (isAuthCallback) return;  
+  
+    const pageId = sessionStorage.getItem("activePage");  
+    const headerId = sessionStorage.getItem("activeHeader") || "";  
+  
+    if (pageId && document.getElementById(pageId)) {  
+  
+        displayPage(pageId, headerId);  
+  
+        history.replaceState(  
+            { pageId: pageId, headerId: headerId },  
+            "",  
+            "#" + pageId  
+        );  
+  
+    } else {  
+  
+        history.replaceState(  
+            { pageId: "home", headerId: "" },  
+            "",  
+            window.location.pathname  
+        );  
+  
+    }  
+}  
+  
+restoreLastPage();
 
 
 
-
-
+// ========================================  
+// INITIALIZE HOME PAGE HISTORY  
+// ========================================  
+if (!history.state) {  
+    history.replaceState(  
+        { pageId: "home", headerId: "" },  
+        "",  
+        window.location.pathname  
+    );  
+}  
+  
+// ========================================  
+// SHOW / HIDE PASSWORD  
+// ========================================  
+function togglePassword(inputId, eye) {  
+  
+const password = document.getElementById(inputId);    
+  
+if (password.type === "password") {    
+  
+    password.type = "text";    
+  
+    eye.innerHTML = `    
+    <svg viewBox="0 0 24 24" fill="none"    
+         stroke="currentColor" stroke-width="1.8"    
+         stroke-linecap="round" stroke-linejoin="round">    
+         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>    
+         <circle cx="12" cy="12" r="3"/>   
+    </svg>`;    
+  
+} else {    
+  
+    password.type = "password";    
+  
+    eye.innerHTML = `    
+     <svg viewBox="0 0 24 24" fill="none"    
+       stroke="currentColor" stroke-width="1.8"    
+       stroke-linecap="round" stroke-linejoin="round">    
+       <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>    
+       <circle cx="12" cy="12" r="3"/>    
+       <path d="M4 5 Q12 12 20 19"/>  
+     </svg>`;    
+  
+}  
+  
+}  
+      
+// ========================================  
+// CLIENT REGISTRATION  
+// ========================================  
+async function register() {  
+  
+    const fullName =  
+        document.getElementById("full_name").value.trim();  
+  
+    const email =  
+        document.getElementById("email").value.trim();  
+  
+    const password =  
+        document.getElementById("password").value;  
+  
+    if (!fullName || !email || !password) {  
+        showMessage("Please fill in all fields.");  
+        return;  
+    }  
+  
+    const { data, error } = await db.auth.signUp({  
+        email: email,  
+        password: password,  
+        options: {  
+            data: {  
+            full_name: fullName  
+            },  
+            emailRedirectTo: window.location.origin +  
+            window.location.pathname + "?page=login_page"  
+        }  
+    });  
+  
+        if (error) {  
+        showMessage(error.message);  
+        return;  
+    }  
+  
+    // CHECK EXISTING EMAIL  
+    if (  
+        data.user &&  
+        data.user.identities &&  
+        data.user.identities.length === 0  
+    ) {  
+        showMessage(  
+            "This email already has an account. Please log in or reset your password."  
+        );  
+        return;  
+    }  
+  
+    document.getElementById("full_name").value = "";  
+    document.getElementById("email").value = "";  
+    document.getElementById("password").value = "";  
+      
+    showMessage("Registration successful. Please verify your email.");  
+    }  
+  
+// ========================================  
+// OTP LOGIN STATE  
+// ========================================  
+let pendingLogin = null;  
+  
+// ========================================  
+// DEVICE IDENTIFICATION  
+// ========================================  
+function getDeviceId() {  
+  
+    let deviceId = localStorage.getItem("loginDeviceId");  
+  
+    if (!deviceId) {  
+        deviceId = crypto.randomUUID();  
+        localStorage.setItem("loginDeviceId", deviceId);  
+    }  
+  
+    return deviceId;  
+}  
+  
+// ========================================  
+// LOGIN SUCCESS  
+// ========================================  
+function openClientDashboard() {  
+  
+    document.getElementById("login_email").value = "";  
+    document.getElementById("login_password").value = "";  
+    document.getElementById("login_otp").value = "";  
+  
+    document.getElementById("login_message").textContent = "";  
+  
+    document.getElementById("login_form").classList.remove("hidden");  
+    document.getElementById("otp_form").classList.add("hidden");  
+    document.getElementById("login_links").classList.remove("hidden");  
+  
+    pendingLogin = null;  
+  
+    openPage("dashboard_page", "dashboard_header");  
+  
+    document.getElementById("auth_area").classList.add("hidden");  
+  
+    const dashboard =  
+        document.getElementById("client_dashboard");  
+  
+    if (dashboard) {  
+        dashboard.classList.remove("hidden");  
+    }  
+  
+    window.scrollTo(0, 0);  
+}  
 
 
 
