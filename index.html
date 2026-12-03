@@ -789,8 +789,6 @@ footer {
         ←
     </button>
 
-    <h2>Select Language</h2>
-
     <div id="language_options"></div>
 
 </section>
@@ -1182,10 +1180,7 @@ function renderLanguageOptions() {
     const container = document.getElementById("language_options");
     const selectedCode = getSelectedLanguage();
 
-    const orderedLanguages = [
-    ...languages.filter(lang => lang.code === selectedCode),
-    ...languages.filter(lang => lang.code !== selectedCode)
-    ];
+    const orderedLanguages = languages;
 
     container.innerHTML = "";
 
