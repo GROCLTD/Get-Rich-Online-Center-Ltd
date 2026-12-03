@@ -1510,21 +1510,20 @@ function toggleDashboardMenu(event) {
 // ========================================  
 document.addEventListener("click", function(event) {  
   
-  // KEEP MAIN MENU OPEN BEHIND LANGUAGE PAGE
-  if (!document.getElementById("language_page").classList.contains("hidden")) {
-         return;
-   }
-    
     // HOME MENU  
     const homeMenu = document.getElementById("main-menu");  
     const homeButton = document.getElementById("home_menu_button");  
   
-    if (  
-        !homeMenu.contains(event.target) &&  
-        !homeButton.contains(event.target)  
-    ) {  
-        closeHomeMenu();  
-    }  
+    if (
+    !homeMenu.contains(event.target) &&
+    !homeButton.contains(event.target)
+    ) 
+      {
+       if (!document.getElementById("language_page").classList.contains("hidden")) {
+          history.back();
+       }
+    closeHomeMenu();
+  }
   
     // DASHBOARD MENU  
     const dashboardMenu = document.getElementById("dashboard_sidebar");  
