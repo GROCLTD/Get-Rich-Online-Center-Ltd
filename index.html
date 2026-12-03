@@ -1583,13 +1583,13 @@ function displayPage(pageId, headerId = "") {
     document.getElementById(pageId).classList.remove("hidden");
 
    // HIDE COPYRIGHT ON ALL OTHER PAGES
-   document.querySelector("footer").classList.add("hidden");
-    
-    window.scrollTo(0, 0);
+document.querySelector("footer").classList.add("hidden");
+
+window.scrollTo(0, 0);
 }
 
 let reopenMainMenuAfterLanguageBack = false;
-    
+
 // ========================================
 // PHONE BACK BUTTON
 // ========================================
@@ -1599,6 +1599,9 @@ window.addEventListener("popstate", function(event) {
     if (reopenMainMenuAfterLanguageBack) {
 
         reopenMainMenuAfterLanguageBack = false;
+
+        // HIDE LANGUAGE PAGE
+        document.getElementById("language_page").classList.add("hidden");
 
         // SHOW HOME PAGE
         document.querySelectorAll("body > section").forEach(section => {
