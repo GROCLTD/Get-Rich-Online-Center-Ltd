@@ -1154,6 +1154,7 @@ const db = supabase.createClient(
 // ========================================
 // LANGUAGE SELECTION
 // ========================================
+
 const languages = [
     { code: "en", name: "English", flag: "🇬🇧" },
     { code: "fr", name: "Français", flag: "🇫🇷" },
@@ -1163,7 +1164,18 @@ const languages = [
     { code: "zh", name: "中文", flag: "🇨🇳" }
 ];
 
+// GET SELECTED LANGUAGE
+function getSelectedLanguage() {
+    return sessionStorage.getItem("selectedLanguage") || "en";
+}
+
+// TRACK BACK NAVIGATION
+let reopenMainMenuAfterLanguageBack = false;
+
+
+// SELECT LANGUAGE
 function selectLanguage(code) {
+
     sessionStorage.setItem("selectedLanguage", code);
 
     updateCurrentLanguage();
@@ -1172,6 +1184,8 @@ function selectLanguage(code) {
     history.back();
 }
 
+
+// UPDATE CURRENT LANGUAGE
 function updateCurrentLanguage() {
 
     const selected = languages.find(
@@ -1182,16 +1196,16 @@ function updateCurrentLanguage() {
         selected.flag + " " + selected.name;
 }
 
+// DISPLAY LANGUAGE OPTIONS
 function renderLanguageOptions() {
 
     const container = document.getElementById("language_options");
-    const selectedCode = getSelectedLanguage();
 
-    const orderedLanguages = languages;
+    const selectedCode = getSelectedLanguage();
 
     container.innerHTML = "";
 
-    orderedLanguages.forEach(lang => {
+    languages.forEach(lang => {
 
         const button = document.createElement("button");
 
@@ -1208,17 +1222,25 @@ function renderLanguageOptions() {
     });
 }
 
+// OPEN LANGUAGE PAGE
 function openLanguagePage() {
+
     closeHomeMenu();
+
     renderLanguageOptions();
+
     openPage("language_page");
 }
 
+
+// CLOSE LANGUAGE PAGE
 function closeLanguagePage() {
+
     reopenMainMenuAfterLanguageBack = true;
+
     history.back();
 }
-    
+
 // SHOW CURRENT LANGUAGE
 updateCurrentLanguage();
 
