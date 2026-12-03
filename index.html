@@ -1223,14 +1223,14 @@ function renderLanguageOptions() {
     });  
 }  
   
-function openLanguagePage() {  
-  
-    closeHomeMenu();  
-  
-    renderLanguageOptions();  
-  
-    openPage("language_page");  
-}  
+function openLanguagePage() {
+
+    document.getElementById("main-menu").classList.add("hidden");
+
+    renderLanguageOptions();
+
+    openPage("language_page");
+}
   
 function closeLanguagePage() {
     history.back();
