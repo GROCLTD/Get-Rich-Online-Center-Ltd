@@ -1154,7 +1154,6 @@ const db = supabase.createClient(
 // ========================================
 // LANGUAGE SELECTION
 // ========================================
-
 const languages = [
     { code: "en", name: "English", flag: "🇬🇧" },
     { code: "fr", name: "Français", flag: "🇫🇷" },
@@ -1164,8 +1163,13 @@ const languages = [
     { code: "zh", name: "中文", flag: "🇨🇳" }
 ];
 
-function getSelectedLanguage() {
-    return sessionStorage.getItem("selectedLanguage") || "en";
+function selectLanguage(code) {
+    sessionStorage.setItem("selectedLanguage", code);
+
+    updateCurrentLanguage();
+    renderLanguageOptions();
+
+    history.back();
 }
 
 function updateCurrentLanguage() {
@@ -1211,12 +1215,8 @@ function openLanguagePage() {
 }
 
 function closeLanguagePage() {
+    reopenMainMenuAfterLanguageBack = true;
     history.back();
-    setTimeout(() => {
-        document.getElementById("main-menu").classList.remove("hidden");
-        updateMenuIcon();
-        updatePageScroll();
-    }, 0);
 }
     
 // SHOW CURRENT LANGUAGE
@@ -1555,8 +1555,6 @@ function displayPage(pageId, headerId = "") {
     window.scrollTo(0, 0);
 }
 
-
-// ========================================
 // ========================================
 // PHONE BACK BUTTON
 // ========================================
@@ -1606,6 +1604,17 @@ window.addEventListener("popstate", function(event) {
         window.scrollTo(0, 0);
     }
 
+    if (reopenMainMenuAfterLanguageBack) {
+    reopenMainMenuAfterLanguageBack = false;
+
+    document.getElementById("main-menu").classList.remove("hidden");
+
+    document.querySelector(".main-header").classList.add("menu-open");
+
+    updateMenuIcon("home_menu_button", true);
+
+    updatePageScroll();
+    }
 });
 
 // ========================================
