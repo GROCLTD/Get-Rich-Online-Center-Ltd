@@ -1684,34 +1684,41 @@ function restoreLastPage() {
         return;  
     }  
   
-    // PRESERVE PASSWORD RECOVERY CALLBACK  
-    if (isAuthCallback) return;  
-  
-    const pageId = sessionStorage.getItem("activePage");  
-    const headerId = sessionStorage.getItem("activeHeader") || "";  
-  
-    if (pageId && document.getElementById(pageId)) {  
-  
-        displayPage(pageId, headerId);  
-  
-        history.replaceState(  
-            { pageId: pageId, headerId: headerId },  
-            "",  
-            "#" + pageId  
-        );  
-  
-    } else {  
-  
-        history.replaceState(  
-            { pageId: "home", headerId: "" },  
-            "",  
-            window.location.pathname  
-        );  
-  
-    }  
-}  
-  
-restoreLastPage();
+  // PRESERVE PASSWORD RECOVERY CALLBACK
+  if (isAuthCallback) return;
+
+  const pageId = sessionStorage.getItem("activePage");  
+  const headerId = sessionStorage.getItem("activeHeader") || "";  
+
+  if (pageId && document.getElementById(pageId)) {  
+
+  // RESTORE LANGUAGE OPTIONS  
+  if (pageId === "language_page") {  
+      renderLanguageOptions();  
+      updateCurrentLanguage();  
+  }  
+
+  displayPage(pageId, headerId);  
+
+  history.replaceState(  
+      { pageId: pageId, headerId: headerId },  
+      "",  
+      "#" + pageId  
+  );  
+
+  } else {  
+
+      history.replaceState(  
+          { pageId: "home", headerId: "" },  
+          "",  
+          window.location.pathname  
+      );  
+
+  }
+
+  }
+
+  restoreLastPage();
 
 
 
