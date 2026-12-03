@@ -1211,12 +1211,14 @@ function openLanguagePage() {
 }
 
 function closeLanguagePage() {
-    document.getElementById("language_page").classList.add("hidden");
-    document.getElementById("main-menu").classList.remove("hidden");
-    updateMenuIcon("home_menu_button", true);
-    updatePageScroll();
+    history.back();
+    setTimeout(() => {
+        document.getElementById("main-menu").classList.remove("hidden");
+        updateMenuIcon();
+        updatePageScroll();
+    }, 0);
 }
-
+    
 // SHOW CURRENT LANGUAGE
 updateCurrentLanguage();
 
