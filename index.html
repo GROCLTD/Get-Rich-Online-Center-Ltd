@@ -36,12 +36,8 @@ body {
 }
 
 .language-selector select {
-    font-size: 15px;
-    padding: 8px 12px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #07111f;
+    background: #07111f;
+    color: white;
 }
 
 /* FIX CHROME AUTOFILL */
@@ -1100,6 +1096,20 @@ const db = supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
 );
+
+// ========================================
+// LANGUAGE SELECT
+// ========================================
+const languageSelect = document.getElementById("languageSelect");
+
+languageSelect.addEventListener("change", function () {
+    [...this.options].forEach(option => {
+        option.text = option.text.replace(" ✓", "");
+    });
+
+    this.options[this.selectedIndex].text += " ✓";
+});
+
 
 // ========================================
 // GLOBAL AUTOMATIC TEXT COLOR
