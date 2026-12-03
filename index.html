@@ -1379,11 +1379,185 @@ if (document.readyState === "loading") {
 }  
 
 
+// ========================================  
+// DETECT PASSWORD RECOVERY AND EMAIL VERIFICATION  
+// ========================================  
+db.auth.onAuthStateChange((event, session) => {  
+  
+    // PASSWORD RECOVERY  
+    if (event === "PASSWORD_RECOVERY" && session) {  
+  
+        sessionStorage.setItem(  
+            "activePage",  
+            "reset_password_page"  
+        );  
+  
+        sessionStorage.setItem("activeHeader", "login_header");  
+  
+        openPage("reset_password_page", "login_header");  
+    }  
+  
+    // EMAIL VERIFICATION  
+    const urlParams = new URLSearchParams(window.location.search);  
+  
+    if (  
+        (event === "SIGNED_IN" || event === "INITIAL_SESSION") &&  
+        session &&  
+        session.user.email_confirmed_at &&  
+        urlParams.get("page") === "login_page"  
+    ) {  
+  
+        openPage("login_page", "login_header");  
+  
+        document.getElementById("login_message").textContent =  
+                 "Email verified successfully. You can now log in to your account.";  
+  
+        window.history.replaceState(  
+            {},  
+            document.title,  
+            window.location.pathname  
+        );  
+    }  
+  
+});  
+      
+// ========================================  
+// DISPLAY MESSAGE  
+// ========================================  
+function showMessage(message) {  
+  
+    document.getElementById("message").textContent = message;  
+  
+}  
+  
+// ========================================  
+// UPDATE MENU ICON  
+// ========================================  
+function updateMenuIcon(buttonId, isOpen) {  
+const button = document.getElementById(buttonId);  
+  
+button.textContent = isOpen ? "×" : "☰";    
+button.style.color = isOpen ? "#07111f" : "#ffffff";  
+  
+}  
+  
+// CONTROL PAGE SCROLL  
+function updatePageScroll() {  
+    const homeOpen = !document  
+        .getElementById("main-menu")  
+        .classList.contains("hidden");  
+  
+    const dashboardOpen = !document  
+        .getElementById("dashboard_sidebar")  
+        .classList.contains("hidden");  
+  
+    document.body.style.overflow =  
+        (homeOpen || dashboardOpen) ? "hidden" : "";  
+}  
+
+
+
+// ========================================  
+// HOME MENU  
+// ========================================  
+function toggleMenu(event) {  
+    event.stopPropagation();  
+  
+    const menu = document.getElementById("main-menu");  
+    menu.classList.toggle("hidden");  
+  
+    document.querySelector(".main-header").classList.toggle(  
+        "menu-open",  
+        !menu.classList.contains("hidden")  
+    );  
+  
+    updateMenuIcon(  
+        "home_menu_button",  
+        !menu.classList.contains("hidden")  
+    );  
+    updatePageScroll();  
+}  
+  
+// CLOSE HOME MENU  
+function closeHomeMenu() {  
+    document.getElementById("main-menu").classList.add("hidden");  
+    updateMenuIcon("home_menu_button", false);  
+    updatePageScroll();  
+    document.querySelector('.main-header').classList.remove('menu-open');  
+}  
+  
+// ========================================  
+// DASHBOARD MENU  
+// ========================================  
+function toggleDashboardMenu(event) {  
+    event.stopPropagation();  
+  
+    const sidebar = document.getElementById("dashboard_sidebar");  
+    sidebar.classList.toggle("hidden");  
+  
+    updateMenuIcon(  
+        "dashboard_menu_button",  
+        !sidebar.classList.contains("hidden")  
+    );  
+    updatePageScroll();  
+}  
+  
+// ========================================  
+// CLOSE MENUS WHEN CLICKING OUTSIDE  
+// ========================================  
+document.addEventListener("click", function(event) {  
+  
+    // HOME MENU  
+    const homeMenu = document.getElementById("main-menu");  
+    const homeButton = document.getElementById("home_menu_button");  
+  
+    if (  
+        !homeMenu.contains(event.target) &&  
+        !homeButton.contains(event.target)  
+    ) {  
+        closeHomeMenu();  
+    }  
+  
+    // DASHBOARD MENU  
+    const dashboardMenu = document.getElementById("dashboard_sidebar");  
+    const dashboardButton = document.getElementById("dashboard_menu_button");  
+  
+    if (  
+        !dashboardMenu.contains(event.target) &&  
+        !dashboardButton.contains(event.target)  
+    ) {  
+        dashboardMenu.classList.add("hidden");  
+        updateMenuIcon("dashboard_menu_button", false);  
+    }  
+    updatePageScroll();  
+});  
+      
+// ========================================  
+// GENERAL PAGE NAVIGATION  
+// ========================================  
+function openPage(pageId, headerId = "") {  
+  
+    history.pushState(  
+        { pageId: pageId, headerId: headerId },  
+        "",  
+        "#" + pageId  
+    );  
+  
+    displayPage(pageId, headerId);  
+}  
 
 
 
 
 
+
+
+
+
+
+
+
+    
 
 
 
