@@ -1211,33 +1211,10 @@ function openLanguagePage() {
 }
 
 function closeLanguagePage() {
-
     document.getElementById("language_page").classList.add("hidden");
-
-    document.querySelectorAll(".home-section").forEach(section => {
-        section.classList.remove("hidden");
-    });
-
     document.getElementById("main-menu").classList.remove("hidden");
-
-    document.querySelector(".main-header").classList.add("menu-open");
-
     updateMenuIcon("home_menu_button", true);
     updatePageScroll();
-
-    sessionStorage.setItem("activePage", "home");
-    sessionStorage.setItem("activeHeader", "");
-
-    history.replaceState({ pageId: "home", headerId: "" }, "", location.pathname);
-}
-
-function selectLanguage(code) {
-
-    sessionStorage.setItem("selectedLanguage", code);
-
-    updateCurrentLanguage();
-
-    history.back();
 }
 
 // SHOW CURRENT LANGUAGE
