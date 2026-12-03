@@ -1216,7 +1216,12 @@ function openLanguagePage() {
 }
 
 function closeLanguagePage() {
-    window.history.go(-1);
+    history.back();
+    setTimeout(() => {
+        document.getElementById("main-menu").classList.remove("hidden");
+        updateMenuIcon();
+        updatePageScroll();
+    }, 0);
 }
 
 function selectLanguage(code) {
