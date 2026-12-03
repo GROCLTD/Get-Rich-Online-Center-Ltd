@@ -93,6 +93,17 @@ body {
     font-weight: bold;
 }
 
+#language_page {
+    transition: none !important;
+    animation: none !important;
+}
+
+#language_page.hidden,
+#language_page:not(.hidden) {
+    transition: none !important;
+    animation: none !important;
+}
+
 /* FIX CHROME AUTOFILL */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
