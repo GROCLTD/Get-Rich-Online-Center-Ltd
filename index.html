@@ -25,7 +25,6 @@ body {
 /* LANGUAGE SELECTOR */
 .language-selector {
     width: 100%;
-    max-width: 400px;
     margin-top: 5px;
     text-align: left;
 }
@@ -47,7 +46,7 @@ body {
     
 /* LANGUAGE PAGE */
 #language_page {
-    max-width: none;
+    max-width: 400px;
     min-height: 100vh;
     padding: 20px;
     text-align: left;
@@ -85,6 +84,12 @@ body {
 #language_options button span {
     color: #3b82f6;
     font-weight: bold;
+}
+
+#language_page,
+#language_page * {
+    animation: none !important;
+    transition: none !important;
 }
 
 /* FIX CHROME AUTOFILL */
@@ -1211,7 +1216,28 @@ function openLanguagePage() {
 
     renderLanguageOptions();
 
-    openPage("language_page");
+    displayPage("language_page");
+}
+
+function closeLanguagePage() {
+
+    document.getElementById("language_page").classList.add("hidden");
+
+    document.querySelectorAll(".home-section").forEach(section => {
+        section.classList.remove("hidden");
+    });
+
+    document.getElementById("main-menu").classList.remove("hidden");
+
+    document.querySelector(".main-header").classList.add("menu-open");
+
+    updateMenuIcon("home_menu_button", true);
+    updatePageScroll();
+
+    sessionStorage.setItem("activePage", "home");
+    sessionStorage.setItem("activeHeader", "");
+
+    history.replaceState({ pageId: "home", headerId: "" }, "", location.pathname);
 }
 
 function closeLanguagePage() {
