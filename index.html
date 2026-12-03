@@ -1678,13 +1678,19 @@ function restoreLastPage() {
 
     if (pageId && document.getElementById(pageId)) {
 
-        displayPage(pageId, headerId);
+    // RESTORE LANGUAGE OPTIONS
+    if (pageId === "language_page") {
+        renderLanguageOptions();
+        updateCurrentLanguage();
+    }
 
-        history.replaceState(
-            { pageId: pageId, headerId: headerId },
-            "",
-            "#" + pageId
-        );
+    displayPage(pageId, headerId);
+
+    history.replaceState(
+        { pageId: pageId, headerId: headerId },
+        "",
+        "#" + pageId
+    );
 
     } else {
 
