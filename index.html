@@ -2406,59 +2406,65 @@ async function updatePassword() {
   
 }  
   
-// ========================================  
-// CLIENT LOGOUT  
-// ========================================  
-async function logout() {  
-  
-    const { error } = await db.auth.signOut();  
-  
-    if (error) {  
-        showMessage(error.message);  
-        return;  
-    }  
-  
-    // HIDE DASHBOARD SIDEBAR  
-    document.getElementById("dashboard_sidebar").classList.add("hidden");  
-  
-    // RETURN TO HOME PAGE  
-    sessionStorage.removeItem("activePage");  
-    sessionStorage.removeItem("activeHeader");  
-  
-    history.pushState(  
-        { pageId: "home", headerId: "" },  
-        "",  
-        window.location.pathname  
-    );  
-  
-    // HIDE ALL SECTIONS  
-    document.querySelectorAll("body > section").forEach(section => {  
-        section.classList.add("hidden");  
-    });  
-  
-    // SHOW PUBLIC HOME SECTIONS  
-    document.querySelectorAll(  
-        "body > section:not(#account_page):not(#login_page):not(#reset_password_page):not(#dashboard_page)"  
-    ).forEach(section => {  
-        section.classList.remove("hidden");  
-    });  
-  
-    // HIDE ALL HEADERS  
-    document.querySelectorAll("body > header").forEach(header => {  
-        header.classList.add("hidden");  
-    });  
-  
-    // SHOW HOME HEADER  
-    document.querySelector(".main-header").classList.remove("hidden");  
-  
-    // SHOW FOOTER  
-    document.querySelector("footer").classList.remove("hidden");  
-  
-    // CLOSE HOME MENU  
-    document.getElementById("main-menu").classList.add("hidden");  
-  
-    window.scrollTo(0, 0);  
-    }  
+// ========================================
+// CLIENT LOGOUT
+// ========================================
+async function logout() {
+
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+        showMessage(error.message);
+        return;
+    }
+
+    // HIDE DASHBOARD SIDEBAR
+    document.getElementById("dashboard_sidebar").classList.add("hidden");
+
+    updateMenuIcon("dashboard_menu_button", false);
+
+    // RETURN TO HOME PAGE
+    sessionStorage.removeItem("activePage");
+    sessionStorage.removeItem("activeHeader");
+
+    history.replaceState(
+        { pageId: "home", headerId: "" },
+        "",
+        window.location.pathname
+    );
+
+    // HIDE ALL SECTIONS
+    document.querySelectorAll("body > section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    // SHOW HOME SECTIONS ONLY
+    document.querySelectorAll("body > section.home-section").forEach(section => {
+        section.classList.remove("hidden");
+    });
+
+    // HIDE ALL HEADERS
+    document.querySelectorAll("body > header").forEach(header => {
+        header.classList.add("hidden");
+    });
+
+    // SHOW HOME HEADER
+    document.querySelector(".main-header").classList.remove("hidden");
+
+    // SHOW FOOTER
+    document.querySelector("footer").classList.remove("hidden");
+
+    // CLOSE HOME MENU
+    document.getElementById("main-menu").classList.add("hidden");
+
+    updateMenuIcon("home_menu_button", false);
+
+    document.querySelector(".main-header").classList.remove("menu-open");
+
+    updatePageScroll();
+
+    window.scrollTo(0, 0);
+}
   
 </script>  
 
