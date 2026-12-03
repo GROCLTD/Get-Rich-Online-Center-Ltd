@@ -47,12 +47,12 @@ body {
 /* LANGUAGE PAGE */
 #language_page {
     position: fixed;
-    top: 0;
+    top: 70px;
+    height: calc(100dvh - 70px);
     right: 0;
     left: auto;
     width: 100%;
     max-width: 400px;
-    height: 100vh;
     overflow-y: auto;
     padding: 20px;
     text-align: left;
@@ -1258,9 +1258,7 @@ function renderLanguageOptions() {
 
 // OPEN LANGUAGE PAGE
 function openLanguagePage() {
-    closeHomeMenu();
     renderLanguageOptions();
-
     document.getElementById("language_page").classList.remove("hidden");
 }
 
