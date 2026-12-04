@@ -1215,29 +1215,29 @@ function renderLanguageOptions() {
     });  
 }  
   
-function openLanguagePage() {
-    renderLanguageOptions();
-    openPage("language_page");
-}
+function openLanguagePage() {  
+    renderLanguageOptions();  
+    openPage("language_page");  
+}  
+    
+function closeLanguagePage() {  
+    history.back();  
   
-function closeLanguagePage() {
-    history.back();
-
-    setTimeout(() => {
-        document.getElementById("main-menu").classList.remove("hidden");
-        updateMenuIcon("home_menu_button", true);
-        updatePageScroll();
-    }, 0);
-}
-  
-function selectLanguage(code) {
-
-    sessionStorage.setItem("selectedLanguage", code);
-
-    updateCurrentLanguage();
-    closeHomeMenu();
-    closeLanguagePage();
-}
+    setTimeout(() => {  
+        document.getElementById("main-menu").classList.remove("hidden");  
+        updateMenuIcon("home_menu_button", true);  
+        updatePageScroll();  
+    }, 0);  
+}  
+    
+function selectLanguage(code) {    
+    
+    sessionStorage.setItem("selectedLanguage", code);    
+    
+    updateCurrentLanguage();    
+    
+    history.back();    
+}   
     
 // SHOW CURRENT LANGUAGE    
 updateCurrentLanguage(); 
@@ -1424,74 +1424,74 @@ db.auth.onAuthStateChange((event, session) => {
   
 });  
       
-// ========================================  
-// DISPLAY MESSAGE  
-// ========================================  
-function showMessage(message) {  
-  
-    document.getElementById("message").textContent = message;  
-  
-}  
-  
-// ========================================  
-// UPDATE MENU ICON  
-// ========================================  
-function updateMenuIcon(buttonId, isOpen) {  
-const button = document.getElementById(buttonId);  
-  
-button.textContent = isOpen ? "×" : "☰";    
-button.style.color = isOpen ? "#07111f" : "#ffffff";  
-  
-}  
-  
-// CONTROL PAGE SCROLL  
-function updatePageScroll() {  
-    const homeOpen = !document  
-        .getElementById("main-menu")  
-        .classList.contains("hidden");  
-  
-    const dashboardOpen = !document  
-        .getElementById("dashboard_sidebar")  
-        .classList.contains("hidden");  
-  
-    document.body.style.overflow =  
-        (homeOpen || dashboardOpen) ? "hidden" : "";  
-}  
+// ========================================    
+// DISPLAY MESSAGE    
+// ========================================    
+function showMessage(message) {    
     
-// ========================================  
-// HOME MENU  
-// ========================================  
-function toggleMenu(event) {  
-    event.stopPropagation();  
-   // CLOSE LANGUAGE PAGE AND MAIN MENU TOGETHER
-   if (!document.getElementById("language_page").classList.contains("hidden")) {
-       history.back();
-       closeHomeMenu();
-       return;
-    }
+    document.getElementById("message").textContent = message;    
     
-    const menu = document.getElementById("main-menu");  
-    menu.classList.toggle("hidden");  
-  
-    document.querySelector(".main-header").classList.toggle(  
-        "menu-open",  
-        !menu.classList.contains("hidden")  
-    );  
-  
-    updateMenuIcon(  
-        "home_menu_button",  
-        !menu.classList.contains("hidden")  
-    );  
-    updatePageScroll();  
-}  
-  
-// CLOSE HOME MENU  
-function closeHomeMenu() {  
-    document.getElementById("main-menu").classList.add("hidden");  
-    updateMenuIcon("home_menu_button", false);  
-    updatePageScroll();  
-    document.querySelector('.main-header').classList.remove('menu-open');  
-}  
+}    
+    
+// ========================================    
+// UPDATE MENU ICON    
+// ========================================    
+function updateMenuIcon(buttonId, isOpen) {    
+const button = document.getElementById(buttonId);    
+    
+button.textContent = isOpen ? "×" : "☰";      
+button.style.color = isOpen ? "#07111f" : "#ffffff";    
+    
+}    
+    
+// CONTROL PAGE SCROLL    
+function updatePageScroll() {    
+    const homeOpen = !document    
+        .getElementById("main-menu")    
+        .classList.contains("hidden");    
+    
+    const dashboardOpen = !document    
+        .getElementById("dashboard_sidebar")    
+        .classList.contains("hidden");    
+    
+    document.body.style.overflow =    
+        (homeOpen || dashboardOpen) ? "hidden" : "";    
+}    
+      
+// ========================================    
+// HOME MENU    
+// ========================================    
+function toggleMenu(event) {    
+    event.stopPropagation();    
+   // CLOSE LANGUAGE PAGE AND MAIN MENU TOGETHER  
+   if (!document.getElementById("language_page").classList.contains("hidden")) {  
+       history.back();  
+       closeHomeMenu();  
+       return;  
+    }  
+      
+    const menu = document.getElementById("main-menu");    
+    menu.classList.toggle("hidden");    
+    
+    document.querySelector(".main-header").classList.toggle(    
+        "menu-open",    
+        !menu.classList.contains("hidden")    
+    );    
+    
+    updateMenuIcon(    
+        "home_menu_button",    
+        !menu.classList.contains("hidden")    
+    );    
+    updatePageScroll();    
+}    
+    
+// CLOSE HOME MENU    
+function closeHomeMenu() {    
+    document.getElementById("main-menu").classList.add("hidden");    
+    updateMenuIcon("home_menu_button", false);    
+    updatePageScroll();    
+    document.querySelector('.main-header').classList.remove('menu-open');    
+}    
   
 // ========================================  
 // DASHBOARD MENU  
@@ -1509,43 +1509,43 @@ function toggleDashboardMenu(event) {
     updatePageScroll();  
 }  
   
-// ========================================  
-// CLOSE MENUS WHEN CLICKING OUTSIDE  
-// ========================================  
-document.addEventListener("click", function(event) {  
+// ========================================    
+// CLOSE MENUS WHEN CLICKING OUTSIDE    
+// ========================================    
+document.addEventListener("click", function(event) {    
+    
+    // HOME MENU    
+    const homeMenu = document.getElementById("main-menu");    
+    const homeButton = document.getElementById("home_menu_button");    
+    
+    const languagePage = document.getElementById("language_page");  
   
-    // HOME MENU  
-    const homeMenu = document.getElementById("main-menu");  
-    const homeButton = document.getElementById("home_menu_button");  
-  
-    const languagePage = document.getElementById("language_page");
-
-   if (
-       !homeMenu.contains(event.target) &&
-       !homeButton.contains(event.target) &&
-       (languagePage.classList.contains("hidden") ||
-       !languagePage.contains(event.target))
-    ) {
-       if (!languagePage.classList.contains("hidden")) {
-           history.back();
-       }
-
-       closeHomeMenu();
-   }
-  
-    // DASHBOARD MENU  
-    const dashboardMenu = document.getElementById("dashboard_sidebar");  
-    const dashboardButton = document.getElementById("dashboard_menu_button");  
-  
-    if (  
-        !dashboardMenu.contains(event.target) &&  
-        !dashboardButton.contains(event.target)  
+   if (  
+       !homeMenu.contains(event.target) &&  
+       !homeButton.contains(event.target) &&  
+       (languagePage.classList.contains("hidden") ||  
+       !languagePage.contains(event.target))  
     ) {  
-        dashboardMenu.classList.add("hidden");  
-        updateMenuIcon("dashboard_menu_button", false);  
-    }  
-    updatePageScroll();  
-});  
+       if (!languagePage.classList.contains("hidden")) {  
+           history.back();  
+       }  
+  
+       closeHomeMenu();  
+   }  
+    
+    // DASHBOARD MENU    
+    const dashboardMenu = document.getElementById("dashboard_sidebar");    
+    const dashboardButton = document.getElementById("dashboard_menu_button");    
+    
+    if (    
+        !dashboardMenu.contains(event.target) &&    
+        !dashboardButton.contains(event.target)    
+    ) {    
+        dashboardMenu.classList.add("hidden");    
+        updateMenuIcon("dashboard_menu_button", false);    
+    }    
+    updatePageScroll();    
+});    
       
 // ========================================  
 // GENERAL PAGE NAVIGATION  
@@ -1596,58 +1596,58 @@ window.scrollTo(0, 0);
 }
   
 
-// ========================================  
-// PHONE BACK BUTTON  
-// ========================================  
-window.addEventListener("popstate", function(event) {  
-  
-    if (  
-        event.state &&  
-        event.state.pageId &&  
-        event.state.pageId !== "home"  
-    ) {  
-  
-        displayPage(  
-            event.state.pageId,  
-            event.state.headerId || ""  
-        );  
-  
-    } else {  
-  
-        // HIDE ALL SECTIONS FIRST  
-        document.querySelectorAll("body > section").forEach(section => {  
-            section.classList.add("hidden");  
-        });  
-  
-        // SHOW ALL HOME SECTIONS  
-        document.querySelectorAll("body > section.home-section").forEach(section => {  
-        section.classList.remove("hidden");  
-        });  
-  
-        // HIDE ALL HEADERS  
-        document.querySelectorAll("body > header").forEach(header => {  
-            header.classList.add("hidden");  
-        });  
-  
-        // SHOW MAIN WEBSITE HEADER  
-        document.querySelector(".main-header").classList.remove("hidden");  
-  
-        // SHOW FOOTER  
-        document.querySelector("footer").classList.remove("hidden");  
-  
-        // HIDE NAVIGATION MENU AND LANGUAGE PAGE
-        if (sessionStorage.getItem("activePage") !== "language_page") {
-            document.getElementById("main-menu").classList.add("hidden");
-        }
-        
-        // CLEAR SAVED PAGE  
-        sessionStorage.removeItem("activePage");  
-        sessionStorage.removeItem("activeHeader");  
-  
-        window.scrollTo(0, 0);  
-    }  
-  
-});  
+// ========================================    
+// PHONE BACK BUTTON    
+// ========================================    
+window.addEventListener("popstate", function(event) {    
+    
+    if (    
+        event.state &&    
+        event.state.pageId &&    
+        event.state.pageId !== "home"    
+    ) {    
+    
+        displayPage(    
+            event.state.pageId,    
+            event.state.headerId || ""    
+        );    
+    
+    } else {    
+    
+        // HIDE ALL SECTIONS FIRST    
+        document.querySelectorAll("body > section").forEach(section => {    
+            section.classList.add("hidden");    
+        });    
+    
+        // SHOW ALL HOME SECTIONS    
+        document.querySelectorAll("body > section.home-section").forEach(section => {    
+        section.classList.remove("hidden");    
+        });    
+    
+        // HIDE ALL HEADERS    
+        document.querySelectorAll("body > header").forEach(header => {    
+            header.classList.add("hidden");    
+        });    
+    
+        // SHOW MAIN WEBSITE HEADER    
+        document.querySelector(".main-header").classList.remove("hidden");    
+    
+        // SHOW FOOTER    
+        document.querySelector("footer").classList.remove("hidden");    
+    
+        // HIDE NAVIGATION MENU    
+        if (sessionStorage.getItem("activePage") !== "language_page") {  
+            document.getElementById("main-menu").classList.add("hidden");  
+         }  
+    
+        // CLEAR SAVED PAGE    
+        sessionStorage.removeItem("activePage");    
+        sessionStorage.removeItem("activeHeader");    
+    
+        window.scrollTo(0, 0);    
+    }    
+    
+});    
   
 // ========================================  
 // OPEN ACCOUNT PAGE  
