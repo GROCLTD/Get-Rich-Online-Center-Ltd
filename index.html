@@ -1230,14 +1230,17 @@ function closeLanguagePage() {
     }, 0);
 }
   
-function selectLanguage(code) {  
-  
-    sessionStorage.setItem("selectedLanguage", code);  
-  
-    updateCurrentLanguage();  
+function selectLanguage(code) {
+
+    sessionStorage.setItem("selectedLanguage", code);
+
+    updateCurrentLanguage();
+
     reopenMainMenuAfterLanguageBack = false;
-    history.back();  
-}  
+
+    closeLanguagePage();
+    closeHomeMenu();
+}
   
 // SHOW CURRENT LANGUAGE  
 updateCurrentLanguage();  
@@ -1635,9 +1638,10 @@ window.addEventListener("popstate", function(event) {
         // SHOW FOOTER  
         document.querySelector("footer").classList.remove("hidden");  
   
-        // HIDE NAVIGATION MENU
-        document.getElementById("main-menu").classList.add("hidden");
-        updateMenuIcon("home_menu_button", false);
+        // HIDE NAVIGATION MENU    
+        if (sessionStorage.getItem("activePage") !== "language_page") {  
+           document.getElementById("main-menu").classList.add("hidden");  
+        }  
   
         // CLEAR SAVED PAGE  
         sessionStorage.removeItem("activePage");  
