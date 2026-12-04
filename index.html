@@ -1232,15 +1232,18 @@ function closeLanguagePage() {
   
 function selectLanguage(code) {
 
-sessionStorage.setItem("selectedLanguage", code);    
+    sessionStorage.setItem("selectedLanguage", code);
 
-updateCurrentLanguage(); 
-history.back();
+    updateCurrentLanguage();
 
+    reopenMainMenuAfterLanguageBack = false;
+
+    closeLanguagePage();
+    closeHomeMenu();
 }
-  
-// SHOW CURRENT LANGUAGE  
-updateCurrentLanguage();  
+    
+// SHOW CURRENT LANGUAGE    
+updateCurrentLanguage(); 
     
 
 // ========================================  
