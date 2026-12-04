@@ -1238,7 +1238,11 @@ function selectLanguage(code) {
 
     reopenMainMenuAfterLanguageBack = false;
 
+    sessionStorage.setItem("activePage", "home");
+
     document.getElementById("language_page").classList.add("hidden");
+
+    history.back();
 
     closeHomeMenu();
 
@@ -1490,15 +1494,13 @@ function toggleMenu(event) {
     updatePageScroll();  
 }  
   
-// CLOSE HOME MENU
-function closeHomeMenu() {
-    document.getElementById("main-menu").classList.add("hidden");
-    document.getElementById("language_page").classList.add("hidden");
-
-    updateMenuIcon("home_menu_button", false);
-    updatePageScroll();
-    document.querySelector('.main-header').classList.remove('menu-open');
-}
+// CLOSE HOME MENU  
+function closeHomeMenu() {  
+    document.getElementById("main-menu").classList.add("hidden");  
+    updateMenuIcon("home_menu_button", false);  
+    updatePageScroll();  
+    document.querySelector('.main-header').classList.remove('menu-open');  
+}  
   
 // ========================================  
 // DASHBOARD MENU  
