@@ -422,7 +422,6 @@ section,
     font-size: 15px;
     text-decoration: none;
     border-radius: 8px;
-    cursor: pointer;
 }
 
 /* REGISTER, LOGIN, LOGOUT AT THE BOTTOM */
@@ -450,14 +449,15 @@ section,
 }
 
 .auth-switch a {
-    display: inline-block;
+    display: inline;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
 
 .auth-switch a:active {
     background-color: #26364a;
-    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 /* PASSWORD */
