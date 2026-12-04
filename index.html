@@ -1238,8 +1238,10 @@ function selectLanguage(code) {
 
     reopenMainMenuAfterLanguageBack = false;
 
-    closeLanguagePage();
+    document.getElementById("language_page").classList.add("hidden");
+
     closeHomeMenu();
+
 }
   
 // SHOW CURRENT LANGUAGE  
@@ -1642,9 +1644,7 @@ window.addEventListener("popstate", function(event) {
         if (sessionStorage.getItem("activePage") !== "language_page") {
             document.getElementById("main-menu").classList.add("hidden");
         }
-
-        document.getElementById("language_page").classList.add("hidden");
-  
+        
         // CLEAR SAVED PAGE  
         sessionStorage.removeItem("activePage");  
         sessionStorage.removeItem("activeHeader");  
