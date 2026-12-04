@@ -1232,19 +1232,10 @@ function closeLanguagePage() {
   
 function selectLanguage(code) {
 
-    sessionStorage.setItem("selectedLanguage", code);
+sessionStorage.setItem("selectedLanguage", code);    
 
-    updateCurrentLanguage();
-
-    reopenMainMenuAfterLanguageBack = false;
-
-    sessionStorage.setItem("activePage", "home");
-
-    document.getElementById("language_page").classList.add("hidden");
-
-    history.back();
-
-    closeHomeMenu();
+updateCurrentLanguage(); 
+history.back();
 
 }
   
