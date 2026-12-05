@@ -277,9 +277,9 @@ body.auth-language-open #language_page {
 body.auth-language-open #language_page:not(.hidden):not(.opening) {
     transform: translateY(0);
 }
-
-/* CLOSE ANIMATION */
-body.auth-language-open #language_page.closing {
+   
+/* CLOSE ANIMATION*/
+body.auth-language-open #language_page:not(.hidden).closing {
     transform: translateY(100%);
 }
 
