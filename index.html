@@ -171,15 +171,6 @@ section,
     min-height: 100dvh;
 }
 
-body.auth-language-open #language_page {
-    background: Canvas !important;
-    color: CanvasText !important;
-    color-scheme: light dark;
-    position: fixed;
-    top: 70px;
-    height: calc(100dvh - 70px);
-}
-
 /* LANGUAGE SELECTOR */
 .language-selector {
    width: 100%;
@@ -258,7 +249,9 @@ body.auth-language-open #language_page {
 
 /* REGISTER AND LOGIN LANGUAGE BOTTOM SHEET */
 body.auth-language-open #language_page {
-    top: auto;
+    position: fixed;
+
+    top: 70px;
     bottom: 0;
     left: 0;
     right: 0;
@@ -266,14 +259,15 @@ body.auth-language-open #language_page {
     width: 100%;
     max-width: none;
 
-    height: auto;
-    max-height: 80dvh;
+    height: calc(100dvh - 70px);
+    max-height: none;
 
     padding: 15px 20px 25px;
     overflow-y: auto;
 
-    background: #0d1b2d !important;
-    color: #ffffff !important;
+    background: Canvas !important;
+    color: CanvasText !important;
+    color-scheme: light dark;
 
     border-radius: 20px 20px 0 0;
 
@@ -282,7 +276,7 @@ body.auth-language-open #language_page {
 
     z-index: 1100;
 }
-
+   
 /* OPEN BOTTOM SHEET */
 body.auth-language-open #language_page:not(.hidden) {
     transform: translateY(0);
