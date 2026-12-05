@@ -1051,11 +1051,11 @@ footer {
      <!-- LANGUAGE SELECTOR -->
     <div class="language-selector">
         
-      <<button type="button"
-          onclick="openLanguagePage(event)"
-          class="current-language">
-         🇬🇧 English
-      </button>
+      <button type="button"
+        onclick="openLanguagePage(event)"
+        class="current-language">
+        🇬🇧 English
+     </button>
     
     </div>
     
@@ -1362,24 +1362,43 @@ function getSelectedLanguage() {
 }
 
 function updateCurrentLanguage() {
+
+    const selectedCode = getSelectedLanguage();
+
     const selected = languages.find(
-        lang => lang.code === currentLanguage
+        lang => lang.code === selectedCode
     );
 
     if (!selected) return;
 
-    document.querySelectorAll("#currentLanguage").forEach(button => {
+    // MAIN MENU: FLAG + LANGUAGE NAME
+    const mainMenuLanguage = document.querySelector(
+        "#main-menu #currentLanguage"
+    );
 
-        if (
-            button.closest("#account_header") ||
-            button.closest("#login_header")
-        ) {
-            button.textContent = selected.flag;
-        } else {
-            button.textContent = selected.flag + " " + selected.name;
-        }
+    if (mainMenuLanguage) {
+        mainMenuLanguage.textContent =
+            selected.flag + " " + selected.name;
+    }
 
-    });
+    // REGISTER: FLAG ONLY
+    const accountLanguage = document.querySelector(
+        "#account_header .current-language"
+    );
+
+    if (accountLanguage) {
+        accountLanguage.textContent = selected.flag;
+    }
+
+    // LOGIN: FLAG ONLY
+    const loginLanguage = document.querySelector(
+        "#login_header .current-language"
+    );
+
+    if (loginLanguage) {
+        loginLanguage.textContent = selected.flag;
+    }
+
 }
   
 function renderLanguageOptions() {  
