@@ -236,7 +236,7 @@ section,
    color: #3b82f6;
    font-weight: bold;
 }
-   
+
 /* REGISTER AND LOGIN LANGUAGE BOTTOM SHEET */
 body.auth-language-open #language_page {
     top: auto;
@@ -313,6 +313,14 @@ body.auth-language-open #language_options button {
 #account_header .language-selector button,
 #login_header .language-selector button {
     width: auto;
+}
+
+.current-language {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
 }
 
 /* PASSWORD */
@@ -944,9 +952,11 @@ footer {
     <!-- LANGUAGE SELECTOR -->
     <div class="language-selector">
         
-   <button type="button" onclick="openLanguagePage(event)">
-      🇬🇧 English
-   </button>
+   <button type="button"
+        onclick="openLanguagePage(event)"
+        class="current-language">
+        🇬🇧 English
+  </button>
     
     </div>
     
@@ -1030,9 +1040,11 @@ footer {
      <!-- LANGUAGE SELECTOR -->
     <div class="language-selector">
         
-        <button type="button" onclick="openLanguagePage(event)">
-        🇬🇧 English
-        </button>
+      <<button type="button"
+          onclick="openLanguagePage(event)"
+          class="current-language">
+         🇬🇧 English
+      </button>
     
     </div>
     
@@ -1338,15 +1350,18 @@ function getSelectedLanguage() {
     return localStorage.getItem("selectedLanguage") || "en";
 }
 
-function updateCurrentLanguage() {  
-  
-    const selected = languages.find(  
-        lang => lang.code === getSelectedLanguage()  
-    ) || languages[0];  
-  
-    document.getElementById("currentLanguage").textContent =  
-        selected.flag + " " + selected.name;  
-}  
+function updateCurrentLanguage() {
+
+    const selected = languages.find(
+        lang => lang.code === getSelectedLanguage()
+    ) || languages[0];
+
+    document.querySelectorAll(
+        "#currentLanguage, .current-language"
+    ).forEach(button => {
+        button.textContent = selected.flag + " " + selected.name;
+    });
+}
   
 function renderLanguageOptions() {  
   
