@@ -1730,15 +1730,9 @@ function openLanguagePage(event) {
 }
 
 // CLOSE LANGUAGE    
-function closeLanguagePage() {  
-    history.back();  
-  
-    setTimeout(() => {  
-        document.getElementById("main-menu").classList.remove("hidden");  
-        updateMenuIcon("home_menu_button", true);  
-        updatePageScroll();  
-    }, 0);  
-}  
+function closeLanguagePage() {
+    history.back();
+}
   
 // SHOW CURRENT LANGUAGE    
 updateCurrentLanguage(); 
