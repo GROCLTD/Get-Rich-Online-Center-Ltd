@@ -163,13 +163,21 @@ section,
 }
 
 #account_page,
-#login_page,
-body.auth-language-open #language_page {
+#login_page {
     background: Canvas !important;
     color: CanvasText !important;
     color-scheme: light dark;
     min-height: 100vh;
     min-height: 100dvh;
+}
+
+body.auth-language-open #language_page {
+    background: Canvas !important;
+    color: CanvasText !important;
+    color-scheme: light dark;
+    position: fixed;
+    top: 70px;
+    height: calc(100dvh - 70px);
 }
 
 /* LANGUAGE SELECTOR */
@@ -1910,7 +1918,27 @@ function closeLanguagePage() {
 
     }
 }
-  
+
+let languageTouchStartY = 0;
+
+const languagePage = document.getElementById("language_page");
+
+languagePage.addEventListener("touchstart", function(event) {
+    languageTouchStartY = event.touches[0].clientY;
+}, { passive: true });
+
+languagePage.addEventListener("touchend", function(event) {
+
+    const touchEndY = event.changedTouches[0].clientY;
+    const swipeDistance = touchEndY - languageTouchStartY;
+
+    // SWIPE DOWN TO CLOSE
+    if (swipeDistance > 80) {
+        closeLanguagePage();
+    }
+
+}, { passive: true });
+   
 // SHOW CURRENT LANGUAGE    
 updateCurrentLanguage(); 
     
