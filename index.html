@@ -850,18 +850,20 @@ footer {
 
     <div class="card" id="auth_area">
 
-        <h3>CREATE YOUR ACCOUNT</h3>
+        <h3 data-i18n="create_account">CREATE YOUR ACCOUNT</h3>
 
         <input
             type="text"
             id="full_name"
             placeholder="Full Name"
+            data-i18n="full_name"
         >
 
         <input
             type="email"
             id="email"
             placeholder="Email Address"
+            data-i18n="email_address"
         >
 
         <div class="password-wrapper">
@@ -870,6 +872,7 @@ footer {
         type="password"
         id="password"
         placeholder="Password"
+        data-i18n="password"
     >
 
     <span
@@ -887,17 +890,17 @@ footer {
 
         </div>
 
-        <button onclick="register()">Create Account</button>
+        <button onclick="register()" data-i18n="create_account_button">Create Account</button>
 
       <p class="auth-switch">
-         Already have an account?
-        <a href="#"
-          class="manual-text-color"
-          onclick="openPage('login_page', 'login_header'); return false;">
-          Login
-       </a>
-     </a>
-     </p>
+         <span data-i18n="already_have_account">Already have an account?</span>
+           <a href="#"
+              class="manual-text-color"
+              data-i18n="login"
+              onclick="openPage('login_page', 'login_header'); return false;">
+              Login
+          </a>
+      </p>
 
       <p id="message" class="manual-text-color"></p>
 
@@ -923,7 +926,7 @@ footer {
 
     <div class="card">
 
-        <h2>CLIENT LOGIN</h2>
+        <h2 data-i18n="client_login">CLIENT LOGIN</h2>
 
         <!-- LOGIN FORM -->
         <div id="login_form">
@@ -932,6 +935,7 @@ footer {
                 type="email"
                 id="login_email"
                 placeholder="Email Address"
+                data-i18n="email_address"
             >
 
             <div class="password-wrapper">
@@ -940,6 +944,7 @@ footer {
                     type="password"
                     id="login_password"
                     placeholder="Password"
+                    data-i18n="password"
                 >
 
                 <span
@@ -964,9 +969,9 @@ footer {
         <!-- OTP FORM -->
         <div id="otp_form" class="hidden">
 
-            <h3>EMAIL VERIFICATION</h3>
+            <button onclick="login()" data-i18n="login">Login</button>
 
-            <p>
+            <p data-i18n="otp_description">
                 Enter the 6-digit verification code sent to your email.
             </p>
 
@@ -983,15 +988,15 @@ footer {
 
             <label class="trust-device-option">
             <input type="checkbox" id="trust_device">
-            <span>Trust this device for 30 Days</span>
+            <span data-i18n="trust_device">Trust this device for 30 Days</span>
             </label>
 
             <button onclick="verifyLoginOtp()">
-                Verify OTP
+                data-i18n="verify_otp">Verify OTP
             </button>
 
             <button onclick="resendLoginOtp()">
-                Resend OTP
+                data-i18n="resend_otp">Resend OTP
             </button>
 
         </div>
@@ -1003,14 +1008,15 @@ footer {
                 type="email"
                 id="forgot_email"
                 placeholder="Enter Your Email Address"
+                data-i18n="enter_email_address"
             >
 
             <button onclick="forgotPassword()">
-                Reset Password
+                data-i18n="reset_password">Reset Password
             </button>
 
             <button type="button" onclick="backToLogin()">
-                Back To Login
+                data-i18n="back_to_login">Back To Login
             </button>
 
         </div>
@@ -1022,17 +1028,17 @@ footer {
             <p>
                 <a href="#" class="manual-text-color"
                  onclick="showForgotPassword(); return false;">
-                 Forgot Password?
+                 data-i18n="forgot_password">Forgot Password?
                  </a>
             </p>
 
             <p class="auth-switch">
-                Don't have an account?
+               <span data-i18n="no_account">Don't have an account?</span>
 
                 <a href="#"
                    class="manual-text-color"
                    onclick="openPage('account_page', 'account_header'); return false;">
-                   Create Account
+                   data-i18n="create_account_button">Create Account
                </a>
             </p>
 
@@ -1048,7 +1054,7 @@ footer {
 
     <div class="card">
 
-        <h2>RESET YOUR PASSWORD</h2>
+        <h2 data-i18n="reset_password">RESET YOUR PASSWORD</h2>
 
         <!-- NEW PASSWORD -->
         <div class="password-wrapper">
@@ -1057,6 +1063,7 @@ footer {
                 type="password"
                 id="new_password"
                 placeholder="New Password"
+                data-i18n="new_password"
             >
 
             <span
@@ -1081,6 +1088,7 @@ footer {
                 type="password"
                 id="confirm_password"
                 placeholder="Confirm New Password"
+                data-i18n="confirm_password"
             >
 
             <span
@@ -1099,7 +1107,7 @@ footer {
         </div>
 
         <button onclick="updatePassword()">
-            Reset Password
+            data-i18n="reset_password">Reset Password
         </button>
 
         <p id="reset_message"></p>
@@ -1138,25 +1146,25 @@ footer {
 
     <div id="dashboard_sidebar" class="hidden">
 
-        <button>👤 Profile</button>
+        <button data-i18n="profile">👤 Profile</button>
 
-        <button>💳 Trading Accounts</button>
+        <button data-i18n="trading_accounts">💳 Trading Accounts</button>
 
-        <button>📊 Strategies</button>
+        <button data-i18n="strategies">📊 Strategies</button>
 
-        <button>📈 Performance</button>
+        <button data-i18n="performance">📈 Performance</button>
 
-        <button>💰 Payments</button>
+        <button data-i18n="payments">💰 Payments</button>
 
-        <button onclick="logout()">🚪 Logout</button>
+        <button onclick="logout()" data-i18n="logout">🚪 Logout</button>
 
     </div>
 
     <div id="dashboard_content">
 
-        <h2>CLIENT DASHBOARD</h2>
+        <h2 data-i18n="dashboard_title">CLIENT DASHBOARD</h2>
 
-        <p>Welcome to your account.</p>
+        <p data-i18n="welcome">Welcome to your account.</p>
 
     </div>
 
@@ -1218,6 +1226,7 @@ const translations = {
         create_account: "CREATE YOUR ACCOUNT",
         full_name: "Full Name",
         email_address: "Email Address",
+        enter_email_address: "Enter Your Email Address",
         password: "Password",
         create_account_button: "Create Account",
         already_have_account: "Already have an account?",
@@ -1271,6 +1280,7 @@ const translations = {
         create_account: "CRÉEZ VOTRE COMPTE",
         full_name: "Nom complet",
         email_address: "Adresse e-mail",
+        enter_email_address: "Entrez votre adresse e-mail",
         password: "Mot de passe",
         create_account_button: "Créer un compte",
         already_have_account: "Vous avez déjà un compte ?",
@@ -1323,6 +1333,7 @@ const translations = {
         create_account: "FUNGURA KONTI YAWE",
         full_name: "Amazina yawe yose",
         email_address: "Aderesi ya Imeyili",
+        enter_email_address: "Andika aderesi yawe ya imeri",
         password: "Ijambo ry'ibanga",
         create_account_button: "Fungura Konti",
         already_have_account: "Usanzwe ufite konti?",
@@ -1374,6 +1385,7 @@ const translations = {
         risk_description: "El trading de Forex y CFD implica riesgos importantes y puede provocar la pérdida del capital invertido. Los resultados anteriores no garantizan resultados futuros. No se garantizan beneficios ni rendimientos.",
         create_account: "CREA TU CUENTA",
         full_name: "Nombre completo",
+        enter_email_address: "Introduce tu dirección de correo electrónico",
         email_address: "Dirección de correo electrónico",
         password: "Contraseña",
         create_account_button: "Crear cuenta",
@@ -1427,6 +1439,7 @@ const translations = {
         create_account: "أنشئ حسابك",
         full_name: "الاسم الكامل",
         email_address: "عنوان البريد الإلكتروني",
+        enter_email_address: "أدخل عنوان بريدك الإلكتروني",
         password: "كلمة المرور",
         create_account_button: "إنشاء حساب",
         already_have_account: "هل لديك حساب بالفعل؟",
@@ -1479,6 +1492,7 @@ const translations = {
         create_account: "创建您的账户",
         full_name: "全名",
         email_address: "电子邮箱地址",
+        enter_email_address: "请输入您的电子邮件地址",
         password: "密码",
         create_account_button: "创建账户",
         already_have_account: "已经拥有账户？",
