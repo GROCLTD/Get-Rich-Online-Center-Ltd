@@ -250,10 +250,11 @@ section,
 /* REGISTER AND LOGIN LANGUAGE BOTTOM SHEET */
 body.auth-language-open #language_page {
     position: fixed;
-
     top: 70px;
     left: 0;
+    right: 0;
     width: 100%;
+    max-width: none;
     height: calc(100dvh - 70px);
 
     padding: 15px 20px 25px;
@@ -287,7 +288,7 @@ body.auth-language-open #language_page.closing {
 body.auth-language-open #language_page::before {
     content: "";
     display: block;
-    width: auto;
+    width: 40px;
     height: 4px;
     margin: 0 auto 20px;
     border-radius: 10px;
