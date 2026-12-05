@@ -10,7 +10,633 @@
 
 <style>
 
+/* ==================================================
+   1. COMMON / GLOBAL CSS
+================================================== */
+* {
+    box-sizing: border-box;
+}
 
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: CanvasText;
+    background: Canvas;
+    color-scheme: light dark;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ALL INPUT */
+input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 7px;
+    background: #07111f;
+    color: white;
+    border: 1px solid #26364a;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+input:focus {
+    border-color: #3b82f6;
+}
+
+/* FIX CHROME AUTOFILL */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #07111f inset !important;
+    -webkit-text-fill-color: white !important;
+    caret-color: white;
+    transition: background-color 999999s ease-in-out 0s;
+}
+
+/* ALL CARDS */
+.card,
+.section-card {
+    background: #0d1b2d;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 1000px;
+    padding: 20px;
+    margin: 20px auto;
+    min-height: 0;
+}
+
+/* ALL BUTTONS */
+button,
+.button {
+    display: inline-block;
+    background: #3b82f6;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    margin: 6px;
+    text-decoration: none;
+}
+
+/* ALL SECTIONS */
+:root {
+    --page-padding: clamp(10px, 5vw, 50px);
+    --page-max-width: 1000px;
+}
+
+section,
+#dashboard_page {
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--page-padding);
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* COMMON HEADER */
+.main-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 10px clamp(16px, 5vw, 50px);
+    margin: 0 auto;
+    box-sizing: border-box;
+    background: #0b192b;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-header.menu-open,
+#account_header,
+#account_page{
+    background: #ffffff !important;
+}
+
+.brand-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.company-logo {
+    width: 100px;
+    height: 50px;
+    object-fit: contain;
+    object-position: left center;
+    background: transparent;
+    border-radius: 0;
+}
+
+.header-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.menu-button {
+    font-size: 25px;
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    padding: 5px;
+    margin: 0;
+}
+
+/* LANGUAGE SELECTOR */
+.language-selector {
+width: 100%;
+margin-top: 5px;
+text-align: left;
+}
+
+.language-selector hr {
+border: 0;
+border-top: 1px solid #26364a;
+margin-bottom: 10px;
+}
+
+.language-selector select {
+padding: 5px 10px;
+border: none;
+outline: none;
+background: transparent;
+color: #07111f;
+font-size: 15px;
+}
+
+/* LANGUAGE PAGE */
+#language_page {
+position: fixed;
+top: 70px;
+height: calc(100dvh - 70px);
+right: 0;
+left: auto;
+width: 100%;
+max-width: 400px;
+overflow-y: auto;
+padding: 20px;
+text-align: left;
+background-color: #ffffff !important;
+color: #07111f !important;
+z-index: 1000;
+}
+
+#language_page .language-back {
+width: 55px;
+height: 55px;
+padding: 0;
+margin: 0 0 20px;
+background: transparent;
+color: #07111f;
+font-size: 40px;
+font-weight: bold;
+border: none;
+}
+
+#language_page .language-back svg {
+    display: block;
+}
+
+#language_options button {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 100%;
+padding: 20px 15px;
+margin: 0;
+background: transparent;
+color: inherit;
+border-radius: 0;
+text-align: left;
+font-size: 16px;
+}
+
+#language_options button span {
+display: flex;
+align-items: center;
+color: #3b82f6;
+font-weight: bold;
+}
+
+/* PASSWORD */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+    width: 100%;
+}
+
+/* SHOW/HIDE PASSWORD */
+.password-eye svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.password-eye {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    color: #cbd5e1;
+}
+
+#message {
+    color: #60a5fa;
+    overflow-wrap: anywhere;
+}
+
+/* TRUST DEVICE */
+.trust-device-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.trust-device-option input {
+    width: auto;
+    margin: 0;
+}
+
+/* FOOTER */
+footer {
+    background: transparent;
+    padding: 15px 10px;
+    text-align: center;
+    line-height: 1.5;
+    border: none;
+}
+
+/* AUTH PAGE LINKS */
+#account_page .auth-switch a,
+#login_page #login_links a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* SHARED HOME AND DASHBOARD SIDEBAR CSS */
+
+/* SHOW ACTIVE EFFECT */
+#main-menu button:active,
+#dashboard_sidebar button:active {
+    background: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+}
+
+/* MAIN MENU, DASHBOARD CONTENT */
+#main-menu,
+#dashboard_content {
+    width: 100%;
+    text-align: center;
+    padding: 25px 15px; 
+}
+
+/* HOME AND DASHBOARD SIDEBAR */
+#main-menu,
+#dashboard_sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 20px 15px;
+    border: none;
+    overflow-y: auto;
+
+    background: #ffffff;
+    z-index: 999;
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease,
+        visibility 0s linear 0.5s;
+}
+
+/* HIDDEN SIDEBARS */
+#main-menu.hidden,
+#dashboard_sidebar.hidden {
+    display: flex !important;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* OPEN SIDEBARS */
+#main-menu:not(.hidden),
+#dashboard_sidebar:not(.hidden) {
+    display: flex;
+    transform: translateX(0);
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+/* SIDEBAR LINKS */
+#main-menu button,
+#dashboard_sidebar button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 15px;
+    margin: 0;
+    background: transparent;
+    color: white;
+    text-align: left;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+
+/* ==================================================
+   2. HOME CSS
+================================================== */
+
+/* HOME HEADER */
+/* Uses COMMON HEADER styles above */
+
+
+/* HOME PAGE */
+
+/* CONTACT */
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #c3ccd8;
+}
+
+/* RISK DISCLAIMER*/
+.warning {
+    background: #251e13;
+    border: 1px solid #9c7835;
+    color: #f2dcae;
+}
+
+/* RISK DISCLAIMER CARD SIZE */
+.risk-disclaimer-section .section-card {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    min-height: 0;
+    box-sizing: border-box;
+    margin: 10px auto;
+}
+
+/* ABOUT AND STRATEGIES */
+#about h2,
+#strategies h2,
+#strategies h3 {
+    text-align: center;
+}
+
+#about p,
+#strategies .card p {
+    text-align: left;
+}
+
+#about p strong {
+    display: block;
+    text-align: center;
+}
+
+
+/* HOME MAIN MENU */
+
+/* MAIN MENU CARDS */
+#main-menu .card {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* LOGIN CARD */
+.main-menu-login-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+}
+
+.app-download-row > .card.store-logo {
+    background: #ffffff;
+    border: 1px solid #0d1b2d;
+}
+
+/* REMOVE TAP HIGHLIGHT FROM APP STORE LINKS */
+.app-download-row a {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+/* APP STORE & GOOGLE PLAY */
+.app-download-row {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.app-download-row .card {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 5px;
+    min-height: 0;
+}
+
+/* LOGO LEFT, TEXT RIGHT */
+.store-top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.store-top .store-logo {
+    background: transparent;
+    border: none;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.store-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    font-size: 10px;
+    gap: 1px;
+}
+
+.store-name {
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 15px;
+}
+
+/* GET STARTED & LOGIN */
+.main-menu-bottom {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+    text-align: center;
+}
+
+#main-menu .main-menu-bottom {
+    margin-top: auto;
+}
+
+#main-menu .main-menu-login-card {
+   margin-bottom: 10px;
+}
+
+/* HOME SIDEBAR */
+#main-menu {
+    top: 70px;
+    right: 0;
+    height: calc(100dvh - 70px);
+}
+
+/* HOME SIDEBAR ANIMATION */
+#main-menu {
+    transform: translateX(100%);
+}
+
+#main-menu .main-menu-bottom > .card a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* REMOVE ALL MAIN MENU LINK UNDERLINES */
+#main-menu a {
+    text-decoration: none;
+}
+
+/* REMOVE TAP HIGHLIGHT FROM GET STARTED AND LOGIN */
+#main-menu .main-menu-bottom > .card a {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+
+/* ==================================================
+   3. REGISTER CSS
+================================================== */
+
+/* REGISTER HEADER */
+/* Uses COMMON HEADER styles above */
+
+
+/* REGISTER PAGE */
+/* Uses COMMON AUTH PAGE styles above */
+
+
+/* ==================================================
+   4. LOGIN CSS
+================================================== */
+
+/* LOGIN HEADER */
+/* Uses COMMON HEADER styles above */
+
+
+/* LOGIN PAGE */
+
+/* RESET PASSWORD PAGE */
+/* Uses COMMON AUTH PAGE styles above */
+
+
+/* ==================================================
+   5. DASHBOARD CSS
+================================================== */
+
+/* DASHBOARD HEADER */
+/* Uses COMMON HEADER styles above */
+
+
+/* DASHBOARD PAGE */
+
+/* CLIENT DASHBOARD */
+#dashboard_page {
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+}
+
+
+/* DASHBOARD MENU */
+
+/* DASHBOARD SIDEBAR */
+#dashboard_sidebar {
+    left: 0;
+}
+
+/* DASHBOARD SIDEBAR ANIMATION */
+#dashboard_sidebar {
+    transform: translateX(-100%);
+}
+
+/* REGISTER, LOGIN, LOGOUT AT THE BOTTOM */
+#dashboard_sidebar button:last-child {
+    margin-top: auto;
+    border-radius: 0;
+    color: #f87171;
+}
 
 </style>
 
