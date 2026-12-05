@@ -115,10 +115,17 @@ section,
     z-index: 1000;
 }
 
-.main-header.menu-open,
-#account_header,
-#account_page{
+.main-header.menu-open {
     background: #ffffff !important;
+}
+
+#account_header,
+#login_header,
+#account_page,
+#login_page {
+    background: Canvas !important;
+    color: CanvasText;
+    color-scheme: light dark;
 }
 
 .brand-block {
@@ -158,8 +165,8 @@ section,
 #account_page,
 #login_page,
 body.auth-language-open #language_page {
-    background: Canvas;
-    color: CanvasText;
+    background: Canvas !important;
+    color: CanvasText !important;
     color-scheme: light dark;
     min-height: 100vh;
     min-height: 100dvh;
