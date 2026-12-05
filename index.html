@@ -259,6 +259,7 @@ body.auth-language-open #language_page {
 
     padding: 15px 20px 25px;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
 
     background: Canvas !important;
     color: CanvasText !important;
@@ -1863,7 +1864,7 @@ function selectLanguage(code) {
 
 let languagePageOriginHeader = "";
 
-// OPEN LANGUAGE    
+// OPEN LANGUAGE
 function openLanguagePage(event) {
 
     if (event) event.stopPropagation();
@@ -1887,10 +1888,26 @@ function openLanguagePage(event) {
         document.body.classList.remove("auth-language-open");
     }
 
+    const languagePage = document.getElementById("language_page");
+
+    if (document.body.classList.contains("auth-language-open")) {
+        languagePage.classList.add("opening");
+    } else {
+        languagePage.classList.remove("opening");
+    }
+
     openPage(
         "language_page",
         languagePageOriginHeader
     );
+
+    if (document.body.classList.contains("auth-language-open")) {
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                languagePage.classList.remove("opening");
+            });
+        });
+    }
 }
    
 // CLOSE LANGUAGE    
