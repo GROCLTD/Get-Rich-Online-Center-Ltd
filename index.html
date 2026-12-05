@@ -669,17 +669,17 @@ footer {
 <!-- GET STARTED -->
 <div class="card">
     <a href="javascript:void(0)" onclick="closeHomeMenu(); openAccountPage();"
-    data-i18n="get_started"> Get Started
-</a>
+       data-i18n="get_started"> Get Started
+    </a>
 </div>
 
 <!-- LOGIN -->
 <div class="card main-menu-login-card">
     <a href="javascript:void(0)"
-   onclick="closeHomeMenu(); openPage('login_page', 'login_header');"
-   data-i18n="login"> Login
-</a>
+       onclick="closeHomeMenu(); openPage('login_page', 'login_header');"
+       data-i18n="login"> Login
     </a>
+
 </div>
 
 </div>
@@ -984,19 +984,19 @@ footer {
            <input type="text" class="otp-digit" maxlength="1" inputmode="numeric">
       </div>
 
-<input type="hidden" id="login_otp">
+      <input type="hidden" id="login_otp">
 
             <label class="trust-device-option">
             <input type="checkbox" id="trust_device">
             <span data-i18n="trust_device">Trust this device for 30 Days</span>
             </label>
 
-            <button onclick="verifyLoginOtp()">
-                data-i18n="verify_otp">Verify OTP
+            <button onclick="verifyLoginOtp()" data-i18n="verify_otp">
+                   Verify OTP
             </button>
 
-            <button onclick="resendLoginOtp()">
-                data-i18n="resend_otp">Resend OTP
+            <button onclick="resendLoginOtp()" data-i18n="resend_otp">
+                    Resend OTP
             </button>
 
         </div>
@@ -1011,12 +1011,12 @@ footer {
                 data-i18n="enter_email_address"
             >
 
-            <button onclick="forgotPassword()">
-                data-i18n="reset_password">Reset Password
+            <button onclick="forgotPassword()" data-i18n="reset_password">
+                    Reset Password
             </button>
 
-            <button type="button" onclick="backToLogin()">
-                data-i18n="back_to_login">Back To Login
+            <button type="button" onclick="backToLogin()" data-i18n="back_to_login">
+                Back To Login
             </button>
 
         </div>
@@ -1027,8 +1027,8 @@ footer {
 
             <p>
                 <a href="#" class="manual-text-color"
-                 onclick="showForgotPassword(); return false;">
-                 data-i18n="forgot_password">Forgot Password?
+                 onclick="showForgotPassword(); return false;" data-i18n="forgot_password">
+                 Forgot Password?
                  </a>
             </p>
 
@@ -1037,8 +1037,8 @@ footer {
 
                 <a href="#"
                    class="manual-text-color"
-                   onclick="openPage('account_page', 'account_header'); return false;">
-                   data-i18n="create_account_button">Create Account
+                   onclick="openPage('account_page', 'account_header'); return false;" data-i18n="create_account_button">
+                    Create Account
                </a>
             </p>
 
@@ -1106,8 +1106,8 @@ footer {
 
         </div>
 
-        <button onclick="updatePassword()">
-            data-i18n="reset_password">Reset Password
+        <button onclick="updatePassword()" data-i18n="reset_password">
+                Reset Password
         </button>
 
         <p id="reset_message"></p>
@@ -1249,8 +1249,7 @@ const translations = {
         payments: "Payments",
         logout: "Logout",
         dashboard_title: "CLIENT DASHBOARD",
-        welcome: "Welcome to your account.",
-        copyright: "All Rights Reserved"
+        welcome: "Welcome to your account."
     },
 
     fr: {
@@ -1303,7 +1302,7 @@ const translations = {
         payments: "Paiements",
         logout: "Déconnexion",
         dashboard_title: "TABLEAU DE BORD CLIENT",
-        welcome: "Bienvenue dans votre compte.",
+        welcome: "Bienvenue dans votre compte."
     },
 
     rw: {
@@ -1356,7 +1355,7 @@ const translations = {
         payments: "Kwishyura",
         logout: "Sohoka",
         dashboard_title: "AHO KLIENTI AKURIKIRIRA KONTI",
-        welcome: "Murakaza neza muri konti yawe.",
+        welcome: "Murakaza neza muri konti yawe."
     },
 
     es: {
@@ -1409,7 +1408,7 @@ const translations = {
         payments: "Pagos",
         logout: "Cerrar sesión",
         dashboard_title: "PANEL DEL CLIENTE",
-        welcome: "Bienvenido a tu cuenta.",
+        welcome: "Bienvenido a tu cuenta."
     },
 
     ar: {
@@ -1462,7 +1461,7 @@ const translations = {
         payments: "المدفوعات",
         logout: "تسجيل الخروج",
         dashboard_title: "لوحة تحكم العميل",
-        welcome: "مرحبًا بك في حسابك.",
+        welcome: "مرحبًا بك في حسابك."
     },
 
     zh: {
@@ -1515,7 +1514,7 @@ const translations = {
         payments: "付款",
         logout: "退出登录",
         dashboard_title: "客户控制面板",
-        welcome: "欢迎来到您的账户。",
+        welcome: "欢迎来到您的账户。"
     }
 
 };
