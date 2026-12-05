@@ -36,9 +36,9 @@ input {
     padding: 14px;
     margin: 12px 0;
     border-radius: 7px;
-    background: #07111f;
-    color: white;
-    border: 1px solid #26364a;
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid GrayText;
     outline: none;
     transition: border-color 0.2s ease;
 }
@@ -52,9 +52,9 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #07111f inset !important;
-    -webkit-text-fill-color: white !important;
-    caret-color: white;
+    -webkit-box-shadow: 0 0 0 1000px Canvas inset !important;
+    -webkit-text-fill-color: CanvasText !important;
+    caret-color: CanvasText;
     transition: background-color 999999s ease-in-out 0s;
 }
 
@@ -265,8 +265,10 @@ body.auth-language-open #language_page {
 
     border-radius: 0;
 
-    transform: translateY(100%);
-    transition: transform 0.35s ease;
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease,
+        visibility 0s linear 0.5s;
 
     z-index: 1100;
 }
