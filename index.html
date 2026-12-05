@@ -230,7 +230,70 @@ section,
    color: #3b82f6;
    font-weight: bold;
 }
+   
+/* REGISTER AND LOGIN LANGUAGE BOTTOM SHEET */
+body.auth-language-open #language_page {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
 
+    width: 100%;
+    max-width: none;
+
+    height: auto;
+    max-height: 80dvh;
+
+    padding: 15px 20px 25px;
+    overflow-y: auto;
+
+    background: #0d1b2d !important;
+    color: #ffffff !important;
+
+    border-radius: 20px 20px 0 0;
+
+    transform: translateY(100%);
+    transition: transform 0.35s ease;
+
+    z-index: 1100;
+}
+
+/* OPEN BOTTOM SHEET */
+body.auth-language-open #language_page:not(.hidden) {
+    transform: translateY(0);
+}
+
+/* CLOSE ANIMATION */
+body.auth-language-open #language_page.closing {
+    transform: translateY(100%);
+}
+
+/* SMALL HANDLE */
+body.auth-language-open #language_page::before {
+    content: "";
+    display: block;
+
+    width: 40px;
+    height: 4px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+/* HIDE BACK ARROW ON AUTH BOTTOM SHEET */
+body.auth-language-open #language_page .language-back {
+    display: none;
+}
+
+/* LANGUAGE OPTIONS */
+body.auth-language-open #language_options button {
+    color: #ffffff;
+    border-bottom: 1px solid #26364a;
+    padding: 18px 10px;
+}
+   
 /* REGISTER AND LOGIN HEADER */
 #account_header .language-selector,
 #login_header .language-selector {
@@ -653,9 +716,9 @@ footer {
    <!-- LANGUAGE SELECTOR -->
 <div class="language-selector">
     <hr>
-   <button type="button" onclick="openLanguagePage(event)">
-      🇬🇧 English
-   </button>
+    <button type="button" onclick="openLanguagePage()" id="currentLanguage">  
+     🇬🇧 English  
+    </button> 
 </div>
 
 <div class="main-menu-bottom">
@@ -1704,13 +1767,33 @@ function applyTranslations(lang) {
 applyTranslations(getSelectedLanguage());
     
 // SELECT LANGUAGE    
-function selectLanguage(code) {    
-    localStorage.setItem("selectedLanguage", code);    
+function selectLanguage(code) {
+
+    localStorage.setItem("selectedLanguage", code);
+
     applyTranslations(code);
-    updateCurrentLanguage();    
-    closeHomeMenu();
-    history.back();  
-}  
+    updateCurrentLanguage();
+
+    const languagePage = document.getElementById("language_page");
+
+    if (document.body.classList.contains("auth-language-open")) {
+
+        languagePage.classList.add("closing");
+
+        setTimeout(() => {
+            languagePage.classList.remove("closing");
+            history.back();
+        }, 350);
+
+    } else {
+
+        closeHomeMenu();
+        history.back();
+
+    }
+}
+
+let languagePageOriginHeader = "";
 
 // OPEN LANGUAGE    
 function openLanguagePage(event) {
@@ -1723,21 +1806,50 @@ function openLanguagePage(event) {
         document.querySelectorAll("body > header")
     ).find(header => !header.classList.contains("hidden"));
 
+    languagePageOriginHeader = activeHeader
+        ? activeHeader.id
+        : "";
+
+    if (
+        languagePageOriginHeader === "account_header" ||
+        languagePageOriginHeader === "login_header"
+    ) {
+        document.body.classList.add("auth-language-open");
+    } else {
+        document.body.classList.remove("auth-language-open");
+    }
+
     openPage(
         "language_page",
-        activeHeader ? activeHeader.id : ""
+        languagePageOriginHeader
     );
 }
-
+   
 // CLOSE LANGUAGE    
-function closeLanguagePage() {  
-    history.back();  
-  
-    setTimeout(() => {  
-        document.getElementById("main-menu").classList.remove("hidden");  
-        updateMenuIcon("home_menu_button", true);  
-        updatePageScroll();  
-    }, 0);  
+function closeLanguagePage() {
+
+    const languagePage = document.getElementById("language_page");
+
+    if (document.body.classList.contains("auth-language-open")) {
+
+        languagePage.classList.add("closing");
+
+        setTimeout(() => {
+            languagePage.classList.remove("closing");
+            history.back();
+        }, 350);
+
+    } else {
+
+        history.back();
+
+        setTimeout(() => {
+            document.getElementById("main-menu").classList.remove("hidden");
+            updateMenuIcon("home_menu_button", true);
+            updatePageScroll();
+        }, 0);
+
+    }
 }
   
 // SHOW CURRENT LANGUAGE    
