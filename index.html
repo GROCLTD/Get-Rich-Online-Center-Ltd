@@ -252,15 +252,9 @@ body.auth-language-open #language_page {
     position: fixed;
 
     top: 70px;
-    bottom: 0;
     left: 0;
-    right: 0;
-
     width: 100%;
-    max-width: none;
-
     height: calc(100dvh - 70px);
-    max-height: none;
 
     padding: 15px 20px 25px;
     overflow-y: auto;
@@ -269,14 +263,14 @@ body.auth-language-open #language_page {
     color: CanvasText !important;
     color-scheme: light dark;
 
-    border-radius: 20px 20px 0 0;
+    border-radius: 0;
 
     transform: translateY(100%);
     transition: transform 0.35s ease;
 
     z-index: 1100;
 }
-   
+
 /* OPEN BOTTOM SHEET */
 body.auth-language-open #language_page:not(.hidden) {
     transform: translateY(0);
@@ -291,25 +285,22 @@ body.auth-language-open #language_page.closing {
 body.auth-language-open #language_page::before {
     content: "";
     display: block;
-
     width: 40px;
     height: 4px;
-
     margin: 0 auto 20px;
-
     border-radius: 10px;
-    background: #ffffff;
+    background: CanvasText;
 }
 
-/* HIDE BACK ARROW ON AUTH BOTTOM SHEET */
+/* HIDE BACK ARROW */
 body.auth-language-open #language_page .language-back {
     display: none;
 }
 
 /* LANGUAGE OPTIONS */
 body.auth-language-open #language_options button {
-    color: #ffffff;
-    border-bottom: 1px solid #26364a;
+    color: CanvasText;
+    border-bottom: none;
     padding: 18px 10px;
 }
    
@@ -1913,21 +1904,38 @@ function closeLanguagePage() {
     }
 }
 
-let languageTouchStartY = 0;
+// SWIPE DOWN TO CLOSE LANGUAGE PAGE
+let languageSwipeStartY = 0;
+let languageSwipeStartX = 0;
+let languageIsDragging = false;
 
 const languagePage = document.getElementById("language_page");
 
 languagePage.addEventListener("touchstart", function(event) {
-    languageTouchStartY = event.touches[0].clientY;
+
+    languageSwipeStartY = event.touches[0].clientY;
+    languageSwipeStartX = event.touches[0].clientX;
+    languageIsDragging = true;
+
 }, { passive: true });
+
 
 languagePage.addEventListener("touchend", function(event) {
 
-    const touchEndY = event.changedTouches[0].clientY;
-    const swipeDistance = touchEndY - languageTouchStartY;
+    if (!languageIsDragging) return;
 
-    // SWIPE DOWN TO CLOSE
-    if (swipeDistance > 80) {
+    languageIsDragging = false;
+
+    const endY = event.changedTouches[0].clientY;
+    const endX = event.changedTouches[0].clientX;
+
+    const distanceY = endY - languageSwipeStartY;
+    const distanceX = Math.abs(endX - languageSwipeStartX);
+
+    if (
+        distanceY > 100 &&
+        distanceX < 50
+    ) {
         closeLanguagePage();
     }
 
