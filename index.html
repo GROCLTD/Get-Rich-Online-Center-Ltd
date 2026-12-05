@@ -1362,15 +1362,23 @@ function getSelectedLanguage() {
 }
 
 function updateCurrentLanguage() {
-
     const selected = languages.find(
-        lang => lang.code === getSelectedLanguage()
-    ) || languages[0];
+        lang => lang.code === currentLanguage
+    );
 
-    document.querySelectorAll(
-        "#currentLanguage, .current-language"
-    ).forEach(button => {
-        button.textContent = selected.flag + " " + selected.name;
+    if (!selected) return;
+
+    document.querySelectorAll("#currentLanguage").forEach(button => {
+
+        if (
+            button.closest("#account_header") ||
+            button.closest("#login_header")
+        ) {
+            button.textContent = selected.flag;
+        } else {
+            button.textContent = selected.flag + " " + selected.name;
+        }
+
     });
 }
   
