@@ -2854,53 +2854,20 @@ async function logout() {
         showMessage(error.message);
         return;
     }
-    
-    // HIDE DASHBOARD SIDEBAR
-    document.getElementById("dashboard_sidebar").classList.add("hidden");
 
-    updateMenuIcon("dashboard_menu_button", false);
-
-    // RETURN TO HOME PAGE
+    // CLEAR SAVED PAGE
     sessionStorage.removeItem("activePage");
     sessionStorage.removeItem("activeHeader");
 
-    history.pushState(
-    { pageId: "home", headerId: "" },
-       "",
-       window.location.pathname
-    );
+    // CLEAR PENDING LOGIN
+    pendingLogin = null;
 
-    // HIDE ALL NON-HOME PAGES
-    document.querySelectorAll("body > section:not(.home-section)").forEach(section => {
-        section.classList.add("hidden");
-    });
+    // STOP OTP COUNTDOWN
+    clearInterval(resendOtpTimer);
+    resendOtpSeconds = 0;
 
-    // SHOW HOME SECTIONS
-    document.querySelectorAll("body > section.home-section").forEach(section => {
-        section.classList.remove("hidden");
-    });
-
-    // HIDE ALL HEADERS
-    document.querySelectorAll("body > header").forEach(header => {
-        header.classList.add("hidden");
-    });
-
-    // SHOW HOME HEADER
-    document.querySelector(".main-header").classList.remove("hidden");
-
-    // SHOW FOOTER
-    document.querySelector("footer").classList.remove("hidden");
-
-    // CLOSE HOME MENU
-    document.getElementById("main-menu").classList.add("hidden");
-
-    updateMenuIcon("home_menu_button", false);
-
-    document.querySelector(".main-header").classList.remove("menu-open");
-
-    updatePageScroll();
-
-    window.scrollTo(0, 0);
+    // RETURN TO HOME WITH A CLEAN PAGE STATE
+    window.location.replace(window.location.pathname);
 }
   
 </script>  
