@@ -2353,39 +2353,42 @@ async function completeVerifiedLogin() {
 let resendOtpTimer = null;  
 let resendOtpSeconds = 0;  
   
-function startResendOtpCountdown() {  
-  
-    const resendButton = document.querySelector(  
-        '#otp_form button[onclick="resendLoginOtp()"]'  
-    );  
-  
-    if (!resendButton) return;  
-  
-    clearInterval(resendOtpTimer);  
-  
-    resendOtpSeconds = 60;  
-    resendButton.disabled = true;  
-    resendButton.textContent = "Resend OTP (60s)";  
-  
-    resendOtpTimer = setInterval(() => {  
-  
-        resendOtpSeconds--;  
-  
-        if (resendOtpSeconds <= 0) {  
-  
-            clearInterval(resendOtpTimer);  
-  
-            resendButton.disabled = false;  
-            resendButton.textContent = "Resend OTP";  
-  
-            return;  
-        }  
-  
-        resendButton.textContent =  
-            `Resend OTP (${resendOtpSeconds}s)`;  
-  
-    }, 1000);  
-}  
+function startResendOtpCountdown() {
+
+    const resendButton = document.querySelector(
+        '#otp_form button[onclick="resendLoginOtp()"]'
+    );
+
+    if (!resendButton) return;
+
+    const language = translations[getSelectedLanguage()] || translations.en;
+    const resendText = language.resend_otp;
+
+    clearInterval(resendOtpTimer);
+
+    resendOtpSeconds = 60;
+    resendButton.disabled = true;
+    resendButton.textContent = `${resendText} (60s)`;
+
+    resendOtpTimer = setInterval(() => {
+
+        resendOtpSeconds--;
+
+        if (resendOtpSeconds <= 0) {
+
+            clearInterval(resendOtpTimer);
+
+            resendButton.disabled = false;
+            resendButton.textContent = resendText;
+
+            return;
+        }
+
+        resendButton.textContent =
+            `${resendText} (${resendOtpSeconds}s)`;
+
+    }, 1000);
+}
   
 // ========================================  
 // CLIENT LOGIN  
