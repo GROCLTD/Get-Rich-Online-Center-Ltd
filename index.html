@@ -1011,8 +1011,8 @@ footer {
                 data-i18n="enter_email_address"
             >
             
-            <button onclick="forgotPassword()" data-i18n="reset_password_button">
-                    Reset Password
+            <button onclick="updatePassword()" data-i18n="reset_password_button">
+                     Reset Password
             </button>
 
             <button type="button" onclick="backToLogin()" data-i18n="back_to_login">
@@ -1193,6 +1193,69 @@ const db = supabase.createClient(
     SUPABASE_URL,  
     SUPABASE_PUBLISHABLE_KEY  
 );  
+
+
+// ========================================  
+// LANGUAGE SELECTION  
+// ========================================  
+const languages = [  
+    { code: "en", name: "English", flag: "🇬🇧" },  
+    { code: "fr", name: "Français", flag: "🇫🇷" },  
+    { code: "rw", name: "Kinyarwanda", flag: "🇷🇼" },  
+    { code: "es", name: "Español", flag: "🇪🇸" },  
+    { code: "ar", name: "العربية", flag: "🇸🇦" },  
+    { code: "zh", name: "中文", flag: "🇨🇳" }  
+];  
+  
+function getSelectedLanguage() {  
+    return sessionStorage.getItem("selectedLanguage") || "en";  
+}  
+  
+function updateCurrentLanguage() {  
+  
+    const selected = languages.find(  
+        lang => lang.code === getSelectedLanguage()  
+    ) || languages[0];  
+  
+    document.getElementById("currentLanguage").textContent =  
+        selected.flag + " " + selected.name;  
+}  
+  
+function renderLanguageOptions() {  
+  
+    const container = document.getElementById("language_options");  
+    const selectedCode = getSelectedLanguage();  
+  
+    const orderedLanguages = languages;
+  
+    container.innerHTML = "";  
+  
+    orderedLanguages.forEach(lang => {  
+  
+        const button = document.createElement("button");  
+  
+        button.type = "button";  
+  
+        button.innerHTML = `  
+            ${lang.flag} ${lang.name}  
+            <span>
+    ${lang.code === selectedCode ? `
+        <svg width="20" height="20" viewBox="0 0 24 24"
+             fill="none" stroke="#16a66a"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M5 12l5 5L20 7"/>
+        </svg>
+    ` : ""}
+    </span>
+        `;  
+  
+        button.onclick = () => selectLanguage(lang.code);  
+  
+        container.appendChild(button);  
+    });  
+}  
+
 
 // ========================================  
 // TRANSLATE LANGUAGE 
@@ -1525,72 +1588,74 @@ const translations = {
 
 };
 
-// ========================================  
-// LANGUAGE SELECTION  
-// ========================================  
-const languages = [  
-    { code: "en", name: "English", flag: "🇬🇧" },  
-    { code: "fr", name: "Français", flag: "🇫🇷" },  
-    { code: "rw", name: "Kinyarwanda", flag: "🇷🇼" },  
-    { code: "es", name: "Español", flag: "🇪🇸" },  
-    { code: "ar", name: "العربية", flag: "🇸🇦" },  
-    { code: "zh", name: "中文", flag: "🇨🇳" }  
-];  
-  
-function getSelectedLanguage() {  
-    return sessionStorage.getItem("selectedLanguage") || "en";  
+function applyTranslations(lang) {
+
+    const language = translations[lang] || translations.en;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n");
+        const translatedText = language[key];
+
+        if (translatedText === undefined) return;
+
+        const textNodes = Array.from(element.childNodes)
+            .filter(node => node.nodeType === Node.TEXT_NODE);
+
+        if (textNodes.length > 0) {
+
+            const lastTextNode = textNodes[textNodes.length - 1];
+
+            const icon = lastTextNode.textContent.match(
+                /^\s*[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u
+            );
+
+            lastTextNode.textContent =
+                (icon ? icon[0] : "") + translatedText;
+
+        } else {
+
+            element.textContent = translatedText;
+
+        }
+
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n-placeholder");
+
+        if (language[key] !== undefined) {
+            element.placeholder = language[key];
+        }
+
+    });
+
+}
+
+// APPLY SAVED LANGUAGE ON PAGE LOAD
+applyTranslations(getSelectedLanguage());
+    
+// SELECT LANGUAGE    
+function selectLanguage(code) {    
+    
+    sessionStorage.setItem("selectedLanguage", code);    
+    applyTranslations(code);
+    updateCurrentLanguage();    
+    closeHomeMenu();
+    history.back();  
 }  
-  
-function updateCurrentLanguage() {  
-  
-    const selected = languages.find(  
-        lang => lang.code === getSelectedLanguage()  
-    ) || languages[0];  
-  
-    document.getElementById("currentLanguage").textContent =  
-        selected.flag + " " + selected.name;  
-}  
-  
-function renderLanguageOptions() {  
-  
-    const container = document.getElementById("language_options");  
-    const selectedCode = getSelectedLanguage();  
-  
-    const orderedLanguages = languages;
-  
-    container.innerHTML = "";  
-  
-    orderedLanguages.forEach(lang => {  
-  
-        const button = document.createElement("button");  
-  
-        button.type = "button";  
-  
-        button.innerHTML = `  
-            ${lang.flag} ${lang.name}  
-            <span>
-    ${lang.code === selectedCode ? `
-        <svg width="20" height="20" viewBox="0 0 24 24"
-             fill="none" stroke="#16a66a"
-             stroke-width="2" stroke-linecap="round"
-             stroke-linejoin="round">
-            <path d="M5 12l5 5L20 7"/>
-        </svg>
-    ` : ""}
-    </span>
-        `;  
-  
-        button.onclick = () => selectLanguage(lang.code);  
-  
-        container.appendChild(button);  
-    });  
-}  
-  
+
+// OPEN LANGUAGE    
 function openLanguagePage() {  
     renderLanguageOptions();  
     openPage("language_page");  
 }  
-    
+
+// CLOSE LANGUAGE    
 function closeLanguagePage() {  
     history.back();  
   
@@ -1600,16 +1665,7 @@ function closeLanguagePage() {
         updatePageScroll();  
     }, 0);  
 }  
-    
-function selectLanguage(code) {    
-    
-    sessionStorage.setItem("selectedLanguage", code);    
-    
-    updateCurrentLanguage();    
-    closeHomeMenu();
-    history.back();  
-}  
-    
+  
 // SHOW CURRENT LANGUAGE    
 updateCurrentLanguage(); 
     
