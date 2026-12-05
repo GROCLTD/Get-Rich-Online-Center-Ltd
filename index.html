@@ -1206,10 +1206,10 @@ const languages = [
     { code: "zh", name: "中文", flag: "🇨🇳" }  
 ];  
   
-function getSelectedLanguage() {  
-    return sessionStorage.getItem("selectedLanguage") || "en";  
-}  
-  
+function getSelectedLanguage() {
+    return localStorage.getItem("selectedLanguage") || "en";
+}
+
 function updateCurrentLanguage() {  
   
     const selected = languages.find(  
@@ -1646,8 +1646,7 @@ applyTranslations(getSelectedLanguage());
     
 // SELECT LANGUAGE    
 function selectLanguage(code) {    
-    
-    sessionStorage.setItem("selectedLanguage", code);    
+    localStorage.setItem("selectedLanguage", code);    
     applyTranslations(code);
     updateCurrentLanguage();    
     closeHomeMenu();
