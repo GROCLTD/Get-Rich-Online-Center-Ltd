@@ -266,10 +266,8 @@ body.auth-language-open #language_page {
 
     border-radius: 0;
 
-    transition:
-        transform 0.5s ease,
-        opacity 0.5s ease,
-        visibility 0s linear 0.5s;
+    transform: translateY(100%);
+    transition: transform 0.5s ease;
 
     z-index: 1100;
 }
@@ -288,7 +286,7 @@ body.auth-language-open #language_page.closing {
 body.auth-language-open #language_page::before {
     content: "";
     display: block;
-    width: 40px;
+    width: 50px;
     height: 4px;
     margin: 0 auto 20px;
     border-radius: 10px;
