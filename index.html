@@ -875,9 +875,9 @@ footer {
     <!-- LANGUAGE SELECTOR -->
     <div class="language-selector">
         
-        <button type="button" onclick="openLanguagePage()" id="currentLanguage">
-         🇬🇧 English
-        </button>
+   <button type="button" onclick="openLanguagePage(event)">
+      🇬🇧 English
+   </button>
     
     </div>
     
@@ -961,8 +961,8 @@ footer {
      <!-- LANGUAGE SELECTOR -->
     <div class="language-selector">
         
-        <button type="button" onclick="openLanguagePage()" id="currentLanguage">
-         🇬🇧 English
+        <button type="button" onclick="openLanguagePage(event)">
+        🇬🇧 English
         </button>
     
     </div>
@@ -1713,10 +1713,21 @@ function selectLanguage(code) {
 }  
 
 // OPEN LANGUAGE    
-function openLanguagePage() {  
-    renderLanguageOptions();  
-    openPage("language_page");  
-}  
+function openLanguagePage(event) {
+
+    event.stopPropagation();
+
+    renderLanguageOptions();
+
+    const activeHeader = Array.from(
+        document.querySelectorAll("body > header")
+    ).find(header => !header.classList.contains("hidden"));
+
+    openPage(
+        "language_page",
+        activeHeader ? activeHeader.id : ""
+    );
+}
 
 // CLOSE LANGUAGE    
 function closeLanguagePage() {  
