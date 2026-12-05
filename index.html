@@ -2854,7 +2854,7 @@ async function logout() {
         showMessage(error.message);
         return;
     }
-
+    
     // HIDE DASHBOARD SIDEBAR
     document.getElementById("dashboard_sidebar").classList.add("hidden");
 
@@ -2864,10 +2864,10 @@ async function logout() {
     sessionStorage.removeItem("activePage");
     sessionStorage.removeItem("activeHeader");
 
-    history.replaceState(
-        { pageId: "home", headerId: "" },
-        "",
-        window.location.pathname
+    history.pushState(
+    { pageId: "home", headerId: "" },
+       "",
+       window.location.pathname
     );
 
     // HIDE ALL NON-HOME PAGES
