@@ -691,25 +691,11 @@ footer {
     color: #f87171;
 }
 
-/* DEVICE DARK MODE */
+/* DARK MODE BACKGROUND */
 @media (prefers-color-scheme: dark) {
 
-    :root {
-        color-scheme: dark;
-    }
-
-    body,
-    body * {
-        color-scheme: dark;
-    }
-
     body {
-        background-color: #07111f;
-    }
-
-    body,
-    body * {
-        scrollbar-color: #26364a #07111f;
+        background: #0b192b !important;
     }
 
     input,
@@ -721,8 +707,20 @@ footer {
     #login_page,
     #language_page,
     #main-menu,
-    #dashboard_sidebar {
-        background-color: #0b192b;
+    #dashboard_sidebar,
+    .card,
+    .section-card {
+        background: #0b192b !important;
+    }
+
+    .main-header,
+    .main-header.menu-open,
+    body.auth-language-open #language_page {
+        background: #0b192b !important;
+    }
+
+    .warning {
+        background: #251e13 !important;
     }
 
 }
