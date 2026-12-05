@@ -691,15 +691,38 @@ footer {
     color: #f87171;
 }
 
-/* DARK MODE BACKGROUND COLORS */
+/* DEVICE DARK MODE */
 @media (prefers-color-scheme: dark) {
 
+    :root {
+        color-scheme: dark;
+    }
+
     body,
+    body * {
+        color-scheme: dark;
+    }
+
+    body {
+        background-color: #07111f;
+    }
+
+    body,
+    body * {
+        scrollbar-color: #26364a #07111f;
+    }
+
     input,
     textarea,
     select,
-    button {
-        background-color: #0d1b2d;
+    #account_header,
+    #login_header,
+    #account_page,
+    #login_page,
+    #language_page,
+    #main-menu,
+    #dashboard_sidebar {
+        background-color: #0b192b;
     }
 
 }
