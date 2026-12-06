@@ -51,11 +51,27 @@ input:focus {
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
     -webkit-box-shadow: 0 0 0 1000px Canvas inset !important;
     -webkit-text-fill-color: CanvasText !important;
     caret-color: CanvasText;
     transition: background-color 999999s ease-in-out 0s;
+}
+
+/* DARK MODE AUTOFILL */
+@media (prefers-color-scheme: dark) {
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #0b192b inset !important;
+        -webkit-text-fill-color: CanvasText !important;
+        caret-color: CanvasText;
+    }
 }
 
 /* ALL CARDS */
@@ -693,6 +709,7 @@ footer {
 
 /* DARK MODE BACKGROUND COLORS */
 @media (prefers-color-scheme: dark) {
+
     body,
     input,
     textarea,
@@ -701,14 +718,19 @@ footer {
     #login_header,
     #account_page,
     #login_page,
-    body.auth-language-open #language_page,
-    input:focus,
-    textarea:focus,
-    select:focus,
-    input:active,
-    textarea:active,
-    select:active {
+    body.auth-language-open #language_page {
         background: #0b192b !important;
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #0b192b inset !important;
+        -webkit-text-fill-color: CanvasText !important;
+        caret-color: CanvasText;
     }
 }
    
