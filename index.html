@@ -29,6 +29,7 @@ body {
     display: none !important;
 }
 
+
 /* ALL INPUT */
 input {
     display: block;
@@ -43,6 +44,12 @@ input {
     transition: border-color 0.2s ease;
 }
 
+@media (prefers-color-scheme: dark) {
+    input {
+        background: #07111f;
+    }
+}
+   
 input:focus {
     border-color: #3b82f6;
 }
@@ -729,7 +736,7 @@ footer {
     #dashboard_header,
     #dashboard_sidebar,
     body.auth-language-open #language_page {
-        background: #07111f !important;
+        background: #0d1b2d !important;
     }
 
     input:-webkit-autofill,
