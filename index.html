@@ -2827,10 +2827,68 @@ async function register() {
       
     showMessage(t("registration_success"));
     }  
-  
+
+
 // ========================================  
 // OTP LOGIN STATE  
 // ========================================  
+
+// ========================================
+// TRANSLATE AUTH AND OTP ERRORS
+// ========================================
+function translateAuthError(errorMessage) {
+
+    if (!errorMessage) return "";
+
+    const message = errorMessage.toLowerCase().trim();
+
+    // EMAIL CONFIRMATION
+    if (message.includes("error sending confirmation email")) {
+        return t("error_sending_confirmation_email");
+    }
+
+    if (message.includes("we could not send your verification email")) {
+        return t("verification_email_failed");
+    }
+
+    // LOGIN
+    if (
+        message.includes("invalid login credentials") ||
+        message.includes("invalid email or password")
+    ) {
+        return t("invalid_email_or_password");
+    }
+
+    // PASSWORD RECOVERY
+    if (message.includes("error sending recovery email")) {
+        return t("error_sending_recovery_email");
+    }
+
+    // PASSWORD UPDATE
+    if (message.includes("new password should be different")) {
+        return t("new_password_different");
+    }
+
+    // OTP VERIFICATION
+    if (message.includes("incorrect verification code")) {
+        return t("incorrect_verification_code");
+    }
+
+    if (message.includes("otp expired")) {
+        return t("otp_expired");
+    }
+
+    if (message.includes("otp limit exceeded")) {
+        return t("otp_limit_exceeded");
+    }
+
+    if (message.includes("please wait 60 seconds")) {
+        return t("otp_wait_60_seconds");
+    }
+
+    return errorMessage;
+}
+
 let pendingLogin = null;  
   
 // ========================================  
@@ -2996,8 +3054,10 @@ async function login() {
         console.error("LOGIN ERROR:", e);  
     }  
   
-    message.textContent =  
-        serverMessage || t("login_verification_error");
+    message.textContent =
+    serverMessage
+    ? translateAuthError(serverMessage)
+    : t("login_verification_error");
   
     pendingLogin = null;  
     return;  
@@ -3005,7 +3065,9 @@ async function login() {
   
     if (!data || !data.success) {  
         message.textContent =  
-            data?.message || t("login_verification_failed");
+        data?.message
+        ? translateAuthError(data.message)
+        : t("login_verification_failed");
   
         pendingLogin = null;  
         return;  
@@ -3087,8 +3149,8 @@ async function verifyLoginOtp() {
         console.error("OTP VERIFICATION ERROR:", e);  
     }  
   
-    message.textContent =  
-        serverMessage;  
+    message.textContent =
+    translateAuthError(serverMessage);
   
     return;  
    }  
@@ -3096,7 +3158,9 @@ async function verifyLoginOtp() {
   
     if (!data || !data.success || !data.verified) {  
         message.textContent =  
-            data?.message || t("otp_verification_failed");
+        data?.message
+        ? translateAuthError(data.message)
+        : t("otp_verification_failed");
   
         return;  
     }  
@@ -3239,8 +3303,10 @@ async function resendLoginOtp() {
         console.error("RESEND OTP ERROR:", e);  
     }  
   
-    message.textContent =  
-        serverMessage || t("resend_code_failed");
+    message.textContent =
+    serverMessage
+    ? translateAuthError(serverMessage)
+    : t("resend_code_failed");
   
     if (resendButton) {  
         resendButton.disabled = false;  
@@ -3335,10 +3401,10 @@ async function forgotPassword() {
         redirectTo: redirectUrl.toString()
     });
   
-    if (error) {  
-        message.textContent = error.message;  
-        return;  
-    }  
+    if (error) {
+    message.textContent = translateAuthError(error.message);
+    return;
+    }
   
     message.textContent =  
         t("reset_link_sent") 
@@ -3379,9 +3445,9 @@ async function updatePassword() {
         password: newPassword  
     });  
   
-    if (error) {  
-        message.textContent = error.message;  
-        return;  
+    if (error) {
+    message.textContent = translateAuthError(error.message);
+    return;
     }  
   
     document.getElementById("new_password").value = "";  
