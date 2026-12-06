@@ -77,13 +77,21 @@ select:-webkit-autofill {
 /* ALL CARDS */
 .card,
 .section-card {
-    background: Canvas;
+    background: #0d1b2d;
     border-radius: 10px;
     text-align: center;
     max-width: 1000px;
     padding: 20px;
     margin: 20px auto;
     min-height: 0;
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+    .card,
+    .section-card {
+        background: #ffffff;
+    }
 }
 
 /* ALL BUTTONS */
