@@ -3391,9 +3391,6 @@ async function forgotPassword() {
     const email =  
         document.getElementById("forgot_email").value.trim();  
   
-    const message =  
-        document.getElementById("login_message");  
-  
     if (!email) {  
         showMessage(t("email_required"), "login_message");
         return;  
