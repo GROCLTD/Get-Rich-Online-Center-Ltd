@@ -28,7 +28,9 @@ body {
 .hidden {
     display: none !important;
 }
-
+html[dir="rtl"] .language-selector {
+    margin-right: auto;
+}
 
 /* ALL INPUT */
 input {
@@ -749,6 +751,10 @@ footer {
         -webkit-text-fill-color: CanvasText !important;
         caret-color: CanvasText;
     }
+}
+
+html[dir="rtl"] .language-selector {
+    margin-right: auto;
 }
    
 </style>
@@ -1622,7 +1628,7 @@ const translations = {
         layering_description: "Uburyo bugezweho bwo gucuruza bugamije gukoresha imigendekere y'isoko binyuze mu gushyiraho pending orders ziteguye neza, gusesengura liquidity no gucunga neza ibihombo.",
         scalping_strategies: "Uburyo bwa Scalping",
         scalping_description: "Uburyo bwihariye bwo gucuruza XAUUSD bugamije kubona amahirwe y'igihe gito hifashishijwe price action, imiterere y'isoko no gushyira mu bikorwa amabwiriza y'ubucuruzi neza.",
-        about_us: "IBYEREKEYE TWE",
+        about_us: "IBITWEREKEYE",
         about_description_1: "Layering na Scalping ni uburyo bw'umwuga bwo gucuruza Forex bwakozwe kandi butunganywa na Mugisha Didier, bwibanda kuri Zahabu (XAUUSD) hifashishijwe price action, isesengura rya liquidity no gushyira mu bikorwa ubucuruzi mu buryo buteguye.",
         about_description_2: "Intego yacu ni uguteza imbere ubunyamwuga, gukurikiza gahunda no gucunga neza Ibihombo binyuze mu ngamba zigezweho zo gucuruza zikoresha MetaTrader 5.",
         contact_us: "TWANDIKIRE",
