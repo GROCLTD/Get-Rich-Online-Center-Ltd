@@ -29,6 +29,13 @@ body {
     display: none !important;
 }
 
+/* ALL SYSTEM MESSAGES */
+.message {
+    color: #60a5fa;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
 /* ALL INPUT */
 input {
     display: block;
@@ -388,11 +395,6 @@ body.auth-language-open #language_options button {
     cursor: pointer;
     font-size: 18px;
     color: #cbd5e1;
-}
-
-#message {
-    color: #60a5fa;
-    overflow-wrap: anywhere;
 }
 
 /* TRUST DEVICE */
@@ -1085,8 +1087,8 @@ footer {
           </a>
       </p>
 
-      <p id="message" class="manual-text-color"></p>
-
+       <p id="message" class="message manual-text-color"></p>
+       
     </div>
 
 </section>
@@ -1216,8 +1218,8 @@ footer {
 
         </div>
 
-        <p id="login_message"></p>
-
+        <p id="login_message" class="message manual-text-color"></p>
+        
         <div id="login_links">
 
             <p>
@@ -1305,8 +1307,8 @@ footer {
                 Reset Password
         </button>
 
-        <p id="reset_message"></p>
-
+        <p id="reset_message" class="message manual-text-color"></p>
+       
     </div>
 
 </section>
@@ -2410,7 +2412,10 @@ db.auth.onAuthStateChange((event, session) => {
 // ========================================
 function showMessage(message) {
 
-    const messageBox = document.getElementById("message");
+    const messageBox = [...document.querySelectorAll(".message")]
+        .find(element => !element.closest(".hidden"));
+
+    if (!messageBox) return;
 
     messageBox.textContent = message;
 
