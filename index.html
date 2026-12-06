@@ -1753,9 +1753,9 @@ const translations = {
 
         error_sending_confirmation_email: "Habaye ikibazo mu kohereza ubutumwa bwo kwemeza konti.",
         invalid_email_or_password: "Email cyangwa ijambo ry'ibanga si ryo.",
-        verification_email_failed: "Ntitwabashije kohereza ubutumwa bwo kwemeza imeyili yawe. Reba neza aderesi ya imeyili cyangwa wongere ugerageze nyuma.",
+        verification_email_failed: "Ntitwabashije kohereza ubutumwa bwo kwemeza email yawe. Reba neza aderesi ya imeyili cyangwa wongere ugerageze mukanya.",
         error_sending_recovery_email: "Habaye ikibazo mu kohereza ubutumwa bwo gusubizaho ijambo ry'ibanga.",
-        new_password_different: "Ijambo ry'ibanga rishya rigomba kuba ritandukanye n'irya kera.",
+        new_password_different: "Ijambo ry'ibanga rishya rigomba kuba ritandukanye n'iryambere.",
         incorrect_verification_code: "Kode yo kwemeza si yo.",
         otp_expired: "Igihe cya OTP cyarangiye. Saba indi kode nshya.",
         otp_limit_exceeded: "Warengeje umubare wa OTP wemerewe. Ongera ugerageze nyuma y'amasaha 24.",
@@ -2422,7 +2422,7 @@ function showMessage(message, messageId = "message") {
 
     messageBox.hideTimeout = setTimeout(() => {
         messageBox.textContent = "";
-    }, 5000);
+    }, 7000);
 
 }
     
