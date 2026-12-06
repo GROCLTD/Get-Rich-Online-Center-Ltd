@@ -1218,8 +1218,6 @@ footer {
 
         </div>
 
-        <p id="login_message" class="message manual-text-color"></p>
-        
         <div id="login_links">
 
             <p>
@@ -1240,7 +1238,9 @@ footer {
             </p>
 
         </div>
-
+       
+    <p id="login_message" class="message manual-text-color"></p>
+       
     </div>
 
 </section>
@@ -2410,16 +2410,15 @@ db.auth.onAuthStateChange((event, session) => {
 // ========================================
 // DISPLAY MESSAGE
 // ========================================
-function showMessage(message) {
+function showMessage(message, messageId = "message") {
 
-    const messageBox = [...document.querySelectorAll(".message")]
-        .find(element => !element.closest(".hidden"));
+    const messageBox = document.getElementById(messageId);
 
     if (!messageBox) return;
 
-    messageBox.textContent = message;
-
     clearTimeout(messageBox.hideTimeout);
+
+    messageBox.textContent = message;
 
     messageBox.hideTimeout = setTimeout(() => {
         messageBox.textContent = "";
@@ -2962,8 +2961,7 @@ async function completeVerifiedLogin() {
     });  
   
     if (error) {  
-        document.getElementById("login_message").textContent =
-        t("login_after_verification_failed");  
+        showMessage(t("login_after_verification_failed"), "login_message");
   
         return;  
     }  
@@ -3029,7 +3027,7 @@ async function login() {
         document.getElementById("login_message");  
   
     if (!email || !password) {  
-        message.textContent = t("login_fields_required");  
+        showMessage(t("login_fields_required"), "login_message");
         return;  
     }  
       
@@ -3067,20 +3065,24 @@ async function login() {
         console.error("LOGIN ERROR:", e);  
     }  
   
-    message.textContent =
+    showMessage(
     serverMessage
     ? translateAuthError(serverMessage)
-    : t("login_verification_error");
+    : t("login_verification_error"),
+    "login_message"
+   );
   
     pendingLogin = null;  
     return;  
    }  
   
     if (!data || !data.success) {  
-        message.textContent =  
+        showMessage(
         data?.message
         ? translateAuthError(data.message)
-        : t("login_verification_failed");
+        : t("login_verification_failed"),
+        "login_message"
+       );
   
         pendingLogin = null;  
         return;  
@@ -3103,7 +3105,7 @@ async function login() {
   
     document.querySelector("#login_page h2").classList.add("hidden");  
   
-    message.textContent = t("verification_code_sent");
+    showMessage(t("verification_code_sent"), "login_message");
      
     startResendOtpCountdown();  
 }  
@@ -3113,12 +3115,10 @@ async function login() {
 // ========================================  
 async function verifyLoginOtp() {  
   
-    if (!pendingLogin) {  
-        document.getElementById("login_message").textContent =  
-            t("start_login_again")
-  
-        return;  
-    }  
+    if (!pendingLogin) {
+       showMessage(t("start_login_again"), "login_message");
+       return;
+    }
   
     const otp =  
         document.getElementById("login_otp").value.trim();  
@@ -3126,15 +3126,12 @@ async function verifyLoginOtp() {
     const trustDevice =  
         document.getElementById("trust_device").checked;  
   
-    const message =  
-        document.getElementById("login_message");  
-  
     if (!/^[0-9]{6}$/.test(otp)) {  
-        message.textContent = t("valid_otp_required");
+        showMessage(t("valid_otp_required"), "login_message");
         return;  
     }  
   
-    message.textContent = t("verifying_otp");
+    showMessage(t("verifying_otp"), "login_message");
   
     const { data, error } = await db.functions.invoke(  
         "login-otp",  
@@ -3162,19 +3159,20 @@ async function verifyLoginOtp() {
         console.error("OTP VERIFICATION ERROR:", e);  
     }  
   
-    message.textContent =
-    translateAuthError(serverMessage);
+    showMessage(translateAuthError(serverMessage), "login_message");
   
     return;  
    }  
       
   
     if (!data || !data.success || !data.verified) {  
-        message.textContent =  
+        showMessage(
         data?.message
         ? translateAuthError(data.message)
-        : t("otp_verification_failed");
-  
+        : t("otp_verification_failed"),
+        "login_message"
+       );
+       
         return;  
     }  
   
