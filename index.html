@@ -2333,9 +2333,9 @@ db.auth.onAuthStateChange((event, session) => {
   
         openPage("login_page", "login_header");  
   
-        document.getElementById("login_message").textContent =  
-                 "Email verified successfully. You can now log in to your account.";  
-  
+        document.getElementById("login_message").textContent =
+        t("email_verified");
+       
         window.history.replaceState(  
             {},  
             document.title,  
@@ -2724,7 +2724,7 @@ async function register() {
         document.getElementById("password").value;  
   
     if (!fullName || !email || !password) {  
-        showMessage("Please fill in all fields.");  
+        showMessage(t("please_fill_fields"));
         return;  
     }  
  
@@ -2757,9 +2757,7 @@ async function register() {
         data.user.identities &&  
         data.user.identities.length === 0  
     ) {  
-        showMessage(  
-            "This email already has an account. Please log in or reset your password."  
-        );  
+        showMessage(t("email_already_exists"));
         return;  
     }  
   
@@ -2767,7 +2765,7 @@ async function register() {
     document.getElementById("email").value = "";  
     document.getElementById("password").value = "";  
       
-    showMessage("Registration successful. Please verify your email.");  
+    showMessage(t("registration_success"));
     }  
   
 // ========================================  
@@ -2833,8 +2831,8 @@ async function completeVerifiedLogin() {
     });  
   
     if (error) {  
-        document.getElementById("login_message").textContent =  
-            "Verification succeeded, but login failed. Please try again.";  
+        document.getElementById("login_message").textContent =
+        t("login_after_verification_failed");  
   
         return;  
     }  
@@ -2900,7 +2898,7 @@ async function login() {
         document.getElementById("login_message");  
   
     if (!email || !password) {  
-        message.textContent = "Please enter your email and password.";  
+        message.textContent = t("login_fields_required");  
         return;  
     }  
       
@@ -2939,7 +2937,7 @@ async function login() {
     }  
   
     message.textContent =  
-        serverMessage || "Unable to start login verification. Please try again.";  
+        serverMessage || t("login_verification_error");
   
     pendingLogin = null;  
     return;  
@@ -2947,7 +2945,7 @@ async function login() {
   
     if (!data || !data.success) {  
         message.textContent =  
-            data?.message || "Login verification failed.";  
+            data?.message || t("login_verification_failed");
   
         pendingLogin = null;  
         return;  
@@ -2970,7 +2968,7 @@ async function login() {
   
     document.querySelector("#login_page h2").classList.add("hidden");  
   
-    message.textContent = "Verification code sent to your email.";  
+    message.textContent = t("verification_code_sent");
      
     startResendOtpCountdown();  
 }  
@@ -2982,7 +2980,7 @@ async function verifyLoginOtp() {
   
     if (!pendingLogin) {  
         document.getElementById("login_message").textContent =  
-            "Please start login again.";  
+            t("start_login_again")
   
         return;  
     }  
@@ -2997,11 +2995,11 @@ async function verifyLoginOtp() {
         document.getElementById("login_message");  
   
     if (!/^[0-9]{6}$/.test(otp)) {  
-        message.textContent = "Enter a valid 6-digit OTP.";  
+        message.textContent = t("valid_otp_required");
         return;  
     }  
   
-    message.textContent = "Verifying OTP...";  
+    message.textContent = t("verifying_otp");
   
     const { data, error } = await db.functions.invoke(  
         "login-otp",  
@@ -3038,7 +3036,7 @@ async function verifyLoginOtp() {
   
     if (!data || !data.success || !data.verified) {  
         message.textContent =  
-            data?.message || "OTP verification failed.";  
+            data?.message || t("otp_verification_failed");
   
         return;  
     }  
@@ -3136,7 +3134,7 @@ async function resendLoginOtp() {
   
     if (!pendingLogin) {  
         document.getElementById("login_message").textContent =  
-            "Please start login again.";  
+            t("start_login_again")
         return;  
     }  
   
@@ -3150,7 +3148,7 @@ async function resendLoginOtp() {
         '#otp_form button[onclick="resendLoginOtp()"]'  
     );  
   
-    message.textContent = "Sending a new verification code...";  
+    message.textContent = t("sending_new_code");
   
     if (resendButton) {  
         resendButton.disabled = true;  
@@ -3182,7 +3180,7 @@ async function resendLoginOtp() {
     }  
   
     message.textContent =  
-        serverMessage || "Unable to resend verification code.";  
+        serverMessage || t("resend_code_failed");
   
     if (resendButton) {  
         resendButton.disabled = false;  
@@ -3192,7 +3190,7 @@ async function resendLoginOtp() {
   }  
   
     message.textContent =  
-        "A new verification code has been sent.";  
+        t("new_code_sent")  
   
     resetOtpInputs();  
   
@@ -3263,7 +3261,7 @@ async function forgotPassword() {
         document.getElementById("login_message");  
   
     if (!email) {  
-        message.textContent = "Please enter your email address.";  
+        message.textContent = t("email_required");  
         return;  
     }  
   
@@ -3283,7 +3281,7 @@ async function forgotPassword() {
     }  
   
     message.textContent =  
-        "Password reset link has been sent to your email.";  
+        t("reset_link_sent") 
   
     }  
   
@@ -3303,17 +3301,17 @@ async function updatePassword() {
         document.getElementById("reset_message");  
   
     if (!newPassword || !confirmPassword) {  
-        message.textContent = "Please fill in both password fields.";  
+        message.textContent = t("password_fields_required");
         return;  
     }  
   
     if (newPassword !== confirmPassword) {  
-        message.textContent = "Passwords do not match.";  
+        message.textContent = t("passwords_mismatch");
         return;  
     }  
   
     if (newPassword.length < 6) {  
-        message.textContent = "Password must be at least 6 characters.";  
+        message.textContent = t("password_min_length");  
         return;  
     }  
   
@@ -3340,7 +3338,7 @@ async function updatePassword() {
     openPage("login_page", "login_header");  
   
     document.getElementById("login_message").textContent =  
-        "Password updated successfully. You can now login.";  
+        t("password_updated");
   
 }  
   
