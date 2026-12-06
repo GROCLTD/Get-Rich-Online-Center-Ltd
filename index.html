@@ -2806,10 +2806,10 @@ async function register() {
         }  
     });  
   
-        if (error) {  
-        showMessage(error.message);  
-        return;  
-    }  
+   if (error) {
+       showMessage(translateAuthError(error.message));
+       return;
+   }
   
     // CHECK EXISTING EMAIL  
     if (  
