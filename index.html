@@ -2405,14 +2405,22 @@ db.auth.onAuthStateChange((event, session) => {
   
 });  
       
-// ========================================    
-// DISPLAY MESSAGE    
-// ========================================    
-function showMessage(message) {    
-    
-    document.getElementById("message").textContent = message;    
-    
-}    
+// ========================================
+// DISPLAY MESSAGE
+// ========================================
+function showMessage(message) {
+
+    const messageBox = document.getElementById("message");
+
+    messageBox.textContent = message;
+
+    clearTimeout(messageBox.hideTimeout);
+
+    messageBox.hideTimeout = setTimeout(() => {
+        messageBox.textContent = "";
+    }, 5000);
+
+}
     
 // ========================================    
 // UPDATE MENU ICON    
