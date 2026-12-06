@@ -31,7 +31,7 @@ body {
 
 /* ALL SYSTEM MESSAGES */
 .message {
-    color: #60a5fa;
+    color: #60a5fa !important;
     overflow-wrap: anywhere;
     text-align: center;
 }
@@ -3023,9 +3023,6 @@ async function login() {
     const password =  
         document.getElementById("login_password").value;  
   
-    const message =  
-        document.getElementById("login_message");  
-  
     if (!email || !password) {  
         showMessage(t("login_fields_required"), "login_message");
         return;  
@@ -3268,8 +3265,7 @@ function resetOtpInputs() {
 async function resendLoginOtp() {  
   
     if (!pendingLogin) {  
-        document.getElementById("login_message").textContent =  
-            t("start_login_again")
+        showMessage(t("start_login_again"), "login_message");
         return;  
     }  
   
@@ -3283,7 +3279,7 @@ async function resendLoginOtp() {
         '#otp_form button[onclick="resendLoginOtp()"]'  
     );  
   
-    message.textContent = t("sending_new_code");
+    showMessage(t("sending_new_code"), "login_message");
   
     if (resendButton) {  
         resendButton.disabled = true;  
@@ -3314,10 +3310,12 @@ async function resendLoginOtp() {
         console.error("RESEND OTP ERROR:", e);  
     }  
   
-    message.textContent =
-    serverMessage
-    ? translateAuthError(serverMessage)
-    : t("resend_code_failed");
+    showMessage(
+       serverMessage
+       ? translateAuthError(serverMessage)
+       : t("resend_code_failed"),
+       "login_message"
+    );
   
     if (resendButton) {  
         resendButton.disabled = false;  
@@ -3326,8 +3324,7 @@ async function resendLoginOtp() {
     return;  
   }  
   
-    message.textContent =  
-        t("new_code_sent")  
+    showMessage(t("new_code_sent"), "login_message");  
   
     resetOtpInputs();  
   
@@ -3398,7 +3395,7 @@ async function forgotPassword() {
         document.getElementById("login_message");  
   
     if (!email) {  
-        message.textContent = t("email_required");  
+        showMessage(t("email_required"), "login_message");
         return;  
     }  
   
@@ -3413,12 +3410,11 @@ async function forgotPassword() {
     });
   
     if (error) {
-    message.textContent = translateAuthError(error.message);
+    showMessage(translateAuthError(error.message), "login_message");
     return;
     }
   
-    message.textContent =  
-        t("reset_link_sent") 
+    showMessage(t("reset_link_sent"), "login_message"); 
   
     }  
   
@@ -3434,21 +3430,18 @@ async function updatePassword() {
     const confirmPassword =  
         document.getElementById("confirm_password").value;  
   
-    const message =  
-        document.getElementById("reset_message");  
-  
     if (!newPassword || !confirmPassword) {  
-        message.textContent = t("password_fields_required");
+        showMessage(t("password_fields_required"), "reset_message");
         return;  
     }  
   
     if (newPassword !== confirmPassword) {  
-        message.textContent = t("passwords_mismatch");
+        showMessage(t("passwords_mismatch"), "reset_message");
         return;  
     }  
   
     if (newPassword.length < 6) {  
-        message.textContent = t("password_min_length");  
+        showMessage(t("password_min_length"), "reset_message");
         return;  
     }  
   
@@ -3457,7 +3450,7 @@ async function updatePassword() {
     });  
   
     if (error) {
-    message.textContent = translateAuthError(error.message);
+    showMessage(translateAuthError(error.message), "reset_message");
     return;
     }  
   
@@ -3474,8 +3467,7 @@ async function updatePassword() {
   
     openPage("login_page", "login_header");  
   
-    document.getElementById("login_message").textContent =  
-        t("password_updated");
+    showMessage(t("password_updated"), "login_message");
   
 }  
   
