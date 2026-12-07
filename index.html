@@ -132,23 +132,23 @@ select:-webkit-autofill {
     }
 }
 
+/* ALL PEDDING */
+:root {
+    --page-padding: 10px clamp(15px, 5vw, 50px);
+    --page-max-width: 1000px;
+}
+   
 /* ALL BUTTONS */
 button,
 .button {
     display: inline-block;
     background: #3b82f6;
     color: white;
-    padding: 13px 22px;
+    padding: 10px clamp(15px, 5vw, 50px);
     border: none;
     border-radius: 7px;
     margin: 6px;
     text-decoration: none;
-}
-
-/* ALL SECTIONS */
-:root {
-    --page-padding: 10px clamp(15px, 5vw, 50px);
-    --page-max-width: 1000px;
 }
 
 section,
@@ -157,7 +157,7 @@ section,
     max-width: var(--page-max-width);
     margin-left: auto;
     margin-right: auto;
-    padding: var(--page-padding);
+    padding: 10px clamp(15px, 5vw, 50px);;
     box-sizing: border-box;
     text-align: center;
 }
