@@ -1673,7 +1673,6 @@ const translations = {
         reset_password_button: "Reset Password",
         new_password: "New Password",
         confirm_password: "Confirm New Password",
-        back_to_login: "Back To Login",
         profile: "Profile",
         trading_accounts: "Trading Accounts",
         strategies: "Strategies",
@@ -1764,7 +1763,6 @@ const translations = {
         reset_password_button: "Réinitialiser le mot de passe",
         new_password: "Nouveau mot de passe",
         confirm_password: "Confirmer le nouveau mot de passe",
-        back_to_login: "Retour à la connexion",
         profile: "Profil",
         trading_accounts: "Comptes de trading",
         strategies: "Stratégies",
@@ -1855,7 +1853,6 @@ const translations = {
         reset_password_button: "Hindura ijambo ry'ibanga",
         new_password: "Ijambo ry'ibanga rishya",
         confirm_password: "Emeza ijambo ry'ibanga rishya",
-        back_to_login: "Subira aho winjirira",
         profile: "Umwirondoro",
         trading_accounts: "Konti z'ubucuruzi",
         strategies: "Ingamba",
@@ -1946,7 +1943,6 @@ const translations = {
         reset_password_button: "Restablecer contraseña",
         new_password: "Nueva contraseña",
         confirm_password: "Confirmar nueva contraseña",
-        back_to_login: "Volver al inicio de sesión",
         profile: "Perfil",
         trading_accounts: "Cuentas de trading",
         strategies: "Estrategias",
@@ -2037,7 +2033,6 @@ const translations = {
         reset_password_button: "إعادة تعيين كلمة المرور",
         new_password: "كلمة المرور الجديدة",
         confirm_password: "تأكيد كلمة المرور الجديدة",
-        back_to_login: "العودة إلى تسجيل الدخول",
         profile: "الملف الشخصي",
         trading_accounts: "حسابات التداول",
         strategies: "الاستراتيجيات",
@@ -2128,7 +2123,6 @@ const translations = {
         reset_password_button: "重置密码",
         new_password: "新密码",
         confirm_password: "确认新密码",
-        back_to_login: "返回登录",
         profile: "个人资料",
         trading_accounts: "交易账户",
         strategies: "策略",
@@ -3513,7 +3507,13 @@ function showForgotPassword() {
   
     }  
 
-  
+// ========================================
+// BACK TO LOGIN
+ // ========================================
+function backToLogin() {
+    openPage('login_page', 'login_header');
+}
+   
 // ========================================  
 // FORGOT PASSWORD  
 // ========================================  
