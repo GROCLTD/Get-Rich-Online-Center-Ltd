@@ -1009,7 +1009,10 @@ footer {
 
 </section>
 
-<!-- LANGUAGE PAGE -->
+   
+<!-- ========================================
+     LANGUAGE PAGE
+======================================== -->
 <section id="language_page" class="hidden">
 
     <button class="language-back" onclick="closeLanguagePage()">
@@ -1026,8 +1029,10 @@ footer {
 
 </section>
 
-    
-    <!-- ACCOUNT PAGE HEADER -->
+   
+<!-- ========================================
+     REGISTER PAGE
+======================================== -->
 <header class="main-header hidden" id="account_header">
 
     <div class="brand-block">
@@ -1057,8 +1062,18 @@ footer {
 
     <div id="auth_area">
 
-        <h3 data-i18n="create_account">Let’s get you registered!</h3>
+     <h3 data-i18n="create_account">Let’s get you registered!</h3>
 
+       <p class="auth-switch">
+          <span data-i18n="already_have_account">Already have an account?</span>
+            <a href="#"
+               class="manual-text-color"
+               data-i18n="login"
+               onclick="openPage('login_page', 'login_header'); return false;">
+               Login
+           </a>
+       </p>
+       
         <input
             type="text"
             id="full_name"
@@ -1099,23 +1114,17 @@ footer {
 
         <button onclick="register()" data-i18n="create_account_button">Create Account</button>
 
-      <p class="auth-switch">
-         <span data-i18n="already_have_account">Already have an account?</span>
-           <a href="#"
-              class="manual-text-color"
-              data-i18n="login"
-              onclick="openPage('login_page', 'login_header'); return false;">
-              Login
-          </a>
-      </p>
-
        <p id="message" class="message manual-text-color"></p>
        
     </div>
 
 </section>
 
-<!-- LOGIN PAGE HEADER -->
+
+
+<!-- ========================================
+     LOGIN PAGE HEADER
+======================================== -->
 <header class="main-header hidden" id="login_header">
 
     <div class="brand-block">
@@ -1126,7 +1135,6 @@ footer {
           class="company-logo">
     </div>
     
-     <!-- LANGUAGE SELECTOR -->
     <div class="language-selector">
         
       <button type="button"
@@ -1137,16 +1145,24 @@ footer {
     
     </div>
     
-</header>
+  </header>
     
-    <!-- LOGIN PAGE -->
     <section id="login_page" class="hidden">
 
     <div>
 
-        <h2 data-i18n="client_login">Access Your Trading Account</h2>
+      <h2 data-i18n="client_login">Access Your Trading Account</h2>
 
-        <!-- LOGIN FORM -->
+            <p class="auth-switch">
+               <span data-i18n="no_account">Don't have an account?</span>
+
+                <a href="#"
+                   class="manual-text-color"
+                   onclick="openPage('account_page', 'account_header'); return false;" data-i18n="create_account_button">
+                    Create Account
+               </a>
+            </p>
+       
         <div id="login_form">
 
             <input
@@ -1249,16 +1265,6 @@ footer {
                  </a>
             </p>
 
-            <p class="auth-switch">
-               <span data-i18n="no_account">Don't have an account?</span>
-
-                <a href="#"
-                   class="manual-text-color"
-                   onclick="openPage('account_page', 'account_header'); return false;" data-i18n="create_account_button">
-                    Create Account
-               </a>
-            </p>
-
         </div>
        
     <p id="login_message" class="message manual-text-color"></p>
@@ -1268,7 +1274,10 @@ footer {
 </section>
 
 
-<!-- RESET PASSWORD PAGE -->
+
+<!-- ========================================
+     RESET PASSWORD PAGE
+======================================== -->
 <section id="reset_password_page" class="hidden">
 
     <div>
@@ -1334,6 +1343,8 @@ footer {
     </div>
 
 </section>
+
+   
 
 <!-- ========================================
      CLIENT DASHBOARD PAGE
