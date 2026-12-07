@@ -326,7 +326,8 @@ section,
    display: flex;
 }
 
-#language_page .language-back svg {
+#language_page .language-back svg,
+#reset_password_header .language-back svg {
     display: block;
 }
 
@@ -1303,19 +1304,11 @@ footer {
 ======================================== -->
 <header class="main-header hidden" id="reset_password_header">
 
-    <!-- BACK BUTTON -->
-    <button type="button"
-            class="language-back"
-            onclick="backToLogin()">
 
-        <svg width="24" height="24" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round"
-             stroke-linejoin="round">
-            <path d="M15 18l-6-6 6-6"/>
-        </svg>
-
-    </button>
+   <div id="reset_password_header">
+    <button class="language-back"
+            onclick="backToLogin()">...</button>
+   </div>
 
     <!-- LOGO -->
     <div class="brand-block">
