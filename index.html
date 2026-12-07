@@ -1227,10 +1227,11 @@ footer {
            <div id="login_links">
 
             <p>
-                <a href="#" class="manual-text-color"
-                 onclick="showForgotPassword(); return false;" data-i18n="forgot_password">
-                 Forgot Password?
-                 </a>
+               <a href="#" class="manual-text-color"
+                  onclick="openPage('forgot_password_page', 'login_header'); return false;"
+                  data-i18n="forgot_password">
+                  Forgot Password?
+              </a>
             </p>
 
            </div>
@@ -1285,24 +1286,24 @@ footer {
 <!-- ========================================
      FORGOT PASSWORD PAGE
 ======================================== -->
+<section id="forgot_password_page" class="hidden">
 
-        <section id="forgot_password_area" class="hidden">
+    <input
+        type="email"
+        id="forgot_email"
+        placeholder="Enter Your Email Address"
+        data-i18n-placeholder="enter_email_address"
+    >
 
-            <input
-                type="email"
-                id="forgot_email"
-                placeholder="Enter Your Email Address"
-                data-i18n-placeholder="enter_email_address"
-            >
-            <button onclick="forgotPassword()" data-i18n="send_reset_link">
-                     Send Reset Link
-            </button>
+    <button onclick="forgotPassword()" data-i18n="send_reset_link">
+        Send Reset Link
+    </button>
 
-            <button type="button" onclick="backToLogin()" data-i18n="back_to_login">
-                    Back To Login
-            </button>
+    <button type="button" onclick="backToLogin()" data-i18n="back_to_login">
+        Back To Login
+    </button>
 
-        </section>
+</section>
 
 
 <!-- ========================================
