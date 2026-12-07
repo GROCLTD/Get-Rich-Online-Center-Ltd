@@ -791,6 +791,7 @@ footer {
     #login_header,
     #account_page,
     #login_page,
+    #forgot_password_page,
     #dashboard_header,
     #dashboard_sidebar,
     body.auth-language-open #language_page {
@@ -1307,14 +1308,16 @@ footer {
            placeholder="Enter Your Email Address"
            data-i18n-placeholder="enter_email_address"
         >
-
+        
+        <p id="forgot_password_message" class="message manual-text-color"></p>
+   
+        <button type="button" onclick="backToLogin()" data-i18n="back_to_login">
+         Back To Login
+        </button>
+   
         <button onclick="forgotPassword()" data-i18n="send_reset_link">
          Send Reset Link
         </button>
-
-        <button type="button" onclick="backToLogin()" data-i18n="back_to_login">
-        Back To Login
-       </button>
 
 </section>
 
@@ -3474,7 +3477,7 @@ async function forgotPassword() {
         document.getElementById("forgot_email").value.trim();  
   
     if (!email) {  
-        showMessage(t("email_required"), "login_message");
+        showMessage(t("email_required"), "forgot_password_message");
         return;  
     }  
   
@@ -3489,11 +3492,11 @@ async function forgotPassword() {
     });
   
     if (error) {
-    showMessage(translateAuthError(error.message), "login_message");
+    showMessage(translateAuthError(error.message), "forgot_password_message");
     return;
     }
   
-    showMessage(t("reset_link_sent"), "login_message"); 
+    showMessage(t("reset_link_sent"), "forgot_password_message"); 
   
     }  
   
