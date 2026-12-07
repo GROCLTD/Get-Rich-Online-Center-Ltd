@@ -188,7 +188,8 @@ section,
 #account_header,
 #login_header,
 #account_page,
-#login_page {
+#login_page,
+#forgot_password_page {
     background: Canvas !important;
     color: CanvasText;
     color-scheme: light dark;
@@ -231,7 +232,8 @@ section,
 /* AUTH PAGE LINKS */
 #account_page .auth-switch a,
 #login_page .auth-switch a,
-#login_page #login_links a {
+#login_page #login_links a,
+#forgot_password_page a {
     color: #3b82f6;
     text-decoration: none;
     font-weight: bold;
@@ -251,14 +253,17 @@ section,
     padding-top: 0;
 }
 
+/* PAGE CONTENT */
 #account_page #auth_area,
 #login_page > div,
-#login_page #login_form {
+#login_page #login_form,
+#forgot_password_page{
     flex: 1;
     display: flex;
     flex-direction: column;
 }
 
+/* PAGE BUTTONS */
 #account_page #auth_area > button,
 #login_page #login_form > button,
 #forgot_password_page > button {
@@ -1290,24 +1295,26 @@ footer {
 ======================================== -->
 <section id="forgot_password_page" class="hidden">
 
-<h3 data-i18n="client_login">Forgot Password</h3>
-   
-  <span data-i18n="no_account">Enter your email. We'll send you a link to reset your password.</span>
-   
-    <input
-        type="email"
-        id="forgot_email"
-        placeholder="Enter Your Email Address"
-        data-i18n-placeholder="enter_email_address"
-    >
+  <h3 data-i18n="forgot_password">Forgot Password</h3>
 
-    <button onclick="forgotPassword()" data-i18n="send_reset_link">
-        Send Reset Link
-    </button>
+     <span data-i18n="forgot_password_description">
+     Enter your email. We'll send you a link to reset your password.
+     </span>
+   
+        <input
+           type="email"
+           id="forgot_email"
+           placeholder="Enter Your Email Address"
+           data-i18n-placeholder="enter_email_address"
+        >
 
-    <button type="button" onclick="backToLogin()" data-i18n="back_to_login">
+        <button onclick="forgotPassword()" data-i18n="send_reset_link">
+         Send Reset Link
+        </button>
+
+        <button type="button" onclick="backToLogin()" data-i18n="back_to_login">
         Back To Login
-    </button>
+       </button>
 
 </section>
 
@@ -3456,7 +3463,6 @@ function backToLogin() {
 
     document.querySelector("#login_page a")
         .parentElement.classList.remove("hidden");
-
 }
   
 // ========================================  
