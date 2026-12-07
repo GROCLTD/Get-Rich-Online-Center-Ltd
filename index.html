@@ -163,7 +163,8 @@ section,
 }
 
 /* COMMON HEADER */
-.main-header {
+.main-header,
+#reset_password_header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -308,8 +309,7 @@ section,
 }
 
 #language_page .language-back,
-#reset_password_header .language-back,
-#forgot_password_header .language-back {
+#reset_password_header .language-back {
    width: 55px;
    height: 55px;
    padding: 0;
@@ -411,8 +411,7 @@ body.auth-language-open #language_options button {
 /* REGISTER, LOGIN AND RESET PASSWORD HEADER */
 #account_header .language-selector,
 #login_header .language-selector,
-#reset_password_header .language-selector,
-#forgot_password_header .language-selector {
+#reset_password_header .language-selector {
     width: auto;
     margin-top: 5px;
     margin-inline-start: auto;
@@ -424,12 +423,6 @@ body.auth-language-open #language_options button {
 #login_header .language-selector button,
 #reset_password_header .language-selector button {
     width: auto;
-}
-
-#reset_password_header {
-    margin-left: auto;
-   padding-right: 0;
-    padding-bottom: 0;
 }
 
 .current-language {
