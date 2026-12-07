@@ -25,6 +25,48 @@ body {
     color-scheme: light dark;
 }
 
+   
+/* RESET PASSWORD HEADER */
+#reset_password_header {
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#reset_password_header .language-back {
+    display: flex !important;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: CanvasText !important;
+    border: none;
+    flex-shrink: 0;
+}
+
+#reset_password_header .language-back svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+#reset_password_header .brand-block {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+}
+
+#reset_password_header .language-selector {
+    margin-left: auto;
+}
+
+
+
 #/* HOME FIRST SECTION */
 .home-section:first-of-type {
     padding-top: 0;
@@ -433,19 +475,6 @@ body.auth-language-open #language_options button {
     font: inherit;
 }
 
-/* RESET PASSWORD HEADER */
-#reset_password_header {
-    position: relative;
-    align-items: center;
-    justify-content: center;
-}
-
-
-#reset_password_header .reset-password-logo {
-    align-items: center;
-}
-
-
 /* PASSWORD */
 .password-wrapper {
     position: relative;
@@ -826,7 +855,7 @@ footer {
         caret-color: CanvasText;
     }
 }
-   
+
 </style>
 
 </head>
