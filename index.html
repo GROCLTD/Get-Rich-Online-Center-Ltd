@@ -802,7 +802,6 @@ footer {
     #forgot_password_page,
     #dashboard_header,
     #dashboard_sidebar,
-    #reset_password_header .language-back,
     body.auth-language-open #language_page {
         background: #0b192b !important;
     }
@@ -816,6 +815,12 @@ footer {
         -webkit-box-shadow: 0 0 0 1000px #0b192b inset !important;
         -webkit-text-fill-color: CanvasText !important;
         caret-color: CanvasText;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    #reset_password_header .language-back {
+        color: #ffffff;
     }
 }
 
