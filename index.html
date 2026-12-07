@@ -219,15 +219,32 @@ section,
     margin: 0;
 }
 
+/* REGISTER AND LOGIN PAGE */
 #account_page,
 #login_page {
     background: Canvas !important;
     color: CanvasText !important;
     color-scheme: light dark;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100dvh - 70px);
     text-align: left;
+    display: flex;
+    flex-direction: column;
 }
+
+#account_page #auth_area,
+#login_page > div,
+#login_page #login_form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#account_page #auth_area > button,
+#login_page #login_form > button {
+    margin-top: auto;
+    width: 100%;
+}
+
 
 /* LANGUAGE SELECTOR */
 .language-selector {
@@ -1116,13 +1133,6 @@ footer {
         <p id="message" class="message manual-text-color"></p>
        
         <button onclick="register()" data-i18n="create_account_button">Create Account</button>
-   
-<div class="card">
-    <a href="javascript:void(0)" onclick="closeHomeMenu(); openAccountPage();"
-       data-i18n="get_started"> Get Started
-    </a>
-</div>
-
 
     </div>
 
@@ -1218,16 +1228,6 @@ footer {
            <p id="login_message" class="message manual-text-color"></p>
            
             <button onclick="login()" data-i18n="login">Login</button>
-
-
-<!-- LOGIN -->
-<div class="card main-menu-login-card">
-    <a href="javascript:void(0)"
-       onclick="closeHomeMenu(); openPage('login_page', 'login_header');"
-       data-i18n="login"> Login
-    </a>
-
-</div>
 
         </div>
 
