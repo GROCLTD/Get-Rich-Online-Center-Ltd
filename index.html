@@ -860,6 +860,12 @@ footer {
     }
 }
 
+.resend-otp-disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    color: inherit !important;
+}
+
 </style>
 
 </head>
@@ -3174,7 +3180,7 @@ let resendOtpSeconds = 0;
 function startResendOtpCountdown() {
 
     const resendButton = document.querySelector(
-        '#otp_form button[onclick="resendLoginOtp()"]'
+        '#otp_form a[onclick*="resendLoginOtp"]'
     );
 
     if (!resendButton) return;
@@ -3185,8 +3191,11 @@ function startResendOtpCountdown() {
     clearInterval(resendOtpTimer);
 
     resendOtpSeconds = 60;
-    resendButton.disabled = true;
-    resendButton.textContent = `${resendText} (60s)`;
+
+    resendButton.classList.add("resend-otp-disabled");
+    resendButton.setAttribute("aria-disabled", "true");
+
+    resendButton.textContent = `${resendText} in ${resendOtpSeconds}s`;
 
     resendOtpTimer = setInterval(() => {
 
@@ -3196,14 +3205,16 @@ function startResendOtpCountdown() {
 
             clearInterval(resendOtpTimer);
 
-            resendButton.disabled = false;
+            resendButton.classList.remove("resend-otp-disabled");
+            resendButton.removeAttribute("aria-disabled");
+
             resendButton.textContent = resendText;
 
             return;
         }
 
         resendButton.textContent =
-            `${resendText} (${resendOtpSeconds}s)`;
+            `${resendText} in ${resendOtpSeconds}s`;
 
     }, 1000);
 }
@@ -3471,9 +3482,9 @@ async function resendLoginOtp() {
   
     const message = document.getElementById("otp_message");  
   
-    const resendButton = document.querySelector(  
-        '#otp_form button[onclick="resendLoginOtp()"]'  
-    );  
+    const resendButton = document.querySelector(
+    '#otp_form a[onclick*="resendLoginOtp"]'
+    );
   
     showMessage(t("sending_new_code"), "otp_message");
   
