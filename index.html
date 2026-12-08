@@ -1345,11 +1345,12 @@ footer {
                <span data-i18n="didnt_receive_code">Didn't receive a code?</span>
 
                 <a href="#"
+                   id="resend_otp_link"
                    class="manual-text-color"
                    onclick="resendLoginOtp(); return false;"
                    data-i18n="resend_otp">
                    Resend Code
-               </a>
+                </a>
                
             </p>
            
@@ -3482,9 +3483,7 @@ async function resendLoginOtp() {
   
     const message = document.getElementById("otp_message");  
   
-    const resendButton = document.querySelector(
-    '#otp_form a[onclick*="resendLoginOtp"]'
-    );
+    const resendButton = document.getElementById("resend_otp_link");
   
     showMessage(t("sending_new_code"), "otp_message");
   
