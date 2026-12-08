@@ -25,6 +25,102 @@ body {
     color-scheme: light dark;
 }
 
+/* COUNTRY SELECTOR */
+
+.country-selector-wrapper {
+    width: 100%;
+    margin: 15px 0 25px;
+}
+
+#country_selector {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-align: left;
+
+    background: Canvas;
+    color: CanvasText;
+
+    border: 1px solid #dce3eb;
+    border-radius: 25px;
+
+    cursor: pointer;
+}
+
+#selected_country_flag {
+    font-size: 42px;
+    line-height: 1;
+}
+
+.country-selector-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+}
+
+.country-selector-text span {
+    font-size: 16px;
+    color: #8492a6;
+}
+
+.country-selector-text strong {
+    font-size: 20px;
+    font-weight: 500;
+    color: CanvasText;
+}
+
+.country-chevron {
+    font-size: 32px;
+    line-height: 1;
+    margin-right: 5px;
+}
+
+
+/* PHONE NUMBER */
+
+.phone-wrapper {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.phone-wrapper select {
+    width: 110px;
+    flex-shrink: 0;
+}
+
+.phone-wrapper input {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* REGISTRATION PROGRESS */
+
+#registration_progress {
+    margin: 20px 0;
+}
+
+.registration-progress-track {
+    height: 5px;
+    background: #26364a;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+#registration_progress_bar {
+    width: 50%;
+    height: 100%;
+    background: #3b82f6;
+    border-radius: 10px;
+}
+
+
 /* HOME FIRST SECTION */
 .home-section:first-of-type {
     padding-top: 0;
@@ -1166,19 +1262,25 @@ footer {
 
     <div id="auth_area">
 
-     <h3 data-i18n="create_account">Let’s get you registered!</h3>
+        <h3 data-i18n="create_account">
+            Let’s get you registered!
+        </h3>
 
-       <p class="auth-switch">
-          <span data-i18n="already_have_account">Already have an account?</span>
+        <p class="auth-switch">
+            <span data-i18n="already_have_account">
+                Already have an account?
+            </span>
+
             <a href="#"
                class="manual-text-color"
                data-i18n="login"
                onclick="openPage('login_page', 'login_header'); return false;">
-               Login
-           </a>
-       </p>
+                Login
+            </a>
+        </p>
 
-        <!-- REGISTRATION PROGRESS -->
+
+        <!-- PROGRESS -->
         <div id="registration_progress">
             <span id="registration_step_text">Step 1 of 2</span>
 
@@ -1188,32 +1290,41 @@ footer {
         </div>
 
 
-        <!-- STEP 1: ACCOUNT INFORMATION -->
+        <!-- STEP 1 -->
         <div id="registration_step_1">
 
-            <h4 data-i18n="account_information">
-                Account Information
-            </h4>
+            <h4>Account Information</h4>
 
-            <!-- COUNTRY OF RESIDENCE -->
-            <label for="country">
-                Country of Residence
-            </label>
+            <!-- COUNTRY SELECTOR -->
+            <div class="country-selector-wrapper">
 
-            <select id="country">
-                <option value="">Select Country</option>
-            </select>
+                <button
+                    type="button"
+                    id="country_selector"
+                    onclick="openCountrySelector()">
+
+                    <span id="selected_country_flag">🇷🇼</span>
+
+                    <span class="country-selector-text">
+                        <span>Country of residence</span>
+                        <strong id="selected_country_name">Rwanda</strong>
+                    </span>
+
+                    <span class="country-chevron">⌄</span>
+
+                </button>
+
+            </div>
 
 
-           <!-- EMAIL -->
-           <input
+            <input
                 type="email"
                 id="email"
-                placeholder="Email Address"
+                placeholder="Email"
                 data-i18n-placeholder="email_address"
             >
 
-            <!-- PASSWORD -->
+
             <div class="password-wrapper">
 
                 <input
@@ -1222,11 +1333,11 @@ footer {
                     placeholder="Password"
                     data-i18n-placeholder="password"
                 >
-               
-               <span
+
+                <span
                     class="password-eye"
-                    onclick="togglePassword('password', this)"
-                >
+                    onclick="togglePassword('password', this)">
+
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -1236,48 +1347,42 @@ footer {
                         <path d="M4 5 Q12 12 20 19"/>
 
                     </svg>
+
                 </span>
 
             </div>
 
+
             <button
                 type="button"
-                onclick="nextRegistrationStep()"
-                data-i18n="continue">
+                onclick="nextRegistrationStep()">
                 Continue
             </button>
 
         </div>
 
 
-        <!-- STEP 2: PERSONAL INFORMATION -->
+        <!-- STEP 2 -->
         <div id="registration_step_2" class="hidden">
 
-            <h4 data-i18n="personal_information">
-                Personal Information
-            </h4>
+            <h4>Personal Information</h4>
 
-            <!-- FIRST NAME -->
             <input
                 type="text"
                 id="first_name"
                 placeholder="First Name"
-                data-i18n-placeholder="first_name"
-           >
-           
-           <!-- LAST NAME -->
-           <input
-               type="text"
-               id="last_name"
-               placeholder="Last Name"
-               data-i18n-placeholder="last_name"
-           >
+            >
 
-            <!-- PHONE NUMBER -->
+            <input
+                type="text"
+                id="last_name"
+                placeholder="Last Name"
+            >
+
             <div class="phone-wrapper">
 
                 <select id="phone_country">
-                    <option value="">+ Country Code</option>
+                    <option value="+250">🇷🇼 +250</option>
                 </select>
 
                 <input
@@ -1288,37 +1393,26 @@ footer {
 
             </div>
 
-            <!-- DATE OF BIRTH -->
-            <label for="date_of_birth">
-                Date of Birth
-            </label>
-
             <input
                 type="date"
                 id="date_of_birth"
             >
 
-            <div class="registration-buttons">
-               
-                <button
-                    type="button"
-                    onclick="previousRegistrationStep()"
-                    data-i18n="back">
-                    Back
-                </button>
+            <button
+                type="button"
+                onclick="previousRegistrationStep()">
+                Back
+            </button>
 
-                <button
-                    type="button"
-                    onclick="register()"
-                    data-i18n="complete_registration">
-                    Complete Registration
-                </button>
-
-            </div>
+            <button
+                type="button"
+                onclick="register()">
+                Complete Registration
+            </button>
 
         </div>
 
-        <!-- REGISTRATION MESSAGE -->
+
         <p id="message" class="message manual-text-color"></p>
 
     </div>
