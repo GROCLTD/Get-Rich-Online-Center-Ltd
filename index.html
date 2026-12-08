@@ -1325,7 +1325,7 @@ footer {
                
                <input type="checkbox" id="trust_device">
                
-                  <h3 data-i18n="email_verification">I trust this device   </h3>
+                  <h3 data-i18n="trust_device_title">I trust this device   </h3>
                 
                   <span data-i18n="trust_device">
                      Trusting this device means you won't need to enter a
@@ -1336,7 +1336,7 @@ footer {
             </label>
 
             <p class="auth-switch">
-               <span data-i18n="Didn't_receive_a_code">Didn't receive a code?</span>
+               <span data-i18n="didnt_receive_code">Didn't receive a code?</span>
 
                 <a href="#"
                    class="manual-text-color"
@@ -1347,8 +1347,8 @@ footer {
                
             </p>
            
-            <button onclick="verifyLoginOtp()" data-i18n="verify_otp">
-                   Verify Code
+            <button onclick="verifyLoginOtp()" data-i18n="verify_otp">  
+                   Verify Code  
             </button>
 
         </div>
@@ -1703,9 +1703,11 @@ const translations = {
         register: "Register",
         email_verification: "Confirm Code",
         otp_description: "Enter the 6-digit verification code sent to your email.",
-        trust_device: "Trust this device for 30 Days",
-        verify_otp: "Verify OTP",
-        resend_otp: "Resend OTP",
+        trust_device_title: "I trust this device",
+        trust_device: "Trusting this device means you won't need to enter a verification code for 30 days, and you'll be able to trust, disconnect, or log out other devices.",
+        didnt_receive_code: "Didn't receive a code?",
+        resend_otp: "Resend Code",
+        verify_otp: "Verify Code",
         send_reset_link: "Send Reset Link",
         forgot_password: "Forgot Password?",
         forgot_password_page: "Reset Password",
@@ -1793,9 +1795,11 @@ const translations = {
         register: "S'inscrire",
         email_verification: "Confirmer le code",
         otp_description: "Saisissez le code de vérification à 6 chiffres envoyé à votre adresse e-mail.",
-        trust_device: "Faire confiance à cet appareil pendant 30 jours",
-        verify_otp: "Vérifier le code",
-        resend_otp: "Renvoyer le code OTP",
+        trust_device_title: "Je fais confiance à cet appareil",
+        trust_device: "Faire confiance à cet appareil signifie que vous n'aurez pas besoin de saisir un code de vérification pendant 30 jours. Vous pourrez également gérer, déconnecter ou déconnecter d'autres appareils.",
+        didnt_receive_code: "Vous n'avez pas reçu de code ?",
+        resend_otp: "Renvoyer le code",
+        verify_otp: "Confirmer le code",
         send_reset_link: "Envoyer le lien de réinitialisation",
         forgot_password: "Mot de passe oublié ?",
         forgot_password_page: "Réinitialiser le mot de passe",
@@ -1883,9 +1887,11 @@ const translations = {
         register: "Iyandikishe",
         email_verification: "Emeza kode",
         otp_description: "Andikamo kode y'imibare 6 yo kwemeza yohererejwe kuri email yawe.",
-        trust_device: "Izere iki gikoresho mu minsi 30",
-        verify_otp: "Emeza OTP",
-        resend_otp: "Ongera wohereze OTP",
+        trust_device_title: "Nizeye iki gikoresho",
+        trust_device: "Kwizera iki gikoresho bivuze ko utazongera gusabwa kode yo kwemeza mu minsi 30. Uzashobora kandi kwemeza, guhagarika cyangwa gusohoka mu bindi bikoresho.",
+        didnt_receive_code: "Ntabwo wakiriye kode?",
+        resend_otp: "Ongera wohereze kode",
+        verify_otp: "Emeza kode",
         send_reset_link: "Ohereza link yo guhindura ijambo ry'ibanga",
         forgot_password: "Wibagiwe ijambo ry'ibanga?",
         forgot_password_page: "Hindura ijambo ry'ibanga",
@@ -1973,9 +1979,11 @@ const translations = {
         register: "Registrarse",
         email_verification: "Confirmar código",
         otp_description: "Introduce el código de verificación de 6 dígitos enviado a tu correo electrónico.",
-        trust_device: "Confiar en este dispositivo durante 30 días",
-        verify_otp: "Verificar OTP",
-        resend_otp: "Reenviar OTP",
+        trust_device_title: "Confío en este dispositivo",
+        trust_device: "Confiar en este dispositivo significa que no tendrás que introducir un código de verificación durante 30 días. También podrás gestionar, desconectar o cerrar sesión en otros dispositivos.",
+        didnt_receive_code: "¿No recibiste el código?",
+        resend_otp: "Reenviar código",
+        verify_otp: "Confirmar código",
         send_reset_link: "Enviar enlace de restablecimiento",
         forgot_password: "¿Olvidaste tu contraseña?",
         forgot_password_page: "Restablecer contraseña",
@@ -2063,9 +2071,11 @@ const translations = {
         register: "تسجيل",
         email_verification: "تأكيد الرمز",
         otp_description: "أدخل رمز التحقق المكوّن من 6 أرقام الذي تم إرساله إلى بريدك الإلكتروني.",
-        trust_device: "الوثوق بهذا الجهاز لمدة 30 يومًا",
-        verify_otp: "تحقق من الرمز",
-        resend_otp: "إعادة إرسال رمز OTP",
+        trust_device_title: "أثق بهذا الجهاز",
+        trust_device: "الثقة بهذا الجهاز تعني أنك لن تحتاج إلى إدخال رمز تحقق لمدة 30 يومًا. وستتمكن أيضًا من إدارة الأجهزة الأخرى أو قطع اتصالها أو تسجيل الخروج منها.",
+        didnt_receive_code: "ألم تتلقَ رمزًا؟",
+        resend_otp: "إعادة إرسال الرمز",
+        verify_otp: "تأكيد الرمز",
         send_reset_link: "إرسال رابط إعادة تعيين كلمة المرور",
         forgot_password: "هل نسيت كلمة المرور؟",
         forgot_password_page: "إعادة تعيين كلمة المرور",
@@ -2153,9 +2163,11 @@ const translations = {
         register: "注册",
         email_verification: "确认验证码",
         otp_description: "请输入发送到您电子邮箱的六位验证码。",
-        trust_device: "在30天内信任此设备",
-        verify_otp: "验证验证码",
-        resend_otp: "重新发送 OTP",
+        trust_device_title: "我信任此设备",
+        trust_device: "信任此设备意味着您在30天内无需输入验证码。您还可以管理其他设备、断开连接或退出登录。",
+        didnt_receive_code: "没有收到验证码？",
+        resend_otp: "重新发送验证码",
+        verify_otp: "确认验证码",
         send_reset_link: "发送密码重置链接",
         forgot_password: "忘记密码？",
         forgot_password_page: "重置密码",
