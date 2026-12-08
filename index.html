@@ -3024,8 +3024,12 @@ async function register() {
     });  
   
    if (error) {
-       showMessage(translateAuthError(error.message));
-       return;
+    if (error.message.toLowerCase().includes("at least 6 characters")) {
+        showMessage(t("password_min_length"));
+    } else {
+        showMessage(translateAuthError(error.message));
+    }
+    return;
    }
   
     // CHECK EXISTING EMAIL  
