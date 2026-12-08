@@ -485,21 +485,6 @@ body.auth-language-open #language_options button {
     
 }
 
-/* TRUST DEVICE */
-.trust-device-option {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    margin: 15px 0;
-    padding-left: calc((100% - 6 * 45px - 5 * 10px) / 2);
-}
-
-.trust-device-option input {
-    width: auto;
-    margin: 0;
-}
-
 /* FOOTER */
 footer {
     background: transparent;
@@ -804,7 +789,40 @@ footer {
     border-radius: 0;
     color: #f87171;
 }
+
+/* TRUST DEVICE */
+.trust-device-option {
+    display: grid;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 15px 0;
+    grid-template-columns: auto 1fr;
+    column-gap: 8px;
+}
+
+.trust-device-option > input {
+    width: auto;
+    margin: 0;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+}
+
+.trust-device-option > h3 {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    text-align: left;
+}
+
+.trust-device-option > span {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
+}
    
+
 /* DARK MODE BACKGROUND COLORS */
 @media (prefers-color-scheme: dark) {
 
