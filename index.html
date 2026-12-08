@@ -3644,8 +3644,6 @@ async function forgotPassword() {
         return;
     }
    
-    startResetLinkCountdown();
-   
     const redirectUrl = new URL(
     window.location.origin + window.location.pathname
     );
@@ -3660,7 +3658,7 @@ async function forgotPassword() {
     showMessage(translateAuthError(error.message), "forgot_password_message");
     return;
     }
-  
+    startResetLinkCountdown();
     showMessage(t("reset_link_sent"), "forgot_password_message"); 
   
 }  
