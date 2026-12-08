@@ -1340,9 +1340,11 @@ footer {
 
                 <a href="#"
                    class="manual-text-color"
-                   onclick="resendLoginOtp()" data-i18n="resend_otp">
-                    Resend Code
+                   onclick="resendLoginOtp(); return false;"
+                   data-i18n="resend_otp">
+                   Resend Code
                </a>
+               
             </p>
            
             <button onclick="verifyLoginOtp()" data-i18n="verify_otp">
