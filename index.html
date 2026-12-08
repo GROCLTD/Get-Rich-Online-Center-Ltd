@@ -860,8 +860,15 @@ footer {
     }
 }
 
-/* RESET LINK AND RESEND OTP DISABLED */
-.resend-otp-disabled,
+/* RESEND OTP DISABLED */
+.resend-otp-disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    color: inherit !important;
+    cursor: not-allowed;
+}
+
+/* LOGIN AND RESET LINK BUTTONS DISABLED */
 #login_button:disabled,
 #reset_link_button:disabled {
     pointer-events: none;
