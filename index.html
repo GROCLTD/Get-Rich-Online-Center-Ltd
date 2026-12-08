@@ -865,11 +865,6 @@ footer {
     opacity: 0.5;
     color: inherit !important;
 }
-
-#resend_otp_link {
-    display: block;
-    text-align: left;
-}
    
 </style>
 
@@ -3185,11 +3180,12 @@ let resendOtpSeconds = 0;
   
 function startResendOtpCountdown() {
 
-    const resendButton = document.querySelector(
-        '#otp_form a[onclick*="resendLoginOtp"]'
-    );
+    const resendButton = document.getElementById("resend_otp_link");
 
-    if (!resendButton) return;
+    if (!resendButton) {
+        console.error("Resend OTP link not found");
+        return;
+    }
 
     const language = translations[getSelectedLanguage()] || translations.en;
     const resendText = language.resend_otp;
@@ -3219,8 +3215,7 @@ function startResendOtpCountdown() {
             return;
         }
 
-        resendButton.textContent =
-            `${resendText} in ${resendOtpSeconds}s`;
+        resendButton.textContent = `${resendText} in ${resendOtpSeconds}s`;
 
     }, 1000);
 }
