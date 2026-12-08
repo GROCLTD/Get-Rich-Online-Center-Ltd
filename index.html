@@ -868,7 +868,9 @@ footer {
 }
    
 #reset_link_button:disabled {
+    pointer-events: none;
     opacity: 0.5;
+    color: inherit !important;
     background: #26364a !important;
     border-color: #26364a !important;
     cursor: not-allowed;
@@ -1301,7 +1303,7 @@ footer {
 
                <a href="#"
                   class="manual-text-color"
-                  onclick="openPage('forgot_password_page', 'reset_password_header'); const s = Math.ceil((Number(localStorage.getItem('resetLinkCooldownUntil')) - Date.now()) / 1000); if(s > 0) startResetCooldown(s); return false;"
+                  onclick="openPage('forgot_password_page', 'reset_password_header'); return false;"
                   data-i18n="forgot_password">
                   Forgot Password?
                </a>
@@ -1406,30 +1408,29 @@ footer {
 
 </header>
 
-   
 <section id="forgot_password_page" class="hidden">
 
-  <h3 data-i18n="forgot_password_page">Reset Password</h3>
-  
-     <p data-i18n="forgot_password_description">
-        Enter your email. We'll send you a link to reset your password.
-     </p>
-   
-        <input
-           type="email"
-           id="forgot_email"
-           placeholder="Enter Your Email Address"
-           data-i18n-placeholder="enter_email_address"
-        >
-        
-        <p id="forgot_password_message" class="message manual-text-color"></p>
+    <h3 data-i18n="forgot_password_page">Reset Password</h3>
 
-        <button
-           id="reset_link_button"
-           onclick="forgotPassword()"
-           data-i18n="send_reset_link">
-           Send Reset Link
-        </button>
+    <p data-i18n="forgot_password_description">
+        Enter your email. We'll send you a link to reset your password.
+    </p>
+
+    <input
+        type="email"
+        id="forgot_email"
+        placeholder="Enter Your Email Address"
+        data-i18n-placeholder="enter_email_address"
+    >
+
+    <p id="forgot_password_message" class="message manual-text-color"></p>
+
+    <button
+        id="reset_link_button"
+        onclick="forgotPassword()"
+        data-i18n="send_reset_link">
+        Send Reset Link
+    </button>
 
 </section>
 
@@ -3592,44 +3593,77 @@ function backToLogin() {
     openPage('login_page', 'login_header');
 }
 
+   
 // ========================================
 // RESET PASSWORD COUNTDOWN
 // ========================================
 let resetLinkTimer = null;
 
-function startResetCooldown(seconds) {
+function startResetCooldown(seconds, email) {
 
     clearInterval(resetLinkTimer);
 
     const button = document.getElementById("reset_link_button");
 
-    const until = Date.now() + seconds * 1000;
+    const normalizedEmail = email.trim().toLowerCase();
 
-    localStorage.setItem("resetLinkCooldownUntil", until);
+    const key = "resetLinkCooldownUntil_" + normalizedEmail;
+
+    const until = Date.now() + (seconds * 1000);
+
+    localStorage.setItem(key, until);
 
     function update() {
 
+        const currentEmail =
+            document.getElementById("forgot_email").value.trim().toLowerCase();
+
+        const savedUntil = Number(localStorage.getItem(key));
+
         const remaining = Math.max(
             0,
-            Math.ceil((Number(localStorage.getItem("resetLinkCooldownUntil")) - Date.now()) / 1000)
+            Math.ceil((savedUntil - Date.now()) / 1000)
         );
 
         if (remaining <= 0) {
 
+            localStorage.removeItem(key);
+
             clearInterval(resetLinkTimer);
-            localStorage.removeItem("resetLinkCooldownUntil");
-
-            button.disabled = false;
-            button.textContent = t("send_reset_link");
-
-            return;
         }
 
-        button.disabled = true;
-        button.textContent = `${t("send_reset_link")} (${remaining}s)`;
+        // SHOW COUNTDOWN ON ITS EMAIL 
+        if (currentEmail === normalizedEmail) {
+
+            button.disabled = remaining > 0;
+
+            button.textContent = remaining > 0
+                ? `${t("send_reset_link")} (${remaining}s)`
+                : t("send_reset_link");
+
+        } else {
+
+            const otherKey =
+                "resetLinkCooldownUntil_" + currentEmail;
+
+            const otherUntil =
+                Number(localStorage.getItem(otherKey));
+
+            const otherRemaining = Math.max(
+                0,
+                Math.ceil((otherUntil - Date.now()) / 1000)
+            );
+
+            button.disabled = otherRemaining > 0;
+
+            button.textContent = otherRemaining > 0
+                ? `${t("send_reset_link")} (${otherRemaining}s)`
+                : t("send_reset_link");
+        }
     }
 
     update();
+
     resetLinkTimer = setInterval(update, 1000);
 }
 
@@ -3639,40 +3673,81 @@ function startResetCooldown(seconds) {
 // ========================================
 async function forgotPassword() {
 
-    const email = document.getElementById("forgot_email").value.trim();
-    const button = document.getElementById("reset_link_button");
+    const email =
+        document.getElementById("forgot_email").value.trim();
 
+    const button =
+        document.getElementById("reset_link_button");
+
+
+    // CHECK EMAIL
     if (!email) {
-        showMessage(t("email_required"), "forgot_password_message");
+
+        showMessage(
+            t("email_required"),
+            "forgot_password_message"
+        );
+
         return;
     }
 
-    const savedUntil = Number(localStorage.getItem("resetLinkCooldownUntil"));
-    const remaining = Math.max(0, Math.ceil((savedUntil - Date.now()) / 1000));
+
+    const normalizedEmail = email.toLowerCase();
+
+    const key =
+        "resetLinkCooldownUntil_" + normalizedEmail;
+
+
+    // CHECK EMAIL'S OWN COUNTDOWN
+    const savedUntil = Number(localStorage.getItem(key));
+
+    const remaining = Math.max(
+        0,
+        Math.ceil((savedUntil - Date.now()) / 1000)
+    );
 
     if (remaining > 0) {
-        startResetCooldown(remaining);
+
+        startResetCooldown(remaining, email);
+
         return;
     }
 
+
+    // PREVENT MULTIPLE REQUESTS
     button.disabled = true;
 
     const redirectUrl = new URL(
         window.location.origin + window.location.pathname
     );
 
-    redirectUrl.searchParams.set("lang", getSelectedLanguage());
+    redirectUrl.searchParams.set(
+        "lang",
+        getSelectedLanguage()
+    );
 
-    const { error } = await db.auth.resetPasswordForEmail(email, {
-        redirectTo: redirectUrl.toString()
-    });
+    // SEND RESET LINK
+    const { error } = await db.auth.resetPasswordForEmail(
+        email,
+        {
+            redirectTo: redirectUrl.toString()
+        }
+    );
 
+    // HANDLE SUPABASE ERROR
     if (error) {
 
-        const match = error.message.match(/after\s+(\d+)\s+seconds?/i);
+        const match = error.message.match(
+            /after\s+(\d+)\s+seconds?/i
+        );
 
         if (match) {
-            startResetCooldown(Number(match[1]));
+
+            startResetCooldown(
+                Number(match[1]),
+                email
+            );
+
             return;
         }
 
@@ -3685,11 +3760,15 @@ async function forgotPassword() {
 
         return;
     }
-   
-    startResetCooldown(60);
 
-    showMessage(t("reset_link_sent"), "forgot_password_message");
+    // SUCCESS
+    showMessage(
+        t("reset_link_sent"),
+        "forgot_password_message"
+    );
 
+    // START 60 SECONDS FOR THIS EMAIL
+    startResetCooldown(60, email);
 }
   
 
