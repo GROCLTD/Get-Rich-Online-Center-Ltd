@@ -3393,8 +3393,6 @@ async function verifyLoginOtp() {
         return;  
     }  
   
-    showMessage(t("verifying_otp"), "otp_message");
-  
     const { data, error } = await db.functions.invoke(  
         "login-otp",  
         {  
@@ -3554,8 +3552,6 @@ async function resendLoginOtp() {
     const resendButton = document.getElementById("resend_otp_link");
 
     resendButton.classList.add("resend-otp-disabled");
-
-    showMessage(t("sending_new_code"), "otp_message");
 
     const { data, error } = await db.functions.invoke(
         "login-otp",
