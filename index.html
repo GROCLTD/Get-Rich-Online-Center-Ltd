@@ -860,13 +860,8 @@ footer {
     }
 }
 
-/* RESET LINK BUTTON DISABLED */
-.resend-otp-disabled:disabled {
-    pointer-events: none;
-    opacity: 0.5;
-    color: inherit !important;
-}
-   
+/* RESET LINK AND RESEND OTP DISABLED */
+.resend-otp-disabled,
 #reset_link_button:disabled {
     pointer-events: none;
     opacity: 0.5;
@@ -875,7 +870,7 @@ footer {
     border-color: #26364a !important;
     cursor: not-allowed;
 }
-   
+
 </style>
 
 </head>
@@ -1357,12 +1352,13 @@ footer {
             <p class="auth-switch">
                <span data-i18n="didnt_receive_code">Didn't receive a code?</span>
 
-                <a href="#"
-                   class="manual-text-color"
-                   onclick="resendLoginOtp(); return false;"
-                   data-i18n="resend_otp">
-                   Resend Code
-                </a>
+               <a href="#"
+                  id="resend_otp_link"
+                  class="manual-text-color"
+                  onclick="resendLoginOtp(); return false;"
+                  data-i18n="resend_otp">
+                  Resend Code
+               </a>
                
             </p>
            
@@ -3186,53 +3182,68 @@ async function completeVerifiedLogin() {
     openClientDashboard();  
 }  
   
-// ========================================  
-// OTP RESEND COUNTDOWN  
-// ========================================  
-let resendOtpTimer = null;  
-let resendOtpSeconds = 0;  
-  
-function startResendOtpCountdown() {
+// ========================================
+// OTP RESEND COUNTDOWN
+// ========================================
+let resendOtpTimer = null;
+let resendOtpSeconds = 0;
 
-    const resendButton = document.querySelector(
-    '#otp_form a[onclick*="resendLoginOtp"]'
-    );
-   
-    if (!resendButton) return;
+function startResendOtpCountdown(seconds = 60, email = pendingLogin?.email) {
+
+    if (!email) return;
+
+    clearInterval(resendOtpTimer);
+
+    const button = document.getElementById("resend_otp_link");
+
+    if (!button) return;
+
+    const key = "resendOtpCooldown_" + email.trim().toLowerCase();
+
+    // Save countdown time
+    if (seconds > 0) {
+        localStorage.setItem(key, Date.now() + seconds * 1000);
+    }
 
     const language = translations[getSelectedLanguage()] || translations.en;
     const resendText = language.resend_otp;
 
-    clearInterval(resendOtpTimer);
+    function update() {
 
-    resendOtpSeconds = 60;
+        const currentEmail =
+            pendingLogin?.email?.trim().toLowerCase();
 
-    resendButton.classList.add("resend-otp-disabled");
-    resendButton.setAttribute("aria-disabled", "true");
+        const until = Number(localStorage.getItem(key));
 
-    resendButton.textContent = `${resendText} in ${resendOtpSeconds}s`;
+        const remaining = Math.max(
+            0,
+            Math.ceil((until - Date.now()) / 1000)
+        );
 
-    resendOtpTimer = setInterval(() => {
+        resendOtpSeconds = remaining;
 
-        resendOtpSeconds--;
-
-        if (resendOtpSeconds <= 0) {
-
-            clearInterval(resendOtpTimer);
-
-            resendButton.classList.remove("resend-otp-disabled");
-            resendButton.removeAttribute("aria-disabled");
-
-            resendButton.textContent = resendText;
-
-            return;
+        if (remaining <= 0) {
+            localStorage.removeItem(key);
         }
 
-        resendButton.textContent =
-            `${resendText} in ${resendOtpSeconds}s`;
+        // Show countdown only for its own email
+        if (currentEmail === email.trim().toLowerCase()) {
 
-    }, 1000);
+            button.classList.toggle("resend-otp-disabled", remaining > 0);
+
+            button.setAttribute("aria-disabled", remaining > 0 ? "true" : "false");
+
+            button.textContent = remaining > 0
+                ? `${resendText} (${remaining}s)`
+                : resendText;
+        }
+    }
+
+    update();
+
+    resendOtpTimer = setInterval(update, 1000);
 }
+
   
 // ========================================  
 // CLIENT LOGIN  
@@ -3322,7 +3333,7 @@ async function login() {
   
     document.getElementById("otp_form").classList.remove("hidden");  
   
-    startResendOtpCountdown();
+    startResendOtpCountdown(60, pendingLogin.email);
    
     document.querySelector("#login_page h2").classList.add("hidden");  
   
@@ -3481,79 +3492,101 @@ function resetOtpInputs() {
 }  
 
     
-// ========================================  
-// RESEND LOGIN OTP  
-// ========================================  
-async function resendLoginOtp() {  
-  
-    if (!pendingLogin) {  
+// ========================================
+// RESEND LOGIN OTP
+// ========================================
+async function resendLoginOtp() {
+
+    if (!pendingLogin) {
         showMessage(t("start_login_again"), "otp_message");
-        return;  
-    }  
-  
-    if (resendOtpSeconds > 0) {  
-        return;  
-    }  
-  
-    const message = document.getElementById("otp_message");  
-  
-    const resendButton = document.querySelector(
-    '#otp_form a[onclick*="resendLoginOtp"]'
+        return;
+    }
+
+    const email = pendingLogin.email.trim().toLowerCase();
+
+    const key = "resendOtpCooldown_" + email;
+
+    const savedUntil = Number(localStorage.getItem(key));
+
+    const remaining = Math.max(
+        0,
+        Math.ceil((savedUntil - Date.now()) / 1000)
     );
-  
+
+    // CHECK EXISTING COUNTDOWN
+    if (remaining > 0) {
+        startResendOtpCountdown(remaining, email);
+        return;
+    }
+
+    const resendButton = document.getElementById("resend_otp_link");
+
+    resendButton.classList.add("resend-otp-disabled");
+
     showMessage(t("sending_new_code"), "otp_message");
-  
-    if (resendButton) {  
-        resendButton.disabled = true;  
-    }  
-  
-    const { data, error } = await db.functions.invoke(  
-        "login-otp",  
-        {  
-            body: {  
-                action: "send",  
-                email: pendingLogin.email,  
-                password: pendingLogin.password,  
-                deviceId: pendingLogin.deviceId  
-            }  
-        }  
-    );  
-  
-    if (error || !data || !data.success) {  
-  
-    let serverMessage = data?.message || null;  
-  
-    try {  
-        if (error?.context) {  
-            const errorData = await error.context.json();  
-            serverMessage = errorData?.message || serverMessage;  
-        }  
-    } catch (e) {  
-        console.error("RESEND OTP ERROR:", e);  
-    }  
-  
-    showMessage(
-       serverMessage
-       ? translateAuthError(serverMessage)
-       : t("resend_code_failed"),
-       "otp_message"
+
+    const { data, error } = await db.functions.invoke(
+        "login-otp",
+        {
+            body: {
+                action: "send",
+                email: pendingLogin.email,
+                password: pendingLogin.password,
+                deviceId: pendingLogin.deviceId
+            }
+        }
     );
-  
-    if (resendButton) {  
-        resendButton.disabled = false;  
-    }  
-  
-    return;  
-  }  
-  
-    showMessage(t("new_code_sent"), "otp_message");  
-  
-    resetOtpInputs();  
-  
-    // START COUNTDOWN  
-    startResendOtpCountdown();  
-}  
-  
+
+    // HANDLE ERRORS
+    if (error || !data || !data.success) {
+
+        let serverMessage = data?.message || null;
+
+        try {
+            if (error?.context) {
+                const errorData = await error.context.json();
+                serverMessage = errorData?.message || serverMessage;
+            }
+        } catch (e) {
+            console.error("RESEND OTP ERROR:", e);
+        }
+
+        const match = serverMessage?.match(
+            /after\s+(\d+)\s+seconds?/i
+        );
+
+        if (match) {
+
+            startResendOtpCountdown(Number(match[1]), email);
+
+            document.getElementById("otp_message").textContent = "";
+
+            return;
+        }
+
+        resendButton.classList.remove("resend-otp-disabled");
+
+        resendButton.removeAttribute("aria-disabled");
+
+        showMessage(
+            serverMessage
+                ? translateAuthError(serverMessage)
+                : t("resend_code_failed"),
+            "otp_message"
+        );
+
+        return;
+    }
+
+    // SUCCESS
+    showMessage(t("new_code_sent"), "otp_message");
+
+    resetOtpInputs();
+
+    startResendOtpCountdown(60, email);
+}
+
+
 // ========================================
 // CANCEL OTP LOGIN
 // ========================================
