@@ -25,33 +25,68 @@ body {
     color-scheme: light dark;
 }
 
-/* COUNTRY SELECTOR */
+/* HOME FIRST SECTION */
+.home-section:first-of-type {
+    padding-top: 0;
+}
 
+.hidden {
+    display: none !important;
+}
+   
+/* ALL SYSTEM MESSAGES */
+.message {
+    color: #60a5fa !important;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* ALL INPUT */
+input,
+#country_selector {
+    display: block;
+    width: 100%;
+    padding: 10px clamp(15px, 5vw, 50px);
+    margin: 5px 0;
+    border-radius: 10px;
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid color-mix(in srgb, CanvasText 15%, Canvas);
+    outline: none;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+    input,
+    #country_selector {
+        background: #0b192b !important;
+    }
+}
+
+input:focus,
+#country_selector:focus {
+    border-color: #3b82f6;
+}
+
+
+/* COUNTRY SELECTOR */
 .country-selector-wrapper {
     width: 100%;
-    margin: 15px 0 25px;
+    margin: 5px 0;
 }
 
 #country_selector {
-    width: 100%;
-    min-height: 100px;
-    padding: 15px 20px;
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 12px;
     text-align: left;
-
-    background: Canvas;
-    color: CanvasText;
-
-    border: 1px solid #dce3eb;
-    border-radius: 25px;
-
+    font: inherit;
     cursor: pointer;
 }
 
 #selected_country_flag {
-    font-size: 42px;
+    font-size: 22px;
     line-height: 1;
 }
 
@@ -59,29 +94,27 @@ body {
     display: flex;
     flex-direction: column;
     flex: 1;
-    gap: 5px;
+    gap: 3px;
 }
 
 .country-selector-text span {
-    font-size: 16px;
+    font-size: 12px;
     color: #8492a6;
 }
 
 .country-selector-text strong {
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 500;
     color: CanvasText;
 }
 
 .country-chevron {
-    font-size: 32px;
+    font-size: 22px;
     line-height: 1;
     margin-right: 5px;
 }
 
-
 /* PHONE NUMBER */
-
 .phone-wrapper {
     display: flex;
     gap: 10px;
@@ -100,7 +133,6 @@ body {
 
 
 /* REGISTRATION PROGRESS */
-
 #registration_progress {
     margin: 20px 0;
 }
@@ -121,46 +153,7 @@ body {
 }
 
 
-/* HOME FIRST SECTION */
-.home-section:first-of-type {
-    padding-top: 0;
-}
-
-.hidden {
-    display: none !important;
-}
    
-/* ALL SYSTEM MESSAGES */
-.message {
-    color: #60a5fa !important;
-    overflow-wrap: anywhere;
-    text-align: center;
-}
-
-/* ALL INPUT */
-input {
-    display: block;
-    width: 100%;
-    padding: 10px clamp(15px, 5vw, 50px);
-    margin: 5px 0;
-    border-radius: 10px;
-    background: Canvas;
-    color: CanvasText;
-    border: 1px solid color-mix(in srgb, CanvasText 15%, Canvas);
-    outline: none;
-    transition: border-color 0.2s ease;
-}
-
-@media (prefers-color-scheme: dark) {
-    input {
-        background: #0b192b !important;
-    }
-}
-   
-input:focus {
-    border-color: #3b82f6;
-}
-
 /* OTP INPUTS */
 .otp-inputs {
     display: flex;
