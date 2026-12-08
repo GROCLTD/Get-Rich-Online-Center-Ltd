@@ -1304,16 +1304,31 @@ footer {
       <input type="hidden" id="login_otp">
 
             <label class="trust-device-option">
-            <input type="checkbox" id="trust_device">
-            <span data-i18n="trust_device">Trust this device for 30 Days</span>
+               
+               <input type="checkbox" id="trust_device">
+               
+                  <h3 data-i18n="email_verification">I trust this device   </h3>
+                
+                  <span data-i18n="trust_device">
+                     Trusting this device means you won't need to enter a
+                     verification code for 30 day, and you'll be able to trust, disconnect, 
+                     or log out other devices.
+                 </span>
+               
             </label>
 
-            <button onclick="verifyLoginOtp()" data-i18n="verify_otp">
-                   Verify OTP
-            </button>
+            <p class="auth-switch">
+               <span data-i18n="Didn't_receive_a_code">Didn't receive a code?</span>
 
-            <button onclick="resendLoginOtp()" data-i18n="resend_otp">
-                    Resend OTP
+                <a href="#"
+                   class="manual-text-color"
+                   onclick="resendLoginOtp()" data-i18n="resend_otp">
+                    Resend Code
+               </a>
+            </p>
+           
+            <button onclick="verifyLoginOtp()" data-i18n="verify_otp">
+                   Verify Code
             </button>
 
         </div>
