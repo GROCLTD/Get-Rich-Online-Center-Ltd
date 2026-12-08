@@ -1345,7 +1345,6 @@ footer {
                <span data-i18n="didnt_receive_code">Didn't receive a code?</span>
 
                 <a href="#"
-                   id="resend_otp_link"
                    class="manual-text-color"
                    onclick="resendLoginOtp(); return false;"
                    data-i18n="resend_otp">
@@ -3180,12 +3179,11 @@ let resendOtpSeconds = 0;
   
 function startResendOtpCountdown() {
 
-    const resendButton = document.getElementById("resend_otp_link");
-
-    if (!resendButton) {
-        console.error("Resend OTP link not found");
-        return;
-    }
+    const resendButton = document.querySelector(
+    '#otp_form a[onclick*="resendLoginOtp"]'
+    );
+   
+    if (!resendButton) return;
 
     const language = translations[getSelectedLanguage()] || translations.en;
     const resendText = language.resend_otp;
@@ -3215,7 +3213,8 @@ function startResendOtpCountdown() {
             return;
         }
 
-        resendButton.textContent = `${resendText} in ${resendOtpSeconds}s`;
+        resendButton.textContent =
+            `${resendText} in ${resendOtpSeconds}s`;
 
     }, 1000);
 }
@@ -3308,11 +3307,11 @@ async function login() {
   
     document.getElementById("otp_form").classList.remove("hidden");  
   
+    startResendOtpCountdown();
+   
     document.querySelector("#login_page h2").classList.add("hidden");  
   
     showMessage(t("verification_code_sent"), "login_message");
-     
-    startResendOtpCountdown();  
 }  
   
 // ========================================  
@@ -3483,7 +3482,9 @@ async function resendLoginOtp() {
   
     const message = document.getElementById("otp_message");  
   
-    const resendButton = document.getElementById("resend_otp_link");
+    const resendButton = document.querySelector(
+    '#otp_form a[onclick*="resendLoginOtp"]'
+    );
   
     showMessage(t("sending_new_code"), "otp_message");
   
