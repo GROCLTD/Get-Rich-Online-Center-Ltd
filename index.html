@@ -1306,12 +1306,14 @@ footer {
             </p>
 
            </div>
-           
-           <p id="login_message" class="message manual-text-color"></p>
-           
-            <button onclick="login()" data-i18n="login">Login</button>
 
-        </div>
+              <p id="login_message" class="message manual-text-color"></p>
+
+              <button id="login_button" onclick="login()" data-i18n="login">
+               Login
+              </button>
+
+             </div>
 
         <!-- OTP FORM -->  
         <div id="otp_form" class="hidden">  
@@ -3244,101 +3246,141 @@ function startResendOtpCountdown(seconds = 60, email = pendingLogin?.email) {
     resendOtpTimer = setInterval(update, 1000);
 }
 
-  
-// ========================================  
-// CLIENT LOGIN  
-// ========================================  
-async function login() {  
-  
-    const email =  
-        document.getElementById("login_email").value.trim();  
-  
-    const password =  
-        document.getElementById("login_password").value;  
-  
-    if (!email || !password) {  
+let loginCooldownTimer = null;
+
+function showLoginCooldown(email) {
+    clearInterval(loginCooldownTimer);
+
+    const button = document.getElementById("login_button");
+    if (!button) return;
+
+    const key = "resendOtpCooldown_" + email.trim().toLowerCase();
+
+    function update() {
+        const until = Number(localStorage.getItem(key));
+        const remaining = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+
+        button.disabled = remaining > 0;
+        button.textContent = remaining > 0
+            ? `${t("login")} (${remaining}s)`
+            : t("login");
+
+        if (!remaining) {
+            clearInterval(loginCooldownTimer);
+            loginCooldownTimer = null;
+            localStorage.removeItem(key);
+        }
+    }
+
+    update();
+    loginCooldownTimer = setInterval(update, 1000);
+}
+
+
+// ========================================
+// CLIENT LOGIN
+// ========================================
+async function login() {
+
+    const email = document.getElementById("login_email").value.trim();
+    const password = document.getElementById("login_password").value;
+
+    if (!email || !password) {
         showMessage(t("login_fields_required"), "login_message");
-        return;  
-    }  
-      
-    pendingLogin = {  
-        email: email,  
-        password: password,  
-        deviceId: getDeviceId()  
-    };  
-  
-    const deviceToken =  
-        localStorage.getItem("trustedDeviceToken");  
-  
-    const { data, error } = await db.functions.invoke(  
-        "login-otp",  
-        {  
-            body: {  
-                action: "send",  
-                email: email,  
-                password: password,  
-                deviceId: pendingLogin.deviceId,  
-                deviceToken: deviceToken  
-            }  
-        }  
-    );  
-  
-    if (error) {  
-    let serverMessage = null;  
-  
-    try {  
-        if (error.context) {  
-            const errorData = await error.context.json();  
-            serverMessage = errorData?.message;  
-        }  
-    } catch (e) {  
-        console.error("LOGIN ERROR:", e);  
-    }  
-  
-    showMessage(
-    serverMessage
-    ? translateAuthError(serverMessage)
-    : t("login_verification_error"),
-    "login_message"
-   );
-  
-    pendingLogin = null;  
-    return;  
-   }  
-  
-    if (!data || !data.success) {  
+        return;
+    }
+
+    const key = "resendOtpCooldown_" + email.toLowerCase();
+    const until = Number(localStorage.getItem(key));
+    const remaining = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+
+    if (remaining > 0) {
+        showLoginCooldown(email);
+        return;
+    }
+
+    pendingLogin = {
+        email: email,
+        password: password,
+        deviceId: getDeviceId()
+    };
+
+    const deviceToken = localStorage.getItem("trustedDeviceToken");
+
+    const { data, error } = await db.functions.invoke("login-otp", {
+        body: {
+            action: "send",
+            email: email,
+            password: password,
+            deviceId: pendingLogin.deviceId,
+            deviceToken: deviceToken
+        }
+    });
+
+    if (error) {
+        let serverMessage = null;
+
+        try {
+            if (error.context) {
+                const errorData = await error.context.json();
+                serverMessage = errorData?.message;
+            }
+        } catch (e) {
+            console.error("LOGIN ERROR:", e);
+        }
+
+        const match = serverMessage?.match(/wait\s+(\d+)\s+seconds?/i);
+
+        if (match) {
+            localStorage.setItem(key, Date.now() + Number(match[1]) * 1000);
+            pendingLogin = null;
+            showLoginCooldown(email);
+            return;
+        }
+
         showMessage(
-        data?.message
-        ? translateAuthError(data.message)
-        : t("login_verification_failed"),
-        "login_message"
-       );
-  
-        pendingLogin = null;  
-        return;  
-    }  
-  
-    // TRUSTED DEVICE  
-    if (data.trusted === true) {  
-        await completeVerifiedLogin();  
-        return;  
-    }  
-  
-    // SHOW OTP FORM  
-    document.getElementById("login_form").classList.add("hidden");  
-  
-    document.getElementById("login_links").classList.add("hidden");  
-  
-    resetOtpInputs();  
-  
-    document.getElementById("otp_form").classList.remove("hidden");  
-  
+            serverMessage
+                ? translateAuthError(serverMessage)
+                : t("login_verification_error"),
+            "login_message"
+        );
+
+        pendingLogin = null;
+        return;
+    }
+
+    if (!data || !data.success) {
+        showMessage(
+            data?.message
+                ? translateAuthError(data.message)
+                : t("login_verification_failed"),
+            "login_message"
+        );
+
+        pendingLogin = null;
+        return;
+    }
+
+    // TRUSTED DEVICE
+    if (data.trusted === true) {
+        await completeVerifiedLogin();
+        return;
+    }
+
+    // SHOW OTP FORM
+    document.getElementById("login_form").classList.add("hidden");
+    document.getElementById("login_links").classList.add("hidden");
+
+    resetOtpInputs();
+
+    document.getElementById("otp_form").classList.remove("hidden");
+
     startResendOtpCountdown(60, pendingLogin.email);
-   
-    document.querySelector("#login_page h2").classList.add("hidden");  
-  
+
+    document.querySelector("#login_page h2")?.classList.add("hidden");
+
     showMessage(t("verification_code_sent"), "login_message");
-}  
+}
   
 // ========================================  
 // VERIFY LOGIN OTP  
@@ -3592,6 +3634,8 @@ async function resendLoginOtp() {
 // ========================================
 function cancelOtpLogin() {
 
+    const email = pendingLogin?.email;
+
     pendingLogin = null;
 
     document.getElementById("login_otp").value = "";
@@ -3608,6 +3652,10 @@ function cancelOtpLogin() {
     resendOtpSeconds = 0;
 
     openPage("login_page", "login_header");
+
+    if (email) {
+        showLoginCooldown(email);
+    }
 }
   
 // ========================================
