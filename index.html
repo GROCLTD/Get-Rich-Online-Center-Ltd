@@ -1161,7 +1161,6 @@ footer {
     
 </header>
 
-
 <!-- ACCOUNT PAGE -->
 <section id="account_page" class="hidden">
 
@@ -1178,48 +1177,149 @@ footer {
                Login
            </a>
        </p>
-       
-        <input
-            type="text"
-            id="full_name"
-            placeholder="Full Name"
-            data-i18n-placeholder="full_name"
-        >
 
-        <input
-            type="email"
-            id="email"
-            placeholder="Email Address"
-            data-i18n-placeholder="email_address"
-        >
+        <!-- REGISTRATION PROGRESS -->
+        <div id="registration_progress">
+            <span id="registration_step_text">Step 1 of 2</span>
 
-        <div class="password-wrapper">
+            <div class="registration-progress-track">
+                <div id="registration_progress_bar"></div>
+            </div>
+        </div>
 
-    <input
-        type="password"
-        id="password"
-        placeholder="Password"
-        data-i18n-placeholder="password"
-    >
 
-    <span
-       class="password-eye"
-       onclick="togglePassword('password', this)"
-   >
-       <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round">
-           <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
-           <circle cx="12" cy="12" r="3"/>  
-           <path d="M4 5 Q12 12 20 19"/>
-         </svg>
-       </span>
+        <!-- STEP 1: ACCOUNT INFORMATION -->
+        <div id="registration_step_1">
+
+            <h4 data-i18n="account_information">
+                Account Information
+            </h4>
+
+            <!-- COUNTRY OF RESIDENCE -->
+            <label for="country">
+                Country of Residence
+            </label>
+
+            <select id="country">
+                <option value="">Select Country</option>
+            </select>
+
+
+           <!-- EMAIL -->
+           <input
+                type="email"
+                id="email"
+                placeholder="Email Address"
+                data-i18n-placeholder="email_address"
+            >
+
+            <!-- PASSWORD -->
+            <div class="password-wrapper">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    data-i18n-placeholder="password"
+                >
+               
+               <span
+                    class="password-eye"
+                    onclick="togglePassword('password', this)"
+                >
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M4 5 Q12 12 20 19"/>
+
+                    </svg>
+                </span>
+
+            </div>
+
+            <button
+                type="button"
+                onclick="nextRegistrationStep()"
+                data-i18n="continue">
+                Continue
+            </button>
 
         </div>
-        
+
+
+        <!-- STEP 2: PERSONAL INFORMATION -->
+        <div id="registration_step_2" class="hidden">
+
+            <h4 data-i18n="personal_information">
+                Personal Information
+            </h4>
+
+            <!-- FIRST NAME -->
+            <input
+                type="text"
+                id="first_name"
+                placeholder="First Name"
+                data-i18n-placeholder="first_name"
+           >
+           
+           <!-- LAST NAME -->
+           <input
+               type="text"
+               id="last_name"
+               placeholder="Last Name"
+               data-i18n-placeholder="last_name"
+           >
+
+            <!-- PHONE NUMBER -->
+            <div class="phone-wrapper">
+
+                <select id="phone_country">
+                    <option value="">+ Country Code</option>
+                </select>
+
+                <input
+                    type="tel"
+                    id="phone_number"
+                    placeholder="Phone Number"
+                >
+
+            </div>
+
+            <!-- DATE OF BIRTH -->
+            <label for="date_of_birth">
+                Date of Birth
+            </label>
+
+            <input
+                type="date"
+                id="date_of_birth"
+            >
+
+            <div class="registration-buttons">
+               
+                <button
+                    type="button"
+                    onclick="previousRegistrationStep()"
+                    data-i18n="back">
+                    Back
+                </button>
+
+                <button
+                    type="button"
+                    onclick="register()"
+                    data-i18n="complete_registration">
+                    Complete Registration
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- REGISTRATION MESSAGE -->
         <p id="message" class="message manual-text-color"></p>
-       
-        <button onclick="register()" data-i18n="register">Register</button>
 
     </div>
 
