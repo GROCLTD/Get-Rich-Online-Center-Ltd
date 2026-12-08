@@ -3539,41 +3539,38 @@ async function resendLoginOtp() {
     startResendOtpCountdown();  
 }  
   
-// ========================================  
-// CANCEL OTP LOGIN  
-// ========================================  
-function cancelOtpLogin() {  
-  
-    pendingLogin = null;  
-  
-    document.getElementById("login_otp").value = "";  
-  
-    document.getElementById("otp_form").classList.add("hidden");  
-  
-    document.querySelector("#login_page h2").classList.remove("hidden");  
-  
-    document.getElementById("login_form").classList.remove("hidden");  
-  
-    document.getElementById("login_links").classList.remove("hidden");  
-  
-    document.getElementById("otp_message").textContent = "";  
-}  
-  
-// ========================================  
-// SHOW FORGOT PASSWORD  
-// ========================================  
-function showForgotPassword() {  
-    document.getElementById("login_form")  
-        .classList.add("hidden");  
-  
-    document.querySelector("#login_page a")  
-        .parentElement.classList.add("hidden");  
-  
-    document.getElementById("forgot_password_area")  
-        .classList.remove("hidden");  
-  
-    }  
+// ========================================
+// CANCEL OTP LOGIN
+// ========================================
+function cancelOtpLogin() {
 
+    pendingLogin = null;
+
+    document.getElementById("login_otp").value = "";
+
+    document.getElementById("otp_form").classList.add("hidden");
+
+    document.getElementById("login_form").classList.remove("hidden");
+
+    document.getElementById("login_links").classList.remove("hidden");
+
+    document.getElementById("otp_message").textContent = "";
+
+    clearInterval(resendOtpTimer);
+    resendOtpSeconds = 0;
+
+    openPage("login_page", "login_header");
+}
+  
+// ========================================
+// SHOW FORGOT PASSWORD
+// ========================================
+function showForgotPassword() {
+
+    openPage("forgot_password_page", "reset_password_header");
+
+}
+   
 // ========================================
 // BACK TO LOGIN
  // ========================================
@@ -3614,58 +3611,55 @@ async function forgotPassword() {
     }  
   
   
-// ========================================  
-// UPDATE PASSWORD  
-// ========================================  
-async function updatePassword() {  
-  
-    const newPassword =  
-        document.getElementById("new_password").value;  
-  
-    const confirmPassword =  
-        document.getElementById("confirm_password").value;  
-  
-    if (!newPassword || !confirmPassword) {  
+// ========================================
+// ========================================
+// UPDATE PASSWORD
+// ========================================
+async function updatePassword() {
+
+    const newPassword =
+        document.getElementById("new_password").value;
+
+    const confirmPassword =
+        document.getElementById("confirm_password").value;
+
+    if (!newPassword || !confirmPassword) {
         showMessage(t("password_fields_required"), "reset_message");
-        return;  
-    }  
-  
-    if (newPassword !== confirmPassword) {  
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
         showMessage(t("passwords_mismatch"), "reset_message");
-        return;  
-    }  
-  
-    if (newPassword.length < 6) {  
+        return;
+    }
+
+    if (newPassword.length < 6) {
         showMessage(t("password_min_length"), "reset_message");
-        return;  
-    }  
-  
-    const { error } = await db.auth.updateUser({  
-        password: newPassword  
-    });  
-  
+        return;
+    }
+
+    const { error } = await db.auth.updateUser({
+        password: newPassword
+    });
+
     if (error) {
-    showMessage(translateAuthError(error.message), "reset_message");
-    return;
-    }  
-  
-    document.getElementById("new_password").value = "";  
-    document.getElementById("confirm_password").value = "";  
-      
+        showMessage(translateAuthError(error.message), "reset_message");
+        return;
+    }
+
+    document.getElementById("new_password").value = "";
+    document.getElementById("confirm_password").value = "";
+
     await db.auth.signOut();
 
-    // RESET LOGIN FORM
     document.getElementById("login_form").classList.remove("hidden");
-
-    document.getElementById("forgot_password_area").classList.add("hidden");
-
+    document.getElementById("login_links").classList.remove("hidden");
     document.getElementById("otp_form").classList.add("hidden");
 
-    // OPEN LOGIN PAGE
     openPage("login_page", "login_header");
 
     showMessage(t("password_updated"), "login_message");
-}  
+}
   
 // ========================================
 // CLIENT LOGOUT
