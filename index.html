@@ -3652,18 +3652,19 @@ async function updatePassword() {
     document.getElementById("new_password").value = "";  
     document.getElementById("confirm_password").value = "";  
       
-    await db.auth.signOut();  
-  
-    document.getElementById("login_form").classList.remove("hidden");  
-    document.getElementById("forgot_password_area").classList.add("hidden");  
-    document.querySelector("#login_page a")  
-          
-    .parentElement.classList.remove("hidden");  
-  
-    openPage("login_page", "login_header");  
-  
+    await db.auth.signOut();
+
+    // RESET LOGIN FORM
+    document.getElementById("login_form").classList.remove("hidden");
+
+    document.getElementById("forgot_password_area").classList.add("hidden");
+
+    document.getElementById("otp_form").classList.add("hidden");
+
+    // OPEN LOGIN PAGE
+    openPage("login_page", "login_header");
+
     showMessage(t("password_updated"), "login_message");
-  
 }  
   
 // ========================================
