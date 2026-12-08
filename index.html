@@ -1347,6 +1347,8 @@ footer {
                
             </p>
            
+           <p id="otp_message" class="message manual-text-color"></p>
+           
             <button onclick="verifyLoginOtp()" data-i18n="verify_otp">  
                    Verify Code  
             </button>
@@ -3307,7 +3309,7 @@ async function login() {
 async function verifyLoginOtp() {  
   
     if (!pendingLogin) {
-       showMessage(t("start_login_again"), "login_message");
+       showMessage(t("start_login_again"), "otp_message");
        return;
     }
   
@@ -3318,11 +3320,11 @@ async function verifyLoginOtp() {
         document.getElementById("trust_device").checked;  
   
     if (!/^[0-9]{6}$/.test(otp)) {  
-        showMessage(t("valid_otp_required"), "login_message");
+        showMessage(t("valid_otp_required"), "otp_message");
         return;  
     }  
   
-    showMessage(t("verifying_otp"), "login_message");
+    showMessage(t("verifying_otp"), "otp_message");
   
     const { data, error } = await db.functions.invoke(  
         "login-otp",  
@@ -3349,8 +3351,8 @@ async function verifyLoginOtp() {
     } catch (e) {  
         console.error("OTP VERIFICATION ERROR:", e);  
     }  
-  
-    showMessage(translateAuthError(serverMessage), "login_message");
+   
+    showMessage(translateAuthError(serverMessage), "otp_message");
   
     return;  
    }  
@@ -3361,7 +3363,7 @@ async function verifyLoginOtp() {
         data?.message
         ? translateAuthError(data.message)
         : t("otp_verification_failed"),
-        "login_message"
+        "otp_message"
        );
        
         return;  
@@ -3459,7 +3461,7 @@ function resetOtpInputs() {
 async function resendLoginOtp() {  
   
     if (!pendingLogin) {  
-        showMessage(t("start_login_again"), "login_message");
+        showMessage(t("start_login_again"), "otp_message");
         return;  
     }  
   
@@ -3467,13 +3469,13 @@ async function resendLoginOtp() {
         return;  
     }  
   
-    const message = document.getElementById("login_message");  
+    const message = document.getElementById("otp_message");  
   
     const resendButton = document.querySelector(  
         '#otp_form button[onclick="resendLoginOtp()"]'  
     );  
   
-    showMessage(t("sending_new_code"), "login_message");
+    showMessage(t("sending_new_code"), "otp_message");
   
     if (resendButton) {  
         resendButton.disabled = true;  
@@ -3508,7 +3510,7 @@ async function resendLoginOtp() {
        serverMessage
        ? translateAuthError(serverMessage)
        : t("resend_code_failed"),
-       "login_message"
+       "otp_message"
     );
   
     if (resendButton) {  
@@ -3518,7 +3520,7 @@ async function resendLoginOtp() {
     return;  
   }  
   
-    showMessage(t("new_code_sent"), "login_message");  
+    showMessage(t("new_code_sent"), "otp_message");  
   
     resetOtpInputs();  
   
@@ -3543,7 +3545,7 @@ function cancelOtpLogin() {
   
     document.getElementById("login_links").classList.remove("hidden");  
   
-    document.getElementById("login_message").textContent = "";  
+    document.getElementById("otp_message").textContent = "";  
 }  
   
 // ========================================  
