@@ -344,22 +344,26 @@ section,
     flex-direction: column;
     padding-top: 0 !important;
 }
+
+
+   
 #account_page,
 #login_page {
-    padding-top: 0 !important;
+    height: calc(100dvh - 70px);
+    min-height: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box;
 }
 
 #account_page #auth_area,
-#login_page #login_form {
-    padding-top: 0 !important;
-    margin-top: 0 !important;
+#login_page > div,
+#login_page #login_form,
+#login_page #otp_form {
+    min-height: 0;
+    overflow: hidden;
 }
 
-#account_page #auth_area > :first-child,
-#login_page #login_form > :first-child {
-    margin-top: 0 !important;
-}
-
+   
 /* PAGE CONTENT */
 #account_page #auth_area,
 #login_page > div,
