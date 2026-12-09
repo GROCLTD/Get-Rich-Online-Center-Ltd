@@ -4494,6 +4494,10 @@ async function loadRegistrationCountries() {
     // FILL PHONE COUNTRY CODES
     const phoneCountry = document.getElementById("phone_country");
 
+    if (phoneCountry) {
+        phoneCountry.innerHTML = "";
+    }
+   
     phoneCountry.innerHTML = "";
 
     registrationCountries.forEach(country => {
@@ -4507,7 +4511,9 @@ async function loadRegistrationCountries() {
         option.value = code;
         option.textContent = `${country.flag} ${code}`;
 
-        phoneCountry.appendChild(option);
+        if (phoneCountry) {
+            phoneCountry.appendChild(option);
+         }
     });
 }
 
@@ -4529,6 +4535,12 @@ function updateCountryDisplay() {
 
     const phoneCode = getRegistrationPhoneCode(country);
 
+    const phoneCountry = document.getElementById("phone_country");
+
+    if (phoneCode && phoneCountry) {
+        phoneCountry.value = phoneCode;
+    }
+   
     if (phoneCode) {
         document.getElementById("phone_country").value = phoneCode;
     }
@@ -4703,21 +4715,31 @@ function renderRegistrationCountries() {
 // OPEN COUNTRY SELECTOR
 async function openCountrySelector() {
 
+    createCountryModal();
+
+    countryModal.style.display = "flex";
+
+    const list = document.getElementById(
+        "registration_country_list"
+    );
+
+    list.textContent = "Loading countries...";
+
     try {
         await loadRegistrationCountries();
 
-        createCountryModal();
-
         renderRegistrationCountries();
-
-        countryModal.style.display = "flex";
 
         document.getElementById(
             "registration_country_search"
         ).value = "";
 
     } catch (error) {
+
         console.error("Country loading error:", error);
+
+        list.textContent =
+            "Could not load countries. Please check your internet connection and try again.";
     }
 }
 
