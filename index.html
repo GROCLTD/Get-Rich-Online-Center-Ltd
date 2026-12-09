@@ -1237,7 +1237,8 @@ footer {
     
 </header>
 
-<!-- ACCOUNT PAGE -->  
+   
+<!-- ACCOUNT PAGE -->
 <section id="account_page" class="hidden">
 
     <div id="auth_area">
@@ -1260,7 +1261,7 @@ footer {
         </p>
 
 
-        <!-- PROGRESS -->
+        <!-- REGISTRATION PROGRESS -->
         <div id="registration_progress">
             <span id="registration_step_text">Step 1 of 2</span>
 
@@ -1270,34 +1271,33 @@ footer {
         </div>
 
 
-        <!-- STEP 1 -->
+        <!-- STEP 1: ACCOUNT INFORMATION -->
         <div id="registration_step_1">
 
-            <button
-                type="button"
-                id="country_selector"
-                onclick="openCountrySelector()">
-            
-                <span id="selected_country_flag">🇷🇼</span>
+            <h4 data-i18n="account_information">
+                Account Information
+            </h4>
 
-                <span class="country-selector-text">
-                    <span>Country of residence</span>
-                    <strong id="selected_country_name">Rwanda</strong>
-                </span>
+            <!-- COUNTRY OF RESIDENCE -->
+            <label for="country">
+                Country of Residence
+            </label>
 
-                <span class="country-chevron">⌄</span>
-
-            </button>
+            <select id="country">
+                <option value="">Select Country</option>
+            </select>
 
 
+            <!-- EMAIL -->
             <input
                 type="email"
                 id="email"
-                placeholder="Email"
+                placeholder="Email Address"
                 data-i18n-placeholder="email_address"
             >
 
 
+            <!-- PASSWORD -->
             <div class="password-wrapper">
 
                 <input
@@ -1309,8 +1309,8 @@ footer {
 
                 <span
                     class="password-eye"
-                    onclick="togglePassword('password', this)">
-
+                    onclick="togglePassword('password', this)"
+                >
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -1320,43 +1320,44 @@ footer {
                         <path d="M4 5 Q12 12 20 19"/>
 
                     </svg>
-
                 </span>
 
             </div>
 
-
             <button
                 type="button"
-                onclick="nextRegistrationStep()">
+                onclick="nextRegistrationStep()"
+                data-i18n="continue">
                 Continue
             </button>
 
         </div>
 
-        
-        
-        <!-- STEP 2 -->
+
+        <!-- STEP 2: PERSONAL INFORMATION -->
         <div id="registration_step_2" class="hidden">
 
-            <h4>Personal Information</h4>
-
+            <!-- FIRST NAME -->
             <input
-                type="text"
-                id="first_name"
-                placeholder="First Name"
-            >
+               type="text"
+               id="first_name"
+               placeholder="First Name"
+               data-i18n-placeholder="first_name"
+           >
 
-            <input
-                type="text"
-                id="last_name"
-                placeholder="Last Name"
-            >
+           <!-- LAST NAME -->
+           <input
+               type="text"
+               id="last_name"
+               placeholder="Last Name"
+               data-i18n-placeholder="last_name"
+           >
 
+            <!-- PHONE NUMBER -->
             <div class="phone-wrapper">
 
                 <select id="phone_country">
-                    <option value="+250">🇷🇼 +250</option>
+                    <option value="">+ Country Code</option>
                 </select>
 
                 <input
@@ -1367,31 +1368,47 @@ footer {
 
             </div>
 
+
+            <!-- DATE OF BIRTH -->
+            <label for="date_of_birth">
+                Date of Birth
+            </label>
+
             <input
                 type="date"
                 id="date_of_birth"
             >
 
-            <button
-                type="button"
-                onclick="previousRegistrationStep()">
-                Back
-            </button>
 
-            <button
-                type="button"
-                onclick="register()">
-                Complete Registration
-            </button>
+            <div class="registration-buttons">
+
+                <button
+                    type="button"
+                    onclick="previousRegistrationStep()"
+                    data-i18n="back">
+                    Back
+                </button>
+
+                <button
+                    type="button"
+                    onclick="register()"
+                    data-i18n="complete_registration">
+                    Complete Registration
+                </button>
+
+            </div>
 
         </div>
 
 
+        <!-- REGISTRATION MESSAGE -->
         <p id="message" class="message manual-text-color"></p>
 
     </div>
 
 </section>
+
+
 
 
 
