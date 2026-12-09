@@ -182,27 +182,18 @@ input:focus,
     flex-shrink: 0;
 }
 
-#account_page {
-    height: calc(100dvh - 70px);
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-}
-
 /* REGISTER CONTENT */
 #account_page #auth_area {
-    flex: 1 1 auto;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    height: 100%;
     min-height: 0;
 }
 
 /* REGISTRATION STEPS */
 #account_page #registration_step_1,
 #account_page #registration_step_2 {
-    flex: 1 1 auto;
+    flex: 1;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -214,9 +205,6 @@ input:focus,
     display: none !important;
 }
 
-
-   
-   
 /* OTP INPUTS */
 .otp-inputs {
     display: flex;
@@ -406,8 +394,8 @@ section,
     display: flex;  
     flex-direction: column;  
     padding-top: 0;  
+    box-sizing: border-box;
 }  
-
 
 /* PAGE CONTENT */  
 #account_page #auth_area,  
