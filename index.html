@@ -1174,9 +1174,67 @@ footer {
     
 </header>
 
-<!-- ACCOUNT PAGE -->
+<!-- ACCOUNT PAGE -->  <section id="account_page" class="hidden">  <div id="auth_area">  
 
+ <h3 data-i18n="create_account">Let’s get you registered!</h3>  
 
+   <p class="auth-switch">  
+      <span data-i18n="already_have_account">Already have an account?</span>  
+        <a href="#"  
+           class="manual-text-color"  
+           data-i18n="login"  
+           onclick="openPage('login_page', 'login_header'); return false;">  
+           Login  
+       </a>  
+   </p>  
+     
+    <input  
+        type="text"  
+        id="full_name"  
+        placeholder="Full Name"  
+        data-i18n-placeholder="full_name"  
+    >  
+
+    <input  
+        type="email"  
+        id="email"  
+        placeholder="Email Address"  
+        data-i18n-placeholder="email_address"  
+    >  
+
+    <div class="password-wrapper">  
+
+<input  
+    type="password"  
+    id="password"  
+    placeholder="Password"  
+    data-i18n-placeholder="password"  
+>  
+
+<span  
+   class="password-eye"  
+   onclick="togglePassword('password', this)"
+
+> 
+
+<svg viewBox="0 0 24 24" fill="none"  
+        stroke="currentColor" stroke-width="1.8"  
+        stroke-linecap="round" stroke-linejoin="round">  
+       <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>  
+       <circle cx="12" cy="12" r="3"/>    
+       <path d="M4 5 Q12 12 20 19"/>  
+     </svg>  
+   </span>  
+
+    </div>  
+      
+    <p id="message" class="message manual-text-color"></p>  
+     
+    <button onclick="register()" data-i18n="register">Register</button>  
+
+</div>
+
+</section>  
 
 
 <!-- ========================================
