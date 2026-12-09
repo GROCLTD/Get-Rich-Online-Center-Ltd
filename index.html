@@ -158,6 +158,41 @@ input:focus,
 }
    
 
+
+/* REGISTER CONTENT */
+#account_page #auth_area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* REGISTRATION STEPS */
+#account_page #registration_step_1,
+#account_page #registration_step_2 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* HIDE INACTIVE STEP */
+#account_page #registration_step_1.hidden,
+#account_page #registration_step_2.hidden {
+    display: none !important;
+}
+
+/* REGISTRATION BUTTONS */
+#account_page #registration_step_1 > button,
+#account_page #registration_step_2 > button {
+    display: block;
+    width: 100%;
+    margin: auto 0 10px;
+    flex-shrink: 0;
+}
+
+
+   
    
 /* OTP INPUTS */
 .otp-inputs {
@@ -356,9 +391,7 @@ section,
     flex-direction: column;  
 }  
   
-/* PAGE BUTTONS */  
-#registration_step_1 > button,
-#registration_step_2 > button,
+/* PAGE BUTTONS */
 #account_page #auth_area > button,  
 #login_page #login_form > button,  
 #login_page #otp_form > button,  
