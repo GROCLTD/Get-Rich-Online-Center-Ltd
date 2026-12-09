@@ -342,9 +342,18 @@ section,
     text-align: left;
     display: flex;
     flex-direction: column;
-    padding-top: 0;
-    margin-top: 0;
+    padding-top: 0 !important;
 }
+#account_page,
+#login_page {
+    padding-top: 0 !important;
+}
+
+#account_page #auth_area,
+#login_page #login_form {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+   }
 
 /* PAGE CONTENT */
 #account_page #auth_area,
