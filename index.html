@@ -3500,25 +3500,27 @@ async function register() {
     // ERROR HANDLING
     // ========================================
     if (error) {
-
+    
         document.getElementById("registration_step_2").classList.add("hidden");
         document.getElementById("registration_step_1").classList.remove("hidden");
 
+        // CHECK EXISTING PHONE NUMBER
         if (
-            error.message.toLowerCase().includes("at least 6 characters")
+            error.message.toLowerCase().includes("profiles_phone_unique") ||
+            error.message.toLowerCase().includes("duplicate key")
         ) {
+            showMessage(t("phone_already_exists"), "step_2_message");
+            return;
+        }
 
-            showMessage(t("password_min_length"), "step_1_message");
-
+        if (error.message.toLowerCase().includes("at least 6 characters")) {
+        showMessage(t("password_min_length"), "step_1_message");
         } else {
-
             showMessage(translateAuthError(error.message), "step_1_message");
-
         }
 
         return;
     }
-
 
     // ========================================
     // CHECK EXISTING EMAIL
@@ -3528,14 +3530,12 @@ async function register() {
         data.user.identities &&
         data.user.identities.length === 0
     ) {
-
         document.getElementById("registration_step_2").classList.add("hidden");
         document.getElementById("registration_step_1").classList.remove("hidden");
 
         showMessage(t("email_already_exists"), "step_1_message");
         return;
     }
-
 
     // ========================================
     // CLEAR REGISTRATION FIELDS
