@@ -42,80 +42,100 @@ body {
 }
 
 /* ALL INPUT */
-input {
-    display: block;
-    width: 100%;
-    padding: 10px clamp(15px, 5vw, 50px);
-    margin: 5px 0;
-    border-radius: 10px;
-    background: Canvas;
-    color: CanvasText;
-    border: 1px solid color-mix(in srgb, CanvasText 15%, Canvas);
-    outline: none;
-    transition: border-color 0.2s ease;
-    box-sizing: border-box;
-    min-height: 50px;
-    max-height: 50px;
-    
+input,
+#country_selector {
+   display: block;
+   width: 100%;
+   padding: 10px clamp(15px, 5vw, 50px);
+   margin: 5px 0;
+   border-radius: 10px;
+   background: Canvas;
+   color: CanvasText;
+   border: 1px solid color-mix(in srgb, CanvasText 15%, Canvas);
+   outline: none;
+   transition: border-color 0.2s ease;
+   box-sizing: border-box;
+   min-height: 50px;
+   max-height: 50px;
+
 }
 
 @media (prefers-color-scheme: dark) {
-    input {
-        background: #0b192b !important;
-    }
+   input,
+   #country_selector {
+      background: #0b192b !important;
+   }
 }
 
-input:focus {
-    border-color: #3b82f6;
+input:focus,
+#country_selector:focus {
+   border-color: #3b82f6;
 }
-   
-#registration_step_1 {
-   margin: 5px 0;
-}
-   
+
 /* COUNTRY SELECTOR */
 .country-selector-wrapper {
-    width: 100%;
-    margin: 0;
+   width: 100%;
+   margin: 0;
 }
 
 #country_selector {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-align: left;
-    font: inherit;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   text-align: left;
+   font: inherit;
 }
 
 #selected_country_flag {
-    font-size: 22px;
-    line-height: 1;
+   font-size: 22px;
+   line-height: 1;
 }
 
 .country-selector-text {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 2px;
+   display: flex;
+   flex-direction: column;
+   flex: 1;
+   gap: 2px;
 }
 
 .country-selector-text span {
-    font-size: 12px;
-    color: #8492a6;
+   font-size: 12px;
+   color: #8492a6;
 }
 
 .country-selector-text strong {
-    font-size: 15px;
-    font-weight: 500;
-    color: CanvasText;
+   font-size: 15px;
+   font-weight: 500;
+   color: CanvasText;
 }
 
 .country-chevron {
-    font-size: 22px;
-    line-height: 1;
-    margin-right: 5px;
+   font-size: 22px;
+   line-height: 1;
+   margin-right: 5px;
 }
 
+
+
+
+/* PHONE NUMBER */
+.phone-wrapper {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.phone-wrapper select {
+    width: 110px;
+    flex-shrink: 0;
+}
+
+.phone-wrapper input {
+    flex: 1;
+    min-width: 0;
+}
+
+   
 
 /* REGISTRATION PROGRESS */
 #registration_progress {
@@ -136,8 +156,7 @@ input:focus {
     background: #3b82f6;
     border-radius: 10px;
 }
-
-
+   
 
    
 /* OTP INPUTS */
