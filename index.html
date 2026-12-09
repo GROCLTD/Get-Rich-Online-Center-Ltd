@@ -334,7 +334,9 @@ section,
 /* REGISTER AND LOGIN PAGE */
 #account_page,
 #login_page,
-#forgot_password_page {
+#forgot_password_page,
+#account_page #registration_step_1,
+#account_page #registration_step_2 {
     background: Canvas !important;
     color: CanvasText !important;
     color-scheme: light dark;
@@ -343,20 +345,6 @@ section,
     display: flex;
     flex-direction: column;
     padding-top: 0 !important;
-}
-
-
-   
-#account_page #registration_step_1 {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-#account_page #registration_step_1 > button {
-    display: block;
-    width: 100%;
-    margin: auto 0 10px;
 }
 
    
@@ -375,7 +363,9 @@ section,
 #login_page #login_form > button,
 #login_page #otp_form > button,
 #forgot_password_page > button,
-#reset_password_page button {
+#reset_password_page button,
+#account_page #registration_step_1 > button,
+#account_page #registration_step_2 > button {
     margin: auto 0 10px;
     width: 100%;
 }
