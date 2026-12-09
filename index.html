@@ -1174,7 +1174,8 @@ footer {
     
 </header>
 
-<!-- ACCOUNT PAGE -->  <section id="account_page" class="hidden">  <div id="auth_area">  
+<!-- ACCOUNT PAGE -->  
+<section id="account_page" class="hidden">  <div id="auth_area">  
 
  <h3 data-i18n="create_account">Let’s get you registered!</h3>  
 
@@ -1187,13 +1188,35 @@ footer {
            Login  
        </a>  
    </p>  
-     
-    <input  
-        type="text"  
-        id="full_name"  
-        placeholder="Full Name"  
-        data-i18n-placeholder="full_name"  
-    >  
+
+        <!-- PROGRESS -->
+        <div id="registration_progress">
+            <span id="registration_step_text">Step 1 of 2</span>
+
+            <div class="registration-progress-track">
+                <div id="registration_progress_bar"></div>
+            </div>
+        </div>
+
+
+        <!-- STEP 1 -->
+        <div id="registration_step_1">
+
+            <button
+                type="button"
+                id="country_selector"
+                onclick="openCountrySelector()">
+            
+                <span id="selected_country_flag">🇷🇼</span>
+
+                <span class="country-selector-text">
+                    <span>Country of residence</span>
+                    <strong id="selected_country_name">Rwanda</strong>
+                </span>
+
+                <span class="country-chevron">⌄</span>
+
+            </button>
 
     <input  
         type="email"  
@@ -1230,10 +1253,14 @@ footer {
       
     <p id="message" class="message manual-text-color"></p>  
      
-    <button onclick="register()" data-i18n="register">Register</button>  
+       <button
+                type="button"
+                onclick="nextRegistrationStep()">
+                Continue
+            </button>
 
 </div>
-
+</div>
 </section>  
 
 
