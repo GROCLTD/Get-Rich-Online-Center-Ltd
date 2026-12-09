@@ -3388,73 +3388,160 @@ function previousRegistrationStep() {
 }
 
 
-// ========================================  
-// CLIENT REGISTRATION  
-// ========================================  
-async function register() {  
-  
-    const fullName =  
-        document.getElementById("full_name").value.trim();  
-  
-    const email =  
-        document.getElementById("email").value.trim();  
-  
-    const password =  
-        document.getElementById("password").value;  
-  
-    if (!fullName || !email || !password) {  
+// ========================================
+// CLIENT REGISTRATION
+// ========================================
+async function register() {
+
+    // STEP 1
+    const country =
+        document.getElementById("selected_country_name").textContent.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+
+    // STEP 2
+    const firstName =
+        document.getElementById("first_name").value.trim();
+
+    const lastName =
+        document.getElementById("last_name").value.trim();
+
+    const phoneCountry =
+        document.getElementById("phone_country").value;
+
+    const phoneNumber =
+        document.getElementById("phone_number").value.trim();
+
+    const dateOfBirth =
+        document.getElementById("date_of_birth").value;
+
+
+    // ========================================
+    // VALIDATION
+    // ========================================
+    if (
+        !country ||
+        !email ||
+        !password ||
+        !firstName ||
+        !lastName ||
+        !phoneCountry ||
+        !phoneNumber ||
+        !dateOfBirth
+    ) {
         showMessage(t("please_fill_fields"));
-        return;  
-    }  
- 
+        return;
+    }
+
+    if (!document.getElementById("email").checkValidity()) {
+        document.getElementById("email").reportValidity();
+        return;
+    }
+
+    if (password.length < 6) {
+        showMessage(t("password_min_length"));
+        return;
+    }
+
+    if (!/^[0-9]+$/.test(phoneNumber)) {
+        document.getElementById("phone_number").focus();
+        return;
+    }
+
+
+    // ========================================
+    // EMAIL REDIRECT
+    // ========================================
     const emailRedirect = new URL(
-    window.location.origin + window.location.pathname
+        window.location.origin + window.location.pathname
     );
 
     emailRedirect.searchParams.set("page", "login_page");
     emailRedirect.searchParams.set("lang", getSelectedLanguage());
-    
-    const { data, error } = await db.auth.signUp({  
-        email: email,  
-        password: password,  
-        options: {  
-            data: {  
-            full_name: fullName  
-            },  
+
+
+    // ========================================
+    // SUPABASE REGISTRATION
+    // ========================================
+    const { data, error } = await db.auth.signUp({
+
+        email: email,
+
+        password: password,
+
+        options: {
+
+            data: {
+                first_name: firstName,
+                last_name: lastName,
+                country: country,
+                phone_country_code: phoneCountry,
+                phone_number: phoneNumber,
+                phone: phoneCountry + phoneNumber,
+                date_of_birth: dateOfBirth
+            },
+
             emailRedirectTo: emailRedirect.toString()
-        }  
-    });  
-  
-   if (error) {
-    if (error.message.toLowerCase().includes("at least 6 characters")) {
-        showMessage(t("password_min_length"));
-    } else {
-        showMessage(translateAuthError(error.message));
+
+        }
+
+    });
+
+
+    // ========================================
+    // ERROR HANDLING
+    // ========================================
+    if (error) {
+
+        if (
+            error.message.toLowerCase().includes("at least 6 characters")
+        ) {
+            showMessage(t("password_min_length"));
+
+        } else {
+
+            showMessage(translateAuthError(error.message));
+
+        }
+
+        return;
     }
-    return;
-   }
-  
-    // CHECK EXISTING EMAIL  
-    if (  
-        data.user &&  
-        data.user.identities &&  
-        data.user.identities.length === 0  
-    ) {  
+
+
+    // ========================================
+    // CHECK EXISTING EMAIL
+    // ========================================
+    if (
+        data.user &&
+        data.user.identities &&
+        data.user.identities.length === 0
+    ) {
+
         showMessage(t("email_already_exists"));
-        return;  
-    }  
-  
-    document.getElementById("full_name").value = "";  
-    document.getElementById("email").value = "";  
-    document.getElementById("password").value = "";  
-      
+        return;
+    }
+
+
+    // ========================================
+    // CLEAR REGISTRATION FIELDS
+    // ========================================
+    document.getElementById("first_name").value = "";
+    document.getElementById("last_name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("phone_number").value = "";
+    document.getElementById("date_of_birth").value = "";
+
     showMessage(t("registration_success"));
-    }  
+
+}
 
 
-// ========================================  
-// OTP LOGIN STATE  
-// ========================================  
 
 // ========================================
 // TRANSLATE AUTH AND OTP ERRORS
