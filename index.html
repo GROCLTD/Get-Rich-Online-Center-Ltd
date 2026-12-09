@@ -3500,23 +3500,26 @@ async function register() {
     // ERROR HANDLING
     // ========================================
     if (error) {
-    
-        document.getElementById("registration_step_2").classList.add("hidden");
-        document.getElementById("registration_step_1").classList.remove("hidden");
 
         // CHECK EXISTING PHONE NUMBER
-        if (
-            error.message.toLowerCase().includes("profiles_phone_unique") ||
-            error.message.toLowerCase().includes("duplicate key")
-        ) {
+        if (error.message.toLowerCase().includes("profiles_phone_unique")) {
             showMessage(t("phone_already_exists"), "step_2_message");
+            document.getElementById("phone_number").focus();
             return;
         }
 
+        // RETURN TO STEP 1 FOR OTHER ERRORS
+        document.getElementById("registration_step_2").classList.add("hidden");
+        document.getElementById("registration_step_1").classList.remove("hidden");
+
         if (error.message.toLowerCase().includes("at least 6 characters")) {
-        showMessage(t("password_min_length"), "step_1_message");
+
+            showMessage(t("password_min_length"), "step_1_message");
+
         } else {
+
             showMessage(translateAuthError(error.message), "step_1_message");
+
         }
 
         return;
