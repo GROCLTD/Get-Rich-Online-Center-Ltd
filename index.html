@@ -351,9 +351,14 @@ section,
 
 #account_page #auth_area,
 #login_page #login_form {
-    margin-top: 0 !important;
     padding-top: 0 !important;
-   }
+    margin-top: 0 !important;
+}
+
+#account_page #auth_area > :first-child,
+#login_page #login_form > :first-child {
+    margin-top: 0 !important;
+}
 
 /* PAGE CONTENT */
 #account_page #auth_area,
