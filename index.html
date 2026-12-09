@@ -4475,15 +4475,40 @@ async function loadRegistrationCountries() {
         return;
     }
 
-    const response = await fetch(
-        "https://restcountries.com/v3.1/all?fields=name,cca2,idd,flag"
-    );
+    const [codesResponse, flagsResponse] = await Promise.all([
+        fetch("https://countriesnow.space/api/v0.1/countries/codes"),
+        fetch("https://countriesnow.space/api/v0.1/countries/flag/unicode")
+    ]);
 
-    if (!response.ok) {
+    if (!codesResponse.ok || !flagsResponse.ok) {
         throw new Error("Could not load countries");
     }
 
-    registrationCountries = await response.json();
+    const codesData = await codesResponse.json();
+    const flagsData = await flagsResponse.json();
+
+    if (codesData.error || flagsData.error) {
+        throw new Error("Country API returned an error");
+    }
+
+    const flags = new Map(
+        flagsData.data.map(country => [
+            country.iso2,
+            country.unicodeFlag
+        ])
+    );
+
+    registrationCountries = codesData.data.map(country => ({
+        name: {
+            common: country.name
+        },
+        cca2: country.code,
+        flag: flags.get(country.code) || "",
+        idd: {
+            root: country.dial_code.replace(/\s/g, ""),
+            suffixes: [""]
+        }
+    }));
 
     registrationCountries.sort((a, b) =>
         getRegistrationCountryName(a).localeCompare(
@@ -4496,25 +4521,21 @@ async function loadRegistrationCountries() {
 
     if (phoneCountry) {
         phoneCountry.innerHTML = "";
-    }
-   
-    phoneCountry.innerHTML = "";
 
-    registrationCountries.forEach(country => {
+        registrationCountries.forEach(country => {
 
-        const code = getRegistrationPhoneCode(country);
+            const code = getRegistrationPhoneCode(country);
 
-        if (!code) return;
+            if (!code) return;
 
-        const option = document.createElement("option");
+            const option = document.createElement("option");
 
-        option.value = code;
-        option.textContent = `${country.flag} ${code}`;
+            option.value = code;
+            option.textContent = `${country.flag} ${code}`;
 
-        if (phoneCountry) {
             phoneCountry.appendChild(option);
-         }
-    });
+        });
+    }
 }
 
 
