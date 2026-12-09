@@ -121,6 +121,8 @@ input:focus,
     margin-right: 5px;
 }
 
+
+
 /* PHONE NUMBER */
 .phone-wrapper {
     display: flex;
@@ -1294,28 +1296,21 @@ footer {
         <!-- STEP 1 -->
         <div id="registration_step_1">
 
-            <h4>Account Information</h4>
+            <button
+                type="button"
+                id="country_selector"
+                onclick="openCountrySelector()">
+            
+                <span id="selected_country_flag">🇷🇼</span>
 
-            <!-- COUNTRY SELECTOR -->
-            <div class="country-selector-wrapper">
+                <span class="country-selector-text">
+                    <span>Country of residence</span>
+                    <strong id="selected_country_name">Rwanda</strong>
+                </span>
 
-                <button
-                    type="button"
-                    id="country_selector"
-                    onclick="openCountrySelector()">
+                <span class="country-chevron">⌄</span>
 
-                    <span id="selected_country_flag">🇷🇼</span>
-
-                    <span class="country-selector-text">
-                        <span>Country of residence</span>
-                        <strong id="selected_country_name">Rwanda</strong>
-                    </span>
-
-                    <span class="country-chevron">⌄</span>
-
-                </button>
-
-            </div>
+            </button>
 
 
             <input
