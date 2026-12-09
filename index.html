@@ -4428,7 +4428,339 @@ async function logout() {
     // RETURN TO HOME WITH A CLEAN PAGE STATE
     window.location.replace(window.location.pathname);
 }
-  
+
+
+// ========================================
+// REGISTRATION COUNTRIES
+// ========================================
+
+let registrationCountries = [];
+let selectedRegistrationCountry = "RW";
+let countryModal = null;
+
+
+// GET COUNTRY NAME
+function getRegistrationCountryName(country) {
+    try {
+        const language = getSelectedLanguage();
+
+        const displayNames = new Intl.DisplayNames(
+            [language],
+            { type: "region" }
+        );
+
+        return displayNames.of(country.cca2) || country.name.common;
+
+    } catch (error) {
+        return country.name.common;
+    }
+}
+
+
+// GET PHONE CODE
+function getRegistrationPhoneCode(country) {
+    if (!country.idd || !country.idd.root) {
+        return "";
+    }
+
+    const suffix = country.idd.suffixes?.[0] || "";
+
+    return country.idd.root + suffix;
+}
+
+
+// LOAD ALL COUNTRIES
+async function loadRegistrationCountries() {
+
+    if (registrationCountries.length > 0) {
+        return;
+    }
+
+    const response = await fetch(
+        "https://restcountries.com/v3.1/all?fields=name,cca2,idd,flag"
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not load countries");
+    }
+
+    registrationCountries = await response.json();
+
+    registrationCountries.sort((a, b) =>
+        getRegistrationCountryName(a).localeCompare(
+            getRegistrationCountryName(b)
+        )
+    );
+
+    // FILL PHONE COUNTRY CODES
+    const phoneCountry = document.getElementById("phone_country");
+
+    phoneCountry.innerHTML = "";
+
+    registrationCountries.forEach(country => {
+
+        const code = getRegistrationPhoneCode(country);
+
+        if (!code) return;
+
+        const option = document.createElement("option");
+
+        option.value = code;
+        option.textContent = `${country.flag} ${code}`;
+
+        phoneCountry.appendChild(option);
+    });
+}
+
+
+// UPDATE SELECTED COUNTRY DISPLAY
+function updateCountryDisplay() {
+
+    const country = registrationCountries.find(
+        item => item.cca2 === selectedRegistrationCountry
+    );
+
+    if (!country) return;
+
+    document.getElementById("selected_country_flag").textContent =
+        country.flag;
+
+    document.getElementById("selected_country_name").textContent =
+        getRegistrationCountryName(country);
+
+    const phoneCode = getRegistrationPhoneCode(country);
+
+    if (phoneCode) {
+        document.getElementById("phone_country").value = phoneCode;
+    }
+}
+
+
+// DETECT VISITOR COUNTRY USING IP
+async function detectRegistrationCountry() {
+
+    if (localStorage.getItem("registrationCountryCode")) {
+        selectedRegistrationCountry =
+            localStorage.getItem("registrationCountryCode");
+
+        return;
+    }
+
+    try {
+        const response = await fetch("https://ipapi.co/json/");
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (data.country_code) {
+            const countryExists = registrationCountries.some(
+                country => country.cca2 === data.country_code
+            );
+
+            if (countryExists) {
+                selectedRegistrationCountry = data.country_code;
+            }
+        }
+
+    } catch (error) {
+        console.log("Country detection unavailable.");
+    }
+}
+
+
+// CREATE COUNTRY SELECTOR
+function createCountryModal() {
+
+    if (countryModal) return;
+
+    countryModal = document.createElement("div");
+
+    countryModal.id = "registration_country_modal";
+
+    countryModal.style.cssText = `
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: rgba(0,0,0,0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+    `;
+
+    countryModal.innerHTML = `
+        <div style="
+            width: 100%;
+            max-width: 420px;
+            max-height: 80dvh;
+            background: Canvas;
+            color: CanvasText;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        ">
+
+            <input
+                type="search"
+                id="registration_country_search"
+                placeholder="Search country..."
+                style="
+                    width: 100%;
+                    box-sizing: border-box;
+                    margin-bottom: 12px;
+                "
+            >
+
+            <div
+                id="registration_country_list"
+                style="
+                    overflow-y: auto;
+                    flex: 1;
+                "
+            ></div>
+
+        </div>
+    `;
+
+    countryModal.addEventListener("click", function(event) {
+        if (event.target === countryModal) {
+            closeCountrySelector();
+        }
+    });
+
+    document.body.appendChild(countryModal);
+
+    document.getElementById("registration_country_search")
+        .addEventListener("input", renderRegistrationCountries);
+}
+
+
+// DISPLAY COUNTRY LIST
+function renderRegistrationCountries() {
+
+    const search = document.getElementById(
+        "registration_country_search"
+    ).value.toLowerCase();
+
+    const list = document.getElementById(
+        "registration_country_list"
+    );
+
+    list.innerHTML = "";
+
+    registrationCountries.forEach(country => {
+
+        const name = getRegistrationCountryName(country);
+        const phoneCode = getRegistrationPhoneCode(country);
+
+        if (
+            !name.toLowerCase().includes(search) &&
+            !country.cca2.toLowerCase().includes(search) &&
+            !phoneCode.includes(search)
+        ) {
+            return;
+        }
+
+        const item = document.createElement("button");
+
+        item.type = "button";
+
+        item.style.cssText = `
+            width: 100%;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            margin: 0;
+            background: transparent;
+            color: CanvasText;
+            text-align: left;
+            border: none;
+            border-bottom: 1px solid rgba(128,128,128,0.2);
+            border-radius: 0;
+        `;
+
+        item.textContent =
+            `${country.flag}  ${name}  ${phoneCode}`;
+
+        item.addEventListener("click", function() {
+            selectRegistrationCountry(country.cca2);
+        });
+
+        list.appendChild(item);
+    });
+}
+
+
+// OPEN COUNTRY SELECTOR
+async function openCountrySelector() {
+
+    try {
+        await loadRegistrationCountries();
+
+        createCountryModal();
+
+        renderRegistrationCountries();
+
+        countryModal.style.display = "flex";
+
+        document.getElementById(
+            "registration_country_search"
+        ).value = "";
+
+    } catch (error) {
+        console.error("Country loading error:", error);
+    }
+}
+
+
+// SELECT COUNTRY
+function selectRegistrationCountry(countryCode) {
+
+    selectedRegistrationCountry = countryCode;
+
+    localStorage.setItem(
+        "registrationCountryCode",
+        countryCode
+    );
+
+    updateCountryDisplay();
+
+    closeCountrySelector();
+}
+
+
+// CLOSE COUNTRY SELECTOR
+function closeCountrySelector() {
+
+    if (countryModal) {
+        countryModal.style.display = "none";
+    }
+}
+
+
+// INITIALIZE REGISTRATION COUNTRIES
+async function initializeRegistrationCountries() {
+
+    try {
+        await loadRegistrationCountries();
+
+        await detectRegistrationCountry();
+
+        updateCountryDisplay();
+
+    } catch (error) {
+        console.error("Registration countries initialization error:", error);
+    }
+}
+
+initializeRegistrationCountries();
+
+   
 </script>  
 
     
