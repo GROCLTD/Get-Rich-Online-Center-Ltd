@@ -79,11 +79,12 @@ input:focus,
 }
 
 #country_selector {
-   display: flex;
-   align-items: center;
-   gap: 10px;
-   text-align: left;
-   font: inherit;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    font: inherit;
+    position: relative;
 }
 
 #selected_country_flag {
@@ -112,12 +113,16 @@ input:focus,
 .country-chevron {
     font-size: 20px;
     line-height: 1;
-    font-weight: 0;
+    font-weight: 300;
+    margin-left: auto;
     margin-right: 5px;
     transform: scaleX(1.8);
-    align-self: center;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    translate: 0 -50%;
 }
-
+   
 /* PHONE NUMBER */
 .phone-wrapper {
     display: flex;
