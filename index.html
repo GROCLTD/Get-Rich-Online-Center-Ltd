@@ -202,11 +202,7 @@ input:focus,
     flex-direction: column;
     min-height: 0;
 }
-   
-#registration_step_2 #phone_country option {
-    font-size: 13px;
-}
-   
+
 /* HIDE INACTIVE STEP */
 #account_page #registration_step_1.hidden,
 #account_page #registration_step_2.hidden {
@@ -981,7 +977,9 @@ footer {
 /* DARK MODE BACKGROUND COLORS */
 @media (prefers-color-scheme: dark) {
 
-    body,
+   countryModal.style.cssText,
+   countryModal.innerHTML,
+   body,
     input,
     textarea,
     select,
