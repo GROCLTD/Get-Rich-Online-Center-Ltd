@@ -347,20 +347,16 @@ section,
 
 
    
-#account_page,
-#login_page {
-    height: calc(100dvh - 70px);
-    min-height: 0 !important;
-    overflow: hidden !important;
-    box-sizing: border-box;
+#account_page #registration_step_1 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
-#account_page #auth_area,
-#login_page > div,
-#login_page #login_form,
-#login_page #otp_form {
-    min-height: 0;
-    overflow: hidden;
+#account_page #registration_step_1 > button {
+    display: block;
+    width: 100%;
+    margin: auto 0 10px;
 }
 
    
