@@ -198,7 +198,7 @@ input:focus,
 .otp-inputs {
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: left;
     gap: 10px;
     width: 100%;
 }
@@ -281,8 +281,8 @@ button,
 }
 
 /* BUTTON MINIMUM HEIGHT */
-button:not(#currentLanguage):not(.current-language),
-.button {
+button:not(#currentLanguage):not(.current-language):not(.home-section button),
+.button:not(.home-section .button) {
     min-height: 50px;
 }
 
@@ -966,7 +966,6 @@ footer {
     input,
     textarea,
     select,
-   .trust-device-option > input,
     #account_header,
     #login_header,
     #account_page,
