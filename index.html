@@ -1357,12 +1357,12 @@ footer {
                     id="country_selector"
                     onclick="openCountrySelector()">
 
-                    <span id="selected_country_flag">🇷🇼</span>
+                   <span id="selected_country_flag"></span>
 
-                    <span class="country-selector-text">
-                        <span>Country of residence</span>
-                        <strong id="selected_country_name">Rwanda</strong>
-                    </span>
+                   <span class="country-selector-text">
+                       <span>Country of residence</span>
+                       <strong id="selected_country_name"></strong>
+                   </span>
 
                    <span class="country-chevron">⌄</span>
 
@@ -4433,7 +4433,6 @@ async function logout() {
 // ========================================
 // REGISTRATION COUNTRIES
 // ========================================
-
 let registrationCountries = [];
 let selectedRegistrationCountry = "RW";
 let countryModal = null;
@@ -4539,12 +4538,16 @@ function updateCountryDisplay() {
 // DETECT VISITOR COUNTRY USING IP
 async function detectRegistrationCountry() {
 
-    if (localStorage.getItem("registrationCountryCode")) {
-        selectedRegistrationCountry =
-            localStorage.getItem("registrationCountryCode");
+    // CHECK SAVED COUNTRY
+    const savedCountry = localStorage.getItem("registrationCountryCode");
 
+    if (savedCountry) {
+        selectedRegistrationCountry = savedCountry;
         return;
     }
+
+    // DEFAULT COUNTRY
+    selectedRegistrationCountry = "RW";
 
     try {
         const response = await fetch("https://ipapi.co/json/");
@@ -4554,6 +4557,7 @@ async function detectRegistrationCountry() {
         const data = await response.json();
 
         if (data.country_code) {
+
             const countryExists = registrationCountries.some(
                 country => country.cca2 === data.country_code
             );
@@ -4564,7 +4568,7 @@ async function detectRegistrationCountry() {
         }
 
     } catch (error) {
-        console.log("Country detection unavailable.");
+        console.log("Country detection unavailable. Using Rwanda.");
     }
 }
 
