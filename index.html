@@ -3427,6 +3427,10 @@ async function register() {
     // VALIDATION
     // ========================================
     if (!country || !email || !password) {
+
+        document.getElementById("registration_step_2").classList.add("hidden");
+        document.getElementById("registration_step_1").classList.remove("hidden");
+
         showMessage(t("please_fill_fields"), "step_1_message");
         return;
     }
@@ -3506,15 +3510,18 @@ async function register() {
     // ========================================
     if (error) {
 
+        document.getElementById("registration_step_2").classList.add("hidden");
+        document.getElementById("registration_step_1").classList.remove("hidden");
+
         if (
             error.message.toLowerCase().includes("at least 6 characters")
         ) {
-           
-           showMessage(t("password_min_length"), "step_1_message");
+
+            showMessage(t("password_min_length"), "step_1_message");
 
         } else {
 
-           showMessage(translateAuthError(error.message), "step_2_message");
+            showMessage(translateAuthError(error.message), "step_1_message");
 
         }
 
@@ -3531,7 +3538,10 @@ async function register() {
         data.user.identities.length === 0
     ) {
 
-       showMessage(t("email_already_exists"), "step_2_message");
+        document.getElementById("registration_step_2").classList.add("hidden");
+        document.getElementById("registration_step_1").classList.remove("hidden");
+
+        showMessage(t("email_already_exists"), "step_1_message");
         return;
     }
 
