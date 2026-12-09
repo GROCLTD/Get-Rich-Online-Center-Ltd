@@ -356,27 +356,39 @@ section,
     min-height: 0;
     text-align: left;
 }
-   
+
 /* PAGE CONTENT */
 #account_page #auth_area,
 #login_page > div,
 #login_page #login_form,
-#forgot_password_page{
+#forgot_password_page {
     flex: 1;
     display: flex;
     flex-direction: column;
+    min-height: 0;
+}
+
+/* REGISTRATION STEPS */
+#account_page #registration_step_1,
+#account_page #registration_step_2 {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
 }
 
 /* PAGE BUTTONS */
+#account_page #registration_step_1 > button,
+#account_page #registration_step_2 > button,
 #account_page #auth_area > button,
 #login_page #login_form > button,
 #login_page #otp_form > button,
 #forgot_password_page > button,
-#reset_password_page button,
-#account_page #registration_step_1 > button,
-#account_page #registration_step_2 > button {
+#reset_password_page button {
+    display: block;
     margin: auto 0 10px;
     width: 100%;
+    flex-shrink: 0;
 }
 
 /* LANGUAGE SELECTOR */
