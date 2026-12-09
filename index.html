@@ -3333,29 +3333,25 @@ function nextRegistrationStep() {
     // VALIDATE EMAIL
     if (!email.value.trim()) {
         showMessage(t("please_fill_fields"), "step_1_message");
-        email.focus();
         return;
     }
 
     if (!email.checkValidity()) {
         showMessage(t("invalid_email"), "step_1_message");
-        email.focus();
         return;
     }
 
     // VALIDATE PASSWORD
     if (!password.value) {
         showMessage(t("please_fill_fields"), "step_1_message");
-        password.focus();
         return;
     }
 
     if (password.value.length < 6) {
         showMessage(t("password_min_length"), "step_1_message");
-        password.focus();
         return;
     }
-
+   
     // OPEN STEP 2
     document.getElementById("registration_step_1")
         .classList.add("hidden");
