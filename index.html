@@ -3476,15 +3476,16 @@ async function register() {
 
         options: {
 
-            data: {
-                first_name: firstName,
-                last_name: lastName,
-                country: country,
-                phone_country_code: phoneCountry,
-                phone_number: phoneNumber,
-                phone: phoneCountry + phoneNumber,
-                date_of_birth: dateOfBirth
-            },
+        data: {
+            first_name: firstName,
+            last_name: lastName,
+            full_name: firstName + " " + lastName,
+            country: country,
+            phone_country_code: phoneCountry,
+            phone_number: phoneNumber,
+            phone: phoneCountry + phoneNumber,
+            date_of_birth: dateOfBirth
+        },
 
             emailRedirectTo: emailRedirect.toString()
 
