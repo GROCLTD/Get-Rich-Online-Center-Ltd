@@ -117,32 +117,26 @@ input:focus,
 }
    
 /* PHONE NUMBER */
-.phone-country-wrapper {
-    position: relative;
-    width: 110px;
-    flex-shrink: 0;
+.phone-wrapper {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
 }
 
-.phone-country-wrapper select {
-    width: 100%;
-    appearance: none;
-    -webkit-appearance: none;
+.phone-wrapper select {
+    width: 100px;
+    flex-shrink: 0;
     border: none;
     outline: none;
     box-shadow: none;
     background: transparent;
     color: CanvasText;
-    padding: 0 25px 0 5px;
 }
 
-.phone-country-chevron {
-    position: absolute;
-    left: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    font-size: 16px;
-    line-height: 1;
+.phone-wrapper input {
+    flex: 1;
+    min-width: 0;
 }
 
    
@@ -1440,11 +1434,16 @@ footer {
 
             <div class="phone-wrapper">
 
-            <div class="phone-country-wrapper">
-                 <select id="phone_country">
-                 <option value="+250">🇷🇼 +250</option>
-                 </select>
-               <span class="phone-country-chevron">⌄</span>
+                <select id="phone_country">
+                    <option value="+250">🇷🇼 +250</option>
+                </select>
+
+                <input
+                    type="tel"
+                    id="phone_number"
+                    placeholder="Phone Number"
+                >
+
             </div>
 
             <input
