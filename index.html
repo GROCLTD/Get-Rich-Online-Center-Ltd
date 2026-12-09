@@ -202,7 +202,11 @@ input:focus,
     flex-direction: column;
     min-height: 0;
 }
-
+   
+#registration_step_2 #phone_country option {
+    font-size: 13px;
+}
+   
 /* HIDE INACTIVE STEP */
 #account_page #registration_step_1.hidden,
 #account_page #registration_step_2.hidden {
@@ -4616,25 +4620,32 @@ function createCountryModal() {
     countryModal.id = "registration_country_modal";
 
     countryModal.style.cssText = `
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        background: rgba(0,0,0,0.65);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 15px;
-    `;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            width: 100%;
+            height: 100%;
+            background: Canvas;
+            color: CanvasText;
+            color-scheme: light dark;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            padding: 0;
+   `;
 
     countryModal.innerHTML = `
         <div style="
             width: 100%;
-            max-width: 420px;
-            max-height: 80dvh;
+            height: 100%;
+            max-width: none;
+            max-height: none;
             background: Canvas;
             color: CanvasText;
-            border-radius: 12px;
-            padding: 15px;
+            color-scheme: light dark;
+            border-radius: 0;
+            padding: 20px;
+            padding-top: max(20px, env(safe-area-inset-top));
             display: flex;
             flex-direction: column;
             box-sizing: border-box;
