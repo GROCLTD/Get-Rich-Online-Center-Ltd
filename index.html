@@ -3327,68 +3327,49 @@ function nextRegistrationStep() {
     const email = document.getElementById("email");
     const password = document.getElementById("password");
 
-    // Validate email
+    // CLEAR PREVIOUS MESSAGE
+    document.getElementById("step_1_message").textContent = "";
+
+    // VALIDATE EMAIL
     if (!email.value.trim()) {
+        showMessage(t("please_fill_fields"), "step_1_message");
         email.focus();
-        email.reportValidity();
         return;
     }
 
     if (!email.checkValidity()) {
-        email.reportValidity();
+        showMessage(t("invalid_email"), "step_1_message");
+        email.focus();
         return;
     }
 
-    // Validate password
+    // VALIDATE PASSWORD
     if (!password.value) {
+        showMessage(t("please_fill_fields"), "step_1_message");
         password.focus();
-        password.reportValidity();
         return;
     }
 
     if (password.value.length < 6) {
-        password.setCustomValidity("Password must be at least 6 characters.");
-        password.reportValidity();
-        password.setCustomValidity("");
+        showMessage(t("password_min_length"), "step_1_message");
+        password.focus();
         return;
     }
 
-    // Open STEP 2
+    // OPEN STEP 2
     document.getElementById("registration_step_1")
         .classList.add("hidden");
 
     document.getElementById("registration_step_2")
         .classList.remove("hidden");
 
-    // Update progress
+    // UPDATE PROGRESS
     document.getElementById("registration_step_text").textContent =
         "Step 2 of 2";
 
     document.getElementById("registration_progress_bar")
         .style.width = "100%";
 }
-
-
-// ========================================
-// PREVIOUS REGISTRATION STEP
-// ========================================
-function previousRegistrationStep() {
-
-    // Open STEP 1
-    document.getElementById("registration_step_2")
-        .classList.add("hidden");
-
-    document.getElementById("registration_step_1")
-        .classList.remove("hidden");
-
-    // Update progress
-    document.getElementById("registration_step_text").textContent =
-        "Step 1 of 2";
-
-    document.getElementById("registration_progress_bar")
-        .style.width = "50%";
-}
-
 
 // ========================================
 // CLIENT REGISTRATION
@@ -3435,6 +3416,16 @@ async function register() {
         return;
     }
 
+     if (password.length < 6) {
+
+        document.getElementById("registration_step_2").classList.add("hidden");
+        document.getElementById("registration_step_1").classList.remove("hidden");
+
+        showMessage(t("password_min_length"), "step_1_message");
+        document.getElementById("password").focus();
+        return;
+    }
+   
     // ========================================
     // VALIDATION - STEP 2
     // ========================================
