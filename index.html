@@ -1406,7 +1406,7 @@ footer {
 
             </div>
 
-            <p id="message" class="message manual-text-color"></p>
+           <p id="step_1_message" class="message manual-text-color"></p>
            
             <button
                 type="button"
@@ -1458,7 +1458,9 @@ footer {
                 type="date"
                 id="date_of_birth"
             >
-
+            
+            <p id="step_2_message" class="message manual-text-color"></p>
+         
             <button
                 type="button"
                 onclick="previousRegistrationStep()">
@@ -3424,31 +3426,36 @@ async function register() {
     // ========================================
     // VALIDATION
     // ========================================
+    if (!country || !email || !password) {
+        showMessage(t("please_fill_fields"), "step_1_message");
+        return;
+    }
+
+    // ========================================
+    // VALIDATION - STEP 2
+    // ========================================
     if (
-        !country ||
-        !email ||
-        !password ||
         !firstName ||
         !lastName ||
         !phoneCountry ||
         !phoneNumber ||
         !dateOfBirth
     ) {
-        showMessage(t("please_fill_fields"));
+        showMessage(t("please_fill_fields"), "step_2_message");
         return;
     }
 
     if (!document.getElementById("email").checkValidity()) {
-        document.getElementById("email").reportValidity();
-        return;
-    }
+       document.getElementById("registration_step_2").classList.add("hidden");
+       document.getElementById("registration_step_1").classList.remove("hidden");
 
-    if (password.length < 6) {
-        showMessage(t("password_min_length"));
-        return;
+       showMessage(t("invalid_email"), "step_1_message");
+       document.getElementById("email").focus();
+       return;
     }
 
     if (!/^[0-9]+$/.test(phoneNumber)) {
+        showMessage(t("invalid_phone"), "step_2_message");
         document.getElementById("phone_number").focus();
         return;
     }
@@ -3502,11 +3509,12 @@ async function register() {
         if (
             error.message.toLowerCase().includes("at least 6 characters")
         ) {
-            showMessage(t("password_min_length"));
+           
+           showMessage(t("password_min_length"), "step_1_message");
 
         } else {
 
-            showMessage(translateAuthError(error.message));
+           showMessage(translateAuthError(error.message), "step_2_message");
 
         }
 
@@ -3523,7 +3531,7 @@ async function register() {
         data.user.identities.length === 0
     ) {
 
-        showMessage(t("email_already_exists"));
+       showMessage(t("email_already_exists"), "step_2_message");
         return;
     }
 
@@ -3538,7 +3546,7 @@ async function register() {
     document.getElementById("phone_number").value = "";
     document.getElementById("date_of_birth").value = "";
 
-    showMessage(t("registration_success"));
+   showMessage(t("registration_success"), "step_2_message");
 
 }
 
