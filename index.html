@@ -1494,6 +1494,14 @@ footer {
 </section>
 
 
+<footer>
+    Copyright © 2021–<script>
+        document.write(new Date().getFullYear());
+    </script>
+    All Rights Reserved
+</footer>
+
+   
 <!-- ========================================
      LANGUAGE PAGE
 ======================================== -->
@@ -1716,10 +1724,7 @@ footer {
     </div>
 
 </section>
-
-
-
-
+   
 
 <!-- ========================================
      LOGIN PAGE HEADER
@@ -1877,6 +1882,7 @@ footer {
     </div>
 
 </section>
+   
 
 <!-- ========================================
      FORGOT PASSWORD PAGE
@@ -1935,6 +1941,7 @@ footer {
 </section>
 
 
+   
 <!-- ========================================
      RESET PASSWORD PAGE
 ======================================== -->
@@ -2342,16 +2349,10 @@ footer {
     </div>
 
 </section>
-   
-<footer>
-    Copyright © 2021–<script>
-        document.write(new Date().getFullYear());
-    </script>
-    All Rights Reserved
-</footer>
-   
-<script>
 
+
+
+<script>
 
 // ========================================  
 // SUPABASE CONNECTION  
@@ -3573,18 +3574,21 @@ button.style.color = isOpen ? "#07111f" : "#ffffff";
 }    
     
 // CONTROL PAGE SCROLL    
-function updatePageScroll() {    
-    const homeOpen = !document    
-        .getElementById("main-menu")    
-        .classList.contains("hidden");    
-    
-    const dashboardOpen = !document    
-        .getElementById("dashboard_sidebar")    
-        .classList.contains("hidden");    
-    
-    document.body.style.overflow =    
-        (homeOpen || dashboardOpen) ? "hidden" : "";    
-}    
+function updatePageScroll() {
+
+    const homeMenu = document.getElementById("main-menu");
+    const dashboardMenu = document.getElementById("dashboard_sidebar");
+
+    const homeOpen = homeMenu &&
+        !homeMenu.classList.contains("hidden");
+
+    const dashboardOpen = dashboardMenu &&
+        !dashboardMenu.classList.contains("hidden");
+
+    document.body.style.overflow =
+        (homeOpen || dashboardOpen) ? "hidden" : "";
+
+}
       
 // ========================================    
 // HOME MENU    
