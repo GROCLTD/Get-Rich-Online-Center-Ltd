@@ -663,10 +663,6 @@ footer {
     border: none;
 }
 
-
-
-/* SHARED HOME AND DASHBOARD SIDEBAR CSS */
-
 /* SHOW ACTIVE EFFECT */
 #main-menu button:active {
     background: rgba(59, 130, 246, 0.12);
@@ -1013,6 +1009,44 @@ footer {
 
 
 
+/* ========================================
+   DASHBOARD HEADER
+======================================== */
+#dashboard_header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 60px;
+    padding: 8px 15px;
+    background: transparent;
+    border: none;
+    z-index: 1500;
+}
+
+#dashboard_header .brand-block {
+    display: none;
+}
+
+#dashboard_header .header-actions {
+    margin-left: auto;
+}
+
+.dashboard-profile-button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: CanvasText;
+    font-size: 25px;
+    cursor: pointer;
+}
 
 
 /* ========================================
@@ -1029,6 +1063,8 @@ footer {
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
+    padding-top: 50px;
+    padding-bottom: 100px;
     text-align: center;
 }
 
@@ -1038,24 +1074,6 @@ footer {
 
 #dashboard_home > p {
     margin-top: 0;
-}
-
-
-/* ========================================
-   DASHBOARD PROFILE BUTTON
-======================================== */
-.dashboard-profile-button {
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #26364a;
-    border-radius: 50%;
-    background: #0d1b2d;
-    color: white;
-    font-size: 20px;
-    cursor: pointer;
 }
 
 
@@ -1075,44 +1093,45 @@ footer {
     gap: 6px;
 }
 
-
 /* ========================================
-   DASHBOARD MENU GRID
+   DASHBOARD BOTTOM NAVIGATION
 ======================================== */
 .dashboard-menu-grid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 10px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
     width: 100%;
-    margin: 20px auto;
-    overflow-x: auto;
+    padding: 10px 5px;
+    margin: 0;
+    background: Canvas;
+    z-index: 1400;
 }
 
-.dashboard-menu-grid button {
-    min-width: 0;
-    min-height: 75px;
+.dashboard-menu-grid > span {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 8px 2px;
-    margin: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
+    gap: 5px;
+    min-width: 0;
+    text-align: center;
     color: CanvasText;
-    font-size: 13px;
-    text-align: center;
     cursor: pointer;
-    white-space: normal;
 }
-.dashboard-menu-grid button span {
-    display: block;
-    width: 100%;
-    text-align: center;
+
+.dashboard-menu-grid > span > span:first-child {
+    font-size: 25px;
 }
+
+.dashboard-menu-grid > span > span:last-child {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
 
 /* ========================================
    BOTTOM SHEET OVERLAY
@@ -1162,7 +1181,6 @@ footer {
     transform: translateY(0);
 }
 
-
 /* ========================================
    BOTTOM SHEET DRAG HANDLE
 ======================================== */
@@ -1184,8 +1202,6 @@ footer {
     background: #8994a3;
 }
 
-
-   rr*e
 /* ========================================
    BOTTOM SHEET CONTENT
 ======================================== */
@@ -1208,7 +1224,6 @@ footer {
     display: none !important;
 }
 
-
 /* ========================================
    PROFILE AVATAR
 ======================================== */
@@ -1224,7 +1239,6 @@ footer {
     font-size: 35px;
 }
 
-
 /* ========================================
    MOBILE RESPONSIVE
 ======================================== */
@@ -1235,21 +1249,13 @@ footer {
         border-radius: 16px 16px 0 0;
     }
 
-    .dashboard-menu-grid {
-        gap: 10px;
-    }
-
-    .dashboard-menu-grid button {
-        min-height: 80px;
-        font-size: 14px;
-    }
-
     #dashboard_sheet_content {
         padding-left: 15px;
         padding-right: 15px;
     }
 
 }
+
 
 
 </style>
@@ -2004,27 +2010,28 @@ footer {
      CLIENT DASHBOARD
 ======================================== -->
 <header class="main-header hidden" id="dashboard_header">
+
     <div class="header-actions">
 
-        <!-- PROFILE BUTTON -->
-        <button
-            type="button"
+        <span
             class="dashboard-profile-button"
             onclick="openDashboardSheet('profile')">
             👤
-        </button>
+        </span>
+
     </div>
+
 </header>
 
+
+<!-- DASHBOARD HOME -->
 <section id="dashboard_page" class="hidden">
 
-    <!-- DASHBOARD HOME -->
     <div id="dashboard_home">
 
-        <!-- TRADING ACCOUNT -->
         <div class="card">
 
-            <h3>Trading Account</h3>
+            <h3>Account</h3>
 
             <p>MT5 Account</p>
 
@@ -2046,7 +2053,8 @@ footer {
 
             </div>
 
-            <button type="button"
+            <button
+                type="button"
                 onclick="openDashboardSheet('trading_accounts')">
                 Manage Account
             </button>
@@ -2057,44 +2065,25 @@ footer {
         <!-- DASHBOARD MENU -->
         <div class="dashboard-menu-grid">
 
-            <button
-                type="button"
-                onclick="openDashboardSheet('trading_accounts')">
-
-                💳
+            <span onclick="openDashboardSheet('trading_accounts')">
+                <span>💳</span>
                 <span>Trading Accounts</span>
+            </span>
 
-            </button>
-
-
-            <button
-                type="button"
-                onclick="openDashboardSheet('strategies')">
-
-                📊
+            <span onclick="openDashboardSheet('strategies')">
+                <span>📊</span>
                 <span>Strategies</span>
+            </span>
 
-            </button>
-
-
-            <button
-                type="button"
-                onclick="openDashboardSheet('performance')">
-
-                📈
+            <span onclick="openDashboardSheet('performance')">
+                <span>📈</span>
                 <span>Performance</span>
+            </span>
 
-            </button>
-
-
-            <button
-                type="button"
-                onclick="openDashboardSheet('payments')">
-
-                💰
+            <span onclick="openDashboardSheet('payments')">
+                <span>💰</span>
                 <span>Payments</span>
-
-            </button>
+            </span>
 
         </div>
 
@@ -2273,6 +2262,7 @@ footer {
                 <div class="card">
 
                     <p>Total Profit / Loss</p>
+
                     <h2>--</h2>
 
                 </div>
@@ -2333,7 +2323,6 @@ footer {
     </div>
 
 </section>
-
    
     
 <footer>
