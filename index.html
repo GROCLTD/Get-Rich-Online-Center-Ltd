@@ -3363,6 +3363,28 @@ function nextRegistrationStep() {
         .style.width = "100%";
 }
 
+
+// ========================================
+// PREVIOUS REGISTRATION STEP
+// ========================================
+function previousRegistrationStep() {
+
+    // OPEN STEP 1
+    document.getElementById("registration_step_2")
+        .classList.add("hidden");
+
+    document.getElementById("registration_step_1")
+        .classList.remove("hidden");
+
+    // UPDATE PROGRESS
+    document.getElementById("registration_step_text").textContent =
+        "Step 1 of 2";
+
+    document.getElementById("registration_progress_bar")
+        .style.width = "50%";
+}
+
+
 // ========================================
 // CLIENT REGISTRATION
 // ========================================
