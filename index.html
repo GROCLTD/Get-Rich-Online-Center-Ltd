@@ -4676,7 +4676,9 @@ function createCountryModal() {
 
     document.body.appendChild(countryModal);
 
-    document.getElementById
+    document.getElementById("registration_country_search")
+        .addEventListener("input", renderRegistrationCountries);
+}
 
 
 // DISPLAY COUNTRY LIST
