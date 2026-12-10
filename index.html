@@ -1090,23 +1090,29 @@ footer {
 }
 
 .dashboard-menu-grid button {
-    min-height: 50px;
-    min-width: max-content;
-    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 75px;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 10px 15px;
-    border: 1px solid #26364a;
-    border-radius: 10px;
-    background: #0d1b2d;
-    color: white;
-    font-size: 14px;
+    gap: 6px;
+    padding: 8px 2px;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: CanvasText;
+    font-size: 13px;
+    text-align: center;
     cursor: pointer;
+    white-space: normal;
 }
-
+.dashboard-menu-grid button span {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
 
 /* ========================================
    BOTTOM SHEET OVERLAY
@@ -1998,16 +2004,6 @@ footer {
      CLIENT DASHBOARD
 ======================================== -->
 <header class="main-header hidden" id="dashboard_header">
-
-    <div class="brand-block">
-
-        <img
-            src="https://oagcymvgmxuwcvejtgdw.supabase.co/storage/v1/object/public/brand-assets/Get%20Rich%20Online%20Center%20Ltd%20Logo.png"
-            alt="GET RICH ONLINE CENTER LTD"
-            class="company-logo">
-
-    </div>
-
     <div class="header-actions">
 
         <!-- PROFILE BUTTON -->
@@ -2015,25 +2011,15 @@ footer {
             type="button"
             class="dashboard-profile-button"
             onclick="openDashboardSheet('profile')">
-
             👤
-
         </button>
-
     </div>
-
 </header>
-
 
 <section id="dashboard_page" class="hidden">
 
     <!-- DASHBOARD HOME -->
     <div id="dashboard_home">
-
-        <h2>Welcome</h2>
-
-        <p>Your Trading Dashboard</p>
-
 
         <!-- TRADING ACCOUNT -->
         <div class="card">
