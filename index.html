@@ -160,7 +160,22 @@ input:focus,
     background: #3b82f6;
     border-radius: 10px;
 }
+
    
+.registration-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.registration-back {
+    align-self: flex-start;
+    color: #3b82f6;
+    padding: 5px 0;
+    font-size: 16px;
+}
+
 
 /* STEP 1 BUTTON */
 #account_page #registration_step_1 > button {
@@ -1457,19 +1472,24 @@ footer {
             
             <p id="step_2_message" class="message manual-text-color"></p>
          
-            <button type="submit" id="complete_registration_button">
-    Complete Registration
-</button>
+            <div class="registration-actions">
 
-<button type="button"
-        onclick="previousRegistrationStep()"
-        id="back_registration_button">
-    ← Back
-</button>
+            <span
+               class="registration-back"
+               onclick="previousRegistrationStep()">
+               ← Back
+            </span>
+
+            <button
+               type="button"
+               onclick="register()">
+               Complete Registration
+            </button>  
+
+          </div>
            
-
-        </div>
-
+       </div>
+       
     </div>
 
 </section>
