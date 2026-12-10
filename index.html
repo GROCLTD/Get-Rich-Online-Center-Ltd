@@ -5434,10 +5434,70 @@ async function initializeRegistrationCountries() {
 
 initializeRegistrationCountries();
 
-   
+
+// ========================================
+// ALLOW REFRESH ON HOME ONLY
+// ========================================
+function isHomeRefreshAllowed() {
+
+    const activePage = sessionStorage.getItem("activePage");
+
+    const homeMenu = document.getElementById("main-menu");
+    const dashboardMenu = document.getElementById("dashboard_sidebar");
+
+    const isHome = !activePage || activePage === "home";
+
+    const homeMenuOpen = homeMenu &&
+        !homeMenu.classList.contains("hidden");
+
+    const dashboardMenuOpen = dashboardMenu &&
+        !dashboardMenu.classList.contains("hidden");
+
+    return isHome && !homeMenuOpen && !dashboardMenuOpen;
+}
+
+
+// BLOCK KEYBOARD REFRESH OUTSIDE HOME
+window.addEventListener("keydown", function(event) {
+
+    if (
+        !isHomeRefreshAllowed() &&
+        (
+            event.key === "F5" ||
+            (event.ctrlKey && event.key.toLowerCase() === "r") ||
+            (event.metaKey && event.key.toLowerCase() === "r")
+        )
+    ) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+});
+
+
+// BLOCK MOBILE PULL-TO-REFRESH OUTSIDE HOME
+let refreshTouchStart = 0;
+
+document.addEventListener("touchstart", function(event) {
+
+    if (!isHomeRefreshAllowed() && window.scrollY <= 0) {
+        refreshTouchStart = event.touches[0].clientY;
+    }
+
+}, { passive: true });
+
+
+document.addEventListener("touchmove", function(event) {
+
+    if (
+        !isHomeRefreshAllowed() &&
+        window.scrollY <= 0 &&
+        event.touches[0].clientY > refreshTouchStart
+    ) {
+        event.preventDefault();
+    }
+
+}, { passive: false });
+
+
 </script>  
-
-    
-
-
-    
