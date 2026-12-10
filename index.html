@@ -977,9 +977,7 @@ footer {
 /* DARK MODE BACKGROUND COLORS */
 @media (prefers-color-scheme: dark) {
 
-   countryModal.style.cssText,
-   countryModal.innerHTML,
-   body,
+    body,
     input,
     textarea,
     select,
@@ -1439,9 +1437,7 @@ footer {
 
                 <div class="phone-country-wrapper">
 
-                    <select id="phone_country">
-                        <option value="+250">🇷🇼 +250</option>
-                    </select>
+                    <select id="phone_country"></select>
 
                 </div>
 
@@ -4469,6 +4465,52 @@ function getRegistrationPhoneCode(country) {
     return country.idd.root + suffix;
 }
 
+// ========================================
+// REGISTRATION LIST BACKGROUND
+// ========================================
+function updateRegistrationListBackground() {
+
+    const darkMode = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches;
+
+    const background = darkMode
+        ? "#ffffff"
+        : "#0b192b";
+
+    // COUNTRY MODAL
+    if (countryModal) {
+        countryModal.style.background = background;
+
+        if (countryModal.firstElementChild) {
+            countryModal.firstElementChild.style.background = background;
+        }
+
+        const list = document.getElementById(
+            "registration_country_list"
+        );
+
+        if (list) {
+            list.style.background = background;
+
+            list.querySelectorAll("button").forEach(item => {
+                item.style.background = background;
+            });
+        }
+    }
+
+    // PHONE CODE LIST
+    const phoneCountry = document.getElementById("phone_country");
+
+    if (phoneCountry) {
+        phoneCountry.style.background = background;
+
+        phoneCountry.querySelectorAll("option").forEach(option => {
+            option.style.background = background;
+        });
+    }
+}
+
 
 // LOAD ALL COUNTRIES
 async function loadRegistrationCountries() {
@@ -4538,6 +4580,7 @@ async function loadRegistrationCountries() {
             phoneCountry.appendChild(option);
         });
     }
+   updateRegistrationListBackground();
 }
 
 
@@ -4678,6 +4721,8 @@ function createCountryModal() {
     });
 
     document.body.appendChild(countryModal);
+  
+    updateRegistrationListBackground();
 
     document.getElementById("registration_country_search")
         .addEventListener("input", renderRegistrationCountries);
@@ -4722,7 +4767,7 @@ function renderRegistrationCountries() {
             gap: 12px;
             padding: 10px;
             margin: 0;
-            background: transparent;
+            background: var(--registration-list-bg);
             color: CanvasText;
             text-align: left;
             border: none;
@@ -4739,6 +4784,8 @@ function renderRegistrationCountries() {
 
         list.appendChild(item);
     });
+
+    updateRegistrationListBackground();
 }
 
 
