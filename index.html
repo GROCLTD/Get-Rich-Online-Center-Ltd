@@ -1357,7 +1357,9 @@ footer {
 
         <!-- PROGRESS -->
         <div id="registration_progress">
-            <span id="registration_step_text">Step 1 of 2</span>
+           <span id="registration_step_text" data-i18n="registration_step_1">
+               Step 1 of 2
+           </span>
 
             <div class="registration-progress-track">
                 <div id="registration_progress_bar"></div>
@@ -2001,6 +2003,15 @@ const translations = {
         email: "Email",
         password: "Password",
         confirm_password: "Confirm password",
+        registration_step_1: "Step 1 of 2",
+        registration_step_2: "Step 2 of 2",
+        country_of_residence: "Country of residence",
+        continue: "Continue",
+        first_name: "First Name",
+        last_name: "Last Name",
+        phone_number: "Phone Number",
+        back: "Back",
+        complete_registration: "Complete Registration",
         create_account_button: "Create an account",
         already_have_account: "Already have an account?",
         client_login: "Access your account",
@@ -2088,6 +2099,15 @@ const translations = {
         email: "E-mail",
         password: "Mot de passe",
         confirm_password: "Confirmer le mot de passe",
+        registration_step_1: "Étape 1 sur 2",
+        registration_step_2: "Étape 2 sur 2",
+        country_of_residence: "Pays de résidence",
+        continue: "Continuer",
+        first_name: "Prénom",
+        last_name: "Nom de famille",
+        phone_number: "Numéro de téléphone",
+        back: "Retour",
+        complete_registration: "Terminer l'inscription",
         create_account_button: "Créer un compte",
         already_have_account: "Vous avez déjà un compte ?",
         client_login: "Accédez à votre compte",
@@ -2175,6 +2195,15 @@ const translations = {
         email: "Barua pepe",
         password: "Nenosiri",
         confirm_password: "Thibitisha nenosiri",
+        registration_step_1: "Hatua ya 1 kati ya 2",
+        registration_step_2: "Hatua ya 2 kati ya 2",
+        country_of_residence: "Nchi unayoishi",
+        continue: "Endelea",
+        first_name: "Jina la kwanza",
+        last_name: "Jina la mwisho",
+        phone_number: "Nambari ya simu",
+        back: "Rudi",
+        complete_registration: "Kamilisha usajili",
         create_account_button: "Fungua Akaunti",
         already_have_account: "Tayari una akaunti?",
         client_login: "Ingia kwenye Akaunti Yako",
@@ -2262,6 +2291,15 @@ const translations = {
         email: "Email",
         password: "Ijambo ry'ibanga",
         confirm_password: "Emeza ijambo ry'ibanga",
+        registration_step_1: "Intambwe ya 1 kuri 2",
+        registration_step_2: "Intambwe ya 2 kuri 2",
+        country_of_residence: "Igihugu utuyemo",
+        continue: "Komeza",
+        first_name: "Izina rya mbere",
+        last_name: "Izina ry'umuryango",
+        phone_number: "Nimero ya telefoni",
+        back: "Subira inyuma",
+        complete_registration: "Soza kwiyandikisha",
         create_account_button: "Fungura konti",
         already_have_account: "Usanzwe ufite konti?",
         client_login: "Injira muri konti yawe",
@@ -2349,6 +2387,15 @@ const translations = {
         email: "Correo electrónico",
         password: "Contraseña",
         confirm_password: "Confirmar contraseña",
+        registration_step_1: "Paso 1 de 2",
+        registration_step_2: "Paso 2 de 2",
+        country_of_residence: "País de residencia",
+        continue: "Continuar",
+        first_name: "Nombre",
+        last_name: "Apellido",
+        phone_number: "Número de teléfono",
+        back: "Atrás",
+        complete_registration: "Completar registro",
         create_account_button: "Crear una cuenta",
         already_have_account: "¿Ya tienes una cuenta?",
         client_login: "Accede a tu cuenta",
@@ -2436,6 +2483,15 @@ const translations = {
         email: "البريد الإلكتروني",
         password: "كلمة المرور",
         confirm_password: "تأكيد كلمة المرور",
+        registration_step_1: "الخطوة 1 من 2",
+        registration_step_2: "الخطوة 2 من 2",
+        country_of_residence: "بلد الإقامة",
+        continue: "متابعة",
+        first_name: "الاسم الأول",
+        last_name: "اسم العائلة",
+        phone_number: "رقم الهاتف",
+        back: "رجوع",
+        complete_registration: "إكمال التسجيل",
         create_account_button: "إنشاء حساب",
         already_have_account: "هل لديك حساب بالفعل؟",
         client_login: "ادخل إلى حسابك",
@@ -2523,6 +2579,15 @@ const translations = {
         email: "电子邮箱",
         password: "密码",
         confirm_password: "确认密码",
+        registration_step_1: "第 1 步，共 2 步",
+        registration_step_2: "第 2 步，共 2 步",
+        country_of_residence: "居住国家",
+        continue: "继续",
+        first_name: "名字",
+        last_name: "姓氏",
+        phone_number: "电话号码",
+        back: "返回",
+        complete_registration: "完成注册",
         create_account_button: "创建账户",
         already_have_account: "已经拥有账户？",
         client_login: "访问您的账户",
@@ -3378,9 +3443,9 @@ function nextRegistrationStep() {
         .classList.remove("hidden");
 
     // UPDATE PROGRESS
-    document.getElementById("registration_step_text").textContent =
-        "Step 2 of 2";
-
+   document.getElementById("registration_step_text").textContent =
+    t("registration_step_2");
+   
     document.getElementById("registration_progress_bar")
         .style.width = "100%";
 }
@@ -3400,7 +3465,7 @@ function previousRegistrationStep() {
 
     // UPDATE PROGRESS
     document.getElementById("registration_step_text").textContent =
-        "Step 1 of 2";
+    t("registration_step_1");
 
     document.getElementById("registration_progress_bar")
         .style.width = "50%";
