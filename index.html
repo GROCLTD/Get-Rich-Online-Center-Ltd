@@ -1059,7 +1059,7 @@ footer {
 #dashboard_page {
     width: 100%;
     min-height: 100dvh;
-    padding: 20px;
+    padding: 10px clamp(15px, 5vw, 50px);
     box-sizing: border-box;
 }
 
@@ -1067,8 +1067,6 @@ footer {
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
-    padding-top: 50px;
-    padding-bottom: 100px;
     text-align: center;
 }
 
@@ -1106,7 +1104,6 @@ footer {
     right: 0;
     bottom: 0;
     display: grid;
-    padding: 20px;
     box-sizing: border-box;
     grid-template-columns: repeat(4, 1fr);
     gap: 0;
@@ -1134,7 +1131,6 @@ footer {
     font-size: 12px;
     white-space: nowrap;
     text-align: center;
-    padding: 20px;
 }
 
 /* ========================================
@@ -1209,7 +1205,6 @@ footer {
 #dashboard_sheet_content {
     width: 100%;
     flex: 1;
-    padding: 20px;
     overflow-y: auto;
     overscroll-behavior: contain;
     box-sizing: border-box;
