@@ -2451,6 +2451,115 @@ const db = supabase.createClient(
     SUPABASE_PUBLISHABLE_KEY  
 );  
 
+// ========================================
+// LOAD CLIENT PROFILE FROM SUPABASE
+// ========================================
+async function loadClientProfile() {
+
+    const { data: authData, error: authError } =
+        await db.auth.getUser();
+
+    if (authError || !authData.user) {
+        console.error("PROFILE AUTH ERROR:", authError);
+        return;
+    }
+
+    const user = authData.user;
+    const metadata = user.user_metadata || {};
+
+    // GET PROFILE FROM PROFILES TABLE
+    const { data: profile, error: profileError } = await db
+        .from("profiles")
+        .select("id, full_name, phone, country, created_at")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (profileError) {
+        console.error("PROFILE DATABASE ERROR:", profileError);
+    }
+
+    // COMBINE PROFILE AND AUTH DATA
+    const fullName =
+        profile?.full_name ||
+        metadata.full_name ||
+        (
+            (metadata.first_name || "") + " " +
+            (metadata.last_name || "")
+        ).trim() ||
+        "--";
+
+    const email = user.email || "--";
+
+    const phone =
+        profile?.phone ||
+        metadata.phone ||
+        "--";
+
+    const country =
+        profile?.country ||
+        metadata.country ||
+        "--";
+
+    const dateOfBirth =
+        metadata.date_of_birth || "--";
+
+    const profileId = user.id || "--";
+
+    const dateJoined =
+        profile?.created_at || user.created_at;
+
+    const formattedDate = dateJoined
+        ? new Date(dateJoined).toLocaleDateString(
+            getSelectedLanguage(),
+            {
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            }
+        )
+        : "--";
+
+
+    // UPDATE PROFILE OVERVIEW
+    document.getElementById("dashboard_profile_name").textContent =
+        fullName;
+
+    document.getElementById("dashboard_profile_email").textContent =
+        email;
+
+
+    // UPDATE PERSONAL INFORMATION
+    document.getElementById("profile_full_name").textContent =
+        fullName;
+
+    document.getElementById("profile_email").textContent =
+        email;
+
+    document.getElementById("profile_phone").textContent =
+        phone;
+
+    document.getElementById("profile_country").textContent =
+        country;
+
+
+    // UPDATE ACCOUNT INFORMATION
+    document.getElementById("profile_id").textContent =
+        profileId;
+
+    document.getElementById("profile_date_joined").textContent =
+        formattedDate;
+
+
+    // UPDATE DATE OF BIRTH IF ELEMENT EXISTS
+    const dobElement =
+        document.getElementById("profile_date_of_birth");
+
+    if (dobElement) {
+        dobElement.textContent = dateOfBirth;
+    }
+
+}
+
 
 // ========================================  
 // LANGUAGE SELECTION  
@@ -4374,7 +4483,9 @@ function openClientDashboard() {
         dashboard.classList.remove("hidden");  
     }  
   
-    window.scrollTo(0, 0);  
+    window.scrollTo(0, 0); 
+    
+    loadClientProfile();
 }  
 
 
@@ -4393,8 +4504,6 @@ async function completeVerifiedLogin() {
   
         return;  
     }  
-  
-    openClientDashboard();  
 }  
   
 // ========================================
