@@ -4590,14 +4590,6 @@ function updateCountryDisplay() {
 // DETECT VISITOR COUNTRY USING IP
 async function detectRegistrationCountry() {
 
-    // CHECK SAVED COUNTRY
-    const savedCountry = localStorage.getItem("registrationCountryCode");
-
-    if (savedCountry) {
-        selectedRegistrationCountry = savedCountry;
-        return;
-    }
-
     // DEFAULT COUNTRY
     selectedRegistrationCountry = "RW";
 
@@ -4796,11 +4788,17 @@ async function openCountrySelector() {
 // SELECT COUNTRY
 function selectRegistrationCountry(countryCode) {
 
-    selectedRegistrationCountry = countryCode;
+selectedRegistrationCountry = countryCode;  
 
-    updateCountryDisplay();
+localStorage.setItem(  
+    "registrationCountryCode",  
+    countryCode  
+);  
 
-    closeCountrySelector();
+updateCountryDisplay();  
+
+closeCountrySelector();
+
 }
 
 
