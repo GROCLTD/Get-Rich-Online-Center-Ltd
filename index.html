@@ -320,8 +320,7 @@ button:not(#currentLanguage):not(.current-language):not(.home-section button),
     min-height: 50px;
 }
 
-section,
-#dashboard_page {
+section {
     width: 100%;
     max-width: var(--page-max-width);
     margin-left: auto;
@@ -669,23 +668,20 @@ footer {
 /* SHARED HOME AND DASHBOARD SIDEBAR CSS */
 
 /* SHOW ACTIVE EFFECT */
-#main-menu button:active,
-#dashboard_sidebar button:active {
+#main-menu button:active {
     background: rgba(59, 130, 246, 0.12);
     color: #3b82f6;
 }
 
 /* MAIN MENU, DASHBOARD CONTENT */
-#main-menu,
-#dashboard_content {
+#main-menu {
     width: 100%;
     text-align: center;
     padding: 10px clamp(15px, 5vw, 50px);
 }
 
 /* HOME AND DASHBOARD SIDEBAR */
-#main-menu,
-#dashboard_sidebar {
+#main-menu {
     position: fixed;
     top: 0;
     bottom: 0;
@@ -713,8 +709,7 @@ footer {
 }
 
 /* HIDDEN SIDEBARS */
-#main-menu.hidden,
-#dashboard_sidebar.hidden {
+#main-menu.hidden {
     display: flex !important;
     visibility: hidden;
     opacity: 0;
@@ -722,8 +717,7 @@ footer {
 }
 
 /* OPEN SIDEBARS */
-#main-menu:not(.hidden),
-#dashboard_sidebar:not(.hidden) {
+#main-menu:not(.hidden) {
     display: flex;
     transform: translateX(0);
     visibility: visible;
@@ -733,8 +727,7 @@ footer {
 }
 
 /* SIDEBAR LINKS */
-#main-menu button,
-#dashboard_sidebar button {
+#main-menu button {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -796,8 +789,6 @@ footer {
     text-align: center;
 }
 
-
-/* HOME MAIN MENU */
 
 /* MAIN MENU CARDS */
 #main-menu .card {
@@ -932,34 +923,6 @@ footer {
 }
 
 
-/* ==================================================
-   3. REGISTER CSS
-================================================== */
-#dashboard_page {
-    max-width: none;
-    width: 100%;
-    min-height: 100vh;
-    padding: 10px clamp(15px, 5vw, 50px);
-    margin: 0;
-}
-
-/* DASHBOARD SIDEBAR */
-#dashboard_sidebar {
-    left: 0;
-}
-
-/* DASHBOARD SIDEBAR ANIMATION */
-#dashboard_sidebar {
-    transform: translateX(-100%);
-}
-
-/* REGISTER, LOGIN, LOGOUT AT THE BOTTOM */
-#dashboard_sidebar button:last-child {
-    margin-top: auto;
-    border-radius: 0;
-    color: #f87171;
-}
-
 /* TRUST DEVICE */
 .trust-device-option {
     display: grid;
@@ -1006,8 +969,6 @@ footer {
     #login_page,
     #reset_password_header,
     #forgot_password_page,
-    #dashboard_header,
-    #dashboard_sidebar,
     body.auth-language-open #language_page {
         background: #0b192b !important;
     }
@@ -1048,6 +1009,236 @@ footer {
     border-color: #26364a !important;
     cursor: not-allowed;
 }
+
+
+
+
+
+
+/* ========================================
+   DASHBOARD HOME
+======================================== */
+#dashboard_page {
+    width: 100%;
+    min-height: 100dvh;
+    padding: 20px clamp(15px, 5vw, 50px);
+    box-sizing: border-box;
+}
+
+#dashboard_home {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#dashboard_home > h2 {
+    margin-bottom: 5px;
+}
+
+#dashboard_home > p {
+    margin-top: 0;
+}
+
+
+/* ========================================
+   DASHBOARD PROFILE BUTTON
+======================================== */
+.dashboard-profile-button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #26364a;
+    border-radius: 50%;
+    background: #0d1b2d;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   TRADING ACCOUNT DETAILS
+======================================== */
+.dashboard-account-details {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.dashboard-account-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+
+/* ========================================
+   DASHBOARD MENU GRID
+======================================== */
+.dashboard-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px auto;
+}
+
+.dashboard-menu-grid button {
+    min-height: 85px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid #26364a;
+    border-radius: 10px;
+    background: #0d1b2d;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   BOTTOM SHEET OVERLAY
+======================================== */
+#dashboard_sheet_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1998;
+}
+
+#dashboard_sheet_overlay.hidden {
+    display: none !important;
+}
+
+
+/* ========================================
+   REUSABLE DASHBOARD BOTTOM SHEET
+======================================== */
+#dashboard_bottom_sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 700px;
+    height: 85dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    background: Canvas;
+    color: CanvasText;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.2);
+    z-index: 1999;
+    overflow: hidden;
+    transform: translateY(100%);
+    transition: transform 0.35s ease;
+}
+
+#dashboard_bottom_sheet.hidden {
+    display: none !important;
+}
+
+#dashboard_bottom_sheet:not(.hidden) {
+    display: flex;
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   BOTTOM SHEET DRAG HANDLE
+======================================== */
+.dashboard-drag-area {
+    width: 100%;
+    min-height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: none;
+}
+
+.dashboard-drag-line {
+    width: 45px;
+    height: 5px;
+    border-radius: 10px;
+    background: #8994a3;
+}
+
+
+/* ========================================
+   BOTTOM SHEET CONTENT
+======================================== */
+#dashboard_sheet_content {
+    width: 100%;
+    flex: 1;
+    padding: 10px 20px 30px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+}
+
+.dashboard-sheet-page {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.dashboard-sheet-page.hidden {
+    display: none !important;
+}
+
+
+/* ========================================
+   PROFILE AVATAR
+======================================== */
+.dashboard-avatar {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #0d1b2d;
+    font-size: 35px;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+@media (max-width: 480px) {
+
+    #dashboard_bottom_sheet {
+        height: 90dvh;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .dashboard-menu-grid {
+        gap: 10px;
+    }
+
+    .dashboard-menu-grid button {
+        min-height: 80px;
+        font-size: 14px;
+    }
+
+    #dashboard_sheet_content {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+}
+
 
 </style>
 
@@ -1798,58 +1989,360 @@ footer {
    
 
 <!-- ========================================
-     CLIENT DASHBOARD PAGE
+     CLIENT DASHBOARD
 ======================================== -->
 <header class="main-header hidden" id="dashboard_header">
 
     <div class="brand-block">
 
         <img
-          src="https://oagcymvgmxuwcvejtgdw.supabase.co/storage/v1/object/public/brand-assets/Get%20Rich%20Online%20Center%20Ltd%20Logo.png"
-          alt="GET RICH ONLINE CENTER LTD"
-          class="company-logo">
+            src="https://oagcymvgmxuwcvejtgdw.supabase.co/storage/v1/object/public/brand-assets/Get%20Rich%20Online%20Center%20Ltd%20Logo.png"
+            alt="GET RICH ONLINE CENTER LTD"
+            class="company-logo">
+
     </div>
 
     <div class="header-actions">
 
-    <button
-     class="menu-button"
-     id="dashboard_menu_button"
-     onclick="toggleDashboardMenu(event)">
-    ☰
-    </button>
+        <!-- PROFILE BUTTON -->
+        <button
+            type="button"
+            class="dashboard-profile-button"
+            onclick="openDashboardSheet('profile')">
+
+            👤
+
+        </button>
 
     </div>
 
 </header>
 
+
 <section id="dashboard_page" class="hidden">
 
-    <div id="dashboard_sidebar" class="hidden">
+    <!-- DASHBOARD HOME -->
+    <div id="dashboard_home">
 
-        <button data-i18n="profile">👤 Profile</button>
+        <h2>Welcome</h2>
 
-        <button data-i18n="trading_accounts">💳 Trading Accounts</button>
+        <p>Your Trading Dashboard</p>
 
-        <button data-i18n="strategies">📊 Strategies</button>
 
-        <button data-i18n="performance">📈 Performance</button>
+        <!-- TRADING ACCOUNT -->
+        <div class="card">
 
-        <button data-i18n="payments">💰 Payments</button>
+            <h3>Trading Account</h3>
 
-        <button onclick="logout()" data-i18n="logout">🚪 Logout</button>
+            <p>MT5 Account</p>
+
+            <h2>Account Balance</h2>
+
+            <h1>--</h1>
+
+            <div class="dashboard-account-details">
+
+                <div>
+                    <span>Equity</span>
+                    <strong>--</strong>
+                </div>
+
+                <div>
+                    <span>Profit / Loss</span>
+                    <strong>--</strong>
+                </div>
+
+            </div>
+
+            <button type="button"
+                onclick="openDashboardSheet('trading_accounts')">
+                Manage Account
+            </button>
+
+        </div>
+
+
+        <!-- DASHBOARD MENU -->
+        <div class="dashboard-menu-grid">
+
+            <button
+                type="button"
+                onclick="openDashboardSheet('trading_accounts')">
+
+                💳
+                <span>Trading Accounts</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                onclick="openDashboardSheet('strategies')">
+
+                📊
+                <span>Strategies</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                onclick="openDashboardSheet('performance')">
+
+                📈
+                <span>Performance</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                onclick="openDashboardSheet('payments')">
+
+                💰
+                <span>Payments</span>
+
+            </button>
+
+        </div>
 
     </div>
 
-    <div id="dashboard_content">
 
-        <h2 data-i18n="dashboard_title">CLIENT DASHBOARD</h2>
+    <!-- ========================================
+         BOTTOM SHEET OVERLAY
+    ======================================== -->
+    <div
+        id="dashboard_sheet_overlay"
+        class="hidden"
+        onclick="closeDashboardSheet()">
+    </div>
 
-        <p data-i18n="welcome">Welcome to your account.</p>
+
+    <!-- ========================================
+         REUSABLE BOTTOM SHEET
+    ======================================== -->
+    <div
+        id="dashboard_bottom_sheet"
+        class="hidden">
+
+        <!-- DRAG HANDLE -->
+        <div
+            id="dashboard_drag_handle"
+            class="dashboard-drag-area">
+
+            <div class="dashboard-drag-line"></div>
+
+        </div>
+
+
+        <!-- SHEET CONTENT -->
+        <div id="dashboard_sheet_content">
+
+
+            <!-- PROFILE -->
+            <div
+                class="dashboard-sheet-page hidden"
+                id="sheet_profile">
+
+                <h2>My Profile</h2>
+
+                <div class="card">
+
+                    <div class="dashboard-avatar">
+                        👤
+                    </div>
+
+                    <h3 id="dashboard_profile_name">
+                        Client Name
+                    </h3>
+
+                    <p id="dashboard_profile_email">
+                        Email Address
+                    </p>
+
+                </div>
+
+
+                <button onclick="openDashboardSheet('personal_details')">
+                    Personal Details
+                </button>
+
+                <button onclick="openDashboardSheet('trading_accounts')">
+                    Trading Accounts
+                </button>
+
+                <button onclick="openDashboardSheet('settings')">
+                    Settings
+                </button>
+
+                <button onclick="openDashboardSheet('legal')">
+                    Legal
+                </button>
+
+                <button onclick="openDashboardSheet('support')">
+                    Support
+                </button>
+
+                <button onclick="logout()">
+                    Sign Out
+                </button>
+
+            </div>
+
+
+            <!-- PERSONAL DETAILS -->
+            <div
+                class="dashboard-sheet-page hidden"
+                id="sheet_personal_details">
+
+                <h2>Personal Details</h2>
+
+                <div class="card">
+
+                    <p>Full Name</p>
+                    <strong id="profile_full_name">--</strong>
+
+                    <p>Date of Birth</p>
+                    <strong id="profile_date_of_birth">--</strong>
+
+                    <p>Country</p>
+                    <strong id="profile_country">--</strong>
+
+                    <p>Email</p>
+                    <strong id="profile_email">--</strong>
+
+                    <p>Phone Number</p>
+                    <strong id="profile_phone">--</strong>
+
+                    <p>Profile ID</p>
+                    <strong id="profile_id">--</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRADING ACCOUNTS -->
+            <div
+                class="dashboard-sheet-page hidden"
+                id="sheet_trading_accounts">
+
+                <h2>Trading Accounts</h2>
+
+                <div class="card">
+
+                    <h3>MT5 Trading Account</h3>
+
+                    <p>Account Number: --</p>
+
+                    <p>Balance: --</p>
+
+                    <p>Equity: --</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STRATEGIES -->
+            <div
+                class="dashboard-sheet-page hidden"
+                id="sheet_strategies">
+
+                <h2>My Strategies</h2>
+
+                <div class="card">
+
+                    <h3>Layering Strategies</h3>
+
+                    <p>Manage your Layering Strategy.</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Scalping Strategies</h3>
+
+                    <p>Manage your Scalping Strategy.</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFORMANCE -->
+            <div
+                class="dashboard-sheet-page hidden"
+                id="sheet_performance">
+
+                <h2>Trading Performance</h2>
+
+                <div class="card">
+
+                    <p>Total Profit / Loss</p>
+                    <h2>--</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENTS -->
+            <div
+                class="dashboard-sheet-page hidden"
+                id="sheet_payments">
+
+                <h2>Payments</h2>
+
+                <div class="card">
+
+                    <p>Payment History</p>
+
+                    <p>No payment information available.</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SETTINGS -->
+            <div
+                class="dashboard-sheet-page hidden"
+                id="sheet_settings">
+
+                <h2>Settings</h2>
+
+            </div>
+
+
+            <!-- LEGAL -->
+            <div
+                class="dashboard-sheet-page hidden"
+                id="sheet_legal">
+
+                <h2>Legal</h2>
+
+            </div>
+
+
+            <!-- SUPPORT -->
+            <div
+                class="dashboard-sheet-page hidden"
+                id="sheet_support">
+
+                <h2>Support</h2>
+
+            </div>
+
+
+        </div>
 
     </div>
 
 </section>
+
+   
     
 <footer>
     Copyright © 2021–<script>
