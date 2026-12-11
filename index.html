@@ -908,8 +908,6 @@ footer {
     text-align: left;
 }
    
-
-
 /* RESEND OTP DISABLED */
 .resend-otp-disabled {
     pointer-events: none;
@@ -946,7 +944,7 @@ footer {
     background: transparent;
     z-index: 1500;
 }
-   
+
 #dashboard_header .header-actions {
     width: 100%;
     height: 100%;
@@ -968,11 +966,9 @@ footer {
     height: 25px;
 }
 
-
 #dashboard_header .brand-block {
     display: none;
 }
-
 
 
 /* ========================================
@@ -1017,7 +1013,7 @@ footer {
     border-top: 1px solid #cbd5e1;
     z-index: 1400;
 }
-   
+
 .dashboard-menu-grid > span {
     display: flex;
     flex-direction: column;
@@ -1039,6 +1035,7 @@ footer {
     text-align: center;
 }
 
+
 /* ========================================
    TRADING ACCOUNT DETAILS
 ======================================== */
@@ -1055,6 +1052,7 @@ footer {
     gap: 6px;
 }
 
+
 /* ========================================
    BOTTOM SHEET OVERLAY
 ======================================== */
@@ -1067,7 +1065,10 @@ footer {
 
 #dashboard_sheet_overlay.hidden {
     display: none !important;
-}/* ========================================
+}
+
+
+/* ========================================
    TRADING ACCOUNT DETAILS
 ======================================== */
 .dashboard-account-details {
@@ -1083,6 +1084,7 @@ footer {
     gap: 6px;
 }
 
+
 /* ========================================
    BOTTOM SHEET OVERLAY
 ======================================== */
@@ -1096,7 +1098,8 @@ footer {
 #dashboard_sheet_overlay.hidden {
     display: none !important;
 }
-   
+
+
 /* ========================================
    REUSABLE DASHBOARD BOTTOM SHEET
 ======================================== */
@@ -1142,6 +1145,7 @@ footer {
     transform: translateY(0);
 }
 
+
 /* HORIZONTAL DRAG HANDLE */
 .dashboard-drag-area {
     width: 100%;
@@ -1180,6 +1184,7 @@ footer {
     border-radius: 10px;
 }
 
+
 /* ========================================
    BOTTOM SHEET CONTENT
 ======================================== */
@@ -1200,6 +1205,7 @@ footer {
     display: none !important;
 }
 
+
 /* ========================================
    PROFILE AVATAR
 ======================================== */
@@ -1214,10 +1220,10 @@ footer {
     font-size: 35px;
 }
 
+
 /* ========================================
    PROFILE PAGE
 ======================================== */
-
 #sheet_profile {
     width: 100%;
     max-width: 600px;
@@ -1342,8 +1348,7 @@ footer {
         padding-right: 20px;
     }
 
-   
-   .profile-section {
+    .profile-section {
         padding: 15px;
     }
 
@@ -1354,7 +1359,302 @@ footer {
     .profile-overview {
         padding: 18px 15px;
     }
+
 }
+
+
+/* ========================================
+   FULL-SCREEN DASHBOARD PROFILE MENU
+======================================== */
+#dashboard_bottom_sheet {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    border-radius: 0;
+    background: Canvas;
+    color: CanvasText;
+}
+
+.dashboard-drag-area {
+    display: none;
+}
+
+#dashboard_sheet_content {
+    padding: 0 20px 25px;
+    background: Canvas;
+    color: CanvasText;
+}
+
+.dashboard-sheet-page {
+    width: 100%;
+    max-width: 700px;
+    min-height: 100%;
+    margin: 0 auto;
+    padding-bottom: 20px;
+    text-align: left;
+}
+
+
+/* ========================================
+   PROFILE SUBPAGE HEADER
+======================================== */
+.dashboard-sheet-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 5px 0;
+    background: Canvas;
+    color: CanvasText;
+}
+
+.dashboard-sheet-header h2 {
+    flex: 1;
+    margin: 0;
+    text-align: left;
+    font-size: 20px;
+}
+
+.dashboard-sheet-close,
+.dashboard-sheet-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: CanvasText;
+    font-size: 32px;
+}
+
+.dashboard-sheet-back {
+    font-size: 38px;
+}
+
+
+/* ========================================
+   PROFILE INTRO
+======================================== */
+.dashboard-profile-intro {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 25px 0;
+    text-align: left;
+}
+
+.dashboard-profile-intro .dashboard-avatar {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, CanvasText 8%, Canvas);
+    font-size: 30px;
+}
+
+.dashboard-profile-greeting span {
+    font-size: 15px;
+}
+
+.dashboard-profile-greeting h3 {
+    margin: 2px 0 4px;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-profile-greeting p {
+    margin: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   PROFILE MENU CARDS
+======================================== */
+.profile-menu-card,
+.profile-section {
+    width: 100%;
+    margin: 12px 0;
+    padding: 0 16px;
+    border-radius: 10px;
+    background: color-mix(in srgb, CanvasText 5%, Canvas) !important;
+    text-align: left;
+}
+
+
+/* ========================================
+   PROFILE MENU ROWS
+======================================== */
+.profile-menu-row,
+.profile-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 62px;
+    margin: 0;
+    padding: 12px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: CanvasText;
+    text-align: left;
+    font-size: 16px;
+}
+
+.profile-menu-arrow {
+    color: CanvasText;
+    font-size: 30px;
+    line-height: 1;
+}
+
+
+/* ========================================
+   PROFILE LOGOUT BUTTON
+======================================== */
+.profile-logout-button {
+    width: 100%;
+    min-height: 50px;
+    margin: 25px 0 10px;
+    background: #26364a;
+    color: #ffffff;
+}
+
+
+/* ========================================
+   PROFILE INFORMATION SECTIONS
+======================================== */
+.profile-section h3 {
+    margin: 0;
+    padding: 16px 0 8px;
+    text-align: left;
+}
+
+.profile-info-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 0;
+    border-top: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+}
+
+.profile-info-row span {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.profile-info-row strong {
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+}
+
+.profile-info-row a {
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   PROFILE SETTINGS GROUP
+======================================== */
+.profile-setting-group {
+    padding: 12px 0 16px;
+    border-top: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+}
+
+.profile-setting-group h3 {
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.profile-theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.profile-theme-options button {
+    flex: 1 1 90px;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px;
+}
+
+.profile-setting-row small {
+    display: block;
+    margin-top: 3px;
+    opacity: 0.7;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   LIGHT MODE
+======================================== */
+body.dashboard-theme-light #dashboard_page,
+body.dashboard-theme-light #dashboard_bottom_sheet,
+body.dashboard-theme-light #dashboard_sheet_content {
+    background: #ffffff !important;
+    color: #07111f !important;
+}
+
+body.dashboard-theme-light #dashboard_bottom_sheet .dashboard-sheet-header,
+body.dashboard-theme-light #dashboard_bottom_sheet .profile-menu-card,
+body.dashboard-theme-light #dashboard_bottom_sheet .profile-section {
+    background: #f3f5f8 !important;
+    color: #07111f !important;
+}
+
+body.dashboard-theme-light #dashboard_bottom_sheet .dashboard-sheet-header button,
+body.dashboard-theme-light #dashboard_bottom_sheet .profile-menu-row,
+body.dashboard-theme-light #dashboard_bottom_sheet .profile-setting-row {
+    color: #07111f !important;
+}
+
+
+/* ========================================
+   DARK MODE
+======================================== */
+body.dashboard-theme-dark #dashboard_page,
+body.dashboard-theme-dark #dashboard_bottom_sheet,
+body.dashboard-theme-dark #dashboard_sheet_content {
+    background: #0b192b !important;
+    color: #ffffff !important;
+}
+
+body.dashboard-theme-dark #dashboard_bottom_sheet .dashboard-sheet-header,
+body.dashboard-theme-dark #dashboard_bottom_sheet .profile-menu-card,
+body.dashboard-theme-dark #dashboard_bottom_sheet .profile-section {
+    background: #1b2b40 !important;
+    color: #ffffff !important;
+}
+
+body.dashboard-theme-dark #dashboard_bottom_sheet .dashboard-sheet-header button,
+body.dashboard-theme-dark #dashboard_bottom_sheet .profile-menu-row,
+body.dashboard-theme-dark #dashboard_bottom_sheet .profile-setting-row {
+    color: #ffffff !important;
+}
+
 
 
 /* ********************************************
@@ -2342,154 +2642,216 @@ select:-webkit-autofill {
         <div id="dashboard_sheet_content">
 
 
-            <!-- PROFILE -->
-            <div
-                class="dashboard-sheet-page hidden"
-                id="sheet_profile">
+            <!-- PROFILE HOME -->
+<div class="dashboard-sheet-page" id="sheet_profile">
 
-                <h2>My Profile</h2>
+    <div class="dashboard-sheet-header">
+        <h2>My Profile</h2>
+        <button type="button" class="dashboard-sheet-close"
+            onclick="closeDashboardSheet()">×</button>
+    </div>
 
+    <div class="dashboard-profile-intro">
 
-                <!-- PROFILE OVERVIEW -->
-                <div class="card profile-overview">
+        <div class="dashboard-avatar">👤</div>
 
-                    <div class="dashboard-avatar">
-                        👤
-                    </div>
+        <div class="dashboard-profile-greeting">
+            <span>Hey,</span>
+            <h3 id="dashboard_profile_name">Client</h3>
+            <p id="dashboard_profile_email">Email Address</p>
+        </div>
 
-                    <h3 id="dashboard_profile_name">
-                        Client Name
-                    </h3>
+    </div>
 
-                    <p id="dashboard_profile_email">
-                        Email Address
-                    </p>
+    <div class="card profile-menu-card">
+        <button type="button" class="profile-menu-row"
+            onclick="openDashboardSheet('personal_details')">
+            <span>Personal Information</span>
+            <span class="profile-menu-arrow">›</span>
+        </button>
+    </div>
 
-                    <span class="profile-status">
-                        Account Holder
-                    </span>
+    <div class="card profile-menu-card">
+        <button type="button" class="profile-menu-row"
+            onclick="openDashboardSheet('settings')">
+            <span>Settings</span>
+            <span class="profile-menu-arrow">›</span>
+        </button>
+    </div>
 
-                </div>
+    <div class="card profile-menu-card">
+        <button type="button" class="profile-menu-row"
+            onclick="openDashboardSheet('support')">
+            <span>Customer Support</span>
+            <span class="profile-menu-arrow">›</span>
+        </button>
+    </div>
 
+    <button type="button" class="profile-logout-button"
+        onclick="logout()">Log Out</button>
 
-                <!-- PERSONAL INFORMATION -->
-                <div class="card profile-section">
-
-                    <h3>Personal Information</h3>
-
-                    <div class="profile-info-row">
-                        <span>Full Name</span>
-                        <strong id="profile_full_name">--</strong>
-                    </div>
-
-                    <div class="profile-info-row">
-                        <span>Email Address</span>
-                        <strong id="profile_email">--</strong>
-                    </div>
-
-                    <div class="profile-info-row">
-                        <span>Phone Number</span>
-                        <strong id="profile_phone">--</strong>
-                    </div>
-
-                    <div class="profile-info-row">
-                        <span>Country of Residence</span>
-                        <strong id="profile_country">--</strong>
-                    </div>
-
-                    <button
-                        type="button"
-                        onclick="openDashboardSheet('personal_details')">
-                        Edit Personal Details
-                    </button>
-
-                </div>
+</div>
 
 
-                <!-- ACCOUNT INFORMATION -->
-                <div class="card profile-section">
+<!-- PERSONAL INFORMATION -->
+<div class="dashboard-sheet-page hidden" id="sheet_personal_details">
 
-                    <h3>Account Information</h3>
+    <div class="dashboard-sheet-header">
+        <button type="button" class="dashboard-sheet-back"
+            onclick="dashboardSheetBack()">‹</button>
 
-                    <div class="profile-info-row">
-                        <span>Profile ID</span>
-                        <strong id="profile_id">--</strong>
-                    </div>
+        <h2>Personal Information</h2>
 
-                    <div class="profile-info-row">
-                        <span>Date Joined</span>
-                        <strong id="profile_date_joined">--</strong>
-                    </div>
+        <button type="button" class="dashboard-sheet-close"
+            onclick="closeDashboardSheet()">×</button>
+    </div>
 
-                </div>
+    <div class="card profile-section">
 
+        <h3>Personal Information</h3>
 
-                <!-- LANGUAGE PREFERENCES -->
-                <div class="card profile-section">
+        <div class="profile-info-row">
+            <span>Full Name</span>
+            <strong id="profile_full_name">--</strong>
+        </div>
 
-                    <h3>Language Preferences</h3>
+        <div class="profile-info-row">
+            <span>Date of Birth</span>
+            <strong id="profile_date_of_birth">--</strong>
+        </div>
 
-                    <button
-                        type="button"
-                        onclick="openPage('language_page')">
-                        Change Language
-                    </button>
+    </div>
 
-                </div>
+    <div class="card profile-section">
 
+        <h3>Contact Information</h3>
 
-                <!-- ACCOUNT SECURITY -->
-                <div class="card profile-section">
+        <div class="profile-info-row">
+            <span>Email Address</span>
+            <strong id="profile_email">--</strong>
+        </div>
 
-                    <h3>Account Security</h3>
+        <div class="profile-info-row">
+            <span>Phone Number</span>
+            <strong id="profile_phone">--</strong>
+        </div>
 
-                    <button type="button">
-                        Change Password
-                    </button>
+        <div class="profile-info-row">
+            <span>Country of Residence</span>
+            <strong id="profile_country">--</strong>
+        </div>
 
-                </div>
+    </div>
 
-
-                <!-- ACCOUNT MANAGEMENT -->
-                <div class="card profile-section">
-
-                    <h3>Account Management</h3>
-
-                    <button
-                        type="button"
-                        onclick="openDashboardSheet('trading_accounts')">
-                        Trading Accounts
-                    </button>
-
-                    <button
-                        type="button"
-                        onclick="openDashboardSheet('settings')">
-                        Settings
-                    </button>
-
-                    <button
-                        type="button"
-                        onclick="openDashboardSheet('legal')">
-                        Legal Information
-                    </button>
-
-                    <button
-                        type="button"
-                        onclick="openDashboardSheet('support')">
-                        Customer Support
-                    </button>
-
-                </div>
+</div>
 
 
-                <!-- SIGN OUT -->
-                <button
-                    type="button"
-                    onclick="logout()">
-                    Sign Out
+<!-- SETTINGS -->
+<div class="dashboard-sheet-page hidden" id="sheet_settings">
+
+    <div class="dashboard-sheet-header">
+
+        <button type="button" class="dashboard-sheet-back"
+            onclick="dashboardSheetBack()">‹</button>
+
+        <h2>Settings</h2>
+
+        <button type="button" class="dashboard-sheet-close"
+            onclick="closeDashboardSheet()">×</button>
+
+    </div>
+
+    <div class="card profile-section">
+
+        <button type="button" class="profile-setting-row"
+            onclick="openDashboardPasswordChange()">
+            <span>Change Password</span>
+            <span class="profile-menu-arrow">›</span>
+        </button>
+
+        <div class="profile-setting-group">
+
+            <h3>Appearance</h3>
+
+            <div class="profile-theme-options">
+
+                <button type="button"
+                    onclick="applyDashboardTheme('light')">
+                    Light Mode
+                </button>
+
+                <button type="button"
+                    onclick="applyDashboardTheme('dark')">
+                    Dark Mode
+                </button>
+
+                <button type="button"
+                    onclick="applyDashboardTheme('device')">
+                    Device Mode
                 </button>
 
             </div>
+
+        </div>
+
+        <button type="button" class="profile-setting-row"
+            onclick="openDashboardLanguage()">
+
+            <span>
+                Language
+                <small id="dashboard_language_name"></small>
+            </span>
+
+            <span class="profile-menu-arrow">›</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CUSTOMER SUPPORT -->
+<div class="dashboard-sheet-page hidden" id="sheet_support">
+
+    <div class="dashboard-sheet-header">
+
+        <button type="button" class="dashboard-sheet-back"
+            onclick="dashboardSheetBack()">‹</button>
+
+        <h2>Customer Support</h2>
+
+        <button type="button" class="dashboard-sheet-close"
+            onclick="closeDashboardSheet()">×</button>
+
+    </div>
+
+    <div class="card profile-section">
+
+        <h3>GET RICH ONLINE CENTER LTD</h3>
+
+        <div class="profile-info-row">
+            <span>Email</span>
+            <strong>
+                <a href="mailto:get.rich.online.center@gmail.com">
+                    get.rich.online.center@gmail.com
+                </a>
+            </strong>
+        </div>
+
+        <div class="profile-info-row">
+            <span>WhatsApp</span>
+            <strong>
+                <a href="https://wa.me/250786133020"
+                   target="_blank" rel="noopener">
+                    +250 786 133 020
+                </a>
+            </strong>
+        </div>
+
+    </div>
+
+</div>
 
         </div>
 
@@ -2514,8 +2876,9 @@ const db = supabase.createClient(
 );  
 
 
+
 // ========================================
-// LOAD CLIENT PROFILE FROM SUPABASE
+// LOAD CLIENT PROFILE
 // ========================================
 async function loadClientProfile() {
 
@@ -2530,7 +2893,6 @@ async function loadClientProfile() {
     const user = authData.user;
     const metadata = user.user_metadata || {};
 
-    // GET PROFILE FROM PROFILES TABLE
     const { data: profile, error: profileError } = await db
         .from("profiles")
         .select("id, full_name, phone, country, created_at")
@@ -2541,7 +2903,6 @@ async function loadClientProfile() {
         console.error("PROFILE DATABASE ERROR:", profileError);
     }
 
-    // COMBINE PROFILE AND AUTH DATA
     const fullName =
         profile?.full_name ||
         metadata.full_name ||
@@ -2566,32 +2927,14 @@ async function loadClientProfile() {
     const dateOfBirth =
         metadata.date_of_birth || "--";
 
-    const profileId = user.id || "--";
+    const firstName = fullName.split(/\s+/)[0] || "Client";
 
-    const dateJoined =
-        profile?.created_at || user.created_at;
-
-    const formattedDate = dateJoined
-        ? new Date(dateJoined).toLocaleDateString(
-            getSelectedLanguage(),
-            {
-                day: "2-digit",
-                month: "long",
-                year: "numeric"
-            }
-        )
-        : "--";
-
-
-    // UPDATE PROFILE OVERVIEW
     document.getElementById("dashboard_profile_name").textContent =
-        fullName;
+        firstName;
 
     document.getElementById("dashboard_profile_email").textContent =
         email;
 
-
-    // UPDATE PERSONAL INFORMATION
     document.getElementById("profile_full_name").textContent =
         fullName;
 
@@ -2604,13 +2947,6 @@ async function loadClientProfile() {
     document.getElementById("profile_country").textContent =
         country;
 
-
-    // UPDATE ACCOUNT INFORMATION
-    document.getElementById("profile_date_joined").textContent =
-        formattedDate;
-
-
-    // UPDATE DATE OF BIRTH IF ELEMENT EXISTS
     const dobElement =
         document.getElementById("profile_date_of_birth");
 
@@ -2622,8 +2958,10 @@ async function loadClientProfile() {
 
 
 // ========================================
-// OPEN DASHBOARD SHEET
+// DASHBOARD SHEET NAVIGATION
 // ========================================
+let dashboardSheetHistory = [];
+
 function openDashboardSheet(page) {
 
     const overlay =
@@ -2631,9 +2969,6 @@ function openDashboardSheet(page) {
 
     const bottomSheet =
         document.getElementById("dashboard_bottom_sheet");
-
-    document.querySelectorAll(".dashboard-sheet-page")
-        .forEach(item => item.classList.add("hidden"));
 
     const selectedPage =
         document.getElementById("sheet_" + page);
@@ -2643,11 +2978,26 @@ function openDashboardSheet(page) {
         return;
     }
 
+    const currentPage =
+        document.querySelector(".dashboard-sheet-page:not(.hidden)");
+
+    if (currentPage && currentPage.id !== selectedPage.id) {
+        dashboardSheetHistory.push(
+            currentPage.id.replace("sheet_", "")
+        );
+    } else if (!currentPage) {
+        dashboardSheetHistory = [];
+    }
+
+    document.querySelectorAll(".dashboard-sheet-page")
+        .forEach(item => item.classList.add("hidden"));
+
     selectedPage.classList.remove("hidden");
+
+    document.getElementById("dashboard_sheet_content").scrollTop = 0;
 
     overlay.classList.remove("hidden");
     bottomSheet.classList.remove("hidden");
-
     bottomSheet.classList.remove("sheet-open");
 
     requestAnimationFrame(() => {
@@ -2655,12 +3005,32 @@ function openDashboardSheet(page) {
             bottomSheet.classList.add("sheet-open");
         });
     });
+
+    updateDashboardLanguageLabel();
 }
 
 
-// ========================================
-// CLOSE DASHBOARD SHEET
-// ========================================
+// BACK BUTTON
+function dashboardSheetBack() {
+
+    const previousPage =
+        dashboardSheetHistory.pop() || "profile";
+
+    document.querySelectorAll(".dashboard-sheet-page")
+        .forEach(item => item.classList.add("hidden"));
+
+    const page =
+        document.getElementById("sheet_" + previousPage);
+
+    if (page) {
+        page.classList.remove("hidden");
+    }
+
+    document.getElementById("dashboard_sheet_content").scrollTop = 0;
+}
+
+
+// CLOSE BUTTON
 function closeDashboardSheet() {
 
     const overlay =
@@ -2672,10 +3042,99 @@ function closeDashboardSheet() {
     bottomSheet.classList.remove("sheet-open");
 
     setTimeout(() => {
+
         bottomSheet.classList.add("hidden");
         overlay.classList.add("hidden");
+
+        dashboardSheetHistory = [];
+
+        document.querySelectorAll(".dashboard-sheet-page")
+            .forEach(item => item.classList.add("hidden"));
+
     }, 350);
 }
+
+
+// ========================================
+// DASHBOARD APPEARANCE
+// ========================================
+function applyDashboardTheme(mode) {
+
+    document.body.classList.remove(
+        "dashboard-theme-light",
+        "dashboard-theme-dark"
+    );
+
+    if (mode === "light") {
+        document.body.classList.add("dashboard-theme-light");
+    } else if (mode === "dark") {
+        document.body.classList.add("dashboard-theme-dark");
+    }
+
+    localStorage.setItem("dashboardTheme", mode);
+}
+
+
+// ========================================
+// OPEN LANGUAGE PAGE
+// ========================================
+function openDashboardLanguage() {
+
+    closeDashboardSheet();
+
+    setTimeout(() => {
+        openLanguagePage();
+    }, 360);
+}
+
+
+// ========================================
+// CHANGE PASSWORD
+// ========================================
+async function openDashboardPasswordChange() {
+
+    const { data } = await db.auth.getUser();
+
+    const emailInput =
+        document.getElementById("forgot_email");
+
+    if (emailInput && data?.user?.email) {
+        emailInput.value = data.user.email;
+    }
+
+    closeDashboardSheet();
+
+    setTimeout(() => {
+        openPage("forgot_password_page");
+    }, 360);
+}
+
+
+// ========================================
+// UPDATE LANGUAGE LABEL
+// ========================================
+function updateDashboardLanguageLabel() {
+
+    const label =
+        document.getElementById("dashboard_language_name");
+
+    if (!label || typeof languages === "undefined") return;
+
+    const selected = languages.find(
+        item => item.code === getSelectedLanguage()
+    );
+
+    if (selected) {
+        label.textContent =
+            selected.flag + " " + selected.name;
+    }
+}
+
+
+// RESTORE SAVED APPEARANCE
+applyDashboardTheme(
+    localStorage.getItem("dashboardTheme") || "device"
+);
 
 
 // ========================================
