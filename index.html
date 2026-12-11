@@ -2640,29 +2640,34 @@ select:-webkit-autofill {
                 <h3 id="dashboard_profile_name">Client</h3>
             </div>
 
-        <p id="dashboard_profile_email">Email Address</p>
+            <p id="dashboard_profile_email">Email Address</p>
 
-      </div>
+        </div>
 
     </div>
 
-    <button type="button" class="profile-menu-row"
-        onclick="openDashboardSheet('personal_details')">
-        <span>Personal Information</span>
-        <span class="profile-menu-arrow">›</span>
-    </button>
+    <!-- PROFILE MENU CARD -->
+    <div class="card profile-menu-card">
 
-    <button type="button" class="profile-menu-row"
-        onclick="openDashboardSheet('settings')">
-        <span>Settings</span>
-        <span class="profile-menu-arrow">›</span>
-    </button>
+        <button type="button" class="profile-menu-row"
+            onclick="openDashboardSheet('personal_details')">
+            <span>Personal Information</span>
+            <span class="profile-menu-arrow">›</span>
+        </button>
 
-    <button type="button" class="profile-menu-row"
-        onclick="openDashboardSheet('support')">
-        <span>Customer Support</span>
-        <span class="profile-menu-arrow">›</span>
-    </button>
+        <button type="button" class="profile-menu-row"
+            onclick="openDashboardSheet('settings')">
+            <span>Settings</span>
+            <span class="profile-menu-arrow">›</span>
+        </button>
+
+        <button type="button" class="profile-menu-row"
+            onclick="openDashboardSheet('support')">
+            <span>Customer Support</span>
+            <span class="profile-menu-arrow">›</span>
+        </button>
+
+    </div>
 
     <button type="button" class="profile-logout-button"
         onclick="logout()">Log Out</button>
