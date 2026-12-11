@@ -1126,7 +1126,64 @@ footer {
     text-align: center;
 }
 
+/* ========================================
+   TRADING ACCOUNT DETAILS
+======================================== */
+.dashboard-account-details {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 20px 0;
+}
 
+.dashboard-account-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ========================================
+   BOTTOM SHEET OVERLAY
+======================================== */
+#dashboard_sheet_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1998;
+}
+
+#dashboard_sheet_overlay.hidden {
+    display: none !important;
+}/* ========================================
+   TRADING ACCOUNT DETAILS
+======================================== */
+.dashboard-account-details {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.dashboard-account-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ========================================
+   BOTTOM SHEET OVERLAY
+======================================== */
+#dashboard_sheet_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1998;
+}
+
+#dashboard_sheet_overlay.hidden {
+    display: none !important;
+}
+   
 /* ========================================
    REUSABLE DASHBOARD BOTTOM SHEET
 ======================================== */
@@ -1157,6 +1214,38 @@ footer {
     display: flex;
     transform: translateY(0);
 }
+
+
+/* ========================================
+   DASHBOARD BOTTOM SHEET ANIMATION
+======================================== */
+#dashboard_bottom_sheet {
+    transform: translateY(100%);
+    transition: transform 350ms ease;
+    will-change: transform;
+}
+
+#dashboard_bottom_sheet.sheet-open {
+    transform: translateY(0);
+}
+
+/* HORIZONTAL DRAG HANDLE */
+.dashboard-drag-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 0;
+    cursor: grab;
+}
+
+.dashboard-drag-line {
+    width: 45px;
+    height: 5px;
+    border-radius: 10px;
+    background: #999;
+}
+
 
 /* ========================================
    BOTTOM SHEET DRAG HANDLE
@@ -1211,6 +1300,128 @@ footer {
     margin: 0 auto 20px;
     border-radius: 50%;
     font-size: 35px;
+}
+
+/* ========================================
+   PROFILE PAGE
+======================================== */
+
+#sheet_profile {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
+
+
+/* ========================================
+   PROFILE OVERVIEW
+======================================== */
+
+.profile-overview {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    text-align: center;
+}
+
+.profile-overview .dashboard-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    font-size: 35px;
+}
+
+.profile-overview h3 {
+    margin: 10px 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.profile-overview p {
+    margin: 5px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.profile-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+}
+
+
+/* ========================================
+   PROFILE SECTIONS
+======================================== */
+
+.profile-section {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 15px;
+    padding: 18px;
+}
+
+.profile-section h3 {
+    margin: 0 0 15px;
+    text-align: start;
+}
+
+
+/* ========================================
+   PROFILE INFORMATION ROWS
+======================================== */
+
+.profile-info-row {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    box-sizing: border-box;
+}
+
+.profile-info-row span {
+    flex: 1;
+    min-width: 0;
+    text-align: start;
+}
+
+.profile-info-row strong {
+    flex: 1;
+    min-width: 0;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   PROFILE BUTTONS
+======================================== */
+
+.profile-section button {
+    width: 100%;
+    min-height: 50px;
+    margin: 10px 0 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   PROFILE SIGN OUT
+======================================== */
+
+#sheet_profile > button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 15px;
+    box-sizing: border-box;
 }
 
 
