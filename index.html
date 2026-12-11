@@ -10,6 +10,7 @@
 
 <style>
 
+
 /* ==================================================
    1. COMMON / GLOBAL CSS
 ================================================== */
@@ -60,12 +61,7 @@ input,
 
 }
 
-@media (prefers-color-scheme: dark) {
-   input,
-   #country_selector {
-      background: #0b192b !important;
-   }
-}
+
 
 input:focus,
 #country_selector:focus {
@@ -248,32 +244,6 @@ input:focus,
     flex: 0 1 45px;
 }
 
-/* FIX CHROME AUTOFILL */
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active,
-textarea:-webkit-autofill,
-select:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px Canvas inset !important;
-    -webkit-text-fill-color: CanvasText !important;
-    caret-color: CanvasText;
-    transition: background-color 999999s ease-in-out 0s;
-}
-
-/* DARK MODE AUTOFILL */
-@media (prefers-color-scheme: dark) {
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus,
-    input:-webkit-autofill:active,
-    textarea:-webkit-autofill,
-    select:-webkit-autofill {
-        -webkit-box-shadow: 0 0 0 1000px #0b192b inset !important;
-        -webkit-text-fill-color: CanvasText !important;
-        caret-color: CanvasText;
-    }
-}
 
 /* ALL CARDS */
 .card,
@@ -285,14 +255,6 @@ select:-webkit-autofill {
     padding: 20px;
     margin: 20px auto;
     min-height: 0;
-}
-
-/* DARK MODE */
-@media (prefers-color-scheme: dark) {
-    .card,
-    .section-card {
-        background: #1b2b40;
-    }
 }
 
 /* ALL PEDDING */
@@ -952,40 +914,6 @@ footer {
 }
    
 
-/* DARK MODE BACKGROUND COLORS */
-@media (prefers-color-scheme: dark) {
-
-    body,
-    input,
-    textarea,
-    select,
-    #account_header,
-    #login_header,
-    #account_page,
-    #login_page,
-    #reset_password_header,
-    #forgot_password_page,
-    body.auth-language-open #language_page {
-        background: #0b192b !important;
-    }
-
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus,
-    input:-webkit-autofill:active,
-    textarea:-webkit-autofill,
-    select:-webkit-autofill {
-        -webkit-box-shadow: 0 0 0 1000px #0b192b inset !important;
-        -webkit-text-fill-color: CanvasText !important;
-        caret-color: CanvasText;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    #reset_password_header .language-back {
-        color: #ffffff;
-    }
-}
 
 /* RESEND OTP DISABLED */
 .resend-otp-disabled {
@@ -1096,12 +1024,6 @@ footer {
     margin: 0;
     border-top: 1px solid #cbd5e1;
     z-index: 1400;
-}
-
-@media (prefers-color-scheme: dark) {
-    .dashboard-menu-grid {
-        border-top: 1px solid #1b2b40;
-    }
 }
    
 .dashboard-menu-grid > span {
@@ -1454,6 +1376,67 @@ footer {
     }
 }
 
+
+/* ********************************************
+   PARTICULAR COLOR
+******************************************** */
+/* FIX CHROME AUTOFILL */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px Canvas inset !important;
+    -webkit-text-fill-color: CanvasText !important;
+    caret-color: CanvasText;
+    transition: background-color 999999s ease-in-out 0s;
+}
+
+/* DARK MODE BACKGROUND */
+@media (prefers-color-scheme: dark) {
+
+    body,
+    input,
+    textarea,
+    select,
+    #country_selector,
+    #account_header,
+    #login_header,
+    #account_page,
+    #login_page,
+    #reset_password_header,
+    #forgot_password_page,
+    body.auth-language-open #language_page {
+        background: #0b192b !important;
+    }
+   
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #0b192b inset !important;
+    }
+   
+   
+    #reset_password_header .language-back {
+        color: #ffffff;
+    }
+
+
+    .card,
+    .section-card {
+        background: #1b2b40;
+    }
+
+
+    .dashboard-menu-grid {
+        border-top: 1px solid #1b2b40;
+    }
+   
+}
 
 </style>
 
