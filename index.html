@@ -1081,6 +1081,22 @@ footer {
 
 
 /* ========================================
+   TRADING ACCOUNT DETAILS
+======================================== */
+.dashboard-account-details {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.dashboard-account-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ========================================
    DASHBOARD BOTTOM NAVIGATION
 ======================================== */
 .dashboard-menu-grid {
@@ -1103,6 +1119,42 @@ footer {
         border-top: 1px solid #1b2b40;
     }
 }
+   
+.dashboard-menu-grid > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    text-align: center;
+    color: CanvasText;
+}
+
+.dashboard-menu-grid > span > span:first-child {
+    font-size: 20px;
+}
+
+.dashboard-menu-grid > span > span:last-child {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   BOTTOM SHEET OVERLAY
+======================================== */
+#dashboard_sheet_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1998;
+}
+
+#dashboard_sheet_overlay.hidden {
+    display: none !important;
+}
+
    
 .dashboard-menu-grid > span {
     display: flex;
@@ -1213,10 +1265,8 @@ footer {
     font-size: 35px;
 }
 
-
-
 /* ========================================
-   PROFILE MOBILE RESPONSIVE
+   MOBILE RESPONSIVE
 ======================================== */
 @media (max-width: 480px) {
 
@@ -1230,22 +1280,7 @@ footer {
         padding-right: 20px;
     }
 
-   
-   .profile-section {
-        padding: 15px;
-    }
-
-    .profile-info-row {
-        gap: 10px;
-    }
-
-    .profile-overview {
-        padding: 18px 15px;
-    }
 }
-
-
-
 
 
 </style>
