@@ -1388,7 +1388,41 @@ footer {
         padding: 18px 15px;
     }
 }
-   
+
+
+/* ========================================
+   DASHBOARD BOTTOM SHEET ANIMATION
+======================================== */
+
+#dashboard_bottom_sheet {
+    transform: translateY(100%);
+    transition: transform 350ms ease;
+    will-change: transform;
+}
+
+#dashboard_bottom_sheet.sheet-open {
+    transform: translateY(0);
+}
+
+/* HORIZONTAL DRAG HANDLE */
+
+.dashboard-drag-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 0;
+    cursor: grab;
+}
+
+.dashboard-drag-line {
+    width: 45px;
+    height: 5px;
+    border-radius: 10px;
+    background: #999;
+}
+
+
 
 </style>
 
@@ -2556,6 +2590,127 @@ async function loadClientProfile() {
     }
 
 }
+
+// ========================================
+// OPEN DASHBOARD SHEET
+// ========================================
+function openDashboardSheet(page) {
+
+    const overlay =
+        document.getElementById("dashboard_sheet_overlay");
+
+    const bottomSheet =
+        document.getElementById("dashboard_bottom_sheet");
+
+    document.querySelectorAll(".dashboard-sheet-page")
+        .forEach(item => item.classList.add("hidden"));
+
+    const selectedPage =
+        document.getElementById("sheet_" + page);
+
+    if (!selectedPage) {
+        console.error("Dashboard sheet page not found:", page);
+        return;
+    }
+
+    selectedPage.classList.remove("hidden");
+
+    overlay.classList.remove("hidden");
+    bottomSheet.classList.remove("hidden");
+
+    bottomSheet.classList.remove("sheet-open");
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            bottomSheet.classList.add("sheet-open");
+        });
+    });
+}
+
+
+// ========================================
+// CLOSE DASHBOARD SHEET
+// ========================================
+function closeDashboardSheet() {
+
+    const overlay =
+        document.getElementById("dashboard_sheet_overlay");
+
+    const bottomSheet =
+        document.getElementById("dashboard_bottom_sheet");
+
+    bottomSheet.classList.remove("sheet-open");
+
+    setTimeout(() => {
+        bottomSheet.classList.add("hidden");
+        overlay.classList.add("hidden");
+    }, 350);
+}
+
+
+// ========================================
+// SWIPE DOWN TO CLOSE
+// ========================================
+(function () {
+
+    const sheet =
+        document.getElementById("dashboard_bottom_sheet");
+
+    let startY = 0;
+    let currentY = 0;
+    let dragging = false;
+
+    sheet.addEventListener("touchstart", function (e) {
+
+        startY = e.touches[0].clientY;
+        currentY = startY;
+        dragging = true;
+
+    }, { passive: true });
+
+
+    sheet.addEventListener("touchmove", function (e) {
+
+        if (!dragging) return;
+
+        currentY = e.touches[0].clientY;
+
+        const distance = currentY - startY;
+
+        const content =
+            document.getElementById("dashboard_sheet_content");
+
+        if (distance > 0 && content.scrollTop <= 0) {
+
+            e.preventDefault();
+
+            sheet.style.transition = "none";
+
+            sheet.style.transform =
+                `translateY(${distance}px)`;
+        }
+
+    }, { passive: false });
+
+
+    sheet.addEventListener("touchend", function () {
+
+        if (!dragging) return;
+
+        dragging = false;
+
+        const distance = currentY - startY;
+
+        sheet.style.transition = "";
+        sheet.style.transform = "";
+
+        if (distance > 100) {
+            closeDashboardSheet();
+        }
+
+    });
+
+})();
 
 
 // ========================================  
