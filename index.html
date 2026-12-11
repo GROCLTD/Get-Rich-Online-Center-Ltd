@@ -1128,7 +1128,6 @@ footer {
 
 #dashboard_bottom_sheet:not(.hidden) {
     display: flex;
-    transform: translateY(0);
 }
 
 
@@ -1145,46 +1144,14 @@ footer {
     transform: translateY(0);
 }
 
-
-/* HORIZONTAL DRAG HANDLE */
-.dashboard-drag-area {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 12px 0;
-    cursor: grab;
-}
-
-.dashboard-drag-line {
-    width: 45px;
-    height: 5px;
-    border-radius: 10px;
-    background: #999;
-}
-
-
 /* ========================================
    BOTTOM SHEET DRAG HANDLE
 ======================================== */
 .dashboard-drag-area {
-    width: 100%;
-    min-height: 35px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    cursor: grab;
-    touch-action: none;
+    display: none;
 }
 
-.dashboard-drag-line {
-    width: 45px;
-    height: 5px;
-    border-radius: 10px;
-}
-
-
+   
 /* ========================================
    BOTTOM SHEET CONTENT
 ======================================== */
@@ -2628,236 +2595,227 @@ select:-webkit-autofill {
         id="dashboard_bottom_sheet"
         class="hidden">
 
-        <!-- DRAG HANDLE -->
-        <div
-            id="dashboard_drag_handle"
-            class="dashboard-drag-area">
-
-            <div class="dashboard-drag-line"></div>
-
-        </div>
-
 
         <!-- SHEET CONTENT -->
         <div id="dashboard_sheet_content">
 
 
-            <!-- PROFILE HOME -->
-<div class="dashboard-sheet-page" id="sheet_profile">
+       <!-- PROFILE HOME -->
+       <div class="dashboard-sheet-page" id="sheet_profile">
 
-    <div class="dashboard-sheet-header">
-        <h2>My Profile</h2>
-        <button type="button" class="dashboard-sheet-close"
-            onclick="closeDashboardSheet()">×</button>
-    </div>
+          <div class="dashboard-sheet-header">
+                 <h2>My Profile</h2>
+                 <button type="button" class="dashboard-sheet-close"
+                  onclick="closeDashboardSheet()">×</button>
+         </div>
 
-    <div class="dashboard-profile-intro">
+         <div class="dashboard-profile-intro">
 
-        <div class="dashboard-avatar">👤</div>
+             <div class="dashboard-avatar">👤</div>
 
-        <div class="dashboard-profile-greeting">
-            <span>Hey,</span>
-            <h3 id="dashboard_profile_name">Client</h3>
-            <p id="dashboard_profile_email">Email Address</p>
-        </div>
-
-    </div>
-
-    <div class="card profile-menu-card">
-        <button type="button" class="profile-menu-row"
-            onclick="openDashboardSheet('personal_details')">
-            <span>Personal Information</span>
-            <span class="profile-menu-arrow">›</span>
-        </button>
-    </div>
-
-    <div class="card profile-menu-card">
-        <button type="button" class="profile-menu-row"
-            onclick="openDashboardSheet('settings')">
-            <span>Settings</span>
-            <span class="profile-menu-arrow">›</span>
-        </button>
-    </div>
-
-    <div class="card profile-menu-card">
-        <button type="button" class="profile-menu-row"
-            onclick="openDashboardSheet('support')">
-            <span>Customer Support</span>
-            <span class="profile-menu-arrow">›</span>
-        </button>
-    </div>
-
-    <button type="button" class="profile-logout-button"
-        onclick="logout()">Log Out</button>
-
-</div>
-
-
-<!-- PERSONAL INFORMATION -->
-<div class="dashboard-sheet-page hidden" id="sheet_personal_details">
-
-    <div class="dashboard-sheet-header">
-        <button type="button" class="dashboard-sheet-back"
-            onclick="dashboardSheetBack()">‹</button>
-
-        <h2>Personal Information</h2>
-
-        <button type="button" class="dashboard-sheet-close"
-            onclick="closeDashboardSheet()">×</button>
-    </div>
-
-    <div class="card profile-section">
-
-        <h3>Personal Information</h3>
-
-        <div class="profile-info-row">
-            <span>Full Name</span>
-            <strong id="profile_full_name">--</strong>
-        </div>
-
-        <div class="profile-info-row">
-            <span>Date of Birth</span>
-            <strong id="profile_date_of_birth">--</strong>
-        </div>
-
-    </div>
-
-    <div class="card profile-section">
-
-        <h3>Contact Information</h3>
-
-        <div class="profile-info-row">
-            <span>Email Address</span>
-            <strong id="profile_email">--</strong>
-        </div>
-
-        <div class="profile-info-row">
-            <span>Phone Number</span>
-            <strong id="profile_phone">--</strong>
-        </div>
-
-        <div class="profile-info-row">
-            <span>Country of Residence</span>
-            <strong id="profile_country">--</strong>
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- SETTINGS -->
-<div class="dashboard-sheet-page hidden" id="sheet_settings">
-
-    <div class="dashboard-sheet-header">
-
-        <button type="button" class="dashboard-sheet-back"
-            onclick="dashboardSheetBack()">‹</button>
-
-        <h2>Settings</h2>
-
-        <button type="button" class="dashboard-sheet-close"
-            onclick="closeDashboardSheet()">×</button>
-
-    </div>
-
-    <div class="card profile-section">
-
-        <button type="button" class="profile-setting-row"
-            onclick="openDashboardPasswordChange()">
-            <span>Change Password</span>
-            <span class="profile-menu-arrow">›</span>
-        </button>
-
-        <div class="profile-setting-group">
-
-            <h3>Appearance</h3>
-
-            <div class="profile-theme-options">
-
-                <button type="button"
-                    onclick="applyDashboardTheme('light')">
-                    Light Mode
-                </button>
-
-                <button type="button"
-                    onclick="applyDashboardTheme('dark')">
-                    Dark Mode
-                </button>
-
-                <button type="button"
-                    onclick="applyDashboardTheme('device')">
-                    Device Mode
-                </button>
-
+             <div class="dashboard-profile-greeting">
+                <h3 id="dashboard_profile_name">Client</h3>
+                <span>Hey,</span>
+                <p id="dashboard_profile_email">Email Address</p>
             </div>
 
-        </div>
+       </div>
 
-        <button type="button" class="profile-setting-row"
-            onclick="openDashboardLanguage()">
+       <div class="card profile-menu-card">
+           <button type="button" class="profile-menu-row"
+               onclick="openDashboardSheet('personal_details')">
+               <span>Personal Information</span>
+               <span class="profile-menu-arrow">›</span>
+           </button>
+       </div>
 
-            <span>
-                Language
-                <small id="dashboard_language_name"></small>
-            </span>
+       <div class="card profile-menu-card">
+           <button type="button" class="profile-menu-row"
+               onclick="openDashboardSheet('settings')">
+               <span>Settings</span>
+               <span class="profile-menu-arrow">›</span>
+           </button>
+       </div>
 
-            <span class="profile-menu-arrow">›</span>
+       <div class="card profile-menu-card">
+           <button type="button" class="profile-menu-row"
+               onclick="openDashboardSheet('support')">
+               <span>Customer Support</span>
+               <span class="profile-menu-arrow">›</span>
+           </button>
+       </div>
 
-        </button>
+       <button type="button" class="profile-logout-button"
+           onclick="logout()">Log Out</button>
 
-    </div>
-
-</div>
+   </div>
 
 
-<!-- CUSTOMER SUPPORT -->
-<div class="dashboard-sheet-page hidden" id="sheet_support">
+   <!-- PERSONAL INFORMATION -->
+   <div class="dashboard-sheet-page hidden" id="sheet_personal_details">
 
-    <div class="dashboard-sheet-header">
+       <div class="dashboard-sheet-header">
+           <button type="button" class="dashboard-sheet-back"
+               onclick="dashboardSheetBack()">‹</button>
 
-        <button type="button" class="dashboard-sheet-back"
-            onclick="dashboardSheetBack()">‹</button>
+           <h2>Personal Information</h2>
 
-        <h2>Customer Support</h2>
+           <button type="button" class="dashboard-sheet-close"
+               onclick="closeDashboardSheet()">×</button>
+       </div>
 
-        <button type="button" class="dashboard-sheet-close"
+       <div class="card profile-section">
+
+           <h3>Personal Information</h3>
+
+           <div class="profile-info-row">
+               <span>Full Name</span>
+               <strong id="profile_full_name">--</strong>
+           </div>
+
+           <div class="profile-info-row">
+               <span>Date of Birth</span>
+               <strong id="profile_date_of_birth">--</strong>
+           </div>
+
+       </div>
+
+       <div class="card profile-section">
+
+           <h3>Contact Information</h3>
+
+           <div class="profile-info-row">
+               <span>Email Address</span>
+               <strong id="profile_email">--</strong>
+           </div>
+
+           <div class="profile-info-row">
+               <span>Phone Number</span>
+               <strong id="profile_phone">--</strong>
+           </div>
+
+           <div class="profile-info-row">
+               <span>Country of Residence</span>
+               <strong id="profile_country">--</strong>
+           </div>
+
+       </div>
+
+   </div>
+
+
+   <!-- SETTINGS -->
+   <div class="dashboard-sheet-page hidden" id="sheet_settings">
+
+       <div class="dashboard-sheet-header">
+
+           <button type="button" class="dashboard-sheet-back"
+               onclick="dashboardSheetBack()">‹</button>
+
+           <h2>Settings</h2>
+
+           <button type="button" class="dashboard-sheet-close"
             onclick="closeDashboardSheet()">×</button>
 
-    </div>
+       </div>
 
-    <div class="card profile-section">
+       <div class="card profile-section">
 
-        <h3>GET RICH ONLINE CENTER LTD</h3>
+           <button type="button" class="profile-setting-row"
+               onclick="openDashboardPasswordChange()">
+               <span>Change Password</span>
+               <span class="profile-menu-arrow">›</span>
+           </button>
 
-        <div class="profile-info-row">
-            <span>Email</span>
-            <strong>
-                <a href="mailto:get.rich.online.center@gmail.com">
+           <div class="profile-setting-group">
+
+               <h3>Appearance</h3>
+
+               <div class="profile-theme-options">
+
+                   <button type="button"
+                       onclick="applyDashboardTheme('light')">
+                       Light Mode
+                   </button>
+
+                   <button type="button"
+                       onclick="applyDashboardTheme('dark')">
+                       Dark Mode
+                   </button>
+
+                   <button type="button"
+                       onclick="applyDashboardTheme('device')">
+                       Device Mode
+                   </button>
+
+               </div>
+
+           </div>
+
+           <button type="button" class="profile-setting-row"
+               onclick="openDashboardLanguage()">
+
+               <span>
+                   Language
+                   <small id="dashboard_language_name"></small>
+               </span>
+
+               <span class="profile-menu-arrow">›</span>
+
+           </button>
+
+       </div>
+
+   </div>
+
+
+   <!-- CUSTOMER SUPPORT -->
+   <div class="dashboard-sheet-page hidden" id="sheet_support">
+
+       <div class="dashboard-sheet-header">
+
+           <button type="button" class="dashboard-sheet-back"
+               onclick="dashboardSheetBack()">‹</button>
+
+           <h2>Customer Support</h2>
+
+           <button type="button" class="dashboard-sheet-close"
+               onclick="closeDashboardSheet()">×</button>
+
+       </div>
+
+       <div class="card profile-section">
+
+           <h3>Contact cu</h3>
+
+           <div class="profile-info-row">
+               <span>Email</span>
+               <strong>
+                   <a href="mailto:get.rich.online.center@gmail.com">
                     get.rich.online.center@gmail.com
-                </a>
-            </strong>
-        </div>
+                   </a>
+               </strong>
+           </div>
 
-        <div class="profile-info-row">
-            <span>WhatsApp</span>
-            <strong>
-                <a href="https://wa.me/250786133020"
-                   target="_blank" rel="noopener">
+           <div class="profile-info-row">
+               <span>WhatsApp</span>
+               <strong>
+                   <a href="https://wa.me/250786133020"
+                      target="_blank" rel="noopener">
                     +250 786 133 020
-                </a>
-            </strong>
+                   </a>
+               </strong>
+             </div>
+
+           </div>
+
+          </div>
+
         </div>
 
-    </div>
+      </div>
 
-</div>
-
-        </div>
-
-    </div>
-
-</section>
+   </section>
    
 <script>
 
