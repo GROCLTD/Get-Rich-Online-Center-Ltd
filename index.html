@@ -4469,8 +4469,6 @@ function openClientDashboard() {
     pendingLogin = null;  
   
     openPage("dashboard_page", "dashboard_header");  
-   
-    loadClientProfile();
   
     document.getElementById("auth_area").classList.add("hidden");  
   
@@ -4482,6 +4480,8 @@ function openClientDashboard() {
     }  
   
     window.scrollTo(0, 0); 
+   
+    loadClientProfile();
     
 }  
 
