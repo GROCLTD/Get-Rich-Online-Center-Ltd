@@ -2038,78 +2038,275 @@ footer {
 
    
 
-<!-- ========================================
-     CLIENT DASHBOARD
-======================================== -->
-<header class="main-header hidden" id="dashboard_header">
+<!-- ========================================  
+     CLIENT DASHBOARD  
+======================================== -->  <header class="main-header hidden" id="dashboard_header">  <div class="header-actions">  
 
-    <div class="header-actions">
+    <span class="dashboard-profile-button"  
+  onclick="openDashboardSheet('profile')"  
+  aria-label="Profile">  
 
-        <span class="dashboard-profile-button"
-      onclick="openDashboardSheet('profile')"
-      aria-label="Profile">
+  <svg viewBox="0 0 50 50" aria-hidden="true">  
+      <circle cx="25" cy="25" r="21"  
+              fill="none"  
+              stroke="currentColor"  
+              stroke-width="2.5"/>  
 
-      <svg viewBox="0 0 50 50" aria-hidden="true">
-          <circle cx="25" cy="25" r="21"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"/>
+      <circle cx="25" cy="18" r="7"  
+              fill="none"  
+              stroke="currentColor"  
+              stroke-width="2.5"/>  
 
-          <circle cx="25" cy="18" r="7"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"/>
+      <path d="M12 39 C13 31 19 28 25 28  
+               C31 28 37 31 38 39"  
+            fill="none"  
+            stroke="currentColor"  
+            stroke-width="2.5"  
+            stroke-linecap="round"/>  
+   </svg>  
 
-          <path d="M12 39 C13 31 19 28 25 28
-                   C31 28 37 31 38 39"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"/>
-       </svg>
+</span>
 
-    </span>
+  </div>  </header>  <!-- DASHBOARD HOME -->  <section id="dashboard_page" class="hidden">  <div id="dashboard_home">  
 
-  </div>
+    <div class="card">  
 
-</header>
+        <h3>Trading Account</h3>  
 
+        <p>MT5 Account</p>  
 
-<!-- DASHBOARD HOME -->
-<section id="dashboard_page" class="hidden">
+        <h2>Balance</h2>  
 
-    <div id="dashboard_home">
+        <h1>--</h1>  
 
+        <div class="dashboard-account-details">  
 
-        <!-- DASHBOARD MENU -->
-        <div class="dashboard-menu-grid">
+            <div>  
+                <span>Equity</span>  
+                <strong>--</strong>  
+            </div>  
 
-            <span onclick="openDashboardSheet('trading_accounts')">
-                <span>💳</span>
-                <span>Accounts</span>
-            </span>
+            <div>  
+                <span>Profit / Loss</span>  
+                <strong>--</strong>  
+            </div>  
 
-            <span onclick="openDashboardSheet('strategies')">
-                <span>📊</span>
-                <span>Strategies</span>
-            </span>
+        </div>  
 
-            <span onclick="openDashboardSheet('performance')">
-                <span>📈</span>
-                <span>Performance</span>
-            </span>
-
-            <span onclick="openDashboardSheet('payments')">
-                <span>💰</span>
-                <span>Payments</span>
-            </span>
-
-        </div>
+        <button  
+            type="button"  
+            onclick="openDashboardSheet('trading_accounts')">  
+            Manage Account  
+        </button>  
 
     </div>
 
+<!-- DASHBOARD MENU -->  <div class="dashboard-menu-grid">  
 
-</section>
+        <span onclick="openDashboardSheet('trading_accounts')">  
+            <span>💳</span>  
+            <span>Accounts</span>  
+        </span>  
+
+        <span onclick="openDashboardSheet('strategies')">  
+            <span>📊</span>  
+            <span>Strategies</span>  
+        </span>  
+
+        <span onclick="openDashboardSheet('performance')">  
+            <span>📈</span>  
+            <span>Performance</span>  
+        </span>  
+
+        <span onclick="openDashboardSheet('payments')">  
+            <span>💰</span>  
+            <span>Payments</span>  
+        </span>  
+
+    </div>  
+
+</div>  
+
+<!-- ========================================  
+     BOTTOM SHEET OVERLAY  
+======================================== -->  
+<div  
+    id="dashboard_sheet_overlay"  
+    class="hidden"  
+    onclick="closeDashboardSheet()">  
+</div>  
+
+
+<!-- ========================================  
+     REUSABLE BOTTOM SHEET  
+======================================== -->  
+<div  
+    id="dashboard_bottom_sheet"  
+    class="hidden">  
+
+    <!-- DRAG HANDLE -->  
+    <div  
+        id="dashboard_drag_handle"  
+        class="dashboard-drag-area">  
+
+        <div class="dashboard-drag-line"></div>  
+
+    </div>
+
+<!-- SHEET CONTENT -->  <div id="dashboard_sheet_content">  
+
+
+        <!-- PROFILE -->  
+        <div  
+            class="dashboard-sheet-page hidden"  
+            id="sheet_profile">  
+
+            <h2>My Profile</h2>  
+
+            <!-- PROFILE OVERVIEW -->  
+            <div class="card profile-overview">  
+
+                <div class="dashboard-avatar">  
+                    👤  
+                </div>  
+
+                <h3 id="dashboard_profile_name">  
+                    Client Name  
+                </h3>  
+
+                <p id="dashboard_profile_email">  
+                    Email Address  
+                </p>  
+          
+                <span class="profile-status">  
+                    Account Holder  
+                </span>  
+
+            </div>  
+
+            <!-- PERSONAL INFORMATION -->  
+            <div class="card profile-section">  
+
+                <h3>Personal Information</h3>  
+
+                <div class="profile-info-row">  
+                    <span>Full Name</span>  
+                    <strong id="profile_full_name">--</strong>  
+                </div>  
+
+                <div class="profile-info-row">  
+                    <span>Email Address</span>  
+                    <strong id="profile_email">--</strong>  
+                </div>  
+
+                <div class="profile-info-row">  
+                    <span>Phone Number</span>  
+                    <strong id="profile_phone">--</strong>  
+                </div>  
+
+                <div class="profile-info-row">  
+                    <span>Country of Residence</span>  
+                    <strong id="profile_country">--</strong>  
+                </div>  
+
+                <button  
+                    type="button"  
+                    onclick="openDashboardSheet('personal_details')">  
+                    Edit Personal Details  
+                </button>  
+
+            </div>
+
+<!-- ACCOUNT INFORMATION -->  <div class="card profile-section">  
+
+                <h3>Account Information</h3>  
+
+                <div class="profile-info-row">  
+                    <span>Profile ID</span>  
+                    <strong id="profile_id">--</strong>  
+                </div>  
+
+                <div class="profile-info-row">  
+                    <span>Date Joined</span>  
+                    <strong id="profile_date_joined">--</strong>  
+                </div>  
+
+            </div>  
+
+
+            <!-- LANGUAGE PREFERENCES -->  
+            <div class="card profile-section">  
+
+                <h3>Language Preferences</h3>  
+
+                <button  
+                    type="button"  
+                    onclick="openPage('language_page')">  
+                    Change Language  
+                </button>  
+
+            </div>  
+
+            <!-- ACCOUNT SECURITY -->  
+            <div class="card profile-section">  
+
+                <h3>Account Security</h3>  
+
+                <button type="button">  
+                    Change Password  
+                </button>  
+
+            </div>  
+
+
+            <!-- ACCOUNT MANAGEMENT -->  
+            <div class="card profile-section">  
+
+                <h3>Account Management</h3>  
+
+                <button  
+                    type="button"  
+                    onclick="openDashboardSheet('trading_accounts')">  
+                    Trading Accounts  
+                </button>  
+
+                <button  
+                    type="button"  
+                    onclick="openDashboardSheet('settings')">  
+                    Settings  
+                </button>  
+
+                <button  
+                    type="button"  
+                    onclick="openDashboardSheet('legal')">  
+                    Legal Information  
+                </button>  
+
+                <button  
+                    type="button"  
+                    onclick="openDashboardSheet('support')">  
+                    Customer Support  
+                </button>  
+
+            </div>  
+
+
+            <!-- SIGN OUT -->  
+            <button  
+                type="button"  
+                onclick="logout()">  
+                Sign Out  
+            </button>  
+
+        </div>  
+
+    </div>  
+
+</div>
+
+</section>  
+
+
 
    
 <script>
