@@ -2488,6 +2488,63 @@ async function loadClientProfile() {
 
 
 // ========================================
+// OPEN DASHBOARD SHEET
+// ========================================
+function openDashboardSheet(page) {
+
+    const overlay =
+        document.getElementById("dashboard_sheet_overlay");
+
+    const bottomSheet =
+        document.getElementById("dashboard_bottom_sheet");
+
+    document.querySelectorAll(".dashboard-sheet-page")
+        .forEach(item => item.classList.add("hidden"));
+
+    const selectedPage =
+        document.getElementById("sheet_" + page);
+
+    if (!selectedPage) {
+        console.error("Dashboard sheet page not found:", page);
+        return;
+    }
+
+    selectedPage.classList.remove("hidden");
+
+    overlay.classList.remove("hidden");
+    bottomSheet.classList.remove("hidden");
+
+    bottomSheet.classList.remove("sheet-open");
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            bottomSheet.classList.add("sheet-open");
+        });
+    });
+}
+
+
+// ========================================
+// CLOSE DASHBOARD SHEET
+// ========================================
+function closeDashboardSheet() {
+
+    const overlay =
+        document.getElementById("dashboard_sheet_overlay");
+
+    const bottomSheet =
+        document.getElementById("dashboard_bottom_sheet");
+
+    bottomSheet.classList.remove("sheet-open");
+
+    setTimeout(() => {
+        bottomSheet.classList.add("hidden");
+        overlay.classList.add("hidden");
+    }, 350);
+}
+
+
+// ========================================
 // SWIPE DOWN TO CLOSE
 // ========================================
 (function () {
