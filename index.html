@@ -1192,6 +1192,9 @@ footer {
    PROFILE PAGE
 ======================================== */
 #sheet_profile {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
@@ -1352,6 +1355,8 @@ footer {
 
 #dashboard_sheet_content {
     padding: 0 20px 25px;
+    height: 100%;
+    overflow-y: auto;
     background: Canvas;
     color: CanvasText;
 }
@@ -1493,10 +1498,10 @@ footer {
 /* ========================================
    PROFILE LOGOUT BUTTON
 ======================================== */
-.profile-logout-button {
+#sheet_profile .profile-logout-button {
     width: 100%;
     min-height: 50px;
-    margin: 25px 0 10px;
+    margin: auto 0 10px;
     background: #26364a;
     color: #ffffff;
 }
@@ -1572,6 +1577,21 @@ footer {
     margin-top: 3px;
     opacity: 0.7;
     font-size: 12px;
+}
+
+.profile-greeting-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.profile-greeting-line h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.profile-greeting-line span {
+    font-size: 15px;
 }
 
 
@@ -2601,54 +2621,53 @@ select:-webkit-autofill {
 
 
        <!-- PROFILE HOME -->
-       <div class="dashboard-sheet-page" id="sheet_profile">
+<div class="dashboard-sheet-page" id="sheet_profile">
 
-          <div class="dashboard-sheet-header">
-                 <h2>My Profile</h2>
-                 <button type="button" class="dashboard-sheet-close"
-                  onclick="closeDashboardSheet()">×</button>
-         </div>
+    <div class="dashboard-sheet-header">
+        <h2>My Profile</h2>
+        <button type="button" class="dashboard-sheet-close"
+            onclick="closeDashboardSheet()">×</button>
+    </div>
 
-         <div class="dashboard-profile-intro">
+    <div class="dashboard-profile-intro">
 
-             <div class="dashboard-avatar">👤</div>
+        <div class="dashboard-avatar">👤</div>
 
-             <div class="dashboard-profile-greeting">
-                <h3 id="dashboard_profile_name">Client</h3>
+        <div class="dashboard-profile-greeting">
+
+            <div class="profile-greeting-line">
                 <span>Hey,</span>
-                <p id="dashboard_profile_email">Email Address</p>
+                <h3 id="dashboard_profile_name">Client</h3>
             </div>
 
-       </div>
+        <p id="dashboard_profile_email">Email Address</p>
 
-       <div class="card profile-menu-card">
-           <button type="button" class="profile-menu-row"
-               onclick="openDashboardSheet('personal_details')">
-               <span>Personal Information</span>
-               <span class="profile-menu-arrow">›</span>
-           </button>
-       </div>
+      </div>
 
-       <div class="card profile-menu-card">
-           <button type="button" class="profile-menu-row"
-               onclick="openDashboardSheet('settings')">
-               <span>Settings</span>
-               <span class="profile-menu-arrow">›</span>
-           </button>
-       </div>
+    </div>
 
-       <div class="card profile-menu-card">
-           <button type="button" class="profile-menu-row"
-               onclick="openDashboardSheet('support')">
-               <span>Customer Support</span>
-               <span class="profile-menu-arrow">›</span>
-           </button>
-       </div>
+    <button type="button" class="profile-menu-row"
+        onclick="openDashboardSheet('personal_details')">
+        <span>Personal Information</span>
+        <span class="profile-menu-arrow">›</span>
+    </button>
 
-       <button type="button" class="profile-logout-button"
-           onclick="logout()">Log Out</button>
+    <button type="button" class="profile-menu-row"
+        onclick="openDashboardSheet('settings')">
+        <span>Settings</span>
+        <span class="profile-menu-arrow">›</span>
+    </button>
 
-   </div>
+    <button type="button" class="profile-menu-row"
+        onclick="openDashboardSheet('support')">
+        <span>Customer Support</span>
+        <span class="profile-menu-arrow">›</span>
+    </button>
+
+    <button type="button" class="profile-logout-button"
+        onclick="logout()">Log Out</button>
+
+</div>
 
 
    <!-- PERSONAL INFORMATION -->
@@ -2786,7 +2805,7 @@ select:-webkit-autofill {
 
        <div class="card profile-section">
 
-           <h3>Contact cu</h3>
+           <h3>Contact us on preferred address for assistance</h3>
 
            <div class="profile-info-row">
                <span>Email</span>
