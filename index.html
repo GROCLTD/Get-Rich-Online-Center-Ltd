@@ -2285,7 +2285,8 @@ footer {
 
                 <h2>My Profile</h2>
 
-                <div class="card">
+                <!-- PROFILE OVERVIEW -->
+                <div class="card profile-overview">
 
                     <div class="dashboard-avatar">
                         👤
@@ -2298,191 +2299,136 @@ footer {
                     <p id="dashboard_profile_email">
                         Email Address
                     </p>
+            
+                    <span class="profile-status">
+                        Account Holder
+                    </span>
+
+                </div>
+
+                <!-- PERSONAL INFORMATION -->
+                <div class="card profile-section">
+
+                    <h3>Personal Information</h3>
+
+                    <div class="profile-info-row">
+                        <span>Full Name</span>
+                        <strong id="profile_full_name">--</strong>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <span>Email Address</span>
+                        <strong id="profile_email">--</strong>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <span>Phone Number</span>
+                        <strong id="profile_phone">--</strong>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <span>Country of Residence</span>
+                        <strong id="profile_country">--</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="openDashboardSheet('personal_details')">
+                        Edit Personal Details
+                    </button>
 
                 </div>
 
 
-                <button onclick="openDashboardSheet('personal_details')">
-                    Personal Details
-                </button>
+                <!-- ACCOUNT INFORMATION -->
+                <div class="card profile-section">
 
-                <button onclick="openDashboardSheet('trading_accounts')">
-                    Trading Accounts
-                </button>
+                    <h3>Account Information</h3>
 
-                <button onclick="openDashboardSheet('settings')">
-                    Settings
-                </button>
+                    <div class="profile-info-row">
+                        <span>Profile ID</span>
+                        <strong id="profile_id">--</strong>
+                    </div>
 
-                <button onclick="openDashboardSheet('legal')">
-                    Legal
-                </button>
+                    <div class="profile-info-row">
+                        <span>Date Joined</span>
+                        <strong id="profile_date_joined">--</strong>
+                    </div>
 
-                <button onclick="openDashboardSheet('support')">
-                    Support
-                </button>
+                </div>
 
-                <button onclick="logout()">
+
+                <!-- LANGUAGE PREFERENCES -->
+                <div class="card profile-section">
+
+                    <h3>Language Preferences</h3>
+
+                    <button
+                        type="button"
+                        onclick="openPage('language_page')">
+                        Change Language
+                    </button>
+
+                </div>
+
+                <!-- ACCOUNT SECURITY -->
+                <div class="card profile-section">
+
+                    <h3>Account Security</h3>
+
+                    <button type="button">
+                        Change Password
+                    </button>
+
+                </div>
+
+
+                <!-- ACCOUNT MANAGEMENT -->
+                <div class="card profile-section">
+
+                    <h3>Account Management</h3>
+
+                    <button
+                        type="button"
+                        onclick="openDashboardSheet('trading_accounts')">
+                        Trading Accounts
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openDashboardSheet('settings')">
+                        Settings
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openDashboardSheet('legal')">
+                        Legal Information
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openDashboardSheet('support')">
+                        Customer Support
+                    </button>
+
+                </div>
+
+
+                <!-- SIGN OUT -->
+                <button
+                    type="button"
+                    onclick="logout()">
                     Sign Out
                 </button>
 
             </div>
-
-           <!-- PERSONAL DETAILS -->
-            <div
-                class="dashboard-sheet-page hidden"
-                id="sheet_personal_details">
-
-                <h2>Personal Details</h2>
-
-                <div class="card">
-
-                    <p>Full Name</p>
-                    <strong id="profile_full_name">--</strong>
-
-                    <p>Date of Birth</p>
-                    <strong id="profile_date_of_birth">--</strong>
-
-                    <p>Country</p>
-                    <strong id="profile_country">--</strong>
-
-                    <p>Email</p>
-                    <strong id="profile_email">--</strong>
-
-                    <p>Phone Number</p>
-                    <strong id="profile_phone">--</strong>
-
-                    <p>Profile ID</p>
-                    <strong id="profile_id">--</strong>
-
-                </div>
-
-            </div>
-
-
-            <!-- TRADING ACCOUNTS -->
-            <div
-                class="dashboard-sheet-page hidden"
-                id="sheet_trading_accounts">
-
-                <h2>Trading Accounts</h2>
-
-                <div class="card">
-
-                    <h3>MT5 Trading Account</h3>
-
-                    <p>Account Number: --</p>
-
-                    <p>Balance: --</p>
-
-                    <p>Equity: --</p>
-
-                </div>
-
-            </div>
-
-
-            <!-- STRATEGIES -->
-            <div
-                class="dashboard-sheet-page hidden"
-                id="sheet_strategies">
-
-                <h2>My Strategies</h2>
-
-                <div class="card">
-
-                    <h3>Layering Strategies</h3>
-
-                    <p>Manage your Layering Strategy.</p>
-
-                </div>
-
-                <div class="card">
-
-                    <h3>Scalping Strategies</h3>
-
-                    <p>Manage your Scalping Strategy.</p>
-
-                </div>
-
-            </div>
-
-
-            <!-- PERFORMANCE -->
-            <div
-                class="dashboard-sheet-page hidden"
-                id="sheet_performance">
-
-                <h2>Trading Performance</h2>
-
-                <div class="card">
-
-                    <p>Total Profit / Loss</p>
-
-                    <h2>--</h2>
-
-                </div>
-
-            </div>
-
-
-            <!-- PAYMENTS -->
-            <div
-                class="dashboard-sheet-page hidden"
-                id="sheet_payments">
-
-                <h2>Payments</h2>
-
-                <div class="card">
-
-                    <p>Payment History</p>
-
-                    <p>No payment information available.</p>
-
-                </div>
-
-            </div>
-
-
-            <!-- SETTINGS -->
-            <div
-                class="dashboard-sheet-page hidden"
-                id="sheet_settings">
-
-                <h2>Settings</h2>
-
-            </div>
-
-
-            <!-- LEGAL -->
-            <div
-                class="dashboard-sheet-page hidden"
-                id="sheet_legal">
-
-                <h2>Legal</h2>
-
-            </div>
-
-
-            <!-- SUPPORT -->
-            <div
-                class="dashboard-sheet-page hidden"
-                id="sheet_support">
-
-                <h2>Support</h2>
-
-            </div>
-
 
         </div>
 
     </div>
 
 </section>
-
-
-
-
 
    
 <script>
@@ -2500,7 +2446,7 @@ const db = supabase.createClient(
     SUPABASE_URL,  
     SUPABASE_PUBLISHABLE_KEY  
 );  
-/*
+
 
 // ========================================
 // LOAD CLIENT PROFILE FROM SUPABASE
@@ -2610,7 +2556,7 @@ async function loadClientProfile() {
     }
 
 }
-*/
+
 
 // ========================================  
 // LANGUAGE SELECTION  
@@ -4523,6 +4469,8 @@ function openClientDashboard() {
     pendingLogin = null;  
   
     openPage("dashboard_page", "dashboard_header");  
+   
+    loadClientProfile();
   
     document.getElementById("auth_area").classList.add("hidden");  
   
@@ -4535,7 +4483,6 @@ function openClientDashboard() {
   
     window.scrollTo(0, 0); 
     
-    loadClientProfile();
 }  
 
 
@@ -4554,6 +4501,7 @@ async function completeVerifiedLogin() {
   
         return;  
     }  
+     openClientDashboard();  
 }  
   
 // ========================================
