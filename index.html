@@ -1109,38 +1109,6 @@ footer {
 
 
 /* ========================================
-   TRADING ACCOUNT DETAILS
-======================================== */
-.dashboard-account-details {
-    display: flex;
-    justify-content: space-around;
-    gap: 10px;
-    margin: 20px 0;
-}
-
-.dashboard-account-details > div {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-
-/* ========================================
-   BOTTOM SHEET OVERLAY
-======================================== */
-#dashboard_sheet_overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 1998;
-}
-
-#dashboard_sheet_overlay.hidden {
-    display: none !important;
-}
-
-
-/* ========================================
    REUSABLE DASHBOARD BOTTOM SHEET
 ======================================== */
 #dashboard_bottom_sheet {
@@ -2377,39 +2345,6 @@ select:-webkit-autofill {
 <section id="dashboard_page" class="hidden">
 
     <div id="dashboard_home">
-
-        <div class="card">
-
-            <h3>Trading Account</h3>
-
-            <p>MT5 Account</p>
-
-            <h2>Balance</h2>
-
-            <h1>--</h1>
-
-            <div class="dashboard-account-details">
-
-                <div>
-                    <span>Equity</span>
-                    <strong>--</strong>
-                </div>
-
-                <div>
-                    <span>Profit / Loss</span>
-                    <strong>--</strong>
-                </div>
-
-            </div>
-
-            <button
-                type="button"
-                onclick="openDashboardSheet('trading_accounts')">
-                Manage Account
-            </button>
-
-        </div>
-
 
         <!-- DASHBOARD MENU -->
         <div class="dashboard-menu-grid">
