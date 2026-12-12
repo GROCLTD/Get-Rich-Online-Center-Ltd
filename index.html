@@ -719,13 +719,20 @@ footer {
     color: #1b2b40;
 }
 
-/* RISK DISCLAIMER CARD SIZE */
-.risk-disclaimer-section .section-card {
-    width: 100%;
-    max-width: 620px;
-    height: auto;
-    min-height: 0;
-    margin: 10px auto;
+/* RISK DISCLAIMER */
+.warning {
+    background: #fff4d6;
+    border: 1px solid #f5a623;
+    color: #332713;
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+    .warning {
+        background: #332713;
+        border: 1px solid #d99a32;
+        color: #ffffff;
+    }
 }
 
 /* ABOUT AND STRATEGIES */
