@@ -1459,7 +1459,6 @@ footer {
     width: 100%;
     margin: 0;
     border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
-    border-radius: 18px;
     background: transparent;
     color: CanvasText;
     text-align: left;
@@ -1477,12 +1476,17 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100px;
+    width: 25px;
+    height: 25px;
     flex-shrink: 0;
     border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
-    border-radius: 50%;
 }
 
+.appearance-radio.active {
+   border-color: #10b981;
+   background: #10b981;
+}
+   
 .appearance-radio.active::after {
     content: "";
     width: 9px;
