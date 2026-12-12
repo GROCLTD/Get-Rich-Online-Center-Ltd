@@ -219,6 +219,9 @@ input:focus,
 }
 
 /* HIDE INACTIVE STEP */
+.dashboard-sheet-page.hidden,
+#dashboard_sheet_overlay.hidden,
+#dashboard_bottom_sheet.hidden,
 #account_page #registration_step_1.hidden,
 #account_page #registration_step_2.hidden {
     display: none !important;
@@ -1103,9 +1106,7 @@ footer {
     z-index: 1998;
 }
 
-#dashboard_sheet_overlay.hidden {
-    display: none !important;
-}
+#
 
 
 /* ========================================
@@ -1132,10 +1133,6 @@ footer {
    
 }
 
-#dashboard_bottom_sheet.hidden {
-    display: none !important;
-}
-
 #dashboard_bottom_sheet:not(.hidden) {
     display: flex;
 }
@@ -1148,13 +1145,6 @@ footer {
     transform: translateY(0);
 }
 
-
-/* ========================================
-   BOTTOM SHEET CONTENT
-======================================== */
-.dashboard-sheet-page.hidden {
-    display: none !important;
-}
 
 
 /* ========================================
