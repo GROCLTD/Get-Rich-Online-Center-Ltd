@@ -1292,6 +1292,30 @@ footer {
     margin: 10px 0 0;
 }
 
+.profile-detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 22px;
+}
+
+.profile-detail-item:last-child {
+    margin-bottom: 0;
+}
+
+.profile-detail-item span {
+    color: #718096;
+    font-size: 15px;
+}
+
+.profile-detail-item strong {
+    color: CanvasText;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
 
 /* ========================================
    PROFILE SIGN OUT
@@ -2772,17 +2796,17 @@ select:-webkit-autofill {
 
                 <div class="card profile-section">
 
-                    <div>
+                    <div class="profile-detail-item">
                         <span>Full Name</span>
                         <strong id="profile_full_name">--</strong>
                     </div>
 
-                    <div>
+                    <div class="profile-detail-item">
                         <span>Date of Birth</span>
                         <strong id="profile_date_of_birth">--</strong>
                     </div>
 
-                    <div>
+                    <div class="profile-detail-item">
                         <span>Country</span>
                         <strong id="profile_country">--</strong>
                     </div>
@@ -2794,20 +2818,17 @@ select:-webkit-autofill {
 
                 <div class="card profile-section">
 
-                    <div>
+                    <div class="profile-detail-item">
                         <span>Email</span>
                         <strong id="profile_email">--</strong>
                     </div>
 
-                    <div>
+                    <div class="profile-detail-item">
                         <span>Phone Number</span>
                         <strong id="profile_phone">--</strong>
                     </div>
 
                 </div>
-
-            </div>
-
 
             <!-- SETTINGS -->
             <div class="dashboard-sheet-page hidden"
