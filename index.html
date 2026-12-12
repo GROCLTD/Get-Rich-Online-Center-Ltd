@@ -1143,21 +1143,23 @@ footer {
 ======================================== */
 #dashboard_bottom_sheet {
     position: fixed;
+    top: 0;
     left: 0;
     right: 0;
     bottom: 0;
     width: 100%;
-    max-width: 700px;
-    height: 85dvh;
+    height: 100dvh;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.2);
     z-index: 1999;
     overflow: hidden;
+    background: Canvas;
+    color: CanvasText;
     transform: translateY(100%);
-    transition: transform 0.35s ease;
+    transition: transform 350ms ease;
+    will-change: transform;
+   
 }
 
 #dashboard_bottom_sheet.hidden {
@@ -1172,40 +1174,14 @@ footer {
 /* ========================================
    DASHBOARD BOTTOM SHEET ANIMATION
 ======================================== */
-#dashboard_bottom_sheet {
-    transform: translateY(100%);
-    transition: transform 350ms ease;
-    will-change: transform;
-}
-
 #dashboard_bottom_sheet.sheet-open {
     transform: translateY(0);
 }
 
-/* ========================================
-   BOTTOM SHEET DRAG HANDLE
-======================================== */
-.dashboard-drag-area {
-    display: none;
-}
 
-   
 /* ========================================
    BOTTOM SHEET CONTENT
 ======================================== */
-#dashboard_sheet_content {
-    width: 100%;
-    flex: 1;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
-.dashboard-sheet-page {
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
 .dashboard-sheet-page.hidden {
     display: none !important;
 }
@@ -1227,105 +1203,17 @@ footer {
 
 
 /* ========================================
-   PROFILE PAGE
-======================================== */
-#sheet_profile {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto;
-    padding-bottom: 20px;
-}
-
-
-/* ========================================
-   PROFILE INFORMATION ROWS
-======================================== */
-.profile-info-row {
-    width: 100%;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 12px 0;
-}
-
-.profile-info-row span {
-    flex: 1;
-    min-width: 0;
-    text-align: start;
-}
-
-.profile-info-row strong {
-    flex: 1;
-    min-width: 0;
-    text-align: end;
-    overflow-wrap: anywhere;
-}
-
-
-/* ========================================
-   PROFILE BUTTONS
-======================================== */
-.profile-detail-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    margin-bottom: 22px;
-}
-
-.profile-detail-item:last-child {
-    margin-bottom: 0;
-}
-
-.profile-detail-item span {
-    color: #718096;
-    font-size: 15px;
-}
-
-.profile-detail-item strong {
-    color: CanvasText;
-    font-size: 18px;
-    font-weight: 500;
-    text-align: left;
-    overflow-wrap: anywhere;
-}
-
-/* ========================================
-   PROFILE SIGN OUT
-======================================== */
-#sheet_profile > button {
-    width: 100%;
-    min-height: 50px;
-    margin-top: 15px;
-}
-
-
-/* ========================================
    FULL-SCREEN DASHBOARD PROFILE MENU
 ======================================== */
-#dashboard_bottom_sheet {
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    border-radius: 0;
-    background: Canvas;
-    color: CanvasText;
-}
-
 .dashboard-drag-area {
     display: none;
 }
 
 #dashboard_sheet_content {
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0 20px 25px;
     height: 100%;
     overflow-y: auto;
@@ -1335,14 +1223,12 @@ footer {
 
 .dashboard-sheet-page {
     width: 100%;
-    max-width: 700px;
-    min-height: 100%;
     margin: 0 auto;
     padding-bottom: 20px;
     text-align: left;
 }
 
-
+   
 /* ========================================
    PROFILE SUBPAGE HEADER
 ======================================== */
@@ -1423,7 +1309,56 @@ footer {
     overflow-wrap: anywhere;
 }
 
+/* ========================================
+   PROFILE PAGE
+======================================== */
+#sheet_profile {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
 
+/* ========================================
+   PROFILE  BUTTON
+======================================== */
+#sheet_profile .profile-logout-button {
+    width: 100%;
+    margin: auto 0 10px;
+}
+
+#sheet_support .profile-detail-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   PROFILE BUTTONS
+======================================== */
+.profile-detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 22px;
+}
+
+.profile-detail-item span {
+    color: #718096;
+    font-size: 15px;
+}
+
+.profile-detail-item strong {
+    color: CanvasText;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: left;
+    overflow-wrap: anywhere;
+   
+}
+   
 /* ========================================
    PROFILE MENU ROWS
 ======================================== */
@@ -1448,24 +1383,8 @@ footer {
     color: CanvasText;
     font-size: 30px;
     line-height: 1;
-}
-
-
-/* ========================================
-   PROFILE LOGOUT BUTTON
-======================================== */
-#sheet_profile .profile-logout-button {
-    width: 100%;
-    min-height: 50px;
-    margin: auto 0 10px;
-    background: #26364a;
-    color: #ffffff;
-}
-
-#sheet_support .profile-detail-item a {
-    color: inherit;
-    text-decoration: none;
-}
+   
+ }
 
 
 /* ========================================
@@ -1478,11 +1397,11 @@ footer {
 }
 
 .profile-info-row {
+    width: 100%;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
-    width: 100%;
     padding: 13px 0;
     border-top: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
 }
@@ -1493,10 +1412,11 @@ footer {
     text-align: left;
 }
 
+
 .profile-info-row strong {
     flex: 1;
     min-width: 0;
-    text-align: right;
+    text-align: left;
     overflow-wrap: anywhere;
     font-weight: 500;
 }
@@ -1531,6 +1451,7 @@ footer {
 .profile-greeting-line span {
     font-size: 15px;
 }
+
 
 /* APPEARANCE OPTIONS */
 .appearance-options {
@@ -1586,9 +1507,6 @@ footer {
     border-radius: 50%;
     background: #0b192b;
 }
-
-
-
 
 
 
