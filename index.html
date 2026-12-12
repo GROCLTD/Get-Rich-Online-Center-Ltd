@@ -286,7 +286,7 @@ button,
 
 /* BUTTON MINIMUM HEIGHT */
 button:not(#currentLanguage):not(.current-language):not(.home-section button),
-.button:not(.home-section .button) {
+.button:not(.home-section .button):not(#main-menu .main-menu-login-card a) {
     min-height: 50px;
 }
 
@@ -1281,6 +1281,7 @@ footer {
 #sheet_profile > .card:last-child {
     margin-top: auto;
     margin-bottom: 10px;
+    display: flex;
     align-items: center;
 }
 
