@@ -1594,6 +1594,61 @@ footer {
     font-size: 15px;
 }
 
+/* APPEARANCE OPTIONS */
+.appearance-options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.appearance-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 76px;
+    margin: 0;
+    padding: 14px 20px;
+    border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+    border-radius: 18px;
+    background: transparent;
+    color: CanvasText;
+    text-align: left;
+    font-size: 17px;
+}
+
+.appearance-option small {
+    display: block;
+    margin-top: 5px;
+    opacity: 0.65;
+    font-size: 12px;
+}
+
+.appearance-radio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border: 2px solid color-mix(in srgb, CanvasText 25%, transparent);
+    border-radius: 50%;
+}
+
+.appearance-radio.active {
+    border-color: #10b981;
+    background: #10b981;
+}
+
+.appearance-radio.active::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #0b192b;
+}
+
 
 /* ========================================
    LIGHT MODE
@@ -2778,19 +2833,12 @@ select:-webkit-autofill {
 
                         <div class="profile-theme-options">
 
-                            <button type="button"
-                                onclick="applyDashboardTheme('light')">
-                                Light Mode
-                            </button>
+                            <button type="button" class="profile-setting-row"
+                                onclick="openDashboardSheet('appearance')">
 
-                            <button type="button"
-                                onclick="applyDashboardTheme('dark')">
-                                Dark Mode
-                            </button>
+                                <span>Appearance</span>
+                                <span class="profile-menu-arrow">›</span>
 
-                            <button type="button"
-                                onclick="applyDashboardTheme('device')">
-                                Device Mode
                             </button>
 
                         </div>
@@ -2814,6 +2862,58 @@ select:-webkit-autofill {
             </div>
 
 
+            <!-- APPEARANCE -->
+            <div class="dashboard-sheet-page hidden"
+                id="sheet_appearance">
+
+                <div class="dashboard-sheet-header">
+
+                    <button type="button" class="dashboard-sheet-back"
+                        onclick="dashboardSheetBack()">‹</button>
+
+                    <h2>Appearance</h2>
+
+                    <button type="button" class="dashboard-sheet-close"
+                        onclick="closeDashboardSheet()">×</button>
+
+                </div>
+
+                <div class="appearance-options">
+
+                    <button type="button" class="appearance-option"
+                        onclick="applyDashboardTheme('device')">
+
+                        <span>
+                            System
+                            <small id="system_theme_status">Currently using Dark Mode</small>
+                        </span>
+
+                        <span class="appearance-radio" id="theme_device"></span>
+
+                    </button>
+
+                    <button type="button" class="appearance-option"
+                        onclick="applyDashboardTheme('dark')">
+
+                        <span>Dark</span>
+
+                        <span class="appearance-radio" id="theme_dark"></span>
+
+                    </button>
+
+                    <button type="button" class="appearance-option"
+                        onclick="applyDashboardTheme('light')">
+
+                        <span>Light</span>
+
+                        <span class="appearance-radio" id="theme_light"></span>
+
+                    </button>
+
+                </div>
+
+            </div>
+           
             <!-- CUSTOMER SUPPORT -->
             <div class="dashboard-sheet-page hidden"
                 id="sheet_support">
@@ -3011,6 +3111,10 @@ function openDashboardSheet(page) {
         });
     });
 
+    if (page === "appearance") {
+       updateDashboardAppearance();
+    }
+   
     updateDashboardLanguageLabel();
 }
 
@@ -3063,6 +3167,52 @@ function closeDashboardSheet() {
 // ========================================
 // DASHBOARD APPEARANCE
 // ========================================
+
+function getDashboardSystemTheme() {
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+}
+
+
+function updateDashboardAppearance() {
+
+    const selectedMode =
+        localStorage.getItem("dashboardTheme") || "device";
+
+    const systemTheme = getDashboardSystemTheme();
+
+    const systemStatus =
+        document.getElementById("system_theme_status");
+
+    if (systemStatus) {
+
+        systemStatus.textContent =
+            "Currently using " +
+            (systemTheme === "dark" ? "Dark Mode" : "Light Mode");
+
+    }
+
+    ["device", "dark", "light"].forEach(mode => {
+
+        const indicator =
+            document.getElementById("theme_" + mode);
+
+        if (indicator) {
+
+            indicator.classList.toggle(
+                "active",
+                selectedMode === mode
+            );
+
+        }
+
+    });
+
+}
+
+
 function applyDashboardTheme(mode) {
 
     document.body.classList.remove(
@@ -3071,13 +3221,36 @@ function applyDashboardTheme(mode) {
     );
 
     if (mode === "light") {
+
         document.body.classList.add("dashboard-theme-light");
+
     } else if (mode === "dark") {
+
         document.body.classList.add("dashboard-theme-dark");
+
     }
 
     localStorage.setItem("dashboardTheme", mode);
+
+    updateDashboardAppearance();
+
 }
+
+
+// Iyo system theme ihindutse
+window.matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", () => {
+
+        if (
+            (localStorage.getItem("dashboardTheme") || "device")
+            === "device"
+        ) {
+
+            updateDashboardAppearance();
+
+        }
+
+    });
 
 
 // ========================================
