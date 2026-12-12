@@ -2678,10 +2678,12 @@ select:-webkit-autofill {
             <div class="dashboard-sheet-page" id="sheet_profile">
 
                 <div class="dashboard-sheet-header">
+
                     <h2>My Profile</h2>
 
                     <button type="button" class="dashboard-sheet-close"
                         onclick="closeDashboardSheet()">×</button>
+
                 </div>
 
                 <div class="dashboard-profile-intro">
@@ -2706,6 +2708,7 @@ select:-webkit-autofill {
                 <div class="card profile-menu-card">
 
                     <div class="profile-info-row">
+
                         <button type="button" class="profile-menu-row"
                             onclick="openDashboardSheet('personal_details')">
 
@@ -2713,9 +2716,11 @@ select:-webkit-autofill {
                             <i class="profile-menu-arrow">›</i>
 
                         </button>
+
                     </div>
 
                     <div class="profile-info-row">
+
                         <button type="button" class="profile-menu-row"
                             onclick="openDashboardSheet('settings')">
 
@@ -2723,9 +2728,11 @@ select:-webkit-autofill {
                             <i class="profile-menu-arrow">›</i>
 
                         </button>
+
                     </div>
 
                     <div class="profile-info-row">
+
                         <button type="button" class="profile-menu-row"
                             onclick="openDashboardSheet('support')">
 
@@ -2733,6 +2740,7 @@ select:-webkit-autofill {
                             <i class="profile-menu-arrow">›</i>
 
                         </button>
+
                     </div>
 
                 </div>
@@ -2819,46 +2827,50 @@ select:-webkit-autofill {
 
                 <div class="card profile-section">
 
-                <!-- CHANGE PASSWORD -->
-                <div class="profile-info-row">
+                    <!-- CHANGE PASSWORD -->
+                    <div class="profile-info-row">
 
-                    <button type="button" class="profile-setting-row"
-                        onclick="openDashboardPasswordChange()">
+                        <button type="button" class="profile-setting-row"
+                            onclick="openDashboardPasswordChange()">
 
-                        <div>Change Password</div>
-                        <i class="profile-menu-arrow">›</i>
+                            <div>Change Password</div>
+                            <i class="profile-menu-arrow">›</i>
 
-                    </button>
+                        </button>
 
-                </div>
+                    </div>
 
-                <!-- APPEARANCE -->
-                <div class="profile-info-row">
 
-                    <button type="button" class="profile-setting-row"
-                        onclick="openDashboardSheet('appearance')">
+                    <!-- APPEARANCE -->
+                    <div class="profile-info-row">
 
-                        <div>Appearance</div>
-                        <i class="profile-menu-arrow">›</i>
+                        <button type="button" class="profile-setting-row"
+                            onclick="openDashboardSheet('appearance')">
 
-                    </button>
+                            <div>Appearance</div>
+                            <i class="profile-menu-arrow">›</i>
 
-                </div>
+                        </button>
 
-                <!-- LANGUAGE -->
-                <div class="profile-info-row">
+                    </div>
 
-                    <button type="button" class="profile-setting-row"
-                        onclick="openDashboardLanguage()">
 
-                        <div>
-                            Language
-                            <small id="dashboard_language_name"></small>
-                        </div>
+                    <!-- LANGUAGE -->
+                    <div class="profile-info-row">
 
-                        <i class="profile-menu-arrow">›</i>
+                        <button type="button" class="profile-setting-row"
+                            onclick="openDashboardLanguage()">
 
-                    </button>
+                            <div>
+                                Language
+                                <small id="dashboard_language_name"></small>
+                            </div>
+
+                            <i class="profile-menu-arrow">›</i>
+
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -2874,6 +2886,8 @@ select:-webkit-autofill {
                     <button type="button" class="dashboard-sheet-back"
                         onclick="dashboardSheetBack()">‹</button>
 
+                    <h2>Appearance</h2>
+
                     <button type="button" class="dashboard-sheet-close"
                         onclick="closeDashboardSheet()">×</button>
 
@@ -2884,9 +2898,10 @@ select:-webkit-autofill {
                     <button type="button" class="appearance-option"
                         onclick="applyDashboardTheme('device')">
 
-                        <span> System</span>
+                        <span>System</span>
 
-                        <span class="appearance-radio" id="theme_device"></span>
+                        <span class="appearance-radio"
+                            id="theme_device"></span>
 
                     </button>
 
@@ -2895,7 +2910,8 @@ select:-webkit-autofill {
 
                         <span>Dark</span>
 
-                        <span class="appearance-radio" id="theme_dark"></span>
+                        <span class="appearance-radio"
+                            id="theme_dark"></span>
 
                     </button>
 
@@ -2904,14 +2920,16 @@ select:-webkit-autofill {
 
                         <span>Light</span>
 
-                        <span class="appearance-radio" id="theme_light"></span>
+                        <span class="appearance-radio"
+                            id="theme_light"></span>
 
                     </button>
 
                 </div>
 
             </div>
-           
+
+
             <!-- CUSTOMER SUPPORT -->
             <div class="dashboard-sheet-page hidden"
                 id="sheet_support">
@@ -2960,7 +2978,8 @@ select:-webkit-autofill {
 
     </div>
 
-</section>           
+</section>
+           
    
 <script>
 
