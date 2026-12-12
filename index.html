@@ -316,7 +316,8 @@ section {
 #reset_password_header,
 #account_page,
 #login_page,
-#forgot_password_page {
+#forgot_password_page,
+#dashboard-sheet-page {
     background: Canvas !important;
     color: CanvasText;
     color-scheme: light dark;
@@ -1214,7 +1215,6 @@ footer {
     flex: 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 0 20px 25px;
     height: 100%;
     overflow-y: auto;
     background: Canvas;
@@ -1224,7 +1224,6 @@ footer {
 .dashboard-sheet-page {
     width: 100%;
     margin: 0 auto;
-    padding-bottom: 20px;
     text-align: left;
 }
 
@@ -1258,11 +1257,6 @@ footer {
     flex-shrink: 0;
     width: 42px;
     height: 42px;
-    min-height: 42px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
     color: CanvasText;
     font-size: 32px;
 }
@@ -1317,7 +1311,6 @@ footer {
     flex-direction: column;
     width: 100%;
     margin: 0 auto;
-    padding-bottom: 20px;
 }
 
 /* ========================================
@@ -1352,7 +1345,7 @@ footer {
 
 .profile-detail-item strong {
     color: CanvasText;
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 500;
     text-align: left;
     overflow-wrap: anywhere;
@@ -1368,15 +1361,13 @@ footer {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    min-height: 62px;
     margin: 0;
     padding: 12px 0;
     border: 0;
     border-radius: 0;
-    background: transparent;
     color: CanvasText;
     text-align: left;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .profile-menu-arrow {
@@ -1457,7 +1448,7 @@ footer {
 .appearance-options {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
     margin-top: 20px;
 }
 
@@ -1466,15 +1457,13 @@ footer {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    min-height: 76px;
     margin: 0;
-    padding: 14px 20px;
     border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
     border-radius: 18px;
     background: transparent;
     color: CanvasText;
     text-align: left;
-    font-size: 17px;
+    font-size: 15px;
 }
 
 .appearance-option small {
@@ -1488,16 +1477,10 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 25px;
-    height: 25px;
+    width: 100px;
     flex-shrink: 0;
-    border: 2px solid color-mix(in srgb, CanvasText 25%, transparent);
+    border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
     border-radius: 50%;
-}
-
-.appearance-radio.active {
-    border-color: #10b981;
-    background: #10b981;
 }
 
 .appearance-radio.active::after {
@@ -1533,7 +1516,7 @@ select:-webkit-autofill {
     input,
     textarea,
     select,
-   #sheet_profile,
+   #dashboard-sheet-page,
     #country_selector,
     #account_header,
     #login_header,
