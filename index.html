@@ -957,6 +957,17 @@ footer {
 
 
 
+
+
+
+
+
+
+
+
+
+   
+
 /* ========================================
    DASHBOARD HEADER
 ======================================== */
@@ -1230,60 +1241,6 @@ footer {
 
 
 /* ========================================
-   PROFILE OVERVIEW
-======================================== */
-.profile-overview {
-    width: 100%;
-    padding: 20px;
-    text-align: center;
-}
-
-.profile-overview .dashboard-avatar {
-    width: 85px;
-    height: 85px;
-    margin: 0 auto 15px;
-    border-radius: 50%;
-    font-size: 35px;
-}
-
-.profile-overview h3 {
-    margin: 10px 0 5px;
-    overflow-wrap: anywhere;
-}
-
-.profile-overview p {
-    margin: 5px 0 12px;
-    overflow-wrap: anywhere;
-}
-
-.profile-status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    background: rgba(59, 130, 246, 0.12);
-    color: #3b82f6;
-}
-
-
-/* ========================================
-   PROFILE SECTIONS
-======================================== */
-.profile-section {
-    width: 100%;
-    margin-top: 15px;
-    padding: 18px;
-}
-
-.profile-section h3 {
-    margin: 0 0 15px;
-    text-align: start;
-}
-
-
-/* ========================================
    PROFILE INFORMATION ROWS
 ======================================== */
 .profile-info-row {
@@ -1313,12 +1270,6 @@ footer {
 /* ========================================
    PROFILE BUTTONS
 ======================================== */
-.profile-section button {
-    width: 100%;
-    min-height: 50px;
-    margin: 10px 0 0;
-}
-
 .profile-detail-item {
     display: flex;
     flex-direction: column;
@@ -1351,36 +1302,6 @@ footer {
     width: 100%;
     min-height: 50px;
     margin-top: 15px;
-}
-
-
-/* ========================================
-   PROFILE MOBILE RESPONSIVE
-======================================== */
-@media (max-width: 480px) {
-
-    #dashboard_bottom_sheet {
-        height: 90dvh;
-        border-radius: 15px 15px 0 0;
-    }
-
-    #dashboard_sheet_content {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .profile-section {
-        padding: 15px;
-    }
-
-    .profile-info-row {
-        gap: 10px;
-    }
-
-    .profile-overview {
-        padding: 18px 15px;
-    }
-
 }
 
 
@@ -1589,29 +1510,6 @@ footer {
 /* ========================================
    PROFILE SETTINGS GROUP
 ======================================== */
-.profile-setting-group {
-    padding: 12px 0 16px;
-    border-top: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
-}
-
-.profile-setting-group h3 {
-    margin: 0 0 12px;
-    padding: 0;
-}
-
-.profile-theme-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.profile-theme-options button {
-    flex: 1 1 90px;
-    min-height: 44px;
-    margin: 0;
-    padding: 8px;
-}
-
 .profile-setting-row small {
     display: block;
     margin-top: 3px;
@@ -2535,45 +2433,10 @@ select:-webkit-autofill {
 </section>
 
 
-<!-- ========================================
-     CLIENT DASHBOARD
-======================================== -->
-<header class="main-header hidden" id="dashboard_header">
-
-    <div class="header-actions">
-
-        <span class="dashboard-profile-button"
-              onclick="openDashboardSheet('profile')"
-              aria-label="Profile">
-
-            <svg viewBox="0 0 50 50" aria-hidden="true">
-                <circle cx="25" cy="25" r="21"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"/>
-
-                <circle cx="25" cy="18" r="7"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"/>
-
-                <path d="M12 39 C13 31 19 28 25 28
-                         C31 28 37 31 38 39"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                      stroke-linecap="round"/>
-            </svg>
-
-        </span>
-
-    </div>
-
-</header>
 
 
 <!-- ========================================
-     CLIENT DASHBOARD
+     CLIENT DASHBOARD PAGE 
 ======================================== -->
 <header class="main-header hidden" id="dashboard_header">
 
