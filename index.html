@@ -727,7 +727,7 @@ footer {
 
 .warning-icon {
     flex: 0 0 80px;
-    min-height: 100px;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -751,20 +751,6 @@ footer {
     height: auto;
     min-height: 0;
     margin: 10px auto;
-}
-
-/* DARK MODE */
-@media (prefers-color-scheme: dark) {
-
-    .warning {
-        background: #332713;
-        border-color: #d99a32;
-        color: #ffffff;
-    }
-
-    .warning-icon {
-        border-color: #d99a32;
-    }
 }
 
 /* ABOUT AND STRATEGIES */
@@ -791,9 +777,14 @@ footer {
     margin: 0;
 }
 
+/* REGISTER CARD */
+.main-menu-register-card {
+    background: #0d1b2d !important;
+}
+
 /* LOGIN CARD */
 .main-menu-login-card {
-    background: #ffffff !important;
+    background: #f3f5f8 !important;
     border: 1px solid #cbd5e1;
 }
 
@@ -1762,6 +1753,16 @@ select:-webkit-autofill {
     .dashboard-menu-grid {  
         border-top: 1px solid #1b2b40;  
     }
+
+     .warning {
+        background: #332713;
+        border-color: #d99a32;
+        color: #ffffff;
+    }
+
+    .warning-icon {
+        border-color: #d99a32;
+    }
    
 }
 
@@ -1856,7 +1857,7 @@ select:-webkit-autofill {
 </div>
 
 <!-- GET STARTED -->
-<div class="card">
+<div class="card main-menu-register-card">
     <a href="javascript:void(0)" onclick="closeHomeMenu(); openAccountPage();"
        data-i18n="get_started"> Get Started
     </a>
