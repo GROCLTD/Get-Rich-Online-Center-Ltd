@@ -713,25 +713,57 @@ footer {
     color: #c3ccd8;
 }
 
-/* RISK DISCLAIMER*/
-.warning {
-    border: 1px solid #1b2b40;
-    color: #1b2b40;
-}
-
 /* RISK DISCLAIMER */
 .warning {
+    display: flex;
+    align-items: center;
+    gap: 20px;
     background: #fff4d6;
-    border: 1px solid #f5a623;
+    border: 2px solid #f5a623;
+    border-radius: 20px;
     color: #332713;
+    text-align: left;
+}
+
+.warning-icon {
+    flex: 0 0 110px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 2px solid #f5a623;
+}
+
+.warning h3 {
+    margin: 0 0 8px;
+    text-align: left;
+}
+
+.warning p {
+    margin: 0;
+    text-align: left;
+}
+
+/* RISK DISCLAIMER CARD SIZE */
+.risk-disclaimer-section .section-card {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    min-height: 0;
+    margin: 10px auto;
 }
 
 /* DARK MODE */
 @media (prefers-color-scheme: dark) {
+
     .warning {
         background: #332713;
-        border: 1px solid #d99a32;
+        border-color: #d99a32;
         color: #ffffff;
+    }
+
+    .warning-icon {
+        border-color: #d99a32;
     }
 }
 
@@ -1949,20 +1981,37 @@ select:-webkit-autofill {
     </div>
 
 </section>
-    
-    <!-- RISK DISCLAIMER SECTION -->
+
+<!-- RISK DISCLAIMER SECTION -->
 <section class="risk-disclaimer-section home-section">
 
     <div class="section-card warning manual-text-color">
 
-        <h3 data-i18n="risk_disclaimer">RISK DISCLAIMER</h3>
+        <div class="warning-icon">
+            <svg width="64" height="64" viewBox="0 0 64 64"
+                 fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="32"
+                        fill="#f5a623" fill-opacity="0.15"/>
+                <path d="M32 12L55 51H9L32 12Z"
+                      fill="#f5a623"/>
+                <path d="M32 26V38"
+                      stroke="#332713" stroke-width="4"
+                      stroke-linecap="round"/>
+                <circle cx="32" cy="45" r="2.5"
+                        fill="#332713"/>
+            </svg>
+        </div>
 
-        <p data-i18n="risk_description">
-            Forex and CFD trading involve significant risk
-            and may result in the loss of your invested capital.
-            Past performance does not guarantee future results.
-            No profits or returns are guaranteed.
-        </p>
+        <div>
+            <h3 data-i18n="risk_disclaimer">RISK DISCLAIMER</h3>
+
+            <p data-i18n="risk_description">
+                Forex and CFD trading involve significant risk
+                and may result in the loss of your invested capital.
+                Past performance does not guarantee future results.
+                No profits or returns are guaranteed.
+            </p>
+        </div>
 
     </div>
 
