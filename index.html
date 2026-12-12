@@ -2819,41 +2819,44 @@ select:-webkit-autofill {
 
                 <div class="card profile-section">
 
+                <!-- CHANGE PASSWORD -->
+                <div class="profile-info-row">
+
                     <button type="button" class="profile-setting-row"
                         onclick="openDashboardPasswordChange()">
 
-                        <span>Change Password</span>
-                        <span class="profile-menu-arrow">›</span>
+                        <div>Change Password</div>
+                        <i class="profile-menu-arrow">›</i>
 
                     </button>
 
-                    <div class="profile-setting-group">
+                </div>
 
-                        <h3>Appearance</h3>
+                <!-- APPEARANCE -->
+                <div class="profile-info-row">
 
-                        <div class="profile-theme-options">
+                    <button type="button" class="profile-setting-row"
+                        onclick="openDashboardSheet('appearance')">
 
-                            <button type="button" class="profile-setting-row"
-                                onclick="openDashboardSheet('appearance')">
+                        <div>Appearance</div>
+                        <i class="profile-menu-arrow">›</i>
 
-                                <span>Appearance</span>
-                                <span class="profile-menu-arrow">›</span>
+                    </button>
 
-                            </button>
+                </div>
 
-                        </div>
-
-                    </div>
+                <!-- LANGUAGE -->
+                <div class="profile-info-row">
 
                     <button type="button" class="profile-setting-row"
                         onclick="openDashboardLanguage()">
 
-                        <span>
+                        <div>
                             Language
                             <small id="dashboard_language_name"></small>
-                        </span>
+                        </div>
 
-                        <span class="profile-menu-arrow">›</span>
+                        <i class="profile-menu-arrow">›</i>
 
                     </button>
 
@@ -2871,8 +2874,6 @@ select:-webkit-autofill {
                     <button type="button" class="dashboard-sheet-back"
                         onclick="dashboardSheetBack()">‹</button>
 
-                    <h2>Appearance</h2>
-
                     <button type="button" class="dashboard-sheet-close"
                         onclick="closeDashboardSheet()">×</button>
 
@@ -2883,10 +2884,7 @@ select:-webkit-autofill {
                     <button type="button" class="appearance-option"
                         onclick="applyDashboardTheme('device')">
 
-                        <span>
-                            System
-                            <small id="system_theme_status">Currently using Dark Mode</small>
-                        </span>
+                        <span> System</span>
 
                         <span class="appearance-radio" id="theme_device"></span>
 
@@ -3181,17 +3179,11 @@ function updateDashboardAppearance() {
     const selectedMode =
         localStorage.getItem("dashboardTheme") || "device";
 
-    const systemTheme = getDashboardSystemTheme();
-
     const systemStatus =
         document.getElementById("system_theme_status");
 
     if (systemStatus) {
-
-        systemStatus.textContent =
-            "Currently using " +
-            (systemTheme === "dark" ? "Dark Mode" : "Light Mode");
-
+        systemStatus.textContent = "Dark Mode";
     }
 
     ["device", "dark", "light"].forEach(mode => {
@@ -3200,16 +3192,13 @@ function updateDashboardAppearance() {
             document.getElementById("theme_" + mode);
 
         if (indicator) {
-
             indicator.classList.toggle(
                 "active",
                 selectedMode === mode
             );
-
         }
 
     });
-
 }
 
 
@@ -3224,8 +3213,9 @@ function applyDashboardTheme(mode) {
 
         document.body.classList.add("dashboard-theme-light");
 
-    } else if (mode === "dark") {
+    } else {
 
+        // SYSTEM na DARK zombi zikoresha DARK MODE
         document.body.classList.add("dashboard-theme-dark");
 
     }
@@ -3233,24 +3223,7 @@ function applyDashboardTheme(mode) {
     localStorage.setItem("dashboardTheme", mode);
 
     updateDashboardAppearance();
-
 }
-
-
-// Iyo system theme ihindutse
-window.matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", () => {
-
-        if (
-            (localStorage.getItem("dashboardTheme") || "device")
-            === "device"
-        ) {
-
-            updateDashboardAppearance();
-
-        }
-
-    });
 
 
 // ========================================
