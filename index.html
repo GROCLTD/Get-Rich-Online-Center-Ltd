@@ -286,7 +286,7 @@ button,
 
 /* BUTTON MINIMUM HEIGHT */
 button:not(#currentLanguage):not(.current-language):not(.home-section button),
-.button:not(.home-section .button):not(#main-menu .main-menu-login-card a) {
+.button:not(.home-section .button):not(.main-menu-login-card) {
     min-height: 50px;
 }
 
@@ -963,20 +963,6 @@ footer {
     cursor: not-allowed;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-   
-
 /* ========================================
    DASHBOARD HEADER
 ======================================== */
@@ -1084,23 +1070,6 @@ footer {
 
 
 /* ========================================
-   TRADING ACCOUNT DETAILS
-======================================== */
-.dashboard-account-details {
-    display: flex;
-    justify-content: space-around;
-    gap: 10px;
-    margin: 20px 0;
-}
-
-.dashboard-account-details > div {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-
-/* ========================================
    BOTTOM SHEET OVERLAY
 ======================================== */
 #dashboard_sheet_overlay {
@@ -1109,8 +1078,6 @@ footer {
     background: rgba(0, 0, 0, 0.55);
     z-index: 1998;
 }
-
-
 
 /* ========================================
    REUSABLE DASHBOARD BOTTOM SHEET
@@ -1136,14 +1103,20 @@ footer {
 }
 
 
+
+
+
+
+
+   
+
+
 /* ========================================
    DASHBOARD BOTTOM SHEET ANIMATION
 ======================================== */
 #dashboard_bottom_sheet.sheet-open {
     transform: translateY(0);
 }
-
-
 
 /* ========================================
    PROFILE AVATAR
@@ -1158,7 +1131,6 @@ footer {
     border-radius: 50%;
     font-size: 35px;
 }
-
 
 /* ========================================
    FULL-SCREEN DASHBOARD PROFILE MENU
@@ -1282,7 +1254,7 @@ footer {
     margin-top: auto;
     margin-bottom: 10px;
     display: flex;
-    align-items: center;
+    justify-content: center;
 }
 
 #sheet_profile .profile-logout-button {
@@ -1416,15 +1388,24 @@ footer {
 
 
 /* APPEARANCE OPTIONS */
-.appearance-option {
+.appearance-options {
+   display: flex;
    flex-direction: column;
+   gap: 14px;
+   margin-top: 20px;
+}
+
+.appearance-option {
    display: flex;
    align-items: center;
    justify-content: space-between;
    width: 100%;
+   min-height: 76px;
    margin: 0;
+   padding: 14px 20px;
    border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
-   border-radius: 18px;
+   background: transparent;
+   color: CanvasText;
    text-align: left;
    font-size: 17px;
 }
