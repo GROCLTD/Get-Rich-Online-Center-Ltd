@@ -2644,7 +2644,82 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 </div>
 
 
-            <!-- APPEARANCE -->
+           <!-- CHANGE PASSWORD -->
+<div class="dashboard-sheet-page hidden"
+     id="sheet_change_password">
+
+    <div class="dashboard-sheet-header">
+
+        <div class="dashboard-sheet-back"
+             onclick="dashboardSheetBack()">‹</div>
+
+        <h2>Change Password</h2>
+
+        <div class="dashboard-sheet-close"
+             onclick="closeDashboardSheet()">×</div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="password-wrapper">
+            <input
+                type="password"
+                id="dashboard_new_password"
+                placeholder="New Password"
+                data-i18n-placeholder="password"
+            >
+
+            <span
+                class="password-eye"
+                onclick="togglePassword('dashboard_new_password', this)"
+            >
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M4 5 Q12 12 20 19"/>
+                </svg>
+            </span>
+        </div>
+
+        <div class="password-wrapper">
+            <input
+                type="password"
+                id="dashboard_confirm_password"
+                placeholder="Confirm Password"
+                data-i18n-placeholder="confirm_password"
+            >
+
+            <span
+                class="password-eye"
+                onclick="togglePassword('dashboard_confirm_password', this)"
+            >
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M4 5 Q12 12 20 19"/>
+                </svg>
+            </span>
+        </div>
+
+        <p id="dashboard_reset_message"
+           class="message manual-text-color"></p>
+
+        <button onclick="updatePassword()"
+                data-i18n="reset_password_button">
+            Reset
+        </button>
+
+    </div>
+
+</div>
+
+           
+           <!-- APPEARANCE -->
             <div class="dashboard-sheet-page hidden"
                 id="sheet_appearance">
 
@@ -3046,16 +3121,8 @@ function openDashboardPasswordChange() {
 
     dashboardPasswordChange = true;
 
-    closeDashboardSheet();
+    openDashboardSheet("change_password");
 
-    setTimeout(() => {
-
-        openPage(
-            "reset_password_page",
-            "reset_password_header"
-        );
-
-    }, 360);
 }
 
 
@@ -5730,46 +5797,58 @@ async function forgotPassword() {
 // ========================================
 async function updatePassword() {
 
-    const newPassword =
-        document.getElementById("new_password").value;
+    const newPassword = document.getElementById(
+        dashboardPasswordChange
+            ? "dashboard_new_password"
+            : "new_password"
+    ).value;
 
-    const confirmPassword =
-        document.getElementById("confirm_password").value;
+    const confirmPassword = document.getElementById(
+        dashboardPasswordChange
+            ? "dashboard_confirm_password"
+            : "confirm_password"
+    ).value;
+
+    const messageId = dashboardPasswordChange
+        ? "dashboard_reset_message"
+        : "reset_message";
+
 
     if (!newPassword || !confirmPassword) {
-        showMessage(t("password_fields_required"), "reset_message");
+        showMessage(t("password_fields_required"), messageId);
         return;
     }
 
     if (newPassword !== confirmPassword) {
-        showMessage(t("passwords_mismatch"), "reset_message");
+        showMessage(t("passwords_mismatch"), messageId);
         return;
     }
 
     if (newPassword.length < 6) {
-        showMessage(t("password_min_length"), "reset_message");
+        showMessage(t("password_min_length"), messageId);
         return;
     }
+
 
     const { error } = await db.auth.updateUser({
         password: newPassword
     });
 
     if (error) {
-        showMessage(translateAuthError(error.message), "reset_message");
+        showMessage(translateAuthError(error.message), messageId);
         return;
     }
-
-    document.getElementById("new_password").value = "";
-    document.getElementById("confirm_password").value = "";
 
 
     // PASSWORD CHANGED FROM DASHBOARD
     if (dashboardPasswordChange) {
 
+        document.getElementById("dashboard_new_password").value = "";
+        document.getElementById("dashboard_confirm_password").value = "";
+
         dashboardPasswordChange = false;
 
-        openPage("dashboard_page", "dashboard_header");
+        dashboardSheetBack();
 
         alert(t("password_updated"));
 
@@ -5778,6 +5857,9 @@ async function updatePassword() {
 
 
     // NORMAL EMAIL PASSWORD RESET
+    document.getElementById("new_password").value = "";
+    document.getElementById("confirm_password").value = "";
+
     await db.auth.signOut();
 
     document.getElementById("login_form").classList.remove("hidden");
