@@ -2644,7 +2644,9 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 </div>
 
 
-           <!-- CHANGE PASSWORD -->
+<!-- ========================================
+     CHANGE PASSWORD
+======================================== -->
 <div class="dashboard-sheet-page hidden"
      id="sheet_change_password">
 
@@ -2660,13 +2662,15 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
     </div>
 
-    <div class="card">
+    <div>
 
+        <!-- NEW PASSWORD -->
         <div class="password-wrapper">
+
             <input
                 type="password"
                 id="dashboard_new_password"
-                placeholder="New Password"
+                placeholder="Password"
                 data-i18n-placeholder="password"
             >
 
@@ -2682,9 +2686,12 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                     <path d="M4 5 Q12 12 20 19"/>
                 </svg>
             </span>
+
         </div>
 
+        <!-- CONFIRM NEW PASSWORD -->
         <div class="password-wrapper">
+
             <input
                 type="password"
                 id="dashboard_confirm_password"
@@ -2704,6 +2711,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                     <path d="M4 5 Q12 12 20 19"/>
                 </svg>
             </span>
+
         </div>
 
         <p id="dashboard_reset_message"
