@@ -1350,6 +1350,10 @@ footer {
     color: CanvasText;
 }
 
+#dashboard_bottom_sheet .card .profile-info-row:first-child {
+    border-top: none;
+}
+
 /* ========================================
    PROFILE INFORMATION SECTIONS
 ======================================== */
@@ -2492,7 +2496,8 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
     <!-- PROFILE MENU CARD -->
     <div class="card">
-
+       
+ <div class="profile-info-row">
     <div class="profile-menu-row"
          onclick="openDashboardSheet('personal_details')">
 
@@ -2514,6 +2519,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
         </svg>
 
     </div>
+ </div>
 
 
 <div class="profile-info-row">
@@ -2687,6 +2693,8 @@ body.dashboard-theme-dark .dashboard-menu-grid {
     <div class="card">
 
         <!-- CHANGE PASSWORD -->
+       <div class="profile-info-row">
+          
             <div class="profile-setting-row"
      onclick="openDashboardPasswordChange()">
 
@@ -2709,7 +2717,8 @@ body.dashboard-theme-dark .dashboard-menu-grid {
             <path d="m8 4 8 8-8 8"/>
         </svg>
 
-</div>
+   </div>
+ </div>
 
 
         <!-- APPEARANCE -->
