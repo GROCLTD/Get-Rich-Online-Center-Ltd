@@ -405,7 +405,8 @@ section,
 #login_page #login_form > button,  
 #login_page #otp_form > button,  
 #forgot_password_page > button,  
-#reset_password_page button {  
+#reset_password_page button,
+#sheet_change_password button {  
     margin: auto 0 10px;  
     width: 100%;  
 }  
@@ -473,7 +474,8 @@ section,
     width: 100%;
 }
 
-#reset_password_page > div {
+#reset_password_page > div,
+#sheet_change_password > div:last-child {
     min-height: calc(100dvh - 100px);
     display: flex;
     flex-direction: column;
@@ -1578,19 +1580,6 @@ body.dashboard-theme-dark .dashboard-menu-grid {
     display: flex;
     flex-direction: column;
 }
-
-#sheet_change_password > div:last-child {
-    flex: 1;
-    min-height: calc(100dvh - 120px);
-    display: flex;
-    flex-direction: column;
-    padding-top: 20px;
-}
-
-#sheet_change_password button {
-    margin-top: auto;
-}
-
 
 </style>
 
