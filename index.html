@@ -489,7 +489,8 @@ section,
     padding-top: 5%;
    }
    
-#language_options button {
+#language_options button,
+#dashboard_language_options button {
    display: flex;
    justify-content: space-between;
    align-items: center;
@@ -503,7 +504,8 @@ section,
    font-size: 16px;
 }
 
-#language_options button span {
+#language_options button span,
+#dashboard_language_options button span {
    display: flex;
    align-items: center;
    color: #3b82f6;
@@ -2745,6 +2747,26 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
 </div>
 
+          <!-- LANGUAGE -->
+<div class="dashboard-sheet-page hidden"
+     id="sheet_language">
+
+    <div class="dashboard-sheet-header">
+
+        <div class="dashboard-sheet-back"
+             onclick="dashboardSheetBack()">‹</div>
+
+        <h2>Language</h2>
+
+        <div class="dashboard-sheet-close"
+             onclick="closeDashboardSheet()">×</div>
+
+    </div>
+
+    <div id="dashboard_language_options"></div>
+
+</div>
+           
            
            <!-- APPEARANCE -->
             <div class="dashboard-sheet-page hidden"
@@ -3128,14 +3150,10 @@ function applyDashboardTheme(mode) {
 // ========================================
 function openDashboardLanguage() {
 
-    document.body.classList.add("dashboard-language-open");
+    renderLanguageOptions("dashboard_language_options");
 
-    renderLanguageOptions();
+    openDashboardSheet("language");
 
-    openPage(
-        "language_page",
-        "dashboard_header"
-    );
 }
 
 
@@ -3259,40 +3277,41 @@ function updateCurrentLanguage() {
 
 }
 
-function renderLanguageOptions() {  
-  
-    const container = document.getElementById("language_options");  
-    const selectedCode = getSelectedLanguage();  
-  
-    const orderedLanguages = languages;
-  
-    container.innerHTML = "";  
-  
-    orderedLanguages.forEach(lang => {  
-  
-        const button = document.createElement("button");  
-  
-        button.type = "button";  
-  
-        button.innerHTML = `  
-            ${lang.flag} ${lang.name}  
+function renderLanguageOptions(containerId = "language_options") {
+
+    const container = document.getElementById(containerId);
+    const selectedCode = getSelectedLanguage();
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    languages.forEach(lang => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.innerHTML = `
+            ${lang.flag} ${lang.name}
             <span>
-    ${lang.code === selectedCode ? `
-        <svg width="20" height="20" viewBox="0 0 24 24"
-             fill="none" stroke="#16a66a"
-             stroke-width="2" stroke-linecap="round"
-             stroke-linejoin="round">
-            <path d="M5 12l5 5L20 7"/>
-        </svg>
-    ` : ""}
-    </span>
-        `;  
-  
-        button.onclick = () => selectLanguage(lang.code);  
-  
-        container.appendChild(button);  
-    });  
-}  
+                ${lang.code === selectedCode ? `
+                    <svg width="20" height="20" viewBox="0 0 24 24"
+                         fill="none" stroke="#16a66a"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M5 12l5 5L20 7"/>
+                    </svg>
+                ` : ""}
+            </span>
+        `;
+
+        button.onclick = () => selectLanguage(lang.code);
+
+        container.appendChild(button);
+
+    });
+}
 
 // ========================================  
 // TRANSLATE LANGUAGE 
@@ -4066,15 +4085,15 @@ function selectLanguage(code) {
 
     }
 
-    // DASHBOARD LANGUAGE
-    else if (document.body.classList.contains("dashboard-language-open")) {
+    // DASHBOARD PROFILE LANGUAGE
+    else if (
+       !document.getElementById("sheet_language").classList.contains("hidden")
+     ) {
 
-        document.body.classList.remove("dashboard-language-open");
+        closeDashboardSheet();
 
-        history.back();
-
-    }
-
+     }
+      
     // HOME LANGUAGE
     else {
 
