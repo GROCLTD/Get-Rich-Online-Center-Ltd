@@ -3046,21 +3046,21 @@ function openDashboardLanguage() {
 // ========================================
 // CHANGE PASSWORD
 // ========================================
-async function openDashboardPasswordChange() {
+let dashboardPasswordChange = false;
 
-    const { data } = await db.auth.getUser();
+function openDashboardPasswordChange() {
 
-    const emailInput =
-        document.getElementById("forgot_email");
-
-    if (emailInput && data?.user?.email) {
-        emailInput.value = data.user.email;
-    }
+    dashboardPasswordChange = true;
 
     closeDashboardSheet();
 
     setTimeout(() => {
-        openPage("forgot_password_page");
+
+        openPage(
+            "reset_password_page",
+            "reset_password_header"
+        );
+
     }, 360);
 }
 
@@ -5754,6 +5754,21 @@ async function updatePassword() {
     document.getElementById("new_password").value = "";
     document.getElementById("confirm_password").value = "";
 
+
+    // PASSWORD CHANGED FROM DASHBOARD
+    if (dashboardPasswordChange) {
+
+        dashboardPasswordChange = false;
+
+        openPage("dashboard_page", "dashboard_header");
+
+        alert(t("password_updated"));
+
+        return;
+    }
+
+
+    // NORMAL EMAIL PASSWORD RESET
     await db.auth.signOut();
 
     document.getElementById("login_form").classList.remove("hidden");
