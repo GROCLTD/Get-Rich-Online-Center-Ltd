@@ -1572,6 +1572,25 @@ body.dashboard-theme-dark .dashboard-menu-grid {
     border-top-color: #1b2b40;
 }
 
+/* CHANGE PASSWORD LAYOUT */
+#sheet_change_password {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#sheet_change_password > div:last-child {
+    flex: 1;
+    min-height: calc(100dvh - 120px);
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+}
+
+#sheet_change_password button {
+    margin-top: auto;
+}
+
 
 </style>
 
@@ -5856,9 +5875,9 @@ async function updatePassword() {
 
         dashboardPasswordChange = false;
 
-        dashboardSheetBack();
-
-        alert(t("password_updated"));
+        closeDashboardSheet();
+       
+        showMessage(t("password_updated"));
 
         return;
     }
