@@ -1277,7 +1277,7 @@ footer {
 
 #sheet_profile .profile-logout-button {
     width: 100%;
-    text-align: center;
+    text-align: left;
 }
 
 #sheet_support .profile-detail-item a {
@@ -1530,57 +1530,45 @@ select:-webkit-autofill {
 
 
 /* DASHBOARD LIGHT THEME */
-body.dashboard-theme-light {
-    color-scheme: light;
-    background: #ffffff !important;
-    color: #1a202c;
-}
-
 body.dashboard-theme-light #dashboard_page,
-body.dashboard-theme-light #dashboard_sheet_content {
+body.dashboard-theme-light #dashboard_header,
+body.dashboard-theme-light #dashboard_bottom_sheet,
+body.dashboard-theme-light #dashboard_sheet_content,
+body.dashboard-theme-light .dashboard-menu-grid {
     background: #ffffff !important;
     color: #1a202c;
+    color-scheme: light;
 }
 
-body.dashboard-theme-light #dashboard_bottom_sheet {
-    background: #ffffff;
-}
-
+body.dashboard-theme-light #dashboard_page .card,
 body.dashboard-theme-light #dashboard_bottom_sheet .card {
     background: #f3f5f8 !important;
     color: #1a202c;
 }
 
 body.dashboard-theme-light .dashboard-menu-grid {
-    background: #ffffff;
     border-top-color: #cbd5e1;
 }
 
 
 /* DASHBOARD DARK THEME */
-body.dashboard-theme-dark {
-    color-scheme: dark;
-    background: #0b192b !important;
-    color: #ffffff;
-}
-
 body.dashboard-theme-dark #dashboard_page,
-body.dashboard-theme-dark #dashboard_sheet_content {
+body.dashboard-theme-dark #dashboard_header,
+body.dashboard-theme-dark #dashboard_bottom_sheet,
+body.dashboard-theme-dark #dashboard_sheet_content,
+body.dashboard-theme-dark .dashboard-menu-grid {
     background: #0b192b !important;
     color: #ffffff;
+    color-scheme: dark;
 }
 
-body.dashboard-theme-dark #dashboard_bottom_sheet {
-    background: #0b192b;
-}
-
+body.dashboard-theme-dark #dashboard_page .card,
 body.dashboard-theme-dark #dashboard_bottom_sheet .card {
     background: #1b2b40 !important;
     color: #ffffff;
 }
 
 body.dashboard-theme-dark .dashboard-menu-grid {
-    background: #0b192b;
     border-top-color: #1b2b40;
 }
 
@@ -3040,8 +3028,14 @@ function openDashboardLanguage() {
 
     document.body.classList.add("dashboard-language-open");
 
-    openLanguagePage();
+    renderLanguageOptions();
+
+    openPage(
+        "language_page",
+        "dashboard_header"
+    );
 }
+
 
 // ========================================
 // CHANGE PASSWORD
@@ -3961,9 +3955,12 @@ function selectLanguage(code) {
 
     applyTranslations(code);
     updateCurrentLanguage();
+    updateDashboardLanguageLabel();
 
-    const languagePage = document.getElementById("language_page");
+    const languagePage =
+        document.getElementById("language_page");
 
+    // AUTH LANGUAGE
     if (document.body.classList.contains("auth-language-open")) {
 
         languagePage.classList.add("closing");
@@ -3973,7 +3970,19 @@ function selectLanguage(code) {
             history.back();
         }, 350);
 
-    } else {
+    }
+
+    // DASHBOARD LANGUAGE
+    else if (document.body.classList.contains("dashboard-language-open")) {
+
+        document.body.classList.remove("dashboard-language-open");
+
+        history.back();
+
+    }
+
+    // HOME LANGUAGE
+    else {
 
         closeHomeMenu();
         history.back();
