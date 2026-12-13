@@ -1324,19 +1324,28 @@ footer {
 /* ========================================
    PROFILE MENU ROWS
 ======================================== */
-.profile-menu-row {
+.profile-menu-row,
+.profile-setting-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    gap: 10px;
+    margin: 0;
     color: CanvasText;
     font-size: 15px;
 }
 
-.profile-menu-icon,
-.profile-menu-arrow {
+.profile-menu-icon {
     width: 20px;
     height: 20px;
+    flex-shrink: 0;
+    color: CanvasText;
+}
+
+.profile-menu-arrow {
+    width: 10px;
+    height: 10px;
     flex-shrink: 0;
     color: CanvasText;
 }
