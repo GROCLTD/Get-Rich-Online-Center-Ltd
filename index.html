@@ -405,8 +405,7 @@ section,
 #login_page #login_form > button,  
 #login_page #otp_form > button,  
 #forgot_password_page > button,  
-#reset_password_page button,
-#sheet_change_password button {  
+#reset_password_page button {  
     margin: auto 0 10px;  
     width: 100%;  
 }  
@@ -1585,7 +1584,11 @@ body.dashboard-theme-dark .dashboard-menu-grid {
     min-height: calc(100dvh - 120px);
     display: flex;
     flex-direction: column;
-    padding: 20px;
+    padding: 20px 20px 0;
+}
+
+#sheet_change_password button {
+    margin-top: auto;
 }
 
 </style>
