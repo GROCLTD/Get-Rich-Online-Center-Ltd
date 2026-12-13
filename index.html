@@ -2582,7 +2582,20 @@ body.dashboard-theme-dark .dashboard-menu-grid {
    <div class="card">
        
     <div class="profile-logout-button"
-        onclick="logout()">Log Out</div>
+     onclick="logout()">
+
+    <svg width="27" height="27" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round"
+         style="vertical-align: middle; margin-right: 10px;">
+        <path d="M10 17l5-5-5-5"/>
+        <path d="M15 12H3"/>
+        <path d="M12 3h5a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-5"/>
+    </svg>
+
+    Log Out
+
+</div>
 
     </div>
    
@@ -2683,12 +2696,23 @@ body.dashboard-theme-dark .dashboard-menu-grid {
         <div class="profile-info-row">
 
             <div class="profile-setting-row"
-                onclick="openDashboardPasswordChange()">
+     onclick="openDashboardPasswordChange()">
 
-                <div>Change Password</div>
-                <i class="profile-menu-arrow">›</i>
+    <div>
+        <svg width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             style="vertical-align: middle; margin-right: 10px;">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            <circle cx="12" cy="15" r="1"/>
+        </svg>
+        Change Password
+    </div>
 
-            </div>
+    <i class="profile-menu-arrow">›</i>
+
+</div>
 
         </div>
 
@@ -2697,12 +2721,22 @@ body.dashboard-theme-dark .dashboard-menu-grid {
         <div class="profile-info-row">
 
             <div class="profile-setting-row"
-                onclick="openDashboardSheet('appearance')">
+     onclick="openDashboardSheet('appearance')">
 
-                <div>Appearance</div>
-                <i class="profile-menu-arrow">›</i>
+    <div>
+        <svg width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             style="vertical-align: middle; margin-right: 10px;">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+        Appearance
+    </div>
 
-            </div>
+    <i class="profile-menu-arrow">›</i>
+
+</div>
 
         </div>
 
@@ -2711,16 +2745,25 @@ body.dashboard-theme-dark .dashboard-menu-grid {
         <div class="profile-info-row">
 
             <div class="profile-setting-row"
-                onclick="openDashboardLanguage()">
+     onclick="openDashboardLanguage()">
 
-                <div>
-                    Language
-                    <small id="dashboard_language_name"></small>
-                </div>
+    <div>
+        <svg width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             style="vertical-align: middle; margin-right: 10px;">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15 15 0 0 1 0 20"/>
+            <path d="M12 2a15 15 0 0 0 0 20"/>
+        </svg>
+        Language
+        <small id="dashboard_language_name"></small>
+    </div>
 
-                <i class="profile-menu-arrow">›</i>
+    <i class="profile-menu-arrow">›</i>
 
-            </div>
+</div>
 
         </div>
 
