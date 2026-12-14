@@ -287,10 +287,29 @@ button,
 /* BUTTONS LOADING */
 button.button-loading {
     position: relative;
+    background: #d1d5db !important;
     color: transparent !important;
-    filter: brightness(0.75);
+    filter: none;
     pointer-events: none;
 }
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+    button.button-loading {
+        background: #26364a !important;
+    }
+}
+
+/* EXPLICIT LIGHT MODE */
+body.dashboard-theme-light button.button-loading {
+    background: #d1d5db !important;
+}
+
+/* EXPLICIT DARK MODE */
+body.dashboard-theme-dark button.button-loading {
+    background: #26364a !important;
+}
+   
 
 button.button-loading::after {
     content: "";
