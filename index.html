@@ -2467,7 +2467,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
                 <div class="dashboard-sheet-header">
 
-                    <h2>My Profile</h2>
+                    <h2 data-i18n="my_profile">My Profile</h2>
 
                     <div class="dashboard-sheet-close"
                          onclick="closeDashboardSheet()">×</div>
@@ -2481,11 +2481,11 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                     <div class="dashboard-profile-greeting">
 
                         <div class="profile-greeting-line">
-                            <span>Hey,</span>
+                            <span data-i18n="hey">Hey,</span>
                             <h3 id="dashboard_profile_name">Client</h3>
                         </div>
 
-                        <p id="dashboard_profile_email">Email Address</p>
+                        <p id="dashboard_profile_email" data-i18n="email_address">Email Address</p>
 
                     </div>
 
@@ -2507,7 +2507,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                                 <path d="M7 42v-4a17 17 0 0 1 34 0v4H7z"/>
                             </svg>
 
-                            <span>Personal Information</span>
+                            <span data-i18n="personal_information">Personal Information</span>
 
                             <svg class="profile-menu-arrow" viewBox="0 0 24 24"
                                  fill="none" stroke="currentColor"
@@ -2533,7 +2533,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                                 <circle cx="14" cy="34" r="6"/>
                             </svg>
 
-                            <span>Settings</span>
+                            <span data-i18n="settings">Settings</span>
 
                             <svg class="profile-menu-arrow" viewBox="0 0 24 24"
                                  fill="none" stroke="currentColor"
@@ -2561,7 +2561,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                                 <circle cx="25" cy="44" r="2"/>
                             </svg>
 
-                            <span>Customer Support</span>
+                            <span data-i18n="customer_support">Customer Support</span>
 
                             <svg class="profile-menu-arrow" viewBox="0 0 24 24"
                                  fill="none" stroke="currentColor"
@@ -2590,7 +2590,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                             <path d="M12 3h5a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-5"/>
                         </svg>
 
-                        Log Out
+                        <span data-i18n="log_out">Log Out</span>
 
                     </div>
 
@@ -2616,46 +2616,46 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                         </svg>
                     </div>
 
-                    <h2>Personal Details</h2>
+                    <h2 data-i18n="personal_details">Personal Details</h2>
 
                     <div class="dashboard-sheet-close"
                          onclick="closeDashboardSheet()">×</div>
 
                 </div>
 
-                <h3>Personal Information</h3>
+                <h3 data-i18n="personal_information">Personal Information</h3>
 
                 <div class="card">
 
                     <div class="profile-detail-item">
-                        <span>Full Name</span>
+                        <span data-i18n="full_name">Full Name</span>
                         <strong id="profile_full_name">--</strong>
                     </div>
 
                     <div class="profile-detail-item">
-                        <span>Date of Birth</span>
+                        <span data-i18n="date_of_birth">Date of Birth</span>
                         <strong id="profile_date_of_birth">--</strong>
                     </div>
 
                     <div class="profile-detail-item">
-                        <span>Country</span>
+                        <span data-i18n="country">Country</span>
                         <strong id="profile_country">--</strong>
                     </div>
 
                 </div>
 
 
-                <h3>Contact Information</h3>
+                <h3 data-i18n="contact_information">Contact Information</h3>
 
                 <div class="card">
 
                     <div class="profile-detail-item">
-                        <span>Email</span>
+                        <span data-i18n="email">Email</span>
                         <strong id="profile_email">--</strong>
                     </div>
 
                     <div class="profile-detail-item">
-                        <span>Phone Number</span>
+                        <span data-i18n="phone_number">Phone Number</span>
                         <strong id="profile_phone">--</strong>
                     </div>
 
@@ -2686,7 +2686,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
                 </div>
 
-                <h2>Settings</h2>
+                <h2 data-i18n="settings">Settings</h2>
 
                 <div class="card">
 
@@ -2705,7 +2705,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                                     <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
                                     <circle cx="12" cy="15" r="1"/>
                                 </svg>
-                                Change Password
+                                <div data-i18n="change_password">Change Password</div>
                             </div>
 
                             <svg class="profile-menu-arrow" viewBox="0 0 24 24"
@@ -2734,7 +2734,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                                     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
                                     <circle cx="12" cy="12" r="3"/>
                                 </svg>
-                                Appearance
+                                <div data-i18n="appearance">Appearance</div>
                             </div>
 
                             <svg class="profile-menu-arrow" viewBox="0 0 24 24"
@@ -2765,7 +2765,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                                     <path d="M12 2a15 15 0 0 1 0 20"/>
                                     <path d="M12 2a15 15 0 0 0 0 20"/>
                                 </svg>
-                                Language
+                                <span data-i18n="language">Language</span>
                                 <small id="dashboard_language_name"></small>
                             </div>
 
@@ -2812,7 +2812,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                 <div>
 
                     <!-- NEW PASSWORD -->
-                    <h2>Change Password</h2>
+                    <h2 data-i18n="change_password">Change Password</h2>
 
                     <div class="password-wrapper">
 
@@ -2899,7 +2899,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
                 </div>
 
-                <h2>Language</h2>
+                <h2 data-i18n="language">Language</h2>
 
                 <div id="dashboard_language_options"></div>
 
@@ -2930,12 +2930,12 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
                 <div class="appearance-options">
 
-                    <h2>Appearance</h2>
+                    <h2 data-i18n="appearance">Appearance</h2>
 
                     <button type="button" class="appearance-option"
                             onclick="applyDashboardTheme('device')">
 
-                        <span>System</span>
+                        <span data-i18n="system">System</span>
 
                         <span class="appearance-radio"
                               id="theme_device"></span>
@@ -2945,7 +2945,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                     <button type="button" class="appearance-option"
                             onclick="applyDashboardTheme('dark')">
 
-                        <span>Dark</span>
+                        <span data-i18n="dark">Dark</span>
 
                         <span class="appearance-radio"
                               id="theme_dark"></span>
@@ -2955,7 +2955,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                     <button type="button" class="appearance-option"
                             onclick="applyDashboardTheme('light')">
 
-                        <span>Light</span>
+                        <span data-i18n="light">Light</span>
 
                         <span class="appearance-radio"
                               id="theme_light"></span>
@@ -2984,7 +2984,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                         </svg>
                     </div>
 
-                    <h2>Customer Support</h2>
+                    <h2 data-i18n="customer_support">Customer Support</h2>
 
                     <div class="dashboard-sheet-close"
                          onclick="closeDashboardSheet()">×</div>
@@ -2992,12 +2992,12 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                 </div>
 
 
-                <h3>For further assistance, please contact us through:</h3>
+                <h3 data-i18n="support_assistance">For further assistance, please contact us through:</h3>
 
                 <div class="card">
 
                     <div class="profile-detail-item">
-                        <span>Email</span>
+                        <span data-i18n="email">Email</span>
                         <strong>
                             <a href="mailto:get.rich.online.center@gmail.com">
                                 get.rich.online.center@gmail.com
