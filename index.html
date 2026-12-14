@@ -3321,7 +3321,6 @@ function applyDashboardTheme(mode) {
     localStorage.setItem("dashboardTheme", mode);
 
     updateDashboardAppearance();
-    refreshAutoTextColor();
 }
 
 // ========================================
@@ -3381,7 +3380,6 @@ dashboardThemeMedia.addEventListener("change", () => {
     if (localStorage.getItem("dashboardTheme") === "device") {
         applyDashboardTheme("device");
     }
-refreshAutoTextColor();
 });
 
 // ========================================  
