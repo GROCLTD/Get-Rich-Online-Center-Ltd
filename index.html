@@ -3046,6 +3046,60 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
             </div>
 
+   <!-- MT5 TRADING ACCOUNTS -->
+<div class="dashboard-sheet-page hidden" id="sheet_trading_accounts">
+
+    <div class="dashboard-sheet-header">
+        <div class="dashboard-sheet-back" onclick="dashboardSheetBack()">
+            ←
+        </div>
+
+        <h2>MT5 Trading Accounts</h2>
+
+        <div class="dashboard-sheet-close" onclick="closeDashboardSheet()">×</div>
+    </div>
+
+    <div class="card">
+        <h3>Add Trading Account</h3>
+
+        <p>Enter your MT5 account details. Do not enter your MT5 password here.</p>
+
+        <label for="mt5_broker">Broker</label>
+        <select id="mt5_broker">
+            <option value="XM">XM</option>
+            <option value="Other">Other Broker</option>
+        </select>
+
+        <label for="mt5_server">MT5 Server</label>
+        <input type="text" id="mt5_server"
+               placeholder="Example: XMGlobal-MT5 7">
+
+        <label for="mt5_account_login">MT5 Account Number</label>
+        <input type="text" id="mt5_account_login"
+               inputmode="numeric"
+               placeholder="Enter your MT5 account number">
+
+        <label for="mt5_account_type">Account Type</label>
+        <select id="mt5_account_type">
+            <option value="demo">Demo</option>
+            <option value="real">Real</option>
+        </select>
+
+        <button type="button" onclick="addMT5Account()">
+            Add MT5 Account
+        </button>
+
+        <p id="mt5_account_message" role="status"></p>
+    </div>
+
+    <div class="card">
+        <h3>My Trading Accounts</h3>
+        <div id="mt5_accounts_list">
+            Open this page to load your accounts.
+        </div>
+    </div>
+
+</div>
 
         </div>
 
@@ -3068,6 +3122,123 @@ const db = supabase.createClient(
     SUPABASE_URL,  
     SUPABASE_PUBLISHABLE_KEY  
 );  
+
+
+// ========================================
+// MT5 TRADING ACCOUNTS
+// ========================================
+async function addMT5Account() {
+
+    const message = document.getElementById("mt5_account_message");
+
+    const broker = document.getElementById("mt5_broker").value;
+    const server = document.getElementById("mt5_server").value.trim();
+    const accountLogin = document.getElementById("mt5_account_login").value.trim();
+    const accountType = document.getElementById("mt5_account_type").value;
+
+    if (!server || !accountLogin) {
+        message.textContent = "Please enter the MT5 server and account number.";
+        return;
+    }
+
+    if (!/^\d+$/.test(accountLogin)) {
+        message.textContent = "The MT5 account number must contain digits only.";
+        return;
+    }
+
+    message.textContent = "Submitting your account...";
+
+    const { data: authData, error: authError } = await db.auth.getUser();
+
+    if (authError || !authData.user) {
+        console.error(authError);
+        message.textContent = "Please sign in again and try once more.";
+        return;
+    }
+
+    const { error } = await db.from("mt5_accounts").insert({
+        client_id: authData.user.id,
+        broker: broker,
+        server: server,
+        account_login: accountLogin,
+        account_type: accountType,
+        status: "pending"
+    });
+
+    if (error) {
+        console.error(error);
+        message.textContent = "We could not add this account. Please try again.";
+        return;
+    }
+
+    document.getElementById("mt5_server").value = "";
+    document.getElementById("mt5_account_login").value = "";
+
+    message.textContent = "Your MT5 account was submitted and is pending review.";
+
+    await loadMT5Accounts();
+}
+
+
+// LOAD MT5 ACCOUNTS
+async function loadMT5Accounts() {
+
+    const list = document.getElementById("mt5_accounts_list");
+
+    if (!list) return;
+
+    list.textContent = "Loading accounts...";
+
+    const { data: authData, error: authError } = await db.auth.getUser();
+
+    if (authError || !authData.user) {
+        list.textContent = "Please sign in to view your accounts.";
+        return;
+    }
+
+    const { data: accounts, error } = await db
+        .from("mt5_accounts")
+        .select("id, broker, server, account_login, account_type, status, created_at")
+        .eq("client_id", authData.user.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        list.textContent = "Could not load your accounts.";
+        return;
+    }
+
+    if (!accounts || accounts.length === 0) {
+        list.textContent = "You have not added any MT5 accounts yet.";
+        return;
+    }
+
+    list.replaceChildren();
+
+    accounts.forEach(account => {
+
+        const card = document.createElement("div");
+        card.className = "profile-detail-item";
+
+        const details = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = `${account.broker} · ${account.account_login}`;
+
+        const subtitle = document.createElement("div");
+        subtitle.textContent =
+            `${account.server} · ${String(account.account_type).toUpperCase()}`;
+
+        details.append(title, subtitle);
+
+        const status = document.createElement("span");
+        status.textContent = account.status || "pending";
+
+        card.append(details, status);
+
+        list.appendChild(card);
+    });
+}
 
 
 
@@ -3201,9 +3372,13 @@ function openDashboardSheet(page) {
     });
 
     if (page === "appearance") {
-       updateDashboardAppearance();
+        updateDashboardAppearance();
     }
-   
+
+    if (page === "trading_accounts") {
+        loadMT5Accounts();
+    }
+
     updateDashboardLanguageLabel();
 }
 
