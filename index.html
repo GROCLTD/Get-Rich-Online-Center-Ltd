@@ -284,6 +284,34 @@ button,
     text-decoration: none;
 }
 
+/* BUTTONS LOADING */
+button.button-loading {
+    position: relative;
+    color: transparent !important;
+    filter: brightness(0.75);
+    pointer-events: none;
+}
+
+button.button-loading::after {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    top: 50%;
+    left: 50%;
+    margin: -9px 0 0 -9px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: buttonSpinner 0.7s linear infinite;
+}
+
+@keyframes buttonSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+   
 /* BUTTON MINIMUM HEIGHT */
 button:not(#currentLanguage):not(.current-language):not(.home-section button),
 .button:not(.home-section .button):not(.main-menu-login-card) {
@@ -2005,7 +2033,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
            
         <button
             type="button"
-            onclick="nextRegistrationStep()"
+            onclick="runButtonAction(this, nextRegistrationStep)"
             data-i18n="continue">
             Continue
         </button>
@@ -2068,7 +2096,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
             <button
                type="button"
-               onclick="register()"
+               onclick="runButtonAction(this, register)"
                data-i18n="complete_registration">
                Complete Registration
            </button>
@@ -2172,7 +2200,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
               <p id="login_message" class="message manual-text-color"></p>
 
-              <button id="login_button" onclick="login()" data-i18n="login">
+              <button id="login_button" onclick="runButtonAction(this, login)" data-i18n="login">
                Login
               </button>
 
@@ -2289,7 +2317,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
     <button
         id="reset_link_button"
-        onclick="forgotPassword()"
+        onclick="runButtonAction(this, forgotPassword)"
         data-i18n="send_reset_link">
         Send reset link
     </button>
@@ -2359,7 +2387,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
        
        <p id="reset_message" class="message manual-text-color"></p>
        
-        <button onclick="updatePassword()" data-i18n="reset_password_button">
+        <button onclick="runButtonAction(this, updatePassword)" data-i18n="reset_password_button">
                 Reset
         </button>
        
@@ -2865,7 +2893,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                     <p id="dashboard_reset_message"
                        class="message manual-text-color"></p>
 
-                    <button onclick="updatePassword()"
+                    <button onclick="runButtonAction(this, updatePassword)"
                             data-i18n="reset_password_button">
                         Reset
                     </button>
@@ -5054,6 +5082,25 @@ if (password.type === "password") {
 }  
   
 }  
+
+
+// ========================================
+// BUTTON LOADING EFFECT
+// ========================================
+async function runButtonAction(button, action) {
+
+    if (button.classList.contains("button-loading")) return;
+
+    button.classList.add("button-loading");
+
+    try {
+        await action();
+    } catch (error) {
+        console.error("BUTTON ACTION ERROR:", error);
+    } finally {
+        button.classList.remove("button-loading");
+    }
+}
 
 
 // ========================================
