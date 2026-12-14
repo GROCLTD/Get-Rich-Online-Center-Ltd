@@ -3282,9 +3282,8 @@ async function loadMT5Accounts() {
 
 
 // ========================================
-// MY STRATEGIES - EA MANAGEMENT
+// LOAD MY STRATEGIES
 // ========================================
-
 async function loadMyStrategies() {
 
     const productsList = document.getElementById("ea_products_list");
@@ -3295,183 +3294,139 @@ async function loadMyStrategies() {
     productsList.textContent = "Loading strategies...";
     requestsList.textContent = "Loading requests...";
 
-    const { data: authData, error: authError } =
-        await db.auth.getUser();
+    try {
 
-    if (authError || !authData.user) {
-        productsList.textContent = "Please sign in again.";
-        requestsList.textContent = "Please sign in again.";
-        return;
-    }
+        const { data: authData, error: authError } =
+            await db.auth.getUser();
 
-    const userId = authData.user.id;
-
-    // LOAD AVAILABLE EA PRODUCTS
-    const { data: products, error: productsError } = await db
-        .from("ea_products")
-        .select("id, ea_code, ea_name, description, is_available")
-        .eq("is_available", true);
-
-    if (productsError) {
-        console.error("EA PRODUCTS ERROR:", productsError);
-
-        productsList.textContent =
-            "Database Error: " + productsError.message;
-
-        requestsList.textContent =
-            "Could not load requests because strategies failed to load.";
-
-        return;
-    }
-
-    // LOAD CLIENT MT5 ACCOUNTS
-    const { data: accounts, error: accountsError } = await db
-        .from("mt5_accounts")
-        .select("id, broker, server, account_login, account_type, status")
-        .eq("client_id", userId);
-
-    if (accountsError) {
-        console.error("MT5 ACCOUNTS ERROR:", accountsError);
-        productsList.textContent = "Could not load your MT5 accounts.";
-        return;
-    }
-
-    // LOAD EXISTING EA REQUESTS
-    const { data: assignments, error: assignmentsError } = await db
-        .from("client_ea_assignments")
-        .select("id, mt5_account_id, ea_product_id, assignment_status, created_at")
-        .eq("client_id", userId)
-        .order("created_at", { ascending: false });
-
-    if (assignmentsError) {
-        console.error("EA REQUESTS ERROR:", assignmentsError);
-        requestsList.textContent = "Could not load your strategy requests.";
-        return;
-    }
-
-    productsList.replaceChildren();
-
-    if (!products || products.length === 0) {
-        productsList.textContent = "No strategies are currently available.";
-        return;
-    }
-
-    products.forEach(product => {
-
-        const card = document.createElement("div");
-        card.className = "profile-detail-item";
-        card.style.display = "block";
-
-        const title = document.createElement("h3");
-        title.textContent = product.ea_name;
-
-        const description = document.createElement("p");
-        description.textContent = product.description || "Expert Advisor strategy.";
-
-        const accountLabel = document.createElement("label");
-        accountLabel.textContent = "Select MT5 Account";
-
-        const accountSelect = document.createElement("select");
-        accountSelect.id = "ea_account_" + product.id;
-
-        const defaultOption = document.createElement("option");
-        defaultOption.value = "";
-        defaultOption.textContent = "Choose an MT5 account";
-        accountSelect.appendChild(defaultOption);
-
-        (accounts || []).forEach(account => {
-
-            const option = document.createElement("option");
-            option.value = account.id;
-
-            option.textContent =
-                `${account.broker} - ${account.account_login} (${account.account_type})`;
-
-            accountSelect.appendChild(option);
-        });
-
-        const requestButton = document.createElement("button");
-        requestButton.type = "button";
-        requestButton.textContent = "Request Activation";
-
-        requestButton.addEventListener("click", () => {
-            requestEAActivation(product.id, accountSelect.value);
-        });
-
-        if (!accounts || accounts.length === 0) {
-            requestButton.disabled = true;
-            accountSelect.disabled = true;
+        if (authError || !authData.user) {
+            productsList.textContent = "Please sign in again.";
+            requestsList.textContent = "Please sign in again.";
+            return;
         }
 
-        card.append(
-            title,
-            description,
-            accountLabel,
-            accountSelect,
-            requestButton
-        );
+        const userId = authData.user.id;
 
-        productsList.appendChild(card);
-    });
+        const { data: products, error: productsError } = await db
+            .from("ea_products")
+            .select("id, ea_code, ea_name, description")
+            .eq("is_available", true);
 
-    // DISPLAY EXISTING REQUESTS
-    requestsList.replaceChildren();
+        if (productsError) throw productsError;
 
-    if (!assignments || assignments.length === 0) {
-        requestsList.textContent = "You have not requested any strategies yet.";
-        return;
+        const { data: accounts, error: accountsError } = await db
+            .from("mt5_accounts")
+            .select("id, broker, account_login, account_type")
+            .eq("client_id", userId);
+
+        if (accountsError) throw accountsError;
+
+        const { data: assignments, error: assignmentsError } = await db
+            .from("client_ea_assignments")
+            .select("id, mt5_account_id, ea_product_id, assignment_status")
+            .eq("client_id", userId);
+
+        if (assignmentsError) throw assignmentsError;
+
+        productsList.replaceChildren();
+
+        if (!products || products.length === 0) {
+            productsList.textContent = "No strategies available.";
+        }
+
+        (products || []).forEach(product => {
+
+            const card = document.createElement("div");
+            card.className = "profile-detail-item";
+
+            const title = document.createElement("h3");
+            title.textContent = product.ea_name;
+
+            const description = document.createElement("p");
+            description.textContent = product.description || "";
+
+            const select = document.createElement("select");
+            select.id = "ea_account_" + product.id;
+
+            select.innerHTML =
+                '<option value="">Choose an MT5 account</option>';
+
+            (accounts || []).forEach(account => {
+
+                const option = document.createElement("option");
+
+                option.value = account.id;
+
+                option.textContent =
+                    account.broker + " - " +
+                    account.account_login + " (" +
+                    account.account_type + ")";
+
+                select.appendChild(option);
+            });
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "Request Activation";
+
+            button.disabled = !accounts || accounts.length === 0;
+
+            button.onclick = () =>
+                requestEAActivation(product.id, select.value);
+
+            card.append(title, description, select, button);
+            productsList.appendChild(card);
+        });
+
+        requestsList.replaceChildren();
+
+        if (!assignments || assignments.length === 0) {
+            requestsList.textContent = "No strategy requests yet.";
+        } else {
+
+            assignments.forEach(item => {
+
+                const product = products.find(
+                    p => p.id === item.ea_product_id
+                );
+
+                const row = document.createElement("div");
+                row.className = "profile-detail-item";
+
+                row.textContent =
+                    (product?.ea_name || "Expert Advisor") +
+                    " — " + item.assignment_status;
+
+                requestsList.appendChild(row);
+            });
+        }
+
+    } catch (error) {
+
+        console.error("MY STRATEGIES ERROR:", error);
+
+        productsList.textContent =
+            "Error: " + error.message;
+
+        requestsList.textContent =
+            "Could not load strategy requests.";
     }
-
-    assignments.forEach(assignment => {
-
-        const product = products.find(
-            item => item.id === assignment.ea_product_id
-        );
-
-        const account = (accounts || []).find(
-            item => item.id === assignment.mt5_account_id
-        );
-
-        const row = document.createElement("div");
-        row.className = "profile-detail-item";
-
-        const details = document.createElement("div");
-
-        const name = document.createElement("strong");
-        name.textContent = product
-            ? product.ea_name
-            : "Expert Advisor";
-
-        const accountInfo = document.createElement("p");
-        accountInfo.textContent = account
-            ? `${account.broker} - ${account.account_login}`
-            : "MT5 Account";
-
-        const status = document.createElement("span");
-        status.textContent = assignment.assignment_status || "pending";
-
-        details.append(name, accountInfo);
-        row.append(details, status);
-
-        requestsList.appendChild(row);
-    });
 }
 
 
 // ========================================
 // REQUEST EA ACTIVATION
 // ========================================
-
 async function requestEAActivation(productId, accountId) {
 
     const message = document.getElementById("ea_request_message");
 
     if (!accountId) {
-        message.textContent = "Please select an MT5 account first.";
+        message.textContent = "Please select an MT5 account.";
         return;
     }
 
-    message.textContent = "Submitting your request...";
+    message.textContent = "Submitting request...";
 
     const { data: authData, error: authError } =
         await db.auth.getUser();
@@ -3483,7 +3438,6 @@ async function requestEAActivation(productId, accountId) {
 
     const userId = authData.user.id;
 
-    // VERIFY THAT THE ACCOUNT BELONGS TO THIS CLIENT
     const { data: account, error: accountError } = await db
         .from("mt5_accounts")
         .select("id")
@@ -3492,37 +3446,11 @@ async function requestEAActivation(productId, accountId) {
         .maybeSingle();
 
     if (accountError || !account) {
-        console.error("ACCOUNT VERIFICATION ERROR:", accountError);
-        message.textContent = "Selected MT5 account could not be verified.";
+        message.textContent = "MT5 account verification failed.";
         return;
     }
 
-    // CHECK FOR AN EXISTING REQUEST
-    const { data: existing, error: existingError } = await db
-        .from("client_ea_assignments")
-        .select("id, assignment_status")
-        .eq("client_id", userId)
-        .eq("mt5_account_id", accountId)
-        .eq("ea_product_id", productId)
-        .maybeSingle();
-
-    if (existingError) {
-        console.error("EXISTING REQUEST ERROR:", existingError);
-        message.textContent = "Could not verify your previous request.";
-        return;
-    }
-
-    if (existing) {
-        message.textContent =
-            "You already requested this strategy. Status: " +
-            existing.assignment_status;
-
-        await loadMyStrategies();
-        return;
-    }
-
-    // CREATE A PENDING REQUEST
-    const { error: insertError } = await db
+    const { error } = await db
         .from("client_ea_assignments")
         .insert({
             client_id: userId,
@@ -3531,17 +3459,18 @@ async function requestEAActivation(productId, accountId) {
             assignment_status: "pending"
         });
 
-    if (insertError) {
-        console.error("EA REQUEST INSERT ERROR:", insertError);
-        message.textContent = "Request failed. Please try again.";
+    if (error) {
+        console.error("EA REQUEST ERROR:", error);
+        message.textContent = error.message;
         return;
     }
 
-    message.textContent =
-        "Your strategy activation request was submitted successfully.";
+    message.textContent = "Request submitted successfully.";
 
     await loadMyStrategies();
 }
+
+
 
 
 
