@@ -1418,6 +1418,17 @@ footer {
     font-size: 20px;
 }
 
+.profile-language-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#dashboard_language_flag {
+    font-size: 18px;
+    line-height: 1;
+}
+
 
 /* APPEARANCE OPTIONS */
 .appearance-options {
@@ -2750,40 +2761,41 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 
 
         <!-- LANGUAGE -->
-        <div class="profile-info-row">
+<div class="profile-info-row">
 
-            <div class="profile-setting-row"
-     onclick="openDashboardLanguage()">
+    <div class="profile-setting-row"
+         onclick="openDashboardLanguage()">
 
-    <div>
-        <svg class="profile-menu-icon" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" stroke-linejoin="round"
-             style="vertical-align: middle; margin-right: 10px;">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M2 12h20"/>
-            <path d="M12 2a15 15 0 0 1 0 20"/>
-            <path d="M12 2a15 15 0 0 0 0 20"/>
-        </svg>
-        Language
-        <small id="dashboard_language_name"></small>
-    </div>
+        <div class="profile-language-label">
 
-    <svg class="profile-menu-arrow" viewBox="0 0 24 24"
+            <span id="dashboard_language_flag"></span>
+
+            <svg class="profile-menu-icon" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20"/>
+                <path d="M12 2a15 15 0 0 1 0 20"/>
+                <path d="M12 2a15 15 0 0 0 0 20"/>
+            </svg>
+
+            <div>
+                Language
+                <small id="dashboard_language_name"></small>
+            </div>
+
+        </div>
+
+        <svg class="profile-menu-arrow" viewBox="0 0 24 24"
              fill="none" stroke="currentColor"
              stroke-width="3" stroke-linecap="round"
              stroke-linejoin="round">
             <path d="m8 4 8 8-8 8"/>
         </svg>
 
-</div>
-
-        </div>
-
     </div>
 
 </div>
-
 
 <!-- ========================================
      CHANGE PASSWORD
@@ -3327,19 +3339,18 @@ function openDashboardPasswordChange() {
 // UPDATE LANGUAGE LABEL
 // ========================================
 function updateDashboardLanguageLabel() {
+    const label = document.getElementById("dashboard_language_name");
+    const flag = document.getElementById("dashboard_language_flag");
 
-    const label =
-        document.getElementById("dashboard_language_name");
-
-    if (!label || typeof languages === "undefined") return;
+    if (!label || !flag || typeof languages === "undefined") return;
 
     const selected = languages.find(
         item => item.code === getSelectedLanguage()
     );
 
     if (selected) {
-        label.textContent =
-            selected.flag + " " + selected.name;
+        flag.textContent = selected.flag;
+        label.textContent = selected.name;
     }
 }
 
