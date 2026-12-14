@@ -1294,18 +1294,16 @@ footer {
 }
 
 /* EQUAL VERTICAL ROW SPACING */
-#sheet_personal_details .card,
-#sheet_support .card {
+#sheet_profile > .card:not(:last-child),
+#sheet_settings > .card {
     display: grid;
     grid-auto-rows: 1fr;
 }
 
-#sheet_personal_details .profile-detail-item,
-#sheet_support .profile-detail-item {
+#sheet_profile > .card:not(:last-child) > .profile-info-row,
+#sheet_settings > .card > .profile-info-row {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    margin: 0;
+    align-items: center;
 }
 
 /* ========================================
