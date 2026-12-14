@@ -1294,16 +1294,27 @@ footer {
 }
 
 /* EQUAL VERTICAL ROW SPACING */
-#sheet_profile > .card,
-#sheet_settings > .card {
+#sheet_profile > .card:not(:last-child),
+#sheet_settings > .card,
+#sheet_personal_details .card,
+#sheet_support .card {
     display: grid;
     grid-auto-rows: 1fr;
+    gap: 0;
 }
 
-#sheet_profile > .card > .profile-info-row,
+#sheet_profile > .card:not(:last-child) > .profile-info-row,
 #sheet_settings > .card > .profile-info-row {
     display: flex;
     align-items: center;
+}
+
+#sheet_personal_details .profile-detail-item,
+#sheet_support .profile-detail-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
 }
 
 /* ========================================
