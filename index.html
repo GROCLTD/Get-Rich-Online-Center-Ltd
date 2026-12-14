@@ -3321,10 +3321,7 @@ function applyDashboardTheme(mode) {
     localStorage.setItem("dashboardTheme", mode);
 
     updateDashboardAppearance();
-
-    requestAnimationFrame(() => {
     refreshAutoTextColor();
-  });
 }
 
 // ========================================
@@ -3376,18 +3373,16 @@ applyDashboardTheme(
 
 
 // FOLLOW DEVICE THEME CHANGES
+const dashboardThemeMedia =
+    window.matchMedia("(prefers-color-scheme: dark)");
+
 dashboardThemeMedia.addEventListener("change", () => {
 
     if (localStorage.getItem("dashboardTheme") === "device") {
         applyDashboardTheme("device");
     }
-
-    requestAnimationFrame(() => {
-        refreshAutoTextColor();
-    });
-
+refreshAutoTextColor();
 });
-
 
 // ========================================  
 // LANGUAGE SELECTION  
