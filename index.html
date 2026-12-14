@@ -3314,7 +3314,13 @@ async function loadMyStrategies() {
 
     if (productsError) {
         console.error("EA PRODUCTS ERROR:", productsError);
-        productsList.textContent = "Could not load available strategies.";
+
+        productsList.textContent =
+            "Database Error: " + productsError.message;
+
+        requestsList.textContent =
+            "Could not load requests because strategies failed to load.";
+
         return;
     }
 
