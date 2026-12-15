@@ -1006,35 +1006,67 @@ footer {
 #dashboard_header {
     position: fixed;
     top: 0;
-    padding: 10px clamp(15px, 5vw, 50px);
+    left: 0;
     width: 100%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
-    background: transparent;
+    padding: 22px 20px 26px;
+    background: linear-gradient(135deg, #102b55, #1764a5);
+    color: #ffffff;
     z-index: 1500;
+    border-radius: 0 0 25px 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
 }
 
-#dashboard_header .header-actions {
-    width: 100%;
-    height: 100%;
+.dashboard-header-content {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dashboard-header-text {
+    text-align: left;
+}
+
+.dashboard-header-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: .75;
+    margin-bottom: 7px;
+}
+
+.dashboard-header-text h2 {
     margin: 0;
-    padding: 0;
+    font-size: 21px;
+    font-weight: 750;
+    color: #ffffff;
+}
+
+.dashboard-header-text p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #dceaff;
 }
 
 .dashboard-profile-button {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.4);
+    color: #ffffff;
+    background: rgba(255,255,255,.12);
 }
 
 .dashboard-profile-button svg {
     width: 25px;
     height: 25px;
 }
+
 
 #dashboard_header .brand-block {
     display: none;
@@ -2533,13 +2565,26 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 ======================================== -->
 <header class="main-header hidden" id="dashboard_header">
 
-    <div class="header-actions">
+    <div class="dashboard-header-content">
+
+        <div class="dashboard-header-text">
+
+            <span class="dashboard-header-label">
+                CLIENT DASHBOARD
+            </span>
+
+            <h2>Welcome to Your Dashboard</h2>
+
+            <p>Monitor your trading activity</p>
+
+        </div>
 
         <span class="dashboard-profile-button"
               onclick="openDashboardSheet('profile')"
               aria-label="Profile">
 
             <svg viewBox="0 0 50 50" aria-hidden="true">
+               
                 <circle cx="25" cy="25" r="21"
                         fill="none"
                         stroke="currentColor"
@@ -2556,6 +2601,7 @@ body.dashboard-theme-dark .dashboard-menu-grid {
                       stroke="currentColor"
                       stroke-width="2.5"
                       stroke-linecap="round"/>
+
             </svg>
 
         </span>
@@ -2571,11 +2617,6 @@ body.dashboard-theme-dark .dashboard-menu-grid {
     <div id="dashboard_home">
        
         <div id="client_dashboard_overview">
-
-             <div class="dashboard-welcome">
-                 <h2>Welcome to Your Dashboard</h2>
-                 <p>Monitor your MT5 accounts and EA requests in one place.</p>
-             </div>
 
              <div class="dashboard-summary-grid">
 
