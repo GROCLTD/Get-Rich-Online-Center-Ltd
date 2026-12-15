@@ -3091,6 +3091,17 @@ body.dashboard-theme-dark .dashboard-menu-grid {
             <option value="real">Real</option>
         </select>
 
+        <label for="mt5_account_category">Account Category</label>
+        <select id="mt5_account_category">
+            <option value="standard">Standard</option>
+            <option value="micro">Micro</option>
+            <option value="cent">Cent</option>
+            <option value="zero">Zero</option>
+            <option value="ecn">ECN</option>
+            <option value="pro">Pro</option>
+            <option value="other">Other</option>
+        </select>
+
         <button type="button" onclick="addMT5Account()">
             Add MT5 Account
         </button>
@@ -3181,6 +3192,7 @@ async function addMT5Account() {
     const server = document.getElementById("mt5_server").value.trim();
     const accountLogin = document.getElementById("mt5_account_login").value.trim();
     const accountType = document.getElementById("mt5_account_type").value;
+    const accountCategory = document.getElementById("mt5_account_category").value;
 
     if (!server || !accountLogin) {
         message.textContent = "Please enter the MT5 server and account number.";
@@ -3197,7 +3209,6 @@ async function addMT5Account() {
     const { data: authData, error: authError } = await db.auth.getUser();
 
     if (authError || !authData.user) {
-        console.error(authError);
         message.textContent = "Please sign in again and try once more.";
         return;
     }
@@ -3208,6 +3219,7 @@ async function addMT5Account() {
         server: server,
         account_login: accountLogin,
         account_type: accountType,
+        account_category: accountCategory,
         status: "pending"
     });
 
@@ -3220,13 +3232,16 @@ async function addMT5Account() {
     document.getElementById("mt5_server").value = "";
     document.getElementById("mt5_account_login").value = "";
 
-    message.textContent = "Your MT5 account was submitted and is pending review.";
+    message.textContent =
+        "Your MT5 account was received. Automatic verification is pending.";
 
     await loadMT5Accounts();
 }
 
 
-// LOAD MT5 ACCOUNTS
+// ========================================
+// LOAD MY STRATEGIES
+// ========================================
 async function loadMT5Accounts() {
 
     const list = document.getElementById("mt5_accounts_list");
@@ -3244,7 +3259,22 @@ async function loadMT5Accounts() {
 
     const { data: accounts, error } = await db
         .from("mt5_accounts")
-        .select("id, broker, server, account_login, account_type, status, created_at")
+        .select(`
+            id,
+            broker,
+            server,
+            account_login,
+            account_type,
+            account_category,
+            status,
+            balance,
+            equity,
+            free_margin,
+            account_currency,
+            connection_status,
+            last_sync_at,
+            created_at
+        `)
         .eq("client_id", authData.user.id)
         .order("created_at", { ascending: false });
 
@@ -3266,157 +3296,69 @@ async function loadMT5Accounts() {
         const card = document.createElement("div");
         card.className = "profile-detail-item";
 
+        const title = document.createElement("strong");
+        title.textContent =
+            account.broker + " - " + account.account_login;
+
         const details = document.createElement("div");
 
-        const title = document.createElement("strong");
-        title.textContent = `${account.broker} · ${account.account_login}`;
+        details.textContent =
+            account.server + " | " +
+            String(account.account_type).toUpperCase() + " | " +
+            String(account.account_category || "Other").toUpperCase();
 
-        const subtitle = document.createElement("div");
-        subtitle.textContent =
-            `${account.server} · ${String(account.account_type).toUpperCase()}`;
+        const status = document.createElement("div");
+        status.textContent =
+            account.status === "approved" ? "Approved" : "Pending";
 
-        details.append(title, subtitle);
+        const currency = account.account_currency || "";
 
-        const status = document.createElement("span");
-        status.textContent = account.status || "pending";
+        const balance = document.createElement("div");
+        balance.textContent =
+            "Balance: " +
+            (account.balance !== null
+                ? currency + " " + account.balance
+                : "Not connected");
 
-        card.append(details, status);
+        const equity = document.createElement("div");
+        equity.textContent =
+            "Equity: " +
+            (account.equity !== null
+                ? currency + " " + account.equity
+                : "Not connected");
+
+        const freeMargin = document.createElement("div");
+        freeMargin.textContent =
+            "Free Margin: " +
+            (account.free_margin !== null
+                ? currency + " " + account.free_margin
+                : "Not connected");
+
+        const connection = document.createElement("div");
+        connection.textContent =
+            "Connection: " +
+            (account.connection_status || "disconnected");
+
+        const lastSync = document.createElement("div");
+        lastSync.textContent =
+            "Last Sync: " +
+            (account.last_sync_at
+                ? new Date(account.last_sync_at).toLocaleString()
+                : "Not synchronized");
+
+        card.append(
+            title,
+            details,
+            status,
+            balance,
+            equity,
+            freeMargin,
+            connection,
+            lastSync
+        );
 
         list.appendChild(card);
     });
-}
-
-
-// ========================================
-// LOAD MY STRATEGIES
-// ========================================
-async function loadMyStrategies() {
-
-    const productsList = document.getElementById("ea_products_list");
-    const requestsList = document.getElementById("my_ea_assignments");
-
-    if (!productsList || !requestsList) return;
-
-    productsList.textContent = "Loading strategies...";
-    requestsList.textContent = "Loading requests...";
-
-    try {
-
-        const { data: authData, error: authError } =
-            await db.auth.getUser();
-
-        if (authError || !authData.user) {
-            productsList.textContent = "Please sign in again.";
-            requestsList.textContent = "Please sign in again.";
-            return;
-        }
-
-        const userId = authData.user.id;
-
-        const { data: products, error: productsError } = await db
-            .from("ea_products")
-            .select("id, ea_code, ea_name, description")
-            .eq("is_available", true);
-
-        if (productsError) throw productsError;
-
-        const { data: accounts, error: accountsError } = await db
-            .from("mt5_accounts")
-            .select("id, broker, account_login, account_type")
-            .eq("client_id", userId);
-
-        if (accountsError) throw accountsError;
-
-        const { data: assignments, error: assignmentsError } = await db
-            .from("client_ea_assignments")
-            .select("id, mt5_account_id, ea_product_id, assignment_status")
-            .eq("client_id", userId);
-
-        if (assignmentsError) throw assignmentsError;
-
-        productsList.replaceChildren();
-
-        if (!products || products.length === 0) {
-            productsList.textContent = "No strategies available.";
-        }
-
-        (products || []).forEach(product => {
-
-            const card = document.createElement("div");
-            card.className = "profile-detail-item";
-
-            const title = document.createElement("h3");
-            title.textContent = product.ea_name;
-
-            const description = document.createElement("p");
-            description.textContent = product.description || "";
-
-            const select = document.createElement("select");
-            select.id = "ea_account_" + product.id;
-
-            select.innerHTML =
-                '<option value="">Choose an MT5 account</option>';
-
-            (accounts || []).forEach(account => {
-
-                const option = document.createElement("option");
-
-                option.value = account.id;
-
-                option.textContent =
-                    account.broker + " - " +
-                    account.account_login + " (" +
-                    account.account_type + ")";
-
-                select.appendChild(option);
-            });
-
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = "Request Activation";
-
-            button.disabled = !accounts || accounts.length === 0;
-
-            button.onclick = () =>
-                requestEAActivation(product.id, select.value);
-
-            card.append(title, description, select, button);
-            productsList.appendChild(card);
-        });
-
-        requestsList.replaceChildren();
-
-        if (!assignments || assignments.length === 0) {
-            requestsList.textContent = "No strategy requests yet.";
-        } else {
-
-            assignments.forEach(item => {
-
-                const product = products.find(
-                    p => p.id === item.ea_product_id
-                );
-
-                const row = document.createElement("div");
-                row.className = "profile-detail-item";
-
-                row.textContent =
-                    (product?.ea_name || "Expert Advisor") +
-                    " — " + item.assignment_status;
-
-                requestsList.appendChild(row);
-            });
-        }
-
-    } catch (error) {
-
-        console.error("MY STRATEGIES ERROR:", error);
-
-        productsList.textContent =
-            "Error: " + error.message;
-
-        requestsList.textContent =
-            "Could not load strategy requests.";
-    }
 }
 
 
