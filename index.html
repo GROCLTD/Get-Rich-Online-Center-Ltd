@@ -3617,20 +3617,33 @@ async function loadMyStrategies() {
 
             assignments.forEach(item => {
 
-                const product = products.find(
-                    p => p.id === item.ea_product_id
-                );
+            const product = products.find(
+                p => p.id === item.ea_product_id
+            );
 
-                const row = document.createElement("div");
-                row.className = "profile-detail-item";
+            const account = accounts.find(
+                a => a.id === item.mt5_account_id
+            );
 
-                row.textContent =
-                    (product?.ea_name || "Expert Advisor") +
-                    " — " + item.assignment_status;
+            const row = document.createElement("div");
+            row.className = "profile-detail-item";
 
-                requestsList.appendChild(row);
-            });
-        }
+            const title = document.createElement("strong");
+            title.textContent = product?.ea_name || "Expert Advisor";
+
+            const accountInfo = document.createElement("div");
+            accountInfo.textContent = account
+                ? account.broker + " - " + account.account_login
+                : "MT5 Account: Not currently available";
+
+            const status = document.createElement("div");
+            status.textContent =
+                "Request Status: " + item.assignment_status;
+
+            row.append(title, accountInfo, status);
+
+            requestsList.appendChild(row);
+        });
 
     } catch (error) {
 
