@@ -6470,37 +6470,41 @@ async function loadClientDashboardOverview() {
 // ========================================  
 // LOGIN SUCCESS  
 // ========================================  
-function openClientDashboard() {  
-  
-    document.getElementById("login_email").value = "";  
-    document.getElementById("login_password").value = "";  
-    document.getElementById("login_otp").value = "";  
-  
-    document.getElementById("login_message").textContent = "";  
-  
-    document.getElementById("login_form").classList.remove("hidden");  
-    document.getElementById("otp_form").classList.add("hidden");  
-    document.getElementById("login_links").classList.remove("hidden");  
-  
-    pendingLogin = null;  
-  
-    openPage("dashboard_page", "dashboard_header");  
-  
-    document.getElementById("auth_area").classList.add("hidden");  
-  
-    const dashboard =  
-        document.getElementById("client_dashboard");  
-  
-    if (dashboard) {  
-        dashboard.classList.remove("hidden");  
-    }  
-  
-    window.scrollTo(0, 0); 
-   
-    loadClientProfile();
-    loadClientDashboardOverview();
-    
-}  
+function openClientDashboard() {
+
+    document.getElementById("login_email").value = "";
+    document.getElementById("login_password").value = "";
+    document.getElementById("login_otp").value = "";
+
+    document.getElementById("login_message").textContent = "";
+
+    document.getElementById("login_form").classList.remove("hidden");
+    document.getElementById("otp_form").classList.add("hidden");
+    document.getElementById("login_links").classList.remove("hidden");
+
+    pendingLogin = null;
+
+    openPage("dashboard_page", "dashboard_header");
+
+    document.getElementById("auth_area").classList.add("hidden");
+
+    const overview = document.getElementById("client_dashboard_overview");
+
+    if (overview) {
+        overview.classList.remove("hidden");
+        overview.style.display = "block";
+        overview.style.visibility = "visible";
+        overview.style.opacity = "1";
+    }
+
+    window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => {
+        loadClientProfile();
+        loadClientDashboardOverview();
+    });
+
+}
 
 
 // ========================================  
