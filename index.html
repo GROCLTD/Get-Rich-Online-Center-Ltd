@@ -3184,6 +3184,7 @@ const db = supabase.createClient(
 // ========================================
 // MT5 TRADING ACCOUNTS
 // ========================================
+
 async function addMT5Account() {
 
     const message = document.getElementById("mt5_account_message");
@@ -3195,37 +3196,66 @@ async function addMT5Account() {
     const accountCategory = document.getElementById("mt5_account_category").value;
 
     if (!server || !accountLogin) {
-        message.textContent = "Please enter the MT5 server and account number.";
+        message.textContent = "Enter MT5 server and account number.";
         return;
     }
 
     if (!/^\d+$/.test(accountLogin)) {
-        message.textContent = "The MT5 account number must contain digits only.";
+        message.textContent = "Account number must contain digits only.";
         return;
     }
 
-    message.textContent = "Submitting your account...";
+    message.textContent = "Checking account number...";
 
-    const { data: authData, error: authError } = await db.auth.getUser();
+    const { data: authData, error: authError } =
+        await db.auth.getUser();
 
     if (authError || !authData.user) {
-        message.textContent = "Please sign in again and try once more.";
+        message.textContent = "Please sign in again.";
         return;
     }
 
-    const { error } = await db.from("mt5_accounts").insert({
-        client_id: authData.user.id,
-        broker: broker,
-        server: server,
-        account_login: accountLogin,
-        account_type: accountType,
-        account_category: accountCategory,
-        status: "pending"
-    });
+    // CHECK WHETHER THIS ACCOUNT NUMBER ALREADY EXISTS
+    const { data: existing, error: checkError } = await db
+        .from("mt5_accounts")
+        .select("id")
+        .eq("account_login", accountLogin)
+        .limit(1);
+
+    if (checkError) {
+        console.error(checkError);
+        message.textContent = "Could not verify account number.";
+        return;
+    }
+
+    if (existing && existing.length > 0) {
+        message.textContent =
+            "This MT5 account number has already been registered.";
+        return;
+    }
+
+    message.textContent = "Submitting account...";
+
+    const { error } = await db
+        .from("mt5_accounts")
+        .insert({
+            client_id: authData.user.id,
+            broker: broker,
+            server: server,
+            account_login: accountLogin,
+            account_type: accountType,
+            account_category: accountCategory,
+            status: "pending"
+        });
 
     if (error) {
         console.error(error);
-        message.textContent = "We could not add this account. Please try again.";
+
+        message.textContent =
+            error.code === "23505"
+                ? "This account number is already registered."
+                : "Could not add account. Please try again.";
+
         return;
     }
 
@@ -3233,15 +3263,16 @@ async function addMT5Account() {
     document.getElementById("mt5_account_login").value = "";
 
     message.textContent =
-        "Your MT5 account was received. Automatic verification is pending.";
+        "MT5 account submitted. Verification is pending.";
 
     await loadMT5Accounts();
 }
 
 
 // ========================================
-// LOAD MY STRATEGIES
+// LOAD MY MT5 ACCOUNTS
 // ========================================
+
 async function loadMT5Accounts() {
 
     const list = document.getElementById("mt5_accounts_list");
@@ -3250,10 +3281,11 @@ async function loadMT5Accounts() {
 
     list.textContent = "Loading accounts...";
 
-    const { data: authData, error: authError } = await db.auth.getUser();
+    const { data: authData, error: authError } =
+        await db.auth.getUser();
 
     if (authError || !authData.user) {
-        list.textContent = "Please sign in to view your accounts.";
+        list.textContent = "Please sign in again.";
         return;
     }
 
@@ -3276,20 +3308,21 @@ async function loadMT5Accounts() {
             created_at
         `)
         .eq("client_id", authData.user.id)
+        .is("deleted_at", null)
         .order("created_at", { ascending: false });
 
     if (error) {
         console.error(error);
-        list.textContent = "Could not load your accounts.";
-        return;
-    }
-
-    if (!accounts || accounts.length === 0) {
-        list.textContent = "You have not added any MT5 accounts yet.";
+        list.textContent = "Could not load accounts.";
         return;
     }
 
     list.replaceChildren();
+
+    if (!accounts || accounts.length === 0) {
+        list.textContent = "You have no active MT5 accounts.";
+        return;
+    }
 
     accounts.forEach(account => {
 
@@ -3297,6 +3330,7 @@ async function loadMT5Accounts() {
         card.className = "profile-detail-item";
 
         const title = document.createElement("strong");
+
         title.textContent =
             account.broker + " - " + account.account_login;
 
@@ -3308,43 +3342,58 @@ async function loadMT5Accounts() {
             String(account.account_category || "Other").toUpperCase();
 
         const status = document.createElement("div");
-        status.textContent =
-            account.status === "approved" ? "Approved" : "Pending";
 
-        const currency = account.account_currency || "";
+        status.textContent =
+            "Verification: " +
+            (account.status === "approved" ? "Approved" : account.status);
 
         const balance = document.createElement("div");
+
         balance.textContent =
             "Balance: " +
             (account.balance !== null
-                ? currency + " " + account.balance
+                ? (account.account_currency || "") + " " + account.balance
                 : "Not connected");
 
         const equity = document.createElement("div");
+
         equity.textContent =
             "Equity: " +
             (account.equity !== null
-                ? currency + " " + account.equity
+                ? (account.account_currency || "") + " " + account.equity
                 : "Not connected");
 
-        const freeMargin = document.createElement("div");
-        freeMargin.textContent =
+        const margin = document.createElement("div");
+
+        margin.textContent =
             "Free Margin: " +
             (account.free_margin !== null
-                ? currency + " " + account.free_margin
+                ? (account.account_currency || "") + " " + account.free_margin
                 : "Not connected");
 
         const connection = document.createElement("div");
+
         connection.textContent =
-            "Connection: " +
-            (account.connection_status || "disconnected");
+            "Connection: " + (account.connection_status || "disconnected");
 
         const lastSync = document.createElement("div");
+
         lastSync.textContent =
             "Last Sync: " +
             (account.last_sync_at
                 ? new Date(account.last_sync_at).toLocaleString()
                 : "Not synchronized");
+
+        // DELETE ACCOUNT BUTTON
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+        deleteButton.textContent = "Remove Account";
+
+        deleteButton.style.marginTop = "10px";
+
+        deleteButton.onclick = () =>
+            deleteMT5Account(account.id);
 
         card.append(
             title,
@@ -3352,9 +3401,10 @@ async function loadMT5Accounts() {
             status,
             balance,
             equity,
-            freeMargin,
+            margin,
             connection,
-            lastSync
+            lastSync,
+            deleteButton
         );
 
         list.appendChild(card);
@@ -3363,8 +3413,70 @@ async function loadMT5Accounts() {
 
 
 // ========================================
+// DELETE / ARCHIVE MT5 ACCOUNT
+// ========================================
+
+async function deleteMT5Account(accountId) {
+
+    const message = document.getElementById("mt5_account_message");
+
+    const confirmed = confirm(
+        "Are you sure you want to remove this MT5 account?"
+    );
+
+    if (!confirmed) return;
+
+    const { data: authData, error: authError } =
+        await db.auth.getUser();
+
+    if (authError || !authData.user) {
+        message.textContent = "Please sign in again.";
+        return;
+    }
+
+    // CHECK EXISTING EA REQUESTS
+    const { data: assignments, error: assignmentError } = await db
+        .from("client_ea_assignments")
+        .select("id")
+        .eq("mt5_account_id", accountId)
+        .limit(1);
+
+    if (assignmentError) {
+        message.textContent = "Could not check EA assignments.";
+        return;
+    }
+
+    if (assignments && assignments.length > 0) {
+        message.textContent =
+            "This account has EA requests. Contact support before removing it.";
+        return;
+    }
+
+    // ARCHIVE ACCOUNT INSTEAD OF PERMANENTLY DELETING IT
+    const { error } = await db
+        .from("mt5_accounts")
+        .update({
+            deleted_at: new Date().toISOString()
+        })
+        .eq("id", accountId)
+        .eq("client_id", authData.user.id);
+
+    if (error) {
+        console.error(error);
+        message.textContent = "Could not remove this account.";
+        return;
+    }
+
+    message.textContent = "MT5 account removed successfully.";
+
+    await loadMT5Accounts();
+}
+
+
+// ========================================
 // LOAD MY STRATEGIES
 // ========================================
+
 async function loadMyStrategies() {
 
     const productsList = document.getElementById("ea_products_list");
@@ -3388,7 +3500,6 @@ async function loadMyStrategies() {
 
         const userId = authData.user.id;
 
-        // LOAD AVAILABLE EA PRODUCTS
         const { data: products, error: productsError } = await db
             .from("ea_products")
             .select("id, ea_code, ea_name, description")
@@ -3396,15 +3507,16 @@ async function loadMyStrategies() {
 
         if (productsError) throw productsError;
 
-        // LOAD CLIENT MT5 ACCOUNTS
+        // ONLY APPROVED ACCOUNTS CAN BE SELECTED
         const { data: accounts, error: accountsError } = await db
             .from("mt5_accounts")
             .select("id, broker, account_login, account_type")
-            .eq("client_id", userId);
+            .eq("client_id", userId)
+            .eq("status", "approved")
+            .is("deleted_at", null);
 
         if (accountsError) throw accountsError;
 
-        // LOAD CLIENT EA REQUESTS
         const { data: assignments, error: assignmentsError } = await db
             .from("client_ea_assignments")
             .select("id, mt5_account_id, ea_product_id, assignment_status")
@@ -3412,7 +3524,6 @@ async function loadMyStrategies() {
 
         if (assignmentsError) throw assignmentsError;
 
-        // DISPLAY AVAILABLE STRATEGIES
         productsList.replaceChildren();
 
         if (!products || products.length === 0) {
@@ -3433,11 +3544,10 @@ async function loadMyStrategies() {
                 description.textContent = product.description || "";
 
                 const select = document.createElement("select");
-                select.id = "ea_account_" + product.id;
 
                 const firstOption = document.createElement("option");
                 firstOption.value = "";
-                firstOption.textContent = "Choose an MT5 account";
+                firstOption.textContent = "Choose an approved MT5 account";
 
                 select.appendChild(firstOption);
 
@@ -3459,7 +3569,6 @@ async function loadMyStrategies() {
 
                 button.type = "button";
                 button.textContent = "Request Activation";
-
                 button.disabled = !accounts || accounts.length === 0;
 
                 button.onclick = () =>
@@ -3476,7 +3585,6 @@ async function loadMyStrategies() {
             });
         }
 
-        // DISPLAY CLIENT STRATEGY REQUESTS
         requestsList.replaceChildren();
 
         if (!assignments || assignments.length === 0) {
@@ -3506,11 +3614,8 @@ async function loadMyStrategies() {
 
         console.error("MY STRATEGIES ERROR:", error);
 
-        productsList.textContent =
-            "Error: " + error.message;
-
-        requestsList.textContent =
-            "Could not load strategy requests.";
+        productsList.textContent = "Error: " + error.message;
+        requestsList.textContent = "Could not load strategy requests.";
     }
 }
 
@@ -3518,16 +3623,15 @@ async function loadMyStrategies() {
 // ========================================
 // REQUEST EA ACTIVATION
 // ========================================
+
 async function requestEAActivation(productId, accountId) {
 
     const message = document.getElementById("ea_request_message");
 
     if (!accountId) {
-        message.textContent = "Please select an MT5 account.";
+        message.textContent = "Please select an approved MT5 account.";
         return;
     }
-
-    message.textContent = "Submitting request...";
 
     const { data: authData, error: authError } =
         await db.auth.getUser();
@@ -3544,12 +3648,17 @@ async function requestEAActivation(productId, accountId) {
         .select("id")
         .eq("id", accountId)
         .eq("client_id", userId)
+        .eq("status", "approved")
+        .is("deleted_at", null)
         .maybeSingle();
 
     if (accountError || !account) {
-        message.textContent = "MT5 account verification failed.";
+        message.textContent =
+            "This account is not approved or is no longer available.";
         return;
     }
+
+    message.textContent = "Submitting request...";
 
     const { error } = await db
         .from("client_ea_assignments")
@@ -3570,9 +3679,6 @@ async function requestEAActivation(productId, accountId) {
 
     await loadMyStrategies();
 }
-
-
-
 
 
 
