@@ -1067,6 +1067,135 @@ footer {
 }
 
 
+
+
+   
+
+
+/* CLIENT DASHBOARD OVERVIEW */
+#client_dashboard_overview {
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.dashboard-welcome {
+    margin: 8px 0 18px;
+    text-align: left;
+}
+
+.dashboard-welcome h2 {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.dashboard-welcome p {
+    font-size: 14px;
+    opacity: .72;
+}
+
+.dashboard-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.dashboard-summary-card {
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(128,145,165,.25);
+    background: #f3f5f8;
+    color: #172033;
+}
+
+.summary-icon {
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.summary-label {
+    font-size: 12px;
+    opacity: .72;
+}
+
+.summary-value {
+    font-size: 26px;
+    font-weight: 750;
+    margin-top: 4px;
+}
+
+.dashboard-overview-section {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.dashboard-overview-section h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.dashboard-overview-panel {
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(128,145,165,.25);
+    background: rgba(128,145,165,.08);
+}
+
+.dashboard-overview-account {
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(128,145,165,.2);
+}
+
+.dashboard-overview-account strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.dashboard-overview-muted {
+    font-size: 13px;
+    opacity: .72;
+}
+
+.dashboard-overview-status {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.dashboard-performance-note {
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: .78;
+}
+
+body.dashboard-theme-dark .dashboard-summary-card {
+    background: #1b2b40;
+    color: white;
+}
+
+body.dashboard-theme-dark .dashboard-overview-panel {
+    background: #14243a;
+}
+
+@media (min-width: 700px) {
+    .dashboard-summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+
+
+
+
+   
+
 /* ========================================
    DASHBOARD BOTTOM NAVIGATION
 ======================================== */
@@ -2440,7 +2569,60 @@ body.dashboard-theme-dark .dashboard-menu-grid {
 <section id="dashboard_page" class="hidden">
 
     <div id="dashboard_home">
+       
+        <div id="client_dashboard_overview">
 
+             <div class="dashboard-welcome">
+                 <h2>Welcome to Your Dashboard</h2>
+                 <p>Monitor your MT5 accounts and EA requests in one place.</p>
+             </div>
+
+             <div class="dashboard-summary-grid">
+
+                 <div class="dashboard-summary-card">
+                     <div class="summary-icon">💳</div>
+                     <div class="summary-label">MT5 Accounts</div>
+                     <div class="summary-value" id="overview_accounts_count">—</div>
+                 </div>
+
+                 <div class="dashboard-summary-card">
+                     <div class="summary-icon">🤖</div>
+                     <div class="summary-label">Approved EAs</div>
+                     <div class="summary-value" id="overview_active_eas">—</div>
+                 </div>
+
+                 <div class="dashboard-summary-card">
+                     <div class="summary-icon">⏳</div>
+                     <div class="summary-label">Pending Requests</div>
+                     <div class="summary-value" id="overview_pending_requests">—</div>
+                 </div>
+
+                 <div class="dashboard-summary-card">
+                     <div class="summary-icon">🔌</div>
+                     <div class="summary-label">Connected Accounts</div>
+                     <div class="summary-value" id="overview_connected_accounts">—</div>
+                 </div>
+
+             </div>
+
+             <div class="dashboard-overview-section">
+                 <h3>My MT5 Accounts</h3>
+                 <div class="dashboard-overview-panel" id="overview_accounts_list">
+                     Loading accounts...
+                 </div>
+             </div>
+
+             <div class="dashboard-overview-section">
+                 <h3>EA Performance</h3>
+                 <div class="dashboard-overview-panel dashboard-performance-note" id="overview_performance_note">
+                     Live profit and performance will appear here after the secure MT5 connection is active and verified.
+                     No estimated figures are displayed.
+                 </div>
+             </div>
+
+        </div>
+
+       
         <!-- DASHBOARD MENU -->
         <div class="dashboard-menu-grid">
 
@@ -6164,7 +6346,127 @@ function getDeviceId() {
   
     return deviceId;  
 }  
-  
+
+
+// ========================================  
+// LOAD CLIENT DASHBOARD OVERVIEW
+// ========================================  
+async function loadClientDashboardOverview() {
+
+    const accountsBox =
+        document.getElementById("overview_accounts_list");
+
+    if (!accountsBox) return;
+
+    accountsBox.textContent = "Loading accounts...";
+
+    try {
+
+        const { data: authData, error: authError } =
+            await db.auth.getUser();
+
+        if (authError || !authData.user) {
+            throw new Error("Please sign in again.");
+        }
+
+        const userId = authData.user.id;
+
+        const [accountsResult, assignmentsResult] =
+            await Promise.all([
+
+                db.from("mt5_accounts")
+                    .select("id, broker, account_login, status, verification_status, connection_status")
+                    .eq("client_id", userId)
+                    .is("deleted_at", null),
+
+                db.from("client_ea_assignments")
+                    .select("id, assignment_status")
+                    .eq("client_id", userId)
+
+            ]);
+
+        if (accountsResult.error) throw accountsResult.error;
+        if (assignmentsResult.error) throw assignmentsResult.error;
+
+        const accounts = accountsResult.data || [];
+        const assignments = assignmentsResult.data || [];
+
+        const approvedEAs = assignments.filter(
+            x => String(x.assignment_status).toLowerCase() === "approved"
+        ).length;
+
+        const pendingRequests = assignments.filter(
+            x => String(x.assignment_status).toLowerCase() === "pending"
+        ).length;
+
+        const connected = accounts.filter(
+            x => String(x.connection_status).toLowerCase() === "connected"
+        ).length;
+
+        document.getElementById("overview_accounts_count").textContent =
+            accounts.length;
+
+        document.getElementById("overview_active_eas").textContent =
+            approvedEAs;
+
+        document.getElementById("overview_pending_requests").textContent =
+            pendingRequests;
+
+        document.getElementById("overview_connected_accounts").textContent =
+            connected;
+
+        accountsBox.replaceChildren();
+
+        if (accounts.length === 0) {
+
+            accountsBox.textContent =
+                "You have no MT5 accounts yet.";
+
+        } else {
+
+            accounts.slice(0, 4).forEach(account => {
+
+                const row = document.createElement("div");
+                row.className = "dashboard-overview-account";
+
+                const title = document.createElement("strong");
+
+                title.textContent =
+                    account.broker + " · " + account.account_login;
+
+                const details = document.createElement("div");
+                details.className = "dashboard-overview-muted";
+
+                details.textContent =
+                    "Verification: " +
+                    (account.verification_status || "pending") +
+                    " · Connection: " +
+                    (account.connection_status || "disconnected");
+
+                const badge = document.createElement("span");
+                badge.className = "dashboard-overview-status";
+                badge.textContent = account.status || "pending";
+
+                row.append(title, details, badge);
+
+                accountsBox.appendChild(row);
+
+            });
+
+        }
+
+    } catch (error) {
+
+        console.error("DASHBOARD OVERVIEW ERROR:", error);
+
+        accountsBox.textContent =
+            "Could not load dashboard information.";
+
+    }
+
+}
+
+
 // ========================================  
 // LOGIN SUCCESS  
 // ========================================  
@@ -6196,6 +6498,7 @@ function openClientDashboard() {
     window.scrollTo(0, 0); 
    
     loadClientProfile();
+    loadClientDashboardOverview();
     
 }  
 
