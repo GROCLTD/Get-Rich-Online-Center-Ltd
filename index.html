@@ -3645,7 +3645,6 @@ async function loadMyStrategies() {
 // ========================================
 // REQUEST EA ACTIVATION
 // ========================================
-
 async function requestEAActivation(productId, accountId) {
 
     const message = document.getElementById("ea_request_message");
@@ -3671,12 +3670,33 @@ async function requestEAActivation(productId, accountId) {
         .eq("id", accountId)
         .eq("client_id", userId)
         .eq("status", "approved")
+        .eq("verification_status", "verified")
         .is("deleted_at", null)
         .maybeSingle();
 
     if (accountError || !account) {
         message.textContent =
-            "This account is not approved or is no longer available.";
+            "This account is not approved and verified.";
+        return;
+    }
+
+    const { data: existing, error: checkError } = await db
+        .from("client_ea_assignments")
+        .select("id, assignment_status")
+        .eq("client_id", userId)
+        .eq("mt5_account_id", accountId)
+        .eq("ea_product_id", productId)
+        .maybeSingle();
+
+    if (checkError) {
+        message.textContent = "Could not check existing requests.";
+        return;
+    }
+
+    if (existing) {
+        message.textContent =
+            "You already have a request for this EA on this account. Status: " +
+            existing.assignment_status;
         return;
     }
 
@@ -3693,7 +3713,12 @@ async function requestEAActivation(productId, accountId) {
 
     if (error) {
         console.error("EA REQUEST ERROR:", error);
-        message.textContent = error.message;
+
+        message.textContent =
+            error.code === "23505"
+                ? "This EA request already exists for this account."
+                : "Could not submit request. Please try again.";
+
         return;
     }
 
