@@ -3637,8 +3637,50 @@ async function loadMyStrategies() {
                 : "MT5 Account: Not currently available";
 
             const status = document.createElement("div");
-            status.textContent =
-                "Request Status: " + item.assignment_status;
+
+            const assignmentStatus = String(
+                item.assignment_status || "unknown"
+            ).toLowerCase();
+
+            const statusStyles = {
+                pending: {
+                    label: "Pending",
+                    color: "#92400e",
+                    background: "#fef3c7",
+                    border: "#f59e0b"
+                },
+                approved: {
+                    label: "Approved",
+                    color: "#166534",
+                    background: "#dcfce7",
+                    border: "#22c55e"
+                },
+                rejected: {
+                    label: "Rejected",
+                    color: "#991b1b",
+                    background: "#fee2e2",
+                    border: "#ef4444"
+                }
+            };
+
+            const statusStyle = statusStyles[assignmentStatus] || {
+                label: String(item.assignment_status || "Unknown"),
+                color: "#374151",
+                background: "#f3f4f6",
+                border: "#9ca3af"
+            };
+
+            status.textContent = "Request Status: " + statusStyle.label;
+            status.style.display = "inline-block";
+            status.style.width = "fit-content";
+            status.style.marginTop = "10px";
+            status.style.padding = "6px 12px";
+            status.style.borderRadius = "999px";
+            status.style.border = "1px solid " + statusStyle.border;
+            status.style.backgroundColor = statusStyle.background;
+            status.style.color = statusStyle.color;
+            status.style.fontWeight = "600";
+            status.style.fontSize = "13px";
 
             row.append(title, accountInfo, status);
 
