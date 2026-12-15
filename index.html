@@ -1021,33 +1021,25 @@ footer {
     top: 0;
     left: 0;
     width: 100%;
+    box-sizing: border-box;
+    padding: 10px clamp(15px, 5vw, 50px);
     background: linear-gradient(135deg, #102b55, #1764a5);
     color: #ffffff;
     z-index: 1500;
 }
 
 .dashboard-header-content {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    box-sizing: border-box;
+    gap: 10px;
 }
 
 .dashboard-header-text {
     text-align: left;
-}
-
-.dashboard-header-text h2 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 750;
-    color: #ffffff;
-}
-
-.dashboard-header-text p {
-    margin: 6px 0 0;
-    font-size: 12px;
-    color: #dceaff;
+    margin-right: auto;
 }
 
 .dashboard-profile-button {
@@ -1056,22 +1048,19 @@ footer {
     min-width: 43px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: 0;
+    padding: 0;
     border: none;
-    border-radius: 0;
     background: transparent;
     color: #ffffff;
-    margin-left: auto;
+    flex-shrink: 0;
 }
 
 .dashboard-profile-button svg {
     width: 27px;
     height: 27px;
-}
-
-
-#dashboard_header .brand-block {
-    display: none;
 }
 
 
