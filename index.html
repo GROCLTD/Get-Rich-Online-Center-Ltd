@@ -1023,38 +1023,48 @@ footer {
     color: #ffffff;
     z-index: 1500;
 }
+
 .dashboard-header-content {
     width: 100%;
     display: flex;
-    align-items: center;
+    flex-direction: row;
+    align-items: flex-start;
     justify-content: space-between;
-    box-sizing: border-box;
     gap: 10px;
+    box-sizing: border-box;
 }
 
 .dashboard-header-text {
+    flex: 1;
+    min-width: 0;
     text-align: left;
-    margin-right: auto;
- }
+}
+
+.dashboard-header-text h2 {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 19px;
+}
 
 .dashboard-profile-button {
     width: 43px;
     height: 43px;
     min-width: 43px;
     display: flex;
-    justify-content: flex-end;
+    align-items: flex-start;
+    justify-content: center;
+    flex-shrink: 0;
     margin-left: auto;
     margin-right: 0;
     padding: 0;
     border: none;
     background: transparent;
     color: #ffffff;
-    flex-shrink: 0;
 }
 
 .dashboard-profile-button svg {
-    width: 27px;
-    height: 27px;
+    width: 30px;
+    height: 30px;
 }
 
 
