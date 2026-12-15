@@ -3306,6 +3306,10 @@ async function loadMT5Accounts() {
             account_currency,
             connection_status,
             last_sync_at,
+            verification_status,
+            verification_message,
+            verified_at,
+            last_verification_at,
             created_at
         `)
         .eq("client_id", authData.user.id)
@@ -3345,8 +3349,24 @@ async function loadMT5Accounts() {
         const status = document.createElement("div");
 
         status.textContent =
+        "Account Status: " + (account.status || "pending");
+
+        const verification = document.createElement("div");
+
+        const verificationStatus =
+            (account.verification_status || "pending").toLowerCase();
+
+        verification.textContent =
             "Verification: " +
-            (account.status === "approved" ? "Approved" : account.status);
+            verificationStatus.charAt(0).toUpperCase() +
+            verificationStatus.slice(1);
+
+        if (account.verification_message) {
+            const verificationMessage = document.createElement("div");
+            verificationMessage.textContent =
+                "Message: " + account.verification_message;
+            card.appendChild(verificationMessage);
+        }
 
         const balance = document.createElement("div");
 
@@ -3400,6 +3420,7 @@ async function loadMT5Accounts() {
             title,
             details,
             status,
+            verification,
             balance,
             equity,
             margin,
