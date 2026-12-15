@@ -1133,45 +1133,74 @@ footer {
     margin: 18px 0;
 }
 
+.dashboard-overview-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin: 0 0 14px;
+    color: var(--text-color, #172033);
+    text-align: left;
+}
+
 .dashboard-summary-card {
-    padding: 16px;
-    border-radius: 16px;
-    border: 1px solid rgba(128,145,165,.25);
-    background: #f3f5f8;
-    color: #172033;
+    position: relative;
+    padding: 18px 16px;
+    min-height: 115px;
+    border-radius: 18px;
+    border: 1px solid rgba(128,145,165,.18);
+    background: var(--card-bg, #ffffff);
+    color: var(--text-color, #172033);
+    box-shadow: 0 4px 14px rgba(20,35,60,.06);
+    text-align: left;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.dashboard-summary-card:active {
+    transform: scale(.98);
 }
 
 .summary-icon {
-    font-size: 21px;
-    margin-bottom: 9px;
+    font-size: 22px;
+    margin-bottom: 10px;
 }
 
 .summary-label {
     font-size: 12px;
-    opacity: .72;
+    font-weight: 600;
+    opacity: .7;
 }
 
 .summary-value {
-    font-size: 26px;
-    font-weight: 750;
-    margin-top: 4px;
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 5px;
 }
 
 .dashboard-overview-section {
-    margin-top: 20px;
+    margin-top: 24px;
     text-align: left;
 }
 
 .dashboard-overview-section h3 {
     font-size: 17px;
-    margin-bottom: 10px;
+    font-weight: 750;
+    margin: 0 0 12px;
+    color: var(--text-color, #172033);
 }
 
 .dashboard-overview-panel {
-    padding: 15px;
-    border-radius: 16px;
-    border: 1px solid rgba(128,145,165,.25);
-    background: rgba(128,145,165,.08);
+    padding: 17px;
+    border-radius: 17px;
+    border: 1px solid rgba(128,145,165,.18);
+    background: var(--card-bg, #ffffff);
+    color: var(--text-color, #172033);
+    box-shadow: 0 4px 14px rgba(20,35,60,.05);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dashboard-performance-note {
+    opacity: .8;
 }
 
 .dashboard-overview-account {
@@ -1198,12 +1227,6 @@ footer {
     font-weight: 700;
     background: #fef3c7;
     color: #92400e;
-}
-
-.dashboard-performance-note {
-    font-size: 13px;
-    line-height: 1.5;
-    opacity: .78;
 }
 
 body.dashboard-theme-dark .dashboard-summary-card {
@@ -2617,6 +2640,8 @@ body.dashboard-theme-dark .dashboard-menu-grid {
     <div id="dashboard_home">
        
         <div id="client_dashboard_overview">
+           
+           <h3 class="dashboard-overview-title">ACCOUNT OVERVIEW</h3>
 
              <div class="dashboard-summary-grid">
 
