@@ -1021,15 +1021,19 @@ footer {
     color: #ffffff;
     z-index: 1500;
 }
-
 .dashboard-header-content {
     width: 100%;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     box-sizing: border-box;
     gap: 10px;
 }
+
+.dashboard-header-text {
+    text-align: left;
+    margin-right: auto;
+ }
 
 .dashboard-profile-button {
     width: 43px;
@@ -2607,11 +2611,15 @@ body.dashboard-theme-dark .dashboard-nav-item.active {
 <header class="main-header hidden" id="dashboard_header">
 
     <div class="dashboard-header-content">
-
+       
+        <div class="dashboard-header-text">
+          
             <h2>Welcome to Your Dashboard</h2>
 
             <p>Monitor your trading activity</p>
-
+          
+        </div>
+       
         <span class="dashboard-profile-button"
               onclick="openDashboardSheet('profile')"
               aria-label="Profile">
