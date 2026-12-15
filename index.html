@@ -1862,6 +1862,21 @@ body.dashboard-theme-dark .dashboard-menu-grid {
     border-top-color: #1b2b40;
 
 
+body.dashboard-theme-dark .dashboard-bottom-nav {
+    background: #14243a;
+    border-top: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 -4px 18px rgba(0,0,0,.25);
+}
+
+body.dashboard-theme-dark .dashboard-nav-item {
+    color: #aab8ca;
+}
+
+body.dashboard-theme-dark .dashboard-nav-item.active {
+    color: #63b3ff;
+}
+
+
 </style>
 
 </head>
@@ -4302,6 +4317,17 @@ function closeDashboardSheet() {
         document.querySelectorAll(".dashboard-sheet-page")
             .forEach(item => item.classList.add("hidden"));
 
+        // RETURN ACTIVE NAVIGATION TO HOME
+        document.querySelectorAll(".dashboard-nav-item")
+            .forEach(item => item.classList.remove("active"));
+
+        const homeButton =
+            document.querySelector(".dashboard-nav-item");
+
+        if (homeButton) {
+            homeButton.classList.add("active");
+        }
+
     }, 350);
 }
 
@@ -6655,6 +6681,15 @@ function openClientDashboard() {
 
 }
 
+function setDashboardNavActive(button) {
+
+    document.querySelectorAll(".dashboard-nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+}
 
 // ========================================  
 // COMPLETE SUPABASE LOGIN AFTER OTP  
