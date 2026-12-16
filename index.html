@@ -1430,127 +1430,6 @@ footer {
 }
 
 
-   
-
-/* MT5 ACCOUNT CARD */
-.mt5-account-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 14px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(128,145,165,.18);
-}
-
-/* SECOND AND FOLLOWING CARDS */
-.mt5-account-card + .mt5-account-card {
-    border: none;
-    border-top: 1px solid rgba(128,145,165,.18);
-    border-radius: 0;
-    margin: 0 -15px;
-    padding: 15px;
-}
-
-/* LEFT SIDE */
-.mt5-account-left {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-    gap: 3px;
-}
-
-/* BROKER NAME AND ICON */
-.mt5-account-broker {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-}
-
-.mt5-account-broker strong {
-    margin: 0;
-    font-size: 14px;
-}
-
-.mt5-account-broker-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #e8f0ff;
-    color: #1757a6;
-    font-size: 12px;
-    font-weight: 800;
-    flex-shrink: 0;
-}
-
-/* ACCOUNT NUMBER AND SERVER */
-.mt5-account-info {
-    margin-left: 43px;
-    margin-top: -5px;
-    font-size: 11px;
-    opacity: .7;
-    overflow-wrap: anywhere;
-}
-
-/* STATUS */
-.mt5-account-left .dashboard-overview-status {
-    margin: 0 0 0 43px;
-    align-self: flex-start;
-}
-
-/* RIGHT SIDE - BALANCE */
-.mt5-account-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 6px;
-    flex-shrink: 0;
-}
-
-.mt5-account-right span {
-    font-size: 12px;
-    opacity: .7;
-}
-
-.mt5-account-right strong {
-    margin: 0;
-    font-size: 15px;
-    white-space: nowrap;
-}
-
-
-
-
-   
-/* ========================================
-   DARK MODE
-======================================== */
-body.dashboard-theme-dark .dashboard-overview-panel {
-    background: #14243a;
-    color: #ffffff;
-    border-color: rgba(255,255,255,.1);
-}
-
-body.dashboard-theme-dark .dashboard-overview-section h3 {
-    color: #ffffff;
-}
-
-
-/* ========================================
-   DESKTOP RESPONSIVE
-======================================== */
-@media (min-width: 700px) {
-
-    .dashboard-summary-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
-}
 
 
 /* ========================================
@@ -2078,6 +1957,16 @@ body.dashboard-theme-dark .dashboard-nav-item {
 
 body.dashboard-theme-dark .dashboard-nav-item.active {
     color: #63b3ff;
+}
+
+body.dashboard-theme-dark .dashboard-overview-panel {
+    background: #14243a;
+    color: #ffffff;
+    border-color: rgba(255,255,255,.1);
+}
+
+body.dashboard-theme-dark .dashboard-overview-section h3 {
+    color: #ffffff;
 }
 
 body.dashboard-theme-dark .dashboard-bottom-nav {
