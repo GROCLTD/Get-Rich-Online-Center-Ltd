@@ -1290,6 +1290,17 @@ footer {
     color: var(--text-color, #172033);
 }
 
+.dashboard-overview-panel {
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(128,145,165,.18);
+    background: var(--card-bg, #ffffff);
+    color: var(--text-color, #172033);
+    box-shadow: 0 4px 14px rgba(20,35,60,.05);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
 .dashboard-performance-note {
     opacity: .8;
 }
@@ -2836,15 +2847,15 @@ body.dashboard-theme-dark .dashboard-nav-item.active {
            </div>
 
              <div class="dashboard-overview-section">
-                 <div class="card" id="overview_accounts_list">
                  <h3>My MT5 Accounts</h3>
+                 <div class="dashboard-overview-panel" id="overview_accounts_list">
                      Loading accounts...
                  </div>
              </div>
 
              <div class="dashboard-overview-section">
-                 <div class="card dashboard-performance-note" id="overview_performance_note">
-                 <h3>EA Performance</h3>
+                <h3>EA Performance</h3>
+                 <div class="dashboard-overview-panel dashboard-performance-note" id="overview_performance_note">
                      Live profit and performance will appear here after the secure MT5 connection is active and verified.
                      No estimated figures are displayed.
                  </div>
