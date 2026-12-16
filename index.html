@@ -1061,7 +1061,7 @@ footer {
 }
 
 .dashboard-header-text h2 {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     margin: 0 0 5px;
     white-space: normal;
@@ -2578,59 +2578,113 @@ body.dashboard-theme-dark .dashboard-nav-item.active {
 
 
 <!-- ========================================
-     CLIENT DASHBOARD PAGE 
+     CLIENT DASHBOARD PAGE
 ======================================== -->
+
 <header class="main-header hidden" id="dashboard_header">
 
     <div class="dashboard-header-content">
 
-       <div class="dashboard-brand-icon">
-           <svg viewBox="0 0 100 100">
-               <rect x="8" y="65" width="16" height="27" rx="2" fill="#1685ff"/>
-               <rect x="32" y="48" width="16" height="44" rx="2" fill="#1685ff"/>
-               <rect x="56" y="29" width="16" height="63" rx="2" fill="#1685ff"/>
-               <path d="M8 57 L35 43 L57 25 L83 7"
-                     fill="none" stroke="#00d084"
-                     stroke-width="8" stroke-linecap="round"/>
-               <path d="M65 9 L85 5 L80 25"
-                     fill="none" stroke="#00d084"
-                     stroke-width="8" stroke-linecap="round"
-                     stroke-linejoin="round"/>
-           </svg>
-       </div>
+        <!-- DASHBOARD LOGO -->
+        <div class="dashboard-brand-icon">
 
-       <div class="dashboard-header-text">
+            <svg viewBox="0 0 100 100"
+                 xmlns="http://www.w3.org/2000/svg">
 
-           <h2>Welcome to Your Dashboard</h2>
+                <defs>
+                    <linearGradient id="barBlue"
+                                    x1="0" y1="0"
+                                    x2="0" y2="1">
 
-           <p>Monitor your trading activity</p>
+                        <stop offset="0%" stop-color="#42a5ff"/>
+                        <stop offset="100%" stop-color="#075de8"/>
 
-       </div>
+                    </linearGradient>
+                </defs>
 
-       <span class="dashboard-profile-button"
-             onclick="openDashboardSheet('profile')"
-             aria-label="Profile">
+                <!-- BLUE BARS -->
+                <rect x="8" y="68"
+                      width="17" height="25"
+                      rx="2" fill="url(#barBlue)"/>
 
-           <svg viewBox="0 0 50 50" aria-hidden="true">
-               <circle cx="25" cy="25" r="21"
-                       fill="none" stroke="currentColor"
-                       stroke-width="2.5"/>
-               <circle cx="25" cy="18" r="7"
-                       fill="none" stroke="currentColor"
-                       stroke-width="2.5"/>
-               <path d="M12 39 C13 31 19 28 25 28
-                        C31 28 37 31 38 39"
-                     fill="none" stroke="currentColor"
-                     stroke-width="2.5"
-                     stroke-linecap="round"/>
-           </svg>
+                <rect x="34" y="49"
+                      width="17" height="44"
+                      rx="2" fill="url(#barBlue)"/>
 
-       </span>
+                <rect x="60" y="29"
+                      width="17" height="64"
+                      rx="2" fill="url(#barBlue)"/>
 
-   </div>
+                <!-- GREEN GROWTH ARROW -->
+                <path d="M8 59
+                         C25 53 37 43 49 31
+                         C61 20 72 13 87 7"
+                      fill="none"
+                      stroke="#00d084"
+                      stroke-width="8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M70 7 L89 5 L85 24"
+                      fill="none"
+                      stroke="#00d084"
+                      stroke-width="8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+            </svg>
+
+        </div>
+
+
+        <!-- HEADER TEXT -->
+        <div class="dashboard-header-text">
+
+            <span class="dashboard-header-label">
+                CLIENT DASHBOARD
+            </span>
+
+            <h2>Welcome to Your Dashboard</h2>
+
+            <p>Monitor your trading activity</p>
+
+        </div>
+
+
+        <!-- PROFILE ICON -->
+        <span class="dashboard-profile-button"
+              onclick="openDashboardSheet('profile')"
+              aria-label="Profile">
+
+            <svg viewBox="0 0 50 50"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+
+                <circle cx="25" cy="25" r="21"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"/>
+
+                <circle cx="25" cy="18" r="7"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"/>
+
+                <path d="M12 39
+                         C13 31 19 28 25 28
+                         C31 28 37 31 38 39"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </span>
+
+    </div>
 
 </header>
-
 
 <!-- DASHBOARD HOME -->
 <section id="dashboard_page" class="hidden">
