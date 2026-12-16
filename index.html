@@ -1343,7 +1343,66 @@ footer {
     color: #92400e;
 }
 
+/* MT5 ACCOUNT CARD DESIGN */
 
+.mt5-account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.mt5-account-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 12px;
+    font-size: 11px;
+    opacity: .75;
+}
+
+.mt5-account-financial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.mt5-account-financial > div {
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(128,145,165,.10);
+}
+
+.mt5-account-financial small {
+    display: block;
+    font-size: 11px;
+    opacity: .7;
+    margin-bottom: 4px;
+}
+
+.mt5-account-financial strong {
+    font-size: 14px;
+    margin: 0;
+}
+
+.dashboard-overview-status.status-approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.dashboard-overview-status.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.dashboard-overview-status.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+   
 /* ========================================
    DARK MODE
 ======================================== */
@@ -6660,7 +6719,7 @@ async function loadClientDashboardOverview() {
             await Promise.all([
 
                 db.from("mt5_accounts")
-                    .select("id, broker, account_login, status, verification_status, connection_status")
+                    .select("id, broker, server, account_login, account_type, status, verification_status, connection_status, balance, equity, account_currency")
                     .eq("client_id", userId)
                     .is("deleted_at", null),
 
@@ -6702,43 +6761,112 @@ async function loadClientDashboardOverview() {
 
         accountsBox.replaceChildren();
 
-        if (accounts.length === 0) {
+if (accounts.length === 0) {
 
-            accountsBox.textContent =
-                "You have no MT5 accounts yet.";
+    accountsBox.textContent =
+        "You have no MT5 accounts yet.";
 
-        } else {
+} else {
 
-            accounts.slice(0, 4).forEach(account => {
+    accounts.slice(0, 4).forEach(account => {
 
-                const row = document.createElement("div");
-                row.className = "dashboard-overview-account";
+        const row = document.createElement("div");
+        row.className = "dashboard-overview-account";
 
-                const title = document.createElement("strong");
+        // ACCOUNT HEADER
+        const header = document.createElement("div");
+        header.className = "mt5-account-header";
 
-                title.textContent =
-                    account.broker + " · " + account.account_login;
+        const identity = document.createElement("div");
 
-                const details = document.createElement("div");
-                details.className = "dashboard-overview-muted";
+        const title = document.createElement("strong");
+        title.textContent =
+            (account.broker || "Broker") +
+            " · " +
+            (account.account_login || "—");
 
-                details.textContent =
-                    "Verification: " +
-                    (account.verification_status || "pending") +
-                    " · Connection: " +
-                    (account.connection_status || "disconnected");
+        const server = document.createElement("div");
+        server.className = "dashboard-overview-muted";
+        server.textContent =
+            "Server: " + (account.server || "—");
 
-                const badge = document.createElement("span");
-                badge.className = "dashboard-overview-status";
-                badge.textContent = account.status || "pending";
+        identity.append(title, server);
 
-                row.append(title, details, badge);
+        const status = document.createElement("span");
+        status.className = "dashboard-overview-status";
+        
+        const accountStatus =
+            (account.status || "pending").toLowerCase();
 
-                accountsBox.appendChild(row);
+        status.textContent =
+            accountStatus.charAt(0).toUpperCase() +
+            accountStatus.slice(1);
 
+        status.classList.add("status-" + accountStatus);
+
+        header.append(identity, status);
+
+        // ACCOUNT INFORMATION
+        const info = document.createElement("div");
+        info.className = "mt5-account-info";
+
+        const type = document.createElement("span");
+        type.textContent =
+            "Account Type: " + (account.account_type || "—");
+
+        const connection = document.createElement("span");
+
+        const connectionStatus =
+            (account.connection_status || "disconnected").toLowerCase();
+
+        connection.textContent =
+            "Connection: " +
+            connectionStatus.charAt(0).toUpperCase() +
+            connectionStatus.slice(1);
+
+        info.append(type, connection);
+
+        // BALANCE AND EQUITY
+        const financial = document.createElement("div");
+        financial.className = "mt5-account-financial";
+
+        const currency = account.account_currency || "";
+
+        const balance = document.createElement("div");
+        balance.innerHTML = "<small>Balance</small>";
+
+        const balanceValue = document.createElement("strong");
+        balanceValue.textContent =
+            currency + " " +
+            Number(account.balance ?? 0).toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
             });
 
-        }
+        balance.appendChild(balanceValue);
+
+        const equity = document.createElement("div");
+        equity.innerHTML = "<small>Equity</small>";
+
+        const equityValue = document.createElement("strong");
+        equityValue.textContent =
+            currency + " " +
+            Number(account.equity ?? 0).toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+        equity.appendChild(equityValue);
+
+        financial.append(balance, equity);
+
+        row.append(header, info, financial);
+
+        accountsBox.appendChild(row);
+
+    });
+
+   }
 
     } catch (error) {
 
