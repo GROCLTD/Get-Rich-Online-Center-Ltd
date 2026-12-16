@@ -1430,45 +1430,103 @@ footer {
 }
 
 
+   
 
+/* MT5 ACCOUNT CARD */
+.mt5-account-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(128,145,165,.18);
+}
+
+/* SECOND AND FOLLOWING CARDS */
+.mt5-account-card + .mt5-account-card {
+    border: none;
+    border-top: 1px solid rgba(128,145,165,.18);
+    border-radius: 0;
+    margin: 0 -15px;
+    padding: 15px;
+}
+
+/* LEFT SIDE */
 .mt5-account-left {
-    display: grid;
-    grid-template-columns: 34px 1fr;
-    grid-template-rows: repeat(3, auto);
-    align-content: center;
-    column-gap: 9px;
-    row-gap: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 3px;
 }
 
+/* BROKER NAME AND ICON */
 .mt5-account-broker {
-    display: contents;
-}
-
-.mt5-account-broker-icon {
-    grid-column: 1;
-    grid-row: 1 / 4;
-    align-self: center;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
 }
 
 .mt5-account-broker strong {
-    grid-column: 2;
-    grid-row: 1;
+    margin: 0;
+    font-size: 14px;
 }
 
+.mt5-account-broker-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f0ff;
+    color: #1757a6;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* ACCOUNT NUMBER AND SERVER */
 .mt5-account-info {
-    grid-column: 2;
-    grid-row: 2;
-    margin: 0;
+    margin-left: 43px;
+    margin-top: -5px;
+    font-size: 11px;
+    opacity: .7;
+    overflow-wrap: anywhere;
 }
 
+/* STATUS */
 .mt5-account-left .dashboard-overview-status {
-    grid-column: 2;
-    grid-row: 3;
+    margin: 0 0 0 43px;
+    align-self: flex-start;
+}
+
+/* RIGHT SIDE - BALANCE */
+.mt5-account-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.mt5-account-right span {
+    font-size: 12px;
+    opacity: .7;
+}
+
+.mt5-account-right strong {
     margin: 0;
-    align-self: start;
+    font-size: 15px;
+    white-space: nowrap;
 }
 
 
+
+
+   
 /* ========================================
    DARK MODE
 ======================================== */
