@@ -6815,13 +6815,14 @@ async function loadClientDashboardOverview() {
                 const accountType = document.createElement("div");
                 accountType.className = "mt5-account-type";
 
-                const category = (account.account_category || "").trim();
-                const type = (account.account_type || "").trim();
+                const category = (account.account_category || "").trim().toLowerCase();
+                const type = (account.account_type || "").trim().toLowerCase();
 
                 accountType.textContent = [category, type]
                     .filter(Boolean)
                     .map(x => x.replace(/_/g, " "))
-                    .join(" - ") || "—";
+                    .join(" - ")
+                    .replace(/\b\w/g, char => char.toUpperCase()) || "—";
 
                 // Account number and server
                 const accountInfo = document.createElement("div");
