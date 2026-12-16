@@ -1815,7 +1815,41 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
     text-align: center;
 }
 
+/* MOBILE ACCOUNT OVERVIEW - 2 x 2 */
+@media (max-width: 699px) {
 
+    .dashboard-summary-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100%;
+    }
+
+    .dashboard-summary-card {
+        width: 100%;
+        height: 125px !important;
+        min-height: 125px !important;
+        padding: 10px 6px !important;
+        justify-content: center !important;
+        border-radius: 12px;
+    }
+
+    .summary-icon {
+        font-size: 30px;
+        margin: 3px;
+    }
+
+    .summary-value {
+        font-size: 26px;
+        margin: 3px 0;
+    }
+
+    .summary-label {
+        font-size: 13px;
+        line-height: 1.3;
+        margin: 3px 0;
+    }
+}
 
 /* ********************************************
    PARTICULAR COLOR
