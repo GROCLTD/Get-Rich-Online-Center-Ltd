@@ -1135,13 +1135,69 @@ footer {
     padding-bottom: 100px;
 }
 
-/* CLIENT DASHBOARD OVERVIEW */
+/* ========================================
+   CLIENT DASHBOARD OVERVIEW
+======================================== */
+
 #client_dashboard_overview {
+    width: 100%;
     max-width: 980px;
     margin: 0 auto;
     text-align: left;
 }
 
+.dashboard-overview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.dashboard-overview-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.dashboard-overview-heading-left svg {
+    width: 27px;
+    height: 27px;
+    fill: #0875ed;
+    flex-shrink: 0;
+}
+
+.dashboard-overview-heading-left h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.dashboard-live-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    background: #e7f2ff;
+    color: #1765d1;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.dashboard-live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #12bd70;
+}
+
+
+/* ========================================
+   SUMMARY CARDS GRID
+======================================== */
 .dashboard-summary-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1149,34 +1205,52 @@ footer {
     margin: 18px 0;
 }
 
-.dashboard-overview-title {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    margin: 0 0 14px;
-    color: var(--text-color, #172033);
-    text-align: left;
-}
 
+/* ========================================
+   SUMMARY CARDS
+======================================== */
 .dashboard-summary-card {
     position: relative;
-    padding: 18px 16px;
-    min-height: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 12px;
+    min-height: 150px;
     border-radius: 18px;
-    border: 1px solid rgba(128,145,165,.18);
-    background: var(--card-bg, #ffffff);
-    color: var(--text-color, #172033);
-    box-shadow: 0 4px 14px rgba(20,35,60,.06);
-    text-align: left;
-    transition: transform .2s ease, box-shadow .2s ease;
+    border: none;
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(20,35,60,.12);
+    text-align: center;
+    transition: transform .2s ease;
+}
+
+.dashboard-summary-card:nth-child(1) {
+    background: linear-gradient(145deg, #087cff, #0750b8);
+}
+
+.dashboard-summary-card:nth-child(2) {
+    background: linear-gradient(145deg, #08c878, #00864e);
+}
+
+.dashboard-summary-card:nth-child(3) {
+    background: linear-gradient(145deg, #ffbd08, #e87800);
+}
+
+.dashboard-summary-card:nth-child(4) {
+    background: linear-gradient(145deg, #9850ed, #5722b5);
 }
 
 .dashboard-summary-card:active {
-    transform: scale(.98);
+    transform: scale(.97);
 }
 
+
+/* ========================================
+   SUMMARY ICONS AND TEXT
+======================================== */
 .summary-icon {
-    font-size: 22px;
+    font-size: 25px;
     margin-bottom: 10px;
     text-align: center;
 }
@@ -1184,17 +1258,23 @@ footer {
 .summary-label {
     font-size: 12px;
     font-weight: 600;
-    opacity: .7;
+    color: #ffffff;
+    opacity: .95;
     text-align: center;
 }
 
 .summary-value {
-    font-size: 25px;
+    font-size: 28px;
     font-weight: 800;
     margin-top: 5px;
+    color: #ffffff;
     text-align: center;
 }
 
+
+/* ========================================
+   OVERVIEW SECTIONS
+======================================== */
 .dashboard-overview-section {
     margin-top: 24px;
     text-align: left;
@@ -1209,7 +1289,7 @@ footer {
 
 .dashboard-overview-panel {
     padding: 17px;
-    border-radius: 17px;
+    border-radius: 10px;
     border: 1px solid rgba(128,145,165,.18);
     background: var(--card-bg, #ffffff);
     color: var(--text-color, #172033);
@@ -1222,9 +1302,17 @@ footer {
     opacity: .8;
 }
 
+
+/* ========================================
+   MT5 ACCOUNT DETAILS
+======================================== */
 .dashboard-overview-account {
     padding: 11px 0;
     border-bottom: 1px solid rgba(128,145,165,.2);
+}
+
+.dashboard-overview-account:last-child {
+    border-bottom: none;
 }
 
 .dashboard-overview-account strong {
@@ -1241,27 +1329,39 @@ footer {
     display: inline-block;
     margin-top: 6px;
     padding: 4px 9px;
-    border-radius: 999px;
+    border-radius: 10px;
     font-size: 11px;
     font-weight: 700;
     background: #fef3c7;
     color: #92400e;
 }
 
-body.dashboard-theme-dark .dashboard-summary-card {
-    background: #1b2b40;
-    color: white;
-}
 
+/* ========================================
+   DARK MODE
+======================================== */
 body.dashboard-theme-dark .dashboard-overview-panel {
     background: #14243a;
+    color: #ffffff;
+    border-color: rgba(255,255,255,.1);
 }
 
+body.dashboard-theme-dark .dashboard-overview-section h3 {
+    color: #ffffff;
+}
+
+
+/* ========================================
+   DESKTOP RESPONSIVE
+======================================== */
 @media (min-width: 700px) {
+
     .dashboard-summary-grid {
         grid-template-columns: repeat(4, 1fr);
     }
+
 }
+
 
 /* ========================================
    BOTTOM SHEET OVERLAY
@@ -2691,7 +2791,26 @@ body.dashboard-theme-dark .dashboard-nav-item.active {
        
         <div id="client_dashboard_overview">
            
-           <h3 class="dashboard-overview-title">ACCOUNT OVERVIEW</h3>
+           <div class="dashboard-overview-heading">
+
+           <div class="dashboard-overview-heading-left">
+
+               <svg viewBox="0 0 24 24" aria-hidden="true">
+                   <rect x="3" y="13" width="5" height="8" rx="1"/>
+                   <rect x="10" y="8" width="5" height="13" rx="1"/>
+                   <rect x="17" y="2" width="5" height="19" rx="1"/>
+               </svg>
+
+               <h3>ACCOUNT OVERVIEW</h3>
+
+           </div>
+
+           <span class="dashboard-live-badge">
+               <span class="dashboard-live-dot"></span>
+               Live
+           </span>
+
+       </div>
 
              <div class="dashboard-summary-grid">
 
