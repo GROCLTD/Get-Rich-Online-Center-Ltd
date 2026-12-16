@@ -1343,44 +1343,84 @@ footer {
     color: #92400e;
 }
 
-/* MT5 ACCOUNT CARD DESIGN */
 
-.mt5-account-header {
+   
+
+/* MT5 ACCOUNT CARD */
+.mt5-account-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 12px;
+    padding: 14px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(128,145,165,.18);
 }
 
-.mt5-account-header strong {
+/* LEFT SIDE */
+.mt5-account-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 7px;
+}
+
+.mt5-account-broker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.mt5-account-broker strong {
     margin: 0;
     font-size: 14px;
 }
 
-.mt5-account-header .dashboard-overview-status {
-    margin: 0;
-    white-space: nowrap;
-}
-
-.mt5-account-financial {
+.mt5-account-broker-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(128,145,165,.2);
+    justify-content: center;
+    background: #e8f0ff;
+    color: #1757a6;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
 }
 
-.mt5-account-financial span {
+.mt5-account-info {
+    font-size: 11px;
+    opacity: .7;
+    overflow-wrap: anywhere;
+}
+
+/* STATUS */
+.mt5-account-left .dashboard-overview-status {
+    margin: 0;
+}
+
+/* RIGHT SIDE */
+.mt5-account-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.mt5-account-right span {
     font-size: 12px;
     opacity: .7;
 }
 
-.mt5-account-financial strong {
+.mt5-account-right strong {
     margin: 0;
-    font-size: 14px;
+    font-size: 15px;
+    white-space: nowrap;
 }
 
 
@@ -6675,9 +6715,9 @@ function getDeviceId() {
 }  
 
 
-// ========================================  
+// ========================================
 // LOAD CLIENT DASHBOARD OVERVIEW
-// ========================================  
+// ========================================
 async function loadClientDashboardOverview() {
 
     const accountsBox =
@@ -6718,6 +6758,10 @@ async function loadClientDashboardOverview() {
         const accounts = accountsResult.data || [];
         const assignments = assignmentsResult.data || [];
 
+        // ========================================
+        // DASHBOARD SUMMARY
+        // ========================================
+
         const approvedEAs = assignments.filter(
             x => String(x.assignment_status).toLowerCase() === "approved"
         ).length;
@@ -6742,87 +6786,121 @@ async function loadClientDashboardOverview() {
         document.getElementById("overview_connected_accounts").textContent =
             connected;
 
+        // ========================================
+        // MT5 ACCOUNTS
+        // ========================================
+
         accountsBox.replaceChildren();
 
-if (accounts.length === 0) {
+        if (accounts.length === 0) {
 
-    accountsBox.textContent =
-        "You have no MT5 accounts yet.";
+            accountsBox.textContent =
+                "You have no MT5 accounts yet.";
 
-} else {
+        } else {
 
-    accounts.slice(0, 4).forEach(account => {
+            accounts.slice(0, 4).forEach(account => {
 
-    const row = document.createElement("div");
-    row.className = "dashboard-overview-account";
+                const row = document.createElement("div");
+                row.className =
+                    "dashboard-overview-account mt5-account-card";
 
-    const header = document.createElement("div");
-    header.className = "mt5-account-header";
+                // ========================================
+                // LEFT SIDE
+                // ========================================
 
-    const broker = document.createElement("strong");
-    broker.textContent = account.broker || "Broker";
+                const left = document.createElement("div");
+                left.className = "mt5-account-left";
 
-    const status = document.createElement("span");
-    status.className = "dashboard-overview-status";
-    status.textContent = account.status
-        ? account.status.charAt(0).toUpperCase() +
-          account.status.slice(1).toLowerCase()
-        : "Pending";
+                // Broker header
 
-    header.append(broker, status);
+                const brokerHeader = document.createElement("div");
+                brokerHeader.className = "mt5-account-broker";
 
-    const accountNumber = document.createElement("div");
-    accountNumber.className = "dashboard-overview-muted";
-    accountNumber.textContent =
-        "Account Number: " + (account.account_login || "—");
+                const brokerIcon = document.createElement("div");
+                brokerIcon.className = "mt5-account-broker-icon";
+                brokerIcon.textContent =
+                    (account.broker || "MT5").substring(0, 2).toUpperCase();
 
-    const server = document.createElement("div");
-    server.className = "dashboard-overview-muted";
-    server.textContent =
-        "Server: " + (account.server || "—");
+                const brokerName = document.createElement("strong");
+                brokerName.textContent =
+                    (account.broker || "Broker") + " - MT5";
 
-    const accountType = document.createElement("div");
-    accountType.className = "dashboard-overview-muted";
-    accountType.textContent =
-        "Account Type: " + (account.account_type || "—");
+                brokerHeader.append(brokerIcon, brokerName);
 
-    const connection = document.createElement("div");
-    connection.className = "dashboard-overview-muted";
-    connection.textContent =
-        "Connection: " + (account.connection_status || "Disconnected");
+                // Account number and server
 
-    const financial = document.createElement("div");
-    financial.className = "mt5-account-financial";
+                const accountInfo = document.createElement("div");
+                accountInfo.className = "mt5-account-info";
 
-    const balanceLabel = document.createElement("span");
-    balanceLabel.textContent = "Balance";
+                accountInfo.textContent =
+                    "#" + (account.account_login || "—") +
+                    " · " + (account.server || "—");
 
-    const balanceValue = document.createElement("strong");
-    const currency = account.account_currency || "USD";
-    const balance = Number(account.balance ?? 0);
+                // Account status
 
-    balanceValue.textContent =
-        currency + " " + balance.toLocaleString("en-US", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
+                const status = document.createElement("span");
+                status.className = "dashboard-overview-status";
 
-    financial.append(balanceLabel, balanceValue);
+                status.textContent = account.status
+                    ? account.status.charAt(0).toUpperCase() +
+                      account.status.slice(1).toLowerCase()
+                    : "Pending";
 
-    row.append(
-        header,
-        accountNumber,
-        server,
-        accountType,
-        connection,
-        financial
-    );
+                left.append(
+                    brokerHeader,
+                    accountInfo,
+                    status
+                );
 
-        accountsBox.appendChild(row);
+                // ========================================
+                // RIGHT SIDE - BALANCE
+                // ========================================
+                const right = document.createElement("div");
+                right.className = "mt5-account-right";
 
-    });
+                const balanceLabel = document.createElement("span");
+                balanceLabel.textContent = "Balance";
 
-}
+                const balanceValue = document.createElement("strong");
+
+                const currencySymbols = {
+                    USD: "$",
+                    EUR: "€",
+                    GBP: "£",
+                    JPY: "¥",
+                    CHF: "CHF",
+                    CAD: "C$",
+                    AUD: "A$",
+                    NZD: "NZ$"
+                };
+
+                const currencyCode = (account.account_currency || "USD").toUpperCase();
+                const currency = currencySymbols[currencyCode] || currencyCode;
+                const balance = Number(account.balance ?? 0);
+
+                balanceValue.textContent =
+                    currency + " " + balance.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    });
+
+                right.append(
+                    balanceLabel,
+                    balanceValue
+                );
+
+                // ========================================
+                // COMPLETE CARD
+                // ========================================
+
+                row.append(left, right);
+
+                accountsBox.appendChild(row);
+
+            });
+
+        }
 
     } catch (error) {
 
@@ -6834,6 +6912,7 @@ if (accounts.length === 0) {
     }
 
 }
+
 
 
 // ========================================  
