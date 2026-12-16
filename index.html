@@ -6749,7 +6749,6 @@ async function loadClientDashboardOverview() {
         // ========================================
         // DASHBOARD SUMMARY
         // ========================================
-
         const approvedEAs = assignments.filter(
             x => String(x.assignment_status).toLowerCase() === "approved"
         ).length;
@@ -6777,7 +6776,6 @@ async function loadClientDashboardOverview() {
         // ========================================
         // MT5 ACCOUNTS
         // ========================================
-
         accountsBox.replaceChildren();
 
         if (accounts.length === 0) {
@@ -6796,12 +6794,10 @@ async function loadClientDashboardOverview() {
                 // ========================================
                 // LEFT SIDE
                 // ========================================
-
                 const left = document.createElement("div");
                 left.className = "mt5-account-left";
 
                 // Broker header
-
                 const brokerHeader = document.createElement("div");
                 brokerHeader.className = "mt5-account-broker";
 
@@ -6816,8 +6812,15 @@ async function loadClientDashboardOverview() {
 
                 brokerHeader.append(brokerIcon, brokerName);
 
-                // Account number and server
+                const accountType = document.createElement("div");
+                accountType.className = "mt5-account-type";
 
+                const type = (account.account_type || "").trim();
+                accountType.textContent = type
+                    ? type.replace(/_/g, " ")
+                    : "—";
+
+                // Account number and server
                 const accountInfo = document.createElement("div");
                 accountInfo.className = "mt5-account-info";
 
@@ -6826,7 +6829,6 @@ async function loadClientDashboardOverview() {
                     " · " + (account.server || "—");
 
                 // Account status
-
                 const status = document.createElement("span");
                 status.className = "dashboard-overview-status";
 
@@ -6835,11 +6837,7 @@ async function loadClientDashboardOverview() {
                       account.status.slice(1).toLowerCase()
                     : "Pending";
 
-                left.append(
-                    brokerHeader,
-                    accountInfo,
-                    status
-                );
+                left.append(brokerHeader, accountType, accountInfo, status);
 
                 // ========================================
                 // RIGHT SIDE - BALANCE
