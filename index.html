@@ -6730,7 +6730,7 @@ async function loadClientDashboardOverview() {
             await Promise.all([
 
                 db.from("mt5_accounts")
-                    .select("id, broker, server, account_login, account_type, status, verification_status, connection_status, balance, account_currency")
+                    .select("id, broker, server, account_login, account_type, account_category, status, verification_status, connection_status, balance, account_currency")
                     .eq("client_id", userId)
                     .is("deleted_at", null),
 
@@ -6815,10 +6815,13 @@ async function loadClientDashboardOverview() {
                 const accountType = document.createElement("div");
                 accountType.className = "mt5-account-type";
 
+                const category = (account.account_category || "").trim();
                 const type = (account.account_type || "").trim();
-                accountType.textContent = type
-                    ? type.replace(/_/g, " ")
-                    : "—";
+
+                accountType.textContent = [category, type]
+                    .filter(Boolean)
+                    .map(x => x.replace(/_/g, " "))
+                    .join(" - ") || "—";
 
                 // Account number and server
                 const accountInfo = document.createElement("div");
