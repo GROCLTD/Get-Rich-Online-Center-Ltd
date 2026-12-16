@@ -6818,7 +6818,7 @@ async function loadClientDashboardOverview() {
                 const category = (account.account_category || "").trim().toLowerCase();
                 const type = (account.account_type || "").trim().toLowerCase();
 
-                accountType.textContent = [category, type]
+                accountType.textContent = [type, category]
                     .filter(Boolean)
                     .map(x => x.replace(/_/g, " "))
                     .join(" - ")
