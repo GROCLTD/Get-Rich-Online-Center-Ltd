@@ -1347,60 +1347,43 @@ footer {
 
 .mt5-account-header {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
     gap: 10px;
+    margin-bottom: 10px;
 }
 
-.mt5-account-info {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 5px;
-    margin-top: 12px;
-    font-size: 11px;
-    opacity: .75;
+.mt5-account-header strong {
+    margin: 0;
+    font-size: 14px;
+}
+
+.mt5-account-header .dashboard-overview-status {
+    margin: 0;
+    white-space: nowrap;
 }
 
 .mt5-account-financial {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    margin-top: 14px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(128,145,165,.2);
 }
 
-.mt5-account-financial > div {
-    padding: 10px;
-    border-radius: 8px;
-    background: rgba(128,145,165,.10);
-}
-
-.mt5-account-financial small {
-    display: block;
-    font-size: 11px;
+.mt5-account-financial span {
+    font-size: 12px;
     opacity: .7;
-    margin-bottom: 4px;
 }
 
 .mt5-account-financial strong {
-    font-size: 14px;
     margin: 0;
+    font-size: 14px;
 }
 
-.dashboard-overview-status.status-approved {
-    background: #dcfce7;
-    color: #166534;
-}
 
-.dashboard-overview-status.status-pending {
-    background: #fef3c7;
-    color: #92400e;
-}
-
-.dashboard-overview-status.status-rejected {
-    background: #fee2e2;
-    color: #991b1b;
-}
 
    
 /* ========================================
@@ -6719,7 +6702,7 @@ async function loadClientDashboardOverview() {
             await Promise.all([
 
                 db.from("mt5_accounts")
-                    .select("id, broker, server, account_login, account_type, status, verification_status, connection_status, balance, equity, account_currency")
+                    .select("id, broker, server, account_login, account_type, status, verification_status, connection_status, balance, account_currency")
                     .eq("client_id", userId)
                     .is("deleted_at", null),
 
@@ -6770,103 +6753,76 @@ if (accounts.length === 0) {
 
     accounts.slice(0, 4).forEach(account => {
 
-        const row = document.createElement("div");
-        row.className = "dashboard-overview-account";
+    const row = document.createElement("div");
+    row.className = "dashboard-overview-account";
 
-        // ACCOUNT HEADER
-        const header = document.createElement("div");
-        header.className = "mt5-account-header";
+    const header = document.createElement("div");
+    header.className = "mt5-account-header";
 
-        const identity = document.createElement("div");
+    const broker = document.createElement("strong");
+    broker.textContent = account.broker || "Broker";
 
-        const title = document.createElement("strong");
-        title.textContent =
-            (account.broker || "Broker") +
-            " · " +
-            (account.account_login || "—");
+    const status = document.createElement("span");
+    status.className = "dashboard-overview-status";
+    status.textContent = account.status
+        ? account.status.charAt(0).toUpperCase() +
+          account.status.slice(1).toLowerCase()
+        : "Pending";
 
-        const server = document.createElement("div");
-        server.className = "dashboard-overview-muted";
-        server.textContent =
-            "Server: " + (account.server || "—");
+    header.append(broker, status);
 
-        identity.append(title, server);
+    const accountNumber = document.createElement("div");
+    accountNumber.className = "dashboard-overview-muted";
+    accountNumber.textContent =
+        "Account Number: " + (account.account_login || "—");
 
-        const status = document.createElement("span");
-        status.className = "dashboard-overview-status";
-        
-        const accountStatus =
-            (account.status || "pending").toLowerCase();
+    const server = document.createElement("div");
+    server.className = "dashboard-overview-muted";
+    server.textContent =
+        "Server: " + (account.server || "—");
 
-        status.textContent =
-            accountStatus.charAt(0).toUpperCase() +
-            accountStatus.slice(1);
+    const accountType = document.createElement("div");
+    accountType.className = "dashboard-overview-muted";
+    accountType.textContent =
+        "Account Type: " + (account.account_type || "—");
 
-        status.classList.add("status-" + accountStatus);
+    const connection = document.createElement("div");
+    connection.className = "dashboard-overview-muted";
+    connection.textContent =
+        "Connection: " + (account.connection_status || "Disconnected");
 
-        header.append(identity, status);
+    const financial = document.createElement("div");
+    financial.className = "mt5-account-financial";
 
-        // ACCOUNT INFORMATION
-        const info = document.createElement("div");
-        info.className = "mt5-account-info";
+    const balanceLabel = document.createElement("span");
+    balanceLabel.textContent = "Balance";
 
-        const type = document.createElement("span");
-        type.textContent =
-            "Account Type: " + (account.account_type || "—");
+    const balanceValue = document.createElement("strong");
+    const currency = account.account_currency || "USD";
+    const balance = Number(account.balance ?? 0);
 
-        const connection = document.createElement("span");
+    balanceValue.textContent =
+        currency + " " + balance.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
 
-        const connectionStatus =
-            (account.connection_status || "disconnected").toLowerCase();
+    financial.append(balanceLabel, balanceValue);
 
-        connection.textContent =
-            "Connection: " +
-            connectionStatus.charAt(0).toUpperCase() +
-            connectionStatus.slice(1);
-
-        info.append(type, connection);
-
-        // BALANCE AND EQUITY
-        const financial = document.createElement("div");
-        financial.className = "mt5-account-financial";
-
-        const currency = account.account_currency || "";
-
-        const balance = document.createElement("div");
-        balance.innerHTML = "<small>Balance</small>";
-
-        const balanceValue = document.createElement("strong");
-        balanceValue.textContent =
-            currency + " " +
-            Number(account.balance ?? 0).toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
-
-        balance.appendChild(balanceValue);
-
-        const equity = document.createElement("div");
-        equity.innerHTML = "<small>Equity</small>";
-
-        const equityValue = document.createElement("strong");
-        equityValue.textContent =
-            currency + " " +
-            Number(account.equity ?? 0).toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
-
-        equity.appendChild(equityValue);
-
-        financial.append(balance, equity);
-
-        row.append(header, info, financial);
+    row.append(
+        header,
+        accountNumber,
+        server,
+        accountType,
+        connection,
+        financial
+    );
 
         accountsBox.appendChild(row);
 
     });
 
-   }
+}
 
     } catch (error) {
 
