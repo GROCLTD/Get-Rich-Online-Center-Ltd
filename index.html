@@ -1357,13 +1357,37 @@ footer {
    border-top: 1px solid rgba(128,145,165,.18);
 }
 
+/* MT5 SELECTOR HEADER */
+.mt5-selector-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* MY MT5 ACCOUNTS TITLE */
+.mt5-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    white-space: nowrap;
+    font-size: 15px;
+}
+
+.mt5-section-title svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
 
 /* MT5 ACCOUNT SELECTOR */
 .mt5-account-selector {
     width: fit-content;
     max-width: 100%;
-    align-self: flex-end;
-    margin-bottom: 10px;
     border: 1px solid rgba(128,145,165,.25);
     border-radius: 5px;
     background: var(--card-bg, #fff);
@@ -1373,23 +1397,6 @@ footer {
     outline: none;
     box-sizing: border-box;
 }
-
-.mt5-section-title {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-width: 0;
-    margin: 0;
-    white-space: nowrap;
-    font-size: 15px;
-}
-
-.mt5-section-title svg {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-}
-
 
 /* LEFT SIDE */
 .mt5-account-left {
@@ -6821,6 +6828,7 @@ async function loadClientDashboardOverview() {
         // ========================================
         // DASHBOARD SUMMARY
         // ========================================
+
         const approvedEAs = assignments.filter(
             x => String(x.assignment_status).toLowerCase() === "approved"
         ).length;
@@ -6848,6 +6856,7 @@ async function loadClientDashboardOverview() {
         // ========================================
         // MT5 ACCOUNTS
         // ========================================
+
         accountsBox.replaceChildren();
 
         if (accounts.length === 0) {
@@ -6860,10 +6869,11 @@ async function loadClientDashboardOverview() {
             // ========================================
             // SELECTED MT5 ACCOUNT
             // ========================================
+
             const storageKey = "selectedMT5Account_" + userId;
 
             let selectedAccountId = localStorage.getItem(storageKey);
-            
+
             let selectedAccount = accounts.find(
                 account => account.id === selectedAccountId
             );
@@ -6874,8 +6884,30 @@ async function loadClientDashboardOverview() {
             }
 
             // ========================================
+            // MT5 SECTION HEADER
+            // ========================================
+
+            const selectorWrapper = document.createElement("div");
+            selectorWrapper.className = "mt5-selector-wrapper";
+
+            // MY MT5 ACCOUNTS TITLE
+            const title = document.createElement("h3");
+            title.className = "mt5-section-title";
+
+            title.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M7 8h10M7 12h6M7 16h4"/>
+                </svg>
+                My MT5 Accounts
+            `;
+
+            // ========================================
             // ACCOUNT SELECTOR
             // ========================================
+
             const selector = document.createElement("select");
             selector.className = "mt5-account-selector";
 
@@ -6884,6 +6916,7 @@ async function loadClientDashboardOverview() {
                 const option = document.createElement("option");
 
                 option.value = account.id;
+
                 option.textContent =
                     (account.broker || "Broker") +
                     " - #" + (account.account_login || "—");
@@ -6896,6 +6929,10 @@ async function loadClientDashboardOverview() {
 
             });
 
+            // ========================================
+            // SELECT ACCOUNT CHANGE
+            // ========================================
+
             selector.addEventListener("change", () => {
 
                 localStorage.setItem(storageKey, selector.value);
@@ -6904,18 +6941,29 @@ async function loadClientDashboardOverview() {
 
             });
 
-            accountsBox.appendChild(selector);
+            // ========================================
+            // APPEND HEADER
+            // ========================================
 
-            // Show One Account 
+            selectorWrapper.append(title, selector);
+
+            accountsBox.appendChild(selectorWrapper);
+
+            // ========================================
+            // SHOW ONE ACCOUNT
+            // ========================================
+
             [selectedAccount].forEach(account => {
 
                 const row = document.createElement("div");
+
                 row.className =
                     "dashboard-overview-account mt5-account-card";
 
                 // ========================================
                 // LEFT SIDE
                 // ========================================
+
                 const left = document.createElement("div");
                 left.className = "mt5-account-left";
 
@@ -6925,6 +6973,7 @@ async function loadClientDashboardOverview() {
 
                 const brokerIcon = document.createElement("div");
                 brokerIcon.className = "mt5-account-broker-icon";
+
                 brokerIcon.textContent =
                     (account.broker || "MT5").substring(0, 2).toUpperCase();
 
@@ -6932,14 +6981,18 @@ async function loadClientDashboardOverview() {
                 brokerText.className = "mt5-account-broker-text";
 
                 const brokerName = document.createElement("strong");
+
                 brokerName.textContent =
                     (account.broker || "Broker") + " - MT5";
 
                 const accountType = document.createElement("div");
                 accountType.className = "mt5-account-type";
 
-                const category = (account.account_category || "").trim().toLowerCase();
-                const type = (account.account_type || "").trim().toLowerCase();
+                const category =
+                    (account.account_category || "").trim().toLowerCase();
+
+                const type =
+                    (account.account_type || "").trim().toLowerCase();
 
                 accountType.textContent = [type, category]
                     .filter(Boolean)
@@ -6948,8 +7001,9 @@ async function loadClientDashboardOverview() {
                     .replace(/\b\w/g, char => char.toUpperCase()) || "—";
 
                 brokerText.append(brokerName, accountType);
+
                 brokerHeader.append(brokerIcon, brokerText);
-               
+
                 // Account number and server
                 const accountInfo = document.createElement("div");
                 accountInfo.className = "mt5-account-info";
@@ -6960,6 +7014,7 @@ async function loadClientDashboardOverview() {
 
                 // Account status
                 const status = document.createElement("span");
+
                 status.className = "dashboard-overview-status";
 
                 status.textContent = account.status
@@ -6972,6 +7027,7 @@ async function loadClientDashboardOverview() {
                 // ========================================
                 // RIGHT SIDE - BALANCE
                 // ========================================
+
                 const right = document.createElement("div");
                 right.className = "mt5-account-right";
 
@@ -6991,15 +7047,19 @@ async function loadClientDashboardOverview() {
                     NZD: "NZ$"
                 };
 
-                const currencyCode = (account.account_currency || "USD").toUpperCase();
-                const currency = currencySymbols[currencyCode] || currencyCode;
+                const currencyCode =
+                    (account.account_currency || "USD").toUpperCase();
+
+                const currency =
+                    currencySymbols[currencyCode] || currencyCode;
+
                 const balance = Number(account.balance ?? 0);
 
                 balanceValue.textContent =
                     currency + " " + balance.toLocaleString("en-US", {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2
-                });
+                    });
 
                 right.append(
                     balanceLabel,
@@ -7007,7 +7067,7 @@ async function loadClientDashboardOverview() {
                 );
 
                 // ========================================
-                // COMPLETE CARD
+                // COMPLETE ACCOUNT CARD
                 // ========================================
 
                 row.append(left, right);
