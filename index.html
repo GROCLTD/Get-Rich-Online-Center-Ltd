@@ -6922,9 +6922,7 @@ async function loadClientDashboardOverview() {
 
             });
 
-            document
-            .getElementById("mt5_account_selector_holder")
-            .appendChild(selector);
+            accountsBox.appendChild(selector);
 
             // Show One Account 
             [selectedAccount].forEach(account => {
