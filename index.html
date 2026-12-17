@@ -3001,20 +3001,32 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
          </div>
 
-        <!-- MY MT5 ACCOUNTS -->
-        <div class="dashboard-overview-section">
+        <!-- MY MT5 ACCOUNTS - SEPARATE CARD --> 
+        <div class="dashboard-overview-section">  
 
-            <h3>My MT5 Accounts</h3>
+            <div class="mt5-section-heading">
 
+                <div class="mt5-section-title">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <path d="M7 8h10M7 12h6M7 16h4"/>
+                    </svg>
 
-            <div class="dashboard-overview-panel" id="overview_accounts_list">
-               <h3>My MT5 Accounts</h3>
+                    <h3>My MT5 Accounts</h3>
+                </div>
 
-            
-                Loading accounts...
+                <div id="mt5_account_selector_holder"></div>
+
             </div>
 
-        </div>
+            <div class="dashboard-overview-panel" id="overview_accounts_list">  
+                Loading accounts...  
+            </div>  
+
+       </div>  
+   
 
         <!-- EA PERFORMANCE -->
         <div class="dashboard-overview-section">
