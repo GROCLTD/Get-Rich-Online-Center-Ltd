@@ -6893,11 +6893,7 @@ async function loadClientDashboardOverview() {
                 const currency = currencySymbols[currencyCode] || currencyCode;
                 const balance = Number(account.balance ?? 0);
 
-                balanceValue.textContent =
-                    currency + " " + balance.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                    });
+                balanceValue.textContent = "$20,000,000.00";
 
                 right.append(
                     balanceLabel,
