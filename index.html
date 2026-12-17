@@ -1335,7 +1335,6 @@ footer {
     font-size: 11px;
     font-weight: 700;
     background: #fef3c7 !important;
-    color: #92400e !important;
 }
 
 
@@ -1431,7 +1430,6 @@ footer {
    align-items: center;
    justify-content: center;
    background: #e8f0ff !important;
-   color: #1757a6 !important;
    font-size: 15px;
    font-weight: 800;
    flex-shrink: 0;
@@ -1898,10 +1896,11 @@ footer {
     ) !important;
 }
 
-.client-mt5-premium .dashboard-overview-panel * {
-    color: #ffffff;
+.client-mt5-premium .dashboard-overview-panel *:not(.dashboard-overview-status):
+ not(.dashboard-overview-status *):not(.mt5-broker-icon):not(.mt5-broker-icon *) {
+    color: #ffffff !important;
 }
-   
+
 /* ********************************************
    PARTICULAR COLOR
 ******************************************** */
