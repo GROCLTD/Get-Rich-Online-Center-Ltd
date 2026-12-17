@@ -1357,10 +1357,11 @@ footer {
    border-top: 1px solid rgba(128,145,165,.18);
 }
 
+/* MT5 SECTION HEADING */
 .mt5-section-heading {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 8px;
     width: 100%;
 }
@@ -1370,28 +1371,15 @@ footer {
     align-items: center;
     gap: 7px;
     min-width: 0;
+    margin: 0;
+    white-space: nowrap;
+    font-size: 15px;
 }
 
 .mt5-section-title svg {
     width: 19px;
     height: 19px;
     flex-shrink: 0;
-}
-
-.mt5-section-title h3 {
-    margin: 0;
-    white-space: nowrap;
-    font-size: 15px;
-}
-
-#mt5_account_selector_holder {
-    flex-shrink: 0;
-}
-
-#mt5_account_selector_holder .mt5-account-selector {
-    width: auto;
-    max-width: 125px;
-    margin: 0;
 }
 
 /* MT5 ACCOUNT SELECTOR */
@@ -2998,18 +2986,15 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
              <div class="dashboard-overview-section">
                  <div class="mt5-section-heading">
 
-                 <div class="mt5-section-title">
-                      <svg viewBox="0 0 24 24" fill="none"
-                           stroke="currentColor" stroke-width="1.8"
-                           stroke-linecap="round" stroke-linejoin="round">
-                           <rect x="3" y="4" width="18" height="16" rx="2"/>
-                           <path d="M7 8h10M7 12h6M7 16h4"/>
-                       </svg>
-
-                       <h3>My MT5 Accounts</h3>
-                   </div>
-
-                   <div id="mt5_account_selector_holder"></div>
+             <h3 class="mt5-section-title">
+                 <svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                     <rect x="3" y="4" width="18" height="16" rx="2"/>
+                     <path d="M7 8h10M7 12h6M7 16h4"/>
+                 </svg>
+                 My MT5 Accounts
+              </h3>
 
                </div>
                 
