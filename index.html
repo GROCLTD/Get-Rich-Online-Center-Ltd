@@ -1363,6 +1363,7 @@ footer {
    display: flex;
    flex-direction: column;
    align-items: flex-start;
+   gap: 0;
 }
 
 .mt5-account-broker {
@@ -1372,9 +1373,17 @@ footer {
    margin-block: 0;
 }
 
+.mt5-account-broker-text {
+   display: flex;
+   flex-direction: column;
+   gap: 0;
+   min-width: 0;
+}
+
 .mt5-account-broker strong {
    margin: 0;
    font-size: 15px;
+   line-height: 18px;
 }
 
 .mt5-account-broker-icon {
@@ -1393,13 +1402,13 @@ footer {
 }
 
 .mt5-account-type {
-    margin: -2px 0 0 43px;
-    line-height: 1;
-    font-size: 12px;
+   margin: 0;
+   font-size: 12px;
+   line-height: 14px;
 }
-   
+
 .mt5-account-info {
-   margin-left: 43px;
+   margin-left: 44px;
    margin-block: 0;
    font-size: 11px;
    opacity: .7;
@@ -1408,7 +1417,7 @@ footer {
 
 /* STATUS */
 .mt5-account-left .dashboard-overview-status {
-   margin-left: 43px;
+   margin-left: 44px;
    align-self: flex-start;
    margin-block: 0;
 }
@@ -6812,11 +6821,12 @@ async function loadClientDashboardOverview() {
                 brokerIcon.textContent =
                     (account.broker || "MT5").substring(0, 2).toUpperCase();
 
+                const brokerText = document.createElement("div");
+                brokerText.className = "mt5-account-broker-text";
+
                 const brokerName = document.createElement("strong");
                 brokerName.textContent =
                     (account.broker || "Broker") + " - MT5";
-
-                brokerHeader.append(brokerIcon, brokerName);
 
                 const accountType = document.createElement("div");
                 accountType.className = "mt5-account-type";
@@ -6824,12 +6834,15 @@ async function loadClientDashboardOverview() {
                 const category = (account.account_category || "").trim().toLowerCase();
                 const type = (account.account_type || "").trim().toLowerCase();
 
-                accountType.textContent = [type, category]
+                accountType.textContent = [category, type]
                     .filter(Boolean)
                     .map(x => x.replace(/_/g, " "))
                     .join(" - ")
                     .replace(/\b\w/g, char => char.toUpperCase()) || "—";
 
+                brokerText.append(brokerName, accountType);
+                brokerHeader.append(brokerIcon, brokerText);
+               
                 // Account number and server
                 const accountInfo = document.createElement("div");
                 accountInfo.className = "mt5-account-info";
@@ -6847,7 +6860,7 @@ async function loadClientDashboardOverview() {
                       account.status.slice(1).toLowerCase()
                     : "Pending";
 
-                left.append(brokerHeader, accountType, accountInfo, status);
+                left.append(brokerHeader, accountInfo, status);
 
                 // ========================================
                 // RIGHT SIDE - BALANCE
