@@ -6805,7 +6805,57 @@ async function loadClientDashboardOverview() {
 
         } else {
 
-            accounts.slice(0, 4).forEach(account => {
+            // ========================================
+            // SELECTED MT5 ACCOUNT
+            // ========================================
+            const storageKey = "selectedMT5Account_" + userId;
+
+            let selectedAccountId = localStorage.getItem(storageKey);
+            
+            let selectedAccount = accounts.find(
+                account => account.id === selectedAccountId
+            );
+
+            if (!selectedAccount) {
+                selectedAccount = accounts[0];
+                localStorage.setItem(storageKey, selectedAccount.id);
+            }
+
+            // ========================================
+            // ACCOUNT SELECTOR
+            // ========================================
+            const selector = document.createElement("select");
+            selector.className = "mt5-account-selector";
+
+            accounts.forEach(account => {
+
+                const option = document.createElement("option");
+
+                option.value = account.id;
+                option.textContent =
+                    (account.broker || "Broker") +
+                    " - #" + (account.account_login || "—");
+
+                if (account.id === selectedAccount.id) {
+                    option.selected = true;
+                }
+
+                selector.appendChild(option);
+
+            });
+
+            selector.addEventListener("change", () => {
+
+                localStorage.setItem(storageKey, selector.value);
+
+                loadClientDashboardOverview();
+
+            });
+
+            accountsBox.appendChild(selector);
+
+            // Show One Account 
+            [selectedAccount].forEach(account => {
 
                 const row = document.createElement("div");
                 row.className =
