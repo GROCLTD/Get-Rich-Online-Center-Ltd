@@ -7640,11 +7640,44 @@ async function loadClientDashboardOverview() {
 
             selector.addEventListener("change", () => {
 
+                // SAVE SELECTED ACCOUNT
                 localStorage.setItem(
                     storageKey,
                     selector.value
                 );
 
+                // ========================================
+                // RESET PERFORMANCE PERIOD TO TODAY
+                // ========================================
+                const periodSelect =
+                    document.getElementById("performance_period");
+
+                const customBox =
+                    document.getElementById("performance_custom_period");
+
+                const startInput =
+                    document.getElementById("performance_start_date");
+
+                const endInput =
+                    document.getElementById("performance_end_date");
+
+                if (periodSelect) {
+                    periodSelect.value = "today";
+                }
+
+                if (customBox) {
+                    customBox.hidden = true;
+                }
+
+                if (startInput) {
+                    startInput.value = "";
+                }
+
+                if (endInput) {
+                    endInput.value = "";
+                }
+
+                // RELOAD SELECTED ACCOUNT
                 loadClientDashboardOverview();
 
             });
@@ -7652,7 +7685,6 @@ async function loadClientDashboardOverview() {
             selector.dataset.changeBound = "true";
 
         }
-
 
         // ========================================
         // LOAD EA PERFORMANCE
