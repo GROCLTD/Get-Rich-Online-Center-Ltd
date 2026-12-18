@@ -1646,25 +1646,12 @@ footer {
 #performance_apply_period {
     display: block;
     margin-top: 10px;
-    padding: 7px 16px;
+    padding: 5px;
     border: none;
-    border-radius: 7px;
+    border-radius: 5px;
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
-}
-
-/* SELECTED DATES */
-.performance-selected-dates {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 8px 10px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    color: inherit;
-    background: rgba(128, 145, 165, 0.12);
 }
 
 
@@ -3306,12 +3293,6 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
                 </select>
 
-            </div>
-
-            <!-- SELECTED DATE DISPLAY -->
-            <div id="performance_selected_dates"
-                 class="performance-selected-dates"
-                 hidden>
             </div>
 
             <!-- CUSTOM PERIOD -->
@@ -7505,8 +7486,11 @@ async function loadClientPerformanceHistory(userId) {
     const endInput = document.getElementById("performance_end_date");
     const profitEl = document.getElementById("performance_profit");
     const percentEl = document.getElementById("performance_profit_percent");
+    const applyButton = document.getElementById("performance_apply_period");
 
     if (!periodSelect || !profitEl || !percentEl) return;
+
+    if (!customBox || !startInput || !endInput) return;
 
     const accountId = localStorage.getItem(
         "selectedMT5Account_" + userId
@@ -7517,10 +7501,24 @@ async function loadClientPerformanceHistory(userId) {
 
     if (!accountId) return;
 
-    // Set default custom dates
-    const today = new Date();
+    // ========================================
+    // CUSTOM DATE OPTION
+    // ========================================
+    const customOption = periodSelect.querySelector(
+        'option[value="custom"]'
+    );
 
-    const formatDate = date => {
+    if (!customOption) return;
+
+    if (!customOption.dataset.originalText) {
+        customOption.dataset.originalText = customOption.textContent;
+    }
+
+    // ========================================
+    // DATE FORMATTERS
+    // ========================================
+    const formatInputDate = date => {
+
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, "0");
         const day = String(date.getDate()).padStart(2, "0");
@@ -7528,84 +7526,114 @@ async function loadClientPerformanceHistory(userId) {
         return `${year}-${month}-${day}`;
     };
 
+    const formatDisplayDate = date => {
+
+        return new Date(date + "T00:00:00").toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    };
+
+    // ========================================
+    // DEFAULT CUSTOM DATES
+    // ========================================
+    const today = new Date();
+
     if (!startInput.value) {
+
         const start = new Date();
+
         start.setDate(today.getDate() - 6);
-        startInput.value = formatDate(start);
+
+        startInput.value = formatInputDate(start);
     }
 
     if (!endInput.value) {
-        endInput.value = formatDate(today);
+
+        endInput.value = formatInputDate(today);
     }
 
-    // Show or hide custom date inputs
+    // ========================================
+    // SHOW / HIDE CUSTOM BOX
+    // ========================================
     const updateCustomVisibility = () => {
+
         customBox.hidden = periodSelect.value !== "custom";
     };
 
-    // Prevent duplicate event listeners
+    // ========================================
+    // PREVENT DUPLICATE EVENT LISTENERS
+    // ========================================
     if (periodSelect.dataset.performanceBound !== "true") {
 
+        // PERIOD CHANGE
         periodSelect.addEventListener("change", () => {
 
-        updateCustomVisibility();
+            if (periodSelect.value !== "custom") {
 
-        const selectedDates =
-            document.getElementById("performance_selected_dates");
+                customOption.textContent =
+                    customOption.dataset.originalText;
 
-        if (selectedDates && periodSelect.value !== "custom") {
-            selectedDates.hidden = true;
-            selectedDates.textContent = "";
-        }
+            }
+
+            updateCustomVisibility();
 
             loadClientPerformanceHistory(userId);
         });
 
-        const applyButton = document.getElementById("performance_apply_period");
-        const selectedDates = document.getElementById("performance_selected_dates");
-
+        // APPLY CUSTOM PERIOD
         if (applyButton) {
+
             applyButton.addEventListener("click", async () => {
 
                 if (periodSelect.value !== "custom") return;
 
                 if (!startInput.value || !endInput.value) {
+
                     profitEl.textContent = "Select dates";
+
                     return;
                 }
 
-                const start = new Date(startInput.value + "T00:00:00");
-                const end = new Date(endInput.value + "T00:00:00");
+                const start = new Date(
+                    startInput.value + "T00:00:00"
+                );
 
-                if (isNaN(start.getTime()) ||
+                const end = new Date(
+                    endInput.value + "T00:00:00"
+                );
+
+                if (
+                    isNaN(start.getTime()) ||
                     isNaN(end.getTime()) ||
-                    start > end) {
+                    start > end
+                ) {
 
                     profitEl.textContent = "Invalid dates";
+
                     return;
                 }
 
+                // LOAD HISTORY
                 await loadClientPerformanceHistory(userId);
 
-                if (profitEl.textContent === "Invalid dates" ||
-                    profitEl.textContent === "Select dates") {
+                if (
+                    profitEl.textContent === "Invalid dates" ||
+                    profitEl.textContent === "Select dates"
+                ) {
                     return;
                 }
 
-                const formatDate = date =>
-                    new Date(date + "T00:00:00").toLocaleDateString("en-GB", {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric"
-                    });
+                // UPDATE CUSTOM OPTION TEXT
+                customOption.textContent =
+                    formatDisplayDate(startInput.value) +
+                    " – " +
+                    formatDisplayDate(endInput.value);
 
-                selectedDates.textContent =
-                    formatDate(startInput.value) + " – " +
-                    formatDate(endInput.value);
-
-                selectedDates.hidden = false;
-
+                // CLOSE CUSTOM BOX
                 customBox.hidden = true;
+
             });
         }
 
@@ -7614,6 +7642,9 @@ async function loadClientPerformanceHistory(userId) {
 
     updateCustomVisibility();
 
+    // ========================================
+    // SELECT DATE RANGE
+    // ========================================
     let startDate = new Date();
     let endDate = new Date();
 
@@ -7638,30 +7669,45 @@ async function loadClientPerformanceHistory(userId) {
     } else if (period === "custom") {
 
         if (!startInput.value || !endInput.value) {
+
             profitEl.textContent = "Select dates";
+
             return;
         }
 
-        startDate = new Date(startInput.value + "T00:00:00");
-        endDate = new Date(endInput.value + "T00:00:00");
+        startDate = new Date(
+            startInput.value + "T00:00:00"
+        );
+
+        endDate = new Date(
+            endInput.value + "T00:00:00"
+        );
 
         if (
             isNaN(startDate.getTime()) ||
             isNaN(endDate.getTime()) ||
             startDate > endDate
         ) {
+
             profitEl.textContent = "Invalid dates";
+
             return;
         }
     }
 
-    // Start of selected day
+    // ========================================
+    // DATE BOUNDARIES
+    // ========================================
     startDate.setHours(0, 0, 0, 0);
 
-    // End date is exclusive
     endDate.setHours(0, 0, 0, 0);
+
+    // End date is exclusive
     endDate.setDate(endDate.getDate() + 1);
 
+    // ========================================
+    // LOAD TRADE HISTORY
+    // ========================================
     try {
 
         const { data, error } = await db
@@ -7675,15 +7721,20 @@ async function loadClientPerformanceHistory(userId) {
         if (error) throw error;
 
         const totalProfit = (data || []).reduce((total, trade) => {
+
             return total
                 + Number(trade.profit || 0)
                 + Number(trade.swap || 0)
                 + Number(trade.commission || 0);
+
         }, 0);
 
         profitEl.textContent = totalProfit.toLocaleString("en-US", {
+
             minimumFractionDigits: 2,
+
             maximumFractionDigits: 2
+
         });
 
     } catch (error) {
@@ -7691,9 +7742,9 @@ async function loadClientPerformanceHistory(userId) {
         console.error("EA TRADE HISTORY ERROR:", error);
 
         profitEl.textContent = "0.00";
-
     }
 }
+
 
 
 // ========================================  
