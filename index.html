@@ -3273,15 +3273,20 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
                  class="performance-custom-period"
                  hidden>
 
-              <label class="performance-date-field">
-                     <span>Start Date</span>
-                     <input type="date" id="performance_start_date">
-              </label>
+               <label class="performance-date-field">
+                      <span>Start Date</span>
+                      <input type="date" id="performance_start_date">
+               </label>
 
-              <label class="performance-date-field">
-                     <span>End Date</span>
-                     <input type="date" id="performance_end_date">
-              </label>
+               <label class="performance-date-field">
+                      <span>End Date</span>
+                      <input type="date" id="performance_end_date">
+               </label>
+
+               <button type="button"
+                       id="performance_apply_period">
+                       Apply
+               </button>
 
             </div>
 
@@ -7496,17 +7501,15 @@ async function loadClientPerformanceHistory(userId) {
             loadClientPerformanceHistory(userId);
         });
 
-        startInput.addEventListener("change", () => {
-            if (periodSelect.value === "custom") {
-                loadClientPerformanceHistory(userId);
-            }
-        });
+        const applyButton = document.getElementById("performance_apply_period");
 
-        endInput.addEventListener("change", () => {
-            if (periodSelect.value === "custom") {
-                loadClientPerformanceHistory(userId);
-            }
-        });
+        if (applyButton) {
+            applyButton.addEventListener("click", () => {
+                if (periodSelect.value === "custom") {
+                    loadClientPerformanceHistory(userId);
+                }
+            });
+        }    
 
         periodSelect.dataset.performanceBound = "true";
     }
@@ -7536,7 +7539,10 @@ async function loadClientPerformanceHistory(userId) {
 
     } else if (period === "custom") {
 
-        if (!startInput.value || !endInput.value) return;
+        if (!startInput.value || !endInput.value) {
+            profitEl.textContent = "Select dates";
+            return;
+        }
 
         startDate = new Date(startInput.value + "T00:00:00");
         endDate = new Date(endInput.value + "T00:00:00");
