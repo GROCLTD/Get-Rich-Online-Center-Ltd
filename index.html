@@ -7951,36 +7951,50 @@ async function loadClientPerformanceHistory(userId) {
 
 
         // ========================================
-        // DISPLAY PROFIT
+        // DISPLAY PROFIT WITH COLOR AND SIGN
         // ========================================
+        const profitColor = totalProfit > 0
+            ? "#22c55e"
+            : totalProfit < 0
+                ? "#ef4444"
+                : "#ffffff";
+
+        const profitSign = totalProfit > 0
+            ? "+"
+            : totalProfit < 0
+                ? "−"
+                : "";
+
+        profitEl.style.color = profitColor;
+
         profitEl.textContent =
-            currency + " " + totalProfit.toLocaleString("en-US", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
+            profitSign + currency + " " +
+            Math.abs(totalProfit).toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
         });
 
 
         // ========================================
         // PROFIT PERCENTAGE
         // ========================================
-        percentEl.textContent = "0.00%";
+        percentEl.style.color = profitColor;
+        percentEl.textContent = "(0.00%)";
 
 
-    } catch (error) {
+        } catch (error) {
 
-        console.error(
-            "EA PERFORMANCE HISTORY ERROR:",
-            error
-        );
+            console.error(
+                "EA PERFORMANCE HISTORY ERROR:",
+                error
+            );
 
-        profitEl.textContent = currency + " 0.00";
-        percentEl.textContent = "0.00%";
+            profitEl.textContent = currency + " 0.00";
+            percentEl.textContent = "(0.00%)";
+            percentEl.style.color = "#ffffff";
 
-    }
-
+        }
 }
-
-
 
 // ========================================  
 // LOGIN SUCCESS  
