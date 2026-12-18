@@ -1627,6 +1627,18 @@ footer {
     color: #ffffff !important;
 }
 
+.performance-selected-dates {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: inherit;
+    background: rgba(128, 145, 165, 0.12);
+}
+
 
 /* ========================================
    BOTTOM SHEET OVERLAY
@@ -3268,28 +3280,34 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
             </div>
 
+            <!-- SELECTED DATE DISPLAY -->
+            <div id="performance_selected_dates"
+                 class="performance-selected-dates"
+                 hidden>
+            </div>
+
             <!-- CUSTOM PERIOD -->
             <div id="performance_custom_period"
                  class="performance-custom-period"
                  hidden>
 
-               <label class="performance-date-field">
-                      <span>Start Date</span>
-                      <input type="date" id="performance_start_date">
-               </label>
+                <label class="performance-date-field">
+                    <span>Start Date</span>
+                    <input type="date" id="performance_start_date">
+                </label>
 
-               <label class="performance-date-field">
-                      <span>End Date</span>
-                      <input type="date" id="performance_end_date">
-               </label>
+                <label class="performance-date-field">
+                    <span>End Date</span>
+                    <input type="date" id="performance_end_date">
+                </label>
 
-               <button type="button"
-                       id="performance_apply_period">
-                       Apply
-               </button>
+                <button type="button"
+                        id="performance_apply_period">
+                    Apply
+                </button>
 
             </div>
-
+           
             <!-- PERFORMANCE VALUES -->
             <div class="performance-stats">
 
@@ -7497,19 +7515,67 @@ async function loadClientPerformanceHistory(userId) {
     if (periodSelect.dataset.performanceBound !== "true") {
 
         periodSelect.addEventListener("change", () => {
-            updateCustomVisibility();
+
+        updateCustomVisibility();
+
+        const selectedDates =
+            document.getElementById("performance_selected_dates");
+
+        if (selectedDates && periodSelect.value !== "custom") {
+            selectedDates.hidden = true;
+            selectedDates.textContent = "";
+        }
+
             loadClientPerformanceHistory(userId);
         });
 
         const applyButton = document.getElementById("performance_apply_period");
+        const selectedDates = document.getElementById("performance_selected_dates");
 
         if (applyButton) {
-            applyButton.addEventListener("click", () => {
-                if (periodSelect.value === "custom") {
-                    loadClientPerformanceHistory(userId);
+            applyButton.addEventListener("click", async () => {
+
+                if (periodSelect.value !== "custom") return;
+
+                if (!startInput.value || !endInput.value) {
+                    profitEl.textContent = "Select dates";
+                    return;
                 }
+
+                const start = new Date(startInput.value + "T00:00:00");
+                const end = new Date(endInput.value + "T00:00:00");
+
+                if (isNaN(start.getTime()) ||
+                    isNaN(end.getTime()) ||
+                    start > end) {
+
+                    profitEl.textContent = "Invalid dates";
+                    return;
+                }
+
+                await loadClientPerformanceHistory(userId);
+
+                if (profitEl.textContent === "Invalid dates" ||
+                    profitEl.textContent === "Select dates") {
+                    return;
+                }
+
+                const formatDate = date =>
+                    new Date(date + "T00:00:00").toLocaleDateString("en-GB", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric"
+                    });
+
+                selectedDates.textContent =
+                    formatDate(startInput.value) + " – " +
+                    formatDate(endInput.value);
+
+                selectedDates.hidden = false;
+
+                customBox.hidden = true;
             });
-        }    
+        }
 
         periodSelect.dataset.performanceBound = "true";
     }
