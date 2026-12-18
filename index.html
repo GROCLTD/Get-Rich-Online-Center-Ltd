@@ -3274,13 +3274,115 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
          </div>
 
         <!-- MY MT5 ACCOUNTS - SEPARATE CARD -->
-        <div class="dashboard-overview-section client-mt5-premium">
+<div class="dashboard-overview-section client-mt5-premium">
 
-            <div class="dashboard-overview-panel" id="overview_accounts_list">
-                Loading accounts...
+    <div class="dashboard-overview-panel" id="overview_accounts_list">
+
+        <!-- MT5 SECTION HEADER -->
+        <div class="mt5-selector-wrapper">
+
+            <h3 class="mt5-section-title">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M7 8h10M7 12h6M7 16h4"/>
+
+                </svg>
+
+                My MT5 Accounts
+
+            </h3>
+
+            <select
+                class="mt5-account-selector"
+                id="overview_mt5_account_selector">
+
+                <option value="">Loading...</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- MT5 ACCOUNT CARD -->
+        <div class="dashboard-overview-account mt5-account-card"
+             id="overview_mt5_account_card">
+
+            <!-- LEFT SIDE -->
+            <div class="mt5-account-left">
+
+                <!-- BROKER HEADER -->
+                <div class="mt5-account-broker">
+
+                    <div class="mt5-account-broker-icon"
+                         id="overview_mt5_broker_icon">
+                        MT5
+                    </div>
+
+                    <div class="mt5-account-broker-text">
+
+                        <strong id="overview_mt5_broker_name">
+                            —
+                        </strong>
+
+                        <div class="mt5-account-type"
+                             id="overview_mt5_account_type">
+                            —
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCOUNT INFO -->
+                <div class="mt5-account-info"
+                     id="overview_mt5_account_info">
+                    #— · —
+                </div>
+
+
+                <!-- ACCOUNT STATUS -->
+                <span class="dashboard-overview-status"
+                      id="overview_mt5_status">
+                    —
+                </span>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+            <div class="mt5-account-right">
+
+                <span>Balance</span>
+
+                <strong id="overview_mt5_balance">
+                    —
+                </strong>
+
             </div>
 
         </div>
+
+
+        <!-- EMPTY ACCOUNTS MESSAGE -->
+        <div id="overview_mt5_empty" hidden>
+            You have no MT5 accounts yet.
+        </div>
+
+
+        <!-- ERROR / LOADING MESSAGE -->
+        <div id="overview_mt5_message" hidden></div>
+
+    </div>
+
+</div>
 
            
         <!-- EA PERFORMANCE CARD -->
@@ -7202,17 +7304,80 @@ async function loadClientPerformanceAccountStats(userId) {
 // ========================================
 async function loadClientDashboardOverview() {
 
-    const accountsBox =
-        document.getElementById("overview_accounts_list");
+    const selector = document.getElementById(
+        "overview_mt5_account_selector"
+    );
 
-    if (!accountsBox) return;
+    const accountCard = document.getElementById(
+        "overview_mt5_account_card"
+    );
 
-    accountsBox.textContent = "Loading accounts...";
+    const emptyMessage = document.getElementById(
+        "overview_mt5_empty"
+    );
+
+    const message = document.getElementById(
+        "overview_mt5_message"
+    );
+
+    const brokerIcon = document.getElementById(
+        "overview_mt5_broker_icon"
+    );
+
+    const brokerName = document.getElementById(
+        "overview_mt5_broker_name"
+    );
+
+    const accountType = document.getElementById(
+        "overview_mt5_account_type"
+    );
+
+    const accountInfo = document.getElementById(
+        "overview_mt5_account_info"
+    );
+
+    const accountStatus = document.getElementById(
+        "overview_mt5_status"
+    );
+
+    const balanceValue = document.getElementById(
+        "overview_mt5_balance"
+    );
+
+    if (
+        !selector ||
+        !accountCard ||
+        !emptyMessage ||
+        !brokerIcon ||
+        !brokerName ||
+        !accountType ||
+        !accountInfo ||
+        !accountStatus ||
+        !balanceValue
+    ) {
+        console.error("MT5 dashboard HTML elements are missing.");
+        return;
+    }
+
+    // Keep the existing card visible while loading
+    accountCard.hidden = false;
+    selector.hidden = false;
+    emptyMessage.hidden = true;
+
+    if (message) {
+        message.hidden = true;
+        message.textContent = "";
+    }
 
     try {
 
-        const { data: authData, error: authError } =
-            await db.auth.getUser();
+        // ========================================
+        // AUTHENTICATED USER
+        // ========================================
+        const {
+            data: authData,
+            error: authError
+        } = await db.auth.getUser();
 
         if (authError || !authData.user) {
             throw new Error("Please sign in again.");
@@ -7220,291 +7385,303 @@ async function loadClientDashboardOverview() {
 
         const userId = authData.user.id;
 
-        const [accountsResult, assignmentsResult] =
-            await Promise.all([
 
-                db.from("mt5_accounts")
-                    .select("id, broker, server, account_login, account_type, account_category, status, verification_status, connection_status, balance, equity, account_currency")
-                    .eq("client_id", userId)
-                    .is("deleted_at", null),
+        // ========================================
+        // FETCH DASHBOARD DATA
+        // ========================================
+        const [
+            accountsResult,
+            assignmentsResult
+        ] = await Promise.all([
 
-                db.from("client_ea_assignments")
-                    .select("id, assignment_status")
-                    .eq("client_id", userId)
+            db.from("mt5_accounts")
+                .select(`
+                    id,
+                    broker,
+                    server,
+                    account_login,
+                    account_type,
+                    account_category,
+                    status,
+                    verification_status,
+                    connection_status,
+                    balance,
+                    equity,
+                    account_currency
+                `)
+                .eq("client_id", userId)
+                .is("deleted_at", null),
 
-            ]);
+            db.from("client_ea_assignments")
+                .select("id, assignment_status")
+                .eq("client_id", userId)
 
-        if (accountsResult.error) throw accountsResult.error;
-        if (assignmentsResult.error) throw assignmentsResult.error;
+        ]);
+
+
+        if (accountsResult.error) {
+            throw accountsResult.error;
+        }
+
+        if (assignmentsResult.error) {
+            throw assignmentsResult.error;
+        }
+
 
         const accounts = accountsResult.data || [];
+
         const assignments = assignmentsResult.data || [];
+
 
         // ========================================
         // DASHBOARD SUMMARY
         // ========================================
-
         const approvedEAs = assignments.filter(
-            x => String(x.assignment_status).toLowerCase() === "approved"
+            x =>
+                String(x.assignment_status).toLowerCase() === "approved"
         ).length;
 
         const pendingRequests = assignments.filter(
-            x => String(x.assignment_status).toLowerCase() === "pending"
+            x =>
+                String(x.assignment_status).toLowerCase() === "pending"
         ).length;
 
         const connected = accounts.filter(
-            x => String(x.connection_status).toLowerCase() === "connected"
+            x =>
+                String(x.connection_status).toLowerCase() === "connected"
         ).length;
 
-        document.getElementById("overview_accounts_count").textContent =
-            accounts.length;
 
-        document.getElementById("overview_active_eas").textContent =
-            approvedEAs;
+        const setText = (id, value) => {
 
-        document.getElementById("overview_pending_requests").textContent =
-            pendingRequests;
+            const element = document.getElementById(id);
 
-        document.getElementById("overview_connected_accounts").textContent =
-            connected;
-
-        // ========================================
-        // MT5 ACCOUNTS
-        // ========================================
-
-        accountsBox.replaceChildren();
-
-        if (accounts.length === 0) {
-
-            accountsBox.textContent =
-                "You have no MT5 accounts yet.";
-
-        } else {
-
-            // ========================================
-            // SELECTED MT5 ACCOUNT
-            // ========================================
-
-            const storageKey = "selectedMT5Account_" + userId;
-
-            let selectedAccountId = localStorage.getItem(storageKey);
-
-            let selectedAccount = accounts.find(
-                account => account.id === selectedAccountId
-            );
-
-            if (!selectedAccount) {
-                selectedAccount = accounts[0];
-                localStorage.setItem(storageKey, selectedAccount.id);
+            if (element) {
+                element.textContent = value;
             }
 
-            // ========================================
-            // MT5 SECTION HEADER
-            // ========================================
+        };
 
-            const selectorWrapper = document.createElement("div");
-            selectorWrapper.className = "mt5-selector-wrapper";
 
-            // MY MT5 ACCOUNTS TITLE
-            const title = document.createElement("h3");
-            title.className = "mt5-section-title";
+        setText("overview_accounts_count", accounts.length);
 
-            title.innerHTML = `
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="16" rx="2"/>
-                    <path d="M7 8h10M7 12h6M7 16h4"/>
-                </svg>
-                My MT5 Accounts
-            `;
+        setText("overview_active_eas", approvedEAs);
 
-            // ========================================
-            // ACCOUNT SELECTOR
-            // ========================================
+        setText("overview_pending_requests", pendingRequests);
 
-            const selector = document.createElement("select");
-            selector.className = "mt5-account-selector";
+        setText("overview_connected_accounts", connected);
 
-            accounts.forEach(account => {
 
-                const option = document.createElement("option");
+        // ========================================
+        // NO MT5 ACCOUNTS
+        // ========================================
+        if (accounts.length === 0) {
 
-                option.value = account.id;
+            selector.hidden = true;
 
-                option.textContent =
-                    (account.broker || "Broker") +
-                    " - #" + (account.account_login || "—");
+            accountCard.hidden = true;
 
-                if (account.id === selectedAccount.id) {
-                    option.selected = true;
-                }
+            emptyMessage.hidden = false;
 
-                selector.appendChild(option);
+            if (message) {
+                message.hidden = true;
+            }
 
+            await loadClientPerformanceAccountStats(userId);
+
+            await loadClientPerformanceHistory(userId);
+
+            return;
+        }
+
+
+        // ========================================
+        // SELECTED MT5 ACCOUNT
+        // ========================================
+        const storageKey =
+            "selectedMT5Account_" + userId;
+
+        let selectedAccountId =
+            localStorage.getItem(storageKey);
+
+        let selectedAccount = accounts.find(
+            account => account.id === selectedAccountId
+        );
+
+        if (!selectedAccount) {
+
+            selectedAccount = accounts[0];
+
+            localStorage.setItem(
+                storageKey,
+                selectedAccount.id
+            );
+
+        }
+
+
+        // ========================================
+        // UPDATE ACCOUNT SELECTOR
+        // ========================================
+        selector.replaceChildren();
+
+        accounts.forEach(account => {
+
+            const option = document.createElement("option");
+
+            option.value = account.id;
+
+            option.textContent =
+                (account.broker || "Broker") +
+                " - #" +
+                (account.account_login || "—");
+
+            selector.appendChild(option);
+
+        });
+
+        selector.value = selectedAccount.id;
+
+
+        // ========================================
+        // UPDATE ACCOUNT CARD
+        // ========================================
+        brokerIcon.textContent =
+            (selectedAccount.broker || "MT5")
+                .substring(0, 2)
+                .toUpperCase();
+
+
+        brokerName.textContent =
+            (selectedAccount.broker || "Broker") + " - MT5";
+
+
+        const category =
+            (selectedAccount.account_category || "")
+                .trim()
+                .toLowerCase();
+
+        const type =
+            (selectedAccount.account_type || "")
+                .trim()
+                .toLowerCase();
+
+        accountType.textContent =
+            [type, category]
+                .filter(Boolean)
+                .map(x =>
+                    x.replace(/_/g, " ")
+                )
+                .join(" - ")
+                .replace(/\b\w/g, char =>
+                    char.toUpperCase()
+                ) || "—";
+
+
+        accountInfo.textContent =
+            "#" +
+            (selectedAccount.account_login || "—") +
+            " · " +
+            (selectedAccount.server || "—");
+
+
+        accountStatus.textContent =
+            selectedAccount.status
+                ? selectedAccount.status.charAt(0).toUpperCase() +
+                  selectedAccount.status.slice(1).toLowerCase()
+                : "Pending";
+
+
+        // ========================================
+        // UPDATE BALANCE
+        // ========================================
+        const currencySymbols = {
+            USD: "$",
+            EUR: "€",
+            GBP: "£",
+            JPY: "¥",
+            CHF: "CHF",
+            CAD: "C$",
+            AUD: "A$",
+            NZD: "NZ$"
+        };
+
+        const currencyCode =
+            (selectedAccount.account_currency || "USD").toUpperCase();
+
+        const currency =
+            currencySymbols[currencyCode] || currencyCode;
+
+        const balance =
+            Number(selectedAccount.balance ?? 0);
+
+        balanceValue.textContent =
+            currency + " " +
+            balance.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
             });
 
-            // ========================================
-            // SELECT ACCOUNT CHANGE
-            // ========================================
+
+        // ========================================
+        // SHOW ACCOUNT CARD
+        // ========================================
+        selector.hidden = false;
+
+        accountCard.hidden = false;
+
+        emptyMessage.hidden = true;
+
+
+        // ========================================
+        // ACCOUNT SELECTOR CHANGE
+        // ========================================
+        if (!selector.dataset.changeBound) {
 
             selector.addEventListener("change", () => {
 
-                localStorage.setItem(storageKey, selector.value);
+                localStorage.setItem(
+                    storageKey,
+                    selector.value
+                );
 
                 loadClientDashboardOverview();
 
             });
 
-            // ========================================
-            // APPEND HEADER
-            // ========================================
-
-            selectorWrapper.append(title, selector);
-
-            accountsBox.appendChild(selectorWrapper);
-
-            // ========================================
-            // SHOW ONE ACCOUNT
-            // ========================================
-
-            [selectedAccount].forEach(account => {
-
-                const row = document.createElement("div");
-
-                row.className =
-                    "dashboard-overview-account mt5-account-card";
-
-                // ========================================
-                // LEFT SIDE
-                // ========================================
-                const left = document.createElement("div");
-                left.className = "mt5-account-left";
-
-                // Broker header
-                const brokerHeader = document.createElement("div");
-                brokerHeader.className = "mt5-account-broker";
-
-                const brokerIcon = document.createElement("div");
-                brokerIcon.className = "mt5-account-broker-icon";
-
-                brokerIcon.textContent =
-                    (account.broker || "MT5").substring(0, 2).toUpperCase();
-
-                const brokerText = document.createElement("div");
-                brokerText.className = "mt5-account-broker-text";
-
-                const brokerName = document.createElement("strong");
-
-                brokerName.textContent =
-                    (account.broker || "Broker") + " - MT5";
-
-                const accountType = document.createElement("div");
-                accountType.className = "mt5-account-type";
-
-                const category =
-                    (account.account_category || "").trim().toLowerCase();
-
-                const type =
-                    (account.account_type || "").trim().toLowerCase();
-
-                accountType.textContent = [type, category]
-                    .filter(Boolean)
-                    .map(x => x.replace(/_/g, " "))
-                    .join(" - ")
-                    .replace(/\b\w/g, char => char.toUpperCase()) || "—";
-
-                brokerText.append(brokerName, accountType);
-
-                brokerHeader.append(brokerIcon, brokerText);
-
-                // Account number and server
-                const accountInfo = document.createElement("div");
-                accountInfo.className = "mt5-account-info";
-
-                accountInfo.textContent =
-                    "#" + (account.account_login || "—") +
-                    " · " + (account.server || "—");
-
-                // Account status
-                const status = document.createElement("span");
-
-                status.className = "dashboard-overview-status";
-
-                status.textContent = account.status
-                    ? account.status.charAt(0).toUpperCase() +
-                      account.status.slice(1).toLowerCase()
-                    : "Pending";
-
-                left.append(brokerHeader, accountInfo, status);
-
-                // ========================================
-                // RIGHT SIDE - BALANCE
-                // ========================================
-                const right = document.createElement("div");
-                right.className = "mt5-account-right";
-
-                const balanceLabel = document.createElement("span");
-                balanceLabel.textContent = "Balance";
-
-                const balanceValue = document.createElement("strong");
-
-                const currencySymbols = {
-                    USD: "$",
-                    EUR: "€",
-                    GBP: "£",
-                    JPY: "¥",
-                    CHF: "CHF",
-                    CAD: "C$",
-                    AUD: "A$",
-                    NZD: "NZ$"
-                };
-
-                const currencyCode =
-                    (account.account_currency || "USD").toUpperCase();
-
-                const currency =
-                    currencySymbols[currencyCode] || currencyCode;
-
-                const balance = Number(account.balance ?? 0);
-
-                balanceValue.textContent =
-                    currency + " " + balance.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                    });
-
-                right.append(
-                    balanceLabel,
-                    balanceValue
-                );
-
-                // ========================================
-                // COMPLETE ACCOUNT CARD
-                // ========================================
-
-                row.append(left, right);
-
-                accountsBox.appendChild(row);
-
-            });
+            selector.dataset.changeBound = "true";
 
         }
 
+
+        // ========================================
+        // LOAD EA PERFORMANCE
+        // ========================================
         await loadClientPerformanceAccountStats(userId);
+
         await loadClientPerformanceHistory(userId);
+
 
     } catch (error) {
 
-        console.error("DASHBOARD OVERVIEW ERROR:", error);
+        console.error(
+            "DASHBOARD OVERVIEW ERROR:",
+            error
+        );
 
-        accountsBox.textContent =
-            "Could not load dashboard information.";
+        if (message) {
+
+            message.textContent =
+                "Could not load dashboard information.";
+
+            message.hidden = false;
+
+        }
 
     }
 
 }
-
+                 
 
 // ========================================
 // LOAD EA PERFORMANCE TRADE HISTORY
