@@ -7570,15 +7570,26 @@ async function loadClientPerformanceHistory(userId) {
         // PERIOD CHANGE
         periodSelect.addEventListener("change", () => {
 
-            if (periodSelect.value !== "custom") {
+            if (periodSelect.value === "custom") {
 
+                // Restore Custom label to allow new date selection
                 customOption.textContent =
                     customOption.dataset.originalText;
 
+                // Open custom date box
+                customBox.hidden = false;
+
+                return;
             }
+        
+            // Restore original Custom label
+            customOption.textContent =
+                customOption.dataset.originalText;
 
-            updateCustomVisibility();
+            // Hide custom date box
+            customBox.hidden = true;
 
+            // Load selected period
             loadClientPerformanceHistory(userId);
         });
 
