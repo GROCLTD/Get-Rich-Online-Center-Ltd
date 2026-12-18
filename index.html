@@ -1557,18 +1557,7 @@ footer {
     font-size: 11px;
 }
 
-/* EA CHART AND CUSTOM PERIOD */
-.performance-chart {
-    width: 100%;
-    min-height: 130px;
-    margin-top: 18px;
-    padding: 10px;
-    box-sizing: border-box;
-    border-radius: 8px;
-    background: rgba(128,145,165,.07);
-    font-size: 12px;
-}
-
+/* EA CUSTOM PERIOD */
 .performance-custom-period {
     display: flex;
     gap: 8px;
@@ -1587,8 +1576,24 @@ footer {
     border: 1px solid rgba(128,145,165,.3);
 }
 
+/* EA PERFORMANCE PROFIT*/
+.performance-profit-values {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+}
 
-   
+.performance-profit-values strong {
+    font-size: 15px;
+}
+
+.performance-profit-values small {
+    font-size: 11px;
+}
+
+
+
 
 /* ========================================
    BOTTOM SHEET OVERLAY
@@ -3141,29 +3146,27 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
                 <!-- BALANCE, EQUITY AND PROFIT -->
                 <div class="performance-stats">
 
+                    <!-- BALANCE -->
                     <div class="performance-stat">
                         <span>Balance</span>
                         <strong id="performance_balance">0.00</strong>
                     </div>
 
+                    <!-- EQUITY -->
                     <div class="performance-stat">
                         <span>Equity</span>
                         <strong id="performance_equity">0.00</strong>
                     </div>
 
-                    <div class="performance-stat">
+                    <!-- PROFIT -->
+                    <div class="performance-stat performance-profit-stat">
                         <span>Profit</span>
-                        <strong id="performance_profit">0.00</strong>
-                        <small id="performance_profit_percent">0.00%</small>
+
+                        <div class="performance-profit-values">
+                            <strong id="performance_profit">0.00</strong>
+                            <small id="performance_profit_percent">0.00%</small>
+                        </div>
                     </div>
-
-                </div>
-
-                <!-- PERFORMANCE CHART -->
-                <div id="performance_chart"
-                     class="performance-chart">
-
-                    Performance data will appear here.
 
                 </div>
 
