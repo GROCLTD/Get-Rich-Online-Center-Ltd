@@ -1484,8 +1484,9 @@ footer {
 
 
 
-
-/* EA PERFORMANCE HEADER */
+/* ========================================
+   EA PERFORMANCE HEADER
+======================================== */
 .performance-heading {
     display: flex;
     align-items: center;
@@ -1496,15 +1497,86 @@ footer {
 }
 
 .performance-heading h3 {
-    display: flex;
-    align-items: center;
-    gap: 7px;
     margin: 0;
     font-size: 15px;
     font-weight: 700;
 }
 
-/* EA PERIOD SELECTOR */
+
+/* ========================================
+   EA PERFORMANCE DIVIDER
+======================================== */
+.performance-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(128,145,165,.25);
+    margin: 12px 0;
+}
+
+
+/* ========================================
+   EA PERFORMANCE CARD
+======================================== */
+.performance-panel {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   EA PERFORMANCE STATS
+======================================== */
+.performance-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+}
+
+.performance-stat {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 10px;
+    overflow: hidden;
+}
+
+.performance-stat:first-child {
+    padding-left: 0;
+}
+
+.performance-stat:not(:last-child) {
+    border-right: 1px solid rgba(128,145,165,.3);
+}
+
+.performance-stat span {
+    font-size: 12px;
+}
+
+.performance-stat strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   PROFIT VALUES
+======================================== */
+.performance-profit-values {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.performance-profit-values small {
+    font-size: 11px;
+}
+
+
+/* ========================================
+   EA PERIOD SELECTOR
+======================================== */
 .performance-period-selector {
     width: auto;
     max-width: 150px;
@@ -1523,41 +1595,10 @@ footer {
     color: #ffffff !important;
 }
 
-/* EA PERFORMANCE CARD */
-.performance-panel {
-    width: 100%;
-    box-sizing: border-box;
-}
 
-.performance-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.performance-stat {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    gap: 5px;
-}
-
-.performance-stat span {
-    font-size: 12px;
-    opacity: .75;
-}
-
-.performance-stat strong {
-    font-size: 15px;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-.performance-stat small {
-    font-size: 11px;
-}
-
-/* EA CUSTOM PERIOD */
+/* ========================================
+   EA CUSTOM PERIOD
+======================================== */
 .performance-custom-period {
     display: flex;
     gap: 8px;
@@ -1574,24 +1615,8 @@ footer {
     padding: 7px;
     border-radius: 6px;
     border: 1px solid rgba(128,145,165,.3);
+    box-sizing: border-box;
 }
-
-/* EA PERFORMANCE PROFIT*/
-.performance-profit-values {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.performance-profit-values strong {
-    font-size: 15px;
-}
-
-.performance-profit-values small {
-    font-size: 11px;
-}
-
 
 
 
@@ -3105,15 +3130,16 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
         </div>
 
-        <!-- EA PERFORMANCE -->
-        <div class="dashboard-overview-section ea-performance-section">
+           
+        <!-- EA PERFORMANCE CARD -->
+        <div class="dashboard-overview-panel performance-panel">
 
-            <!-- PERFORMANCE HEADER -->
+            <!-- HEADER -->
             <div class="performance-heading">
 
                 <h3>
                     <span>🏆</span>
-                    EA Performance
+                     EA Performance
                 </h3>
 
                 <select id="performance_period"
@@ -3135,45 +3161,33 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
                  hidden>
 
                 <input type="date" id="performance_start_date">
-
                 <input type="date" id="performance_end_date">
 
             </div>
 
-            <!-- PERFORMANCE CARD -->
-            <div class="dashboard-overview-panel performance-panel">
+            <!-- SEPARATOR -->
+            <div class="performance-divider"></div>
 
-                <!-- BALANCE, EQUITY AND PROFIT -->
-                <div class="performance-stats">
+            <!-- PERFORMANCE VALUES -->
+            <div class="performance-stats">
 
-                    <!-- BALANCE -->
-                    <div class="performance-stat">
-                        <span>Balance</span>
-                        <strong id="performance_balance">0.00</strong>
-                    </div>
-
-                    <!-- EQUITY -->
-                    <div class="performance-stat">
-                        <span>Equity</span>
-                        <strong id="performance_equity">0.00</strong>
-                    </div>
-
-                    <!-- PROFIT -->
-                    <div class="performance-stat performance-profit-stat">
-                        <span>Profit</span>
-
-                        <div class="performance-profit-values">
-                            <strong id="performance_profit">0.00</strong>
-                            <small id="performance_profit_percent">0.00%</small>
-                        </div>
-                    </div>
-
+                <div class="performance-stat">
+                    <span>Balance</span>
+                    <strong id="performance_balance">0.00</strong>
                 </div>
 
-                <!-- EA STATUS -->
-                <div id="performance_ea_status"
-                     class="performance-ea-status"
-                     hidden>
+                <div class="performance-stat">
+                    <span>Equity</span>
+                    <strong id="performance_equity">0.00</strong>
+                </div>
+
+                <div class="performance-stat performance-profit-stat">
+                    <span>Profit</span>
+
+                    <div class="performance-profit-values">
+                        <strong id="performance_profit">0.00</strong>
+                        <small id="performance_profit_percent">0.00%</small>
+                    </div>
                 </div>
 
             </div>
