@@ -7559,42 +7559,67 @@ async function loadClientPerformanceHistory(userId) {
         "selectedMT5Account_" + userId
     );
 
-    // GET ACCOUNT CURRENCY
+
+    // ========================================
+    // GET ACCOUNT CURRENCY AND STARTING BALANCE
+    // ========================================
     let currency = "$";
+    let startingBalance = 0;
+
+    const currencySymbols = {
+        USD: "$",
+        EUR: "€",
+        GBP: "£",
+        JPY: "¥",
+        CHF: "CHF",
+        CAD: "C$",
+        AUD: "A$",
+        NZD: "NZ$"
+    };
+
 
     if (accountId) {
 
-    const { data: account, error: accountError } = await db
-            .from("mt5_accounts")
-            .select("account_currency")
-            .eq("id", accountId)
-            .eq("client_id", userId)
-            .maybeSingle();
+        try {
 
-        if (accountError) {
-            console.error("ACCOUNT CURRENCY ERROR:", accountError);
+            const { data: account, error: accountError } = await db
+                .from("mt5_accounts")
+                .select("account_currency, starting_balance")
+                .eq("id", accountId)
+                .eq("client_id", userId)
+                .maybeSingle();
+
+            if (accountError) throw accountError;
+
+            const currencyCode =
+                (account?.account_currency || "USD").toUpperCase();
+
+            currency =
+                currencySymbols[currencyCode] || currencyCode;
+
+            startingBalance =
+                Number(account?.starting_balance || 0);
+
+        } catch (error) {
+
+            console.error(
+                "ACCOUNT PERFORMANCE DATA ERROR:",
+                error
+            );
+
         }
 
-        const currencySymbols = {
-            USD: "$",
-            EUR: "€",
-            GBP: "£",
-            JPY: "¥",
-            CHF: "CHF",
-            CAD: "C$",
-            AUD: "A$",
-            NZD: "NZ$"
-        };
-
-        const currencyCode =
-            (account?.account_currency || "USD").toUpperCase();
-
-        currency = currencySymbols[currencyCode] || currencyCode;
     }
 
+
+    // ========================================
     // RESET VALUES
+    // ========================================
     profitEl.textContent = currency + " 0.00";
-    percentEl.textContent = "0.00%";
+    percentEl.textContent = "(0.00%)";
+
+    profitEl.style.color = "#ffffff";
+    percentEl.style.color = "#ffffff";
 
 
     // ========================================
@@ -7648,6 +7673,7 @@ async function loadClientPerformanceHistory(userId) {
         startInput.value = formatInputDate(defaultStart);
 
         endInput.value = formatInputDate(today);
+
     }
 
 
@@ -7667,7 +7693,6 @@ async function loadClientPerformanceHistory(userId) {
     // ========================================
     if (periodSelect.dataset.performanceBound !== "true") {
 
-
         // ========================================
         // PERIOD CHANGE
         // ========================================
@@ -7675,23 +7700,17 @@ async function loadClientPerformanceHistory(userId) {
 
             if (periodSelect.value === "custom") {
 
-                // Keep previously selected date label
                 customBox.hidden = false;
 
                 return;
+
             }
 
-
-            // Restore original Custom label
             customOption.textContent =
                 customOption.dataset.originalText;
 
-
-            // Hide custom date box
             customBox.hidden = true;
 
-
-            // Load selected period
             loadClientPerformanceHistory(userId);
 
         });
@@ -7711,9 +7730,6 @@ async function loadClientPerformanceHistory(userId) {
         });
 
 
-        // ========================================
-        // MARK EVENTS AS BOUND
-        // ========================================
         periodSelect.dataset.performanceBound = "true";
 
     }
@@ -7744,6 +7760,7 @@ async function loadClientPerformanceHistory(userId) {
                 profitEl.textContent = "Select dates";
 
                 return;
+
             }
 
 
@@ -7766,6 +7783,7 @@ async function loadClientPerformanceHistory(userId) {
                 profitEl.textContent = "Invalid dates";
 
                 return;
+
             }
 
 
@@ -7773,13 +7791,14 @@ async function loadClientPerformanceHistory(userId) {
             await loadClientPerformanceHistory(userId);
 
 
-            // CHECK IF VALIDATION FAILED
+            // CHECK VALIDATION
             if (
                 profitEl.textContent === "Invalid dates" ||
                 profitEl.textContent === "Select dates"
             ) {
 
                 return;
+
             }
 
 
@@ -7861,6 +7880,7 @@ async function loadClientPerformanceHistory(userId) {
             profitEl.textContent = "Select dates";
 
             return;
+
         }
 
 
@@ -7882,6 +7902,7 @@ async function loadClientPerformanceHistory(userId) {
             profitEl.textContent = "Invalid dates";
 
             return;
+
         }
 
 
@@ -7899,7 +7920,7 @@ async function loadClientPerformanceHistory(userId) {
 
     endDate.setHours(0, 0, 0, 0);
 
-    // Include the selected end date
+    // INCLUDE SELECTED END DATE
     endDate.setDate(endDate.getDate() + 1);
 
 
@@ -7907,9 +7928,15 @@ async function loadClientPerformanceHistory(userId) {
     // CHECK ACCOUNT
     // ========================================
     if (!accountId) {
+
         profitEl.textContent = currency + " 0.00";
+
+        percentEl.textContent = "(0.00%)";
+
         return;
+
     }
+
 
     // ========================================
     // LOAD TRADE HISTORY
@@ -7951,7 +7978,7 @@ async function loadClientPerformanceHistory(userId) {
 
 
         // ========================================
-        // DISPLAY PROFIT WITH COLOR AND SIGN
+        // PROFIT COLOR AND SIGN
         // ========================================
         const profitColor = totalProfit > 0
             ? "#22c55e"
@@ -7959,12 +7986,17 @@ async function loadClientPerformanceHistory(userId) {
                 ? "#ef4444"
                 : "#ffffff";
 
+
         const profitSign = totalProfit > 0
             ? "+"
             : totalProfit < 0
                 ? "−"
                 : "";
 
+
+        // ========================================
+        // DISPLAY TOTAL PROFIT
+        // ========================================
         profitEl.style.color = profitColor;
 
         profitEl.textContent =
@@ -7972,29 +8004,76 @@ async function loadClientPerformanceHistory(userId) {
             Math.abs(totalProfit).toLocaleString("en-US", {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
-        });
+            });
 
 
         // ========================================
-        // PROFIT PERCENTAGE
+        // CALCULATE PROFIT PERCENTAGE
+        // USING ORIGINAL STARTING BALANCE
         // ========================================
-        percentEl.style.color = profitColor;
-        percentEl.textContent = "(0.00%)";
+        const profitPercentage = startingBalance > 0
+            ? (totalProfit / startingBalance) * 100
+            : 0;
 
 
-        } catch (error) {
+        // ========================================
+        // PERCENTAGE SIGN AND COLOR
+        // ========================================
+        const percentageSign = profitPercentage > 0
+            ? "+"
+            : profitPercentage < 0
+                ? "−"
+                : "";
 
-            console.error(
-                "EA PERFORMANCE HISTORY ERROR:",
-                error
+
+        const percentageColor = profitPercentage > 0
+            ? "#22c55e"
+            : profitPercentage < 0
+                ? "#ef4444"
+                : "#ffffff";
+
+
+        // ========================================
+        // DISPLAY PROFIT PERCENTAGE
+        // ========================================
+        percentEl.style.color = percentageColor;
+
+        percentEl.textContent =
+            "(" + percentageSign +
+            Math.abs(profitPercentage).toFixed(2) +
+            "%)";
+
+
+        // ========================================
+        // WARN IF STARTING BALANCE IS MISSING
+        // ========================================
+        if (startingBalance <= 0) {
+
+            console.warn(
+                "STARTING BALANCE IS NOT SET FOR THIS MT5 ACCOUNT"
             );
 
-            profitEl.textContent = currency + " 0.00";
-            percentEl.textContent = "(0.00%)";
-            percentEl.style.color = "#ffffff";
-
         }
-}
+
+
+    } catch (error) {
+
+        console.error(
+            "EA PERFORMANCE HISTORY ERROR:",
+            error
+        );
+
+        profitEl.textContent = currency + " 0.00";
+
+        percentEl.textContent = "(0.00%)";
+
+        profitEl.style.color = "#ffffff";
+
+        percentEl.style.color = "#ffffff";
+
+    }
+
+}       
 
 // ========================================  
 // LOGIN SUCCESS  
