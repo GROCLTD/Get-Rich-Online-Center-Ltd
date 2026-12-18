@@ -1522,12 +1522,7 @@ footer {
     width: 100%;
     box-sizing: border-box;
     margin-top: 20px;
-    background: linear-gradient(
-        145deg,
-        #2e2145 0%,
-        #493078 50%,
-        #713cc1 100%
-    ) !important;
+   
    
     color: #ffffff !important;
 }
@@ -1602,11 +1597,6 @@ footer {
     font-size: 12px;
     font-weight: 600;
     outline: none;
-}
-
-.performance-period-selector option {
-    background: #102b46 !important;
-    color: #ffffff !important;
 }
 
 
@@ -2048,6 +2038,111 @@ footer {
 
 .client-mt5-premium .dashboard-overview-panel *:not(.dashboard-overview-status):not(.dashboard-overview-status *):not(.mt5-account-broker-icon):not(.mt5-account-broker-icon *) {
     color: #ffffff !important;
+}
+
+
+/* ========================================
+   EA PERFORMANCE - PURPLE WAVE DESIGN
+======================================== */
+
+.performance-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        #170d2d 0%,
+        #241044 50%,
+        #35106f 100%
+    ) !important;
+
+    color: #ffffff !important;
+    border: 1px solid #7135c5;
+    border-radius: 14px;
+
+    box-shadow: 0 5px 20px rgba(75,25,150,.25);
+}
+
+/* FIRST PURPLE WAVE */
+.performance-panel::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    left: -3%;
+    top: 32%;
+    width: 106%;
+    height: 75%;
+
+    background: linear-gradient(
+        160deg,
+        #a855f7 0%,
+        #7628d5 45%,
+        #46118e 100%
+    );
+
+    clip-path: polygon(
+        0 13%,
+        12% 9%,
+        28% 28%,
+        43% 38%,
+        62% 24%,
+        78% 5%,
+        100% 14%,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* SECOND PURPLE WAVE */
+.performance-panel::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    left: -3%;
+    top: 37%;
+    width: 106%;
+    height: 70%;
+
+    background: linear-gradient(
+        160deg,
+        #bd75ff 0%,
+        #8b3ee8 50%,
+        #6220b5 100%
+    ) !important;
+
+    clip-path: polygon(
+        0 7%,
+        15% 18%,
+        33% 38%,
+        52% 43%,
+        72% 24%,
+        88% 9%,
+        100% 17%,
+        100% 100%,
+        0 100%
+    );
+    opacity: .95;
+}
+
+/* WHITE TEXT */
+.performance-panel * {
+    color: #ffffff !important;
+}
+
+/* HORIZONTAL DIVIDER */
+.performance-panel .performance-divider {
+    background: rgba(255,255,255,.22);
+}
+
+/* VERTICAL DIVIDERS */
+.performance-panel .performance-stat:not(:last-child) {
+    border-right: 1px solid rgba(255,255,255,.25);
 }
 
 /* ********************************************
