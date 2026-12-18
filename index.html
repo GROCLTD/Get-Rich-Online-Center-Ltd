@@ -7134,17 +7134,16 @@ async function loadClientPerformanceAccountStats(userId) {
 
     if (!balanceEl || !equityEl) return;
 
-    
-   balanceEl.textContent = "20,000.00";
-equityEl.textContent = "20,150.00";
-return;
-
     try {
 
         const storageKey = "selectedMT5Account_" + userId;
         const accountId = localStorage.getItem(storageKey);
 
-        if (!accountId) return;
+        if (!accountId) {
+            balanceEl.textContent = "0.00";
+            equityEl.textContent = "0.00";
+            return;
+        }
 
         const { data: account, error } = await db
             .from("mt5_accounts")
@@ -7154,9 +7153,12 @@ return;
             .maybeSingle();
 
         if (error) throw error;
-        if (!account) return;
 
-        const currency = (account.account_currency || "USD").toUpperCase();
+        if (!account) {
+            balanceEl.textContent = "0.00";
+            equityEl.textContent = "0.00";
+            return;
+        }
 
         const formatter = value => {
             return Number(value ?? 0).toLocaleString("en-US", {
@@ -7165,10 +7167,28 @@ return;
             });
         };
 
-        balanceEl.textContent = formatter(account.balance);
-        equityEl.textContent = formatter(account.equity);
+        const currencySymbols = {
+            USD: "$",
+            EUR: "€",
+            GBP: "£",
+            JPY: "¥",
+            CHF: "CHF",
+            CAD: "C$",
+            AUD: "A$",
+            NZD: "NZ$"
+        };
 
-    } catch (error) {
+        const currencyCode =
+            (account.account_currency || "USD").toUpperCase();
+
+        const currency =
+            currencySymbols[currencyCode] || currencyCode;
+
+        balanceEl.textContent =
+            currency + " " + formatter(account.balance);
+            equityEl.textContent = formatter(account.equity);
+
+        } catch (error) {
 
         console.error("EA PERFORMANCE ACCOUNT ERROR:", error);
 
@@ -7357,7 +7377,6 @@ async function loadClientDashboardOverview() {
                 // ========================================
                 // LEFT SIDE
                 // ========================================
-
                 const left = document.createElement("div");
                 left.className = "mt5-account-left";
 
@@ -7421,7 +7440,6 @@ async function loadClientDashboardOverview() {
                 // ========================================
                 // RIGHT SIDE - BALANCE
                 // ========================================
-
                 const right = document.createElement("div");
                 right.className = "mt5-account-right";
 
