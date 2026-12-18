@@ -7186,7 +7186,8 @@ async function loadClientPerformanceAccountStats(userId) {
 
         balanceEl.textContent =
             currency + " " + formatter(account.balance);
-            equityEl.textContent = formatter(account.equity);
+        equityEl.textContent =
+            currency + " " + formatter(account.equity);
 
         } catch (error) {
 
@@ -7558,11 +7559,41 @@ async function loadClientPerformanceHistory(userId) {
         "selectedMT5Account_" + userId
     );
 
+    // GET ACCOUNT CURRENCY
+    let currency = "$";
 
-    // ========================================
+    if (accountId) {
+
+    const { data: account, error: accountError } = await db
+            .from("mt5_accounts")
+            .select("account_currency")
+            .eq("id", accountId)
+            .eq("client_id", userId)
+            .maybeSingle();
+
+        if (accountError) {
+            console.error("ACCOUNT CURRENCY ERROR:", accountError);
+        }
+
+        const currencySymbols = {
+            USD: "$",
+            EUR: "€",
+            GBP: "£",
+            JPY: "¥",
+            CHF: "CHF",
+            CAD: "C$",
+            AUD: "A$",
+            NZD: "NZ$"
+        };
+
+        const currencyCode =
+            (account?.account_currency || "USD").toUpperCase();
+
+        currency = currencySymbols[currencyCode] || currencyCode;
+    }
+
     // RESET VALUES
-    // ========================================
-    profitEl.textContent = "0.00";
+    profitEl.textContent = currency + " 0.00";
     percentEl.textContent = "0.00%";
 
 
@@ -7876,12 +7907,9 @@ async function loadClientPerformanceHistory(userId) {
     // CHECK ACCOUNT
     // ========================================
     if (!accountId) {
-
-        profitEl.textContent = "0.00";
-
+        profitEl.textContent = currency + " 0.00";
         return;
     }
-
 
     // ========================================
     // LOAD TRADE HISTORY
@@ -7926,7 +7954,10 @@ async function loadClientPerformanceHistory(userId) {
         // DISPLAY PROFIT
         // ========================================
         profitEl.textContent =
-            totalProfit.toFixed(2);
+            currency + " " + totalProfit.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
 
 
         // ========================================
@@ -7942,8 +7973,7 @@ async function loadClientPerformanceHistory(userId) {
             error
         );
 
-        profitEl.textContent = "0.00";
-
+        profitEl.textContent = currency + " 0.00";
         percentEl.textContent = "0.00%";
 
     }
