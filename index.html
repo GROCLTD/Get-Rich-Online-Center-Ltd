@@ -1654,6 +1654,12 @@ footer {
 .performance-date-field input[type="date"] {
     background-color: #7135C5 !important;
 }
+
+.performance-date-field input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(1);
+    background-color: #ffffff;
+    opacity: 1;
+}
    
 /* DATE INPUT */
 .performance-date-field input {
@@ -1664,6 +1670,8 @@ footer {
     border: 1px solid rgba(128,145,165,.3);
     box-sizing: border-box;
     font-size: 12px;
+    height: 33px !important;
+    min-height: 33px !important;
 }
 
 
