@@ -1008,13 +1008,23 @@ footer {
 /* ========================================
    DASHBOARD PAGE 
 ======================================== */
-#dashboard_page {
+#dashboard_page,
+.dashboard-main-page{
     width: 100%;
     min-height: calc(100dvh - 70px);
     height: auto;
     padding: 10px clamp(15px, 5vw, 50px);
 }
-   
+
+.dashboard-main-page.hidden {
+    display: none !important;
+}
+
+#dashboard_home {
+    padding-bottom: 95px;
+}
+
+
 /* ========================================
    DASHBOARD HEADER
 ======================================== */
@@ -1048,12 +1058,6 @@ footer {
     white-space: normal;
 }
 
-.dashboard-header-text p {
-    font-size: 12px;
-    margin: 0;
-}
-
-
 .dashboard-profile-button {
     display: flex;
     align-items: flex-start;
@@ -1071,25 +1075,6 @@ footer {
     width: 27px;
     height: 27px;
 }
-
-
-
-.dashboard-main-page {
-    width: 100%;
-    box-sizing: border-box;
-    padding-bottom: 95px;
-}
-
-.dashboard-main-page.hidden {
-    display: none !important;
-}
-
-#dashboard_home {
-    padding-bottom: 95px;
-}
-
-
-
    
 /* DASHBOARD BOTTOM NAVIGATION */
 .dashboard-bottom-nav {
