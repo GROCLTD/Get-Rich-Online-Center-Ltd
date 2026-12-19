@@ -7646,36 +7646,21 @@ async function loadClientDashboardOverview() {
                     selector.value
                 );
 
-                // ========================================
-                // RESET PERFORMANCE PERIOD TO TODAY
-                // ========================================
-                const periodSelect =
-                    document.getElementById("performance_period");
+                // RESET SELECTED ACCOUNT PERIOD TO TODAY
+                const newAccountId = selector.value;
 
-                const customBox =
-                    document.getElementById("performance_custom_period");
+                localStorage.setItem(
+                    "performancePeriod_" + userId + "_" + newAccountId,
+                    "today"
+                );
 
-                const startInput =
-                    document.getElementById("performance_start_date");
+                localStorage.removeItem(
+                    "performanceStartDate_" + userId + "_" + newAccountId
+                );
 
-                const endInput =
-                    document.getElementById("performance_end_date");
-
-                if (periodSelect) {
-                    periodSelect.value = "today";
-                }
-
-                if (customBox) {
-                    customBox.hidden = true;
-                }
-
-                if (startInput) {
-                    startInput.value = "";
-                }
-
-                if (endInput) {
-                    endInput.value = "";
-                }
+                localStorage.removeItem(
+                    "performanceEndDate_" + userId + "_" + newAccountId
+                );
 
                 // RELOAD SELECTED ACCOUNT
                 loadClientDashboardOverview();
@@ -7763,45 +7748,41 @@ async function loadClientPerformanceHistory(userId) {
 
 
     // ========================================
-    // RESTORE SAVED PERFORMANCE PERIOD
-    // ========================================
-    const periodStorageKey =
-        "performancePeriod_" + userId;
-
-    const startDateStorageKey =
-        "performanceStartDate_" + userId;
-
-    const endDateStorageKey =
-        "performanceEndDate_" + userId;
-
-    const savedPeriod =
-        localStorage.getItem(periodStorageKey);
-
-    if (savedPeriod) {
-        periodSelect.value = savedPeriod;
-    }
-
-    const savedStartDate =
-        localStorage.getItem(startDateStorageKey);
-
-    const savedEndDate =
-        localStorage.getItem(endDateStorageKey);
-
-    if (savedStartDate) {
-        startInput.value = savedStartDate;
-    }
-
-    if (savedEndDate) {
-        endInput.value = savedEndDate;
-    }
-
-
-    // ========================================
     // GET SELECTED MT5 ACCOUNT
     // ========================================
     const accountId = localStorage.getItem(
         "selectedMT5Account_" + userId
     );
+
+
+    // ========================================
+    // PERFORMANCE STORAGE KEYS PER ACCOUNT
+    // ========================================
+    const periodStorageKey =
+        "performancePeriod_" + userId + "_" + accountId;
+
+    const startDateStorageKey =
+        "performanceStartDate_" + userId + "_" + accountId;
+
+    const endDateStorageKey =
+        "performanceEndDate_" + userId + "_" + accountId;
+
+
+    // ========================================
+    // RESTORE SAVED PERFORMANCE PERIOD
+    // ========================================
+    const savedPeriod =
+        localStorage.getItem(periodStorageKey);
+
+    periodSelect.value = savedPeriod || "today";
+
+
+    // RESTORE CUSTOM DATES
+    startInput.value =
+        localStorage.getItem(startDateStorageKey) || "";
+
+    endInput.value =
+        localStorage.getItem(endDateStorageKey) || "";
 
 
     // ========================================
@@ -7857,12 +7838,14 @@ async function loadClientPerformanceHistory(userId) {
 
 
     // ========================================
-    // RESET VALUES
+    // RESET DISPLAY VALUES
     // ========================================
     profitEl.textContent = currency + " 0.00";
+
     percentEl.textContent = "(0.00%)";
 
     profitEl.style.color = "#ffffff";
+
     percentEl.style.color = "#ffffff";
 
 
@@ -7888,10 +7871,13 @@ async function loadClientPerformanceHistory(userId) {
     function formatInputDate(date) {
 
         const year = date.getFullYear();
+
         const month = String(date.getMonth() + 1).padStart(2, "0");
+
         const day = String(date.getDate()).padStart(2, "0");
 
         return `${year}-${month}-${day}`;
+
     }
 
 
@@ -7900,23 +7886,26 @@ async function loadClientPerformanceHistory(userId) {
         const parts = value.split("-");
 
         return `${parts[2]}/${parts[1]}/${parts[0]}`;
+
     }
 
 
     // ========================================
-    // DEFAULT CUSTOM DATES
+    // RESTORE CUSTOM DROPDOWN LABEL
     // ========================================
-    if (!startInput.value || !endInput.value) {
+    customOption.textContent =
+        customOption.dataset.originalText;
 
-        const today = new Date();
+    if (
+        periodSelect.value === "custom" &&
+        startInput.value &&
+        endInput.value
+    ) {
 
-        const defaultStart = new Date(today);
-
-        defaultStart.setDate(defaultStart.getDate() - 6);
-
-        startInput.value = formatInputDate(defaultStart);
-
-        endInput.value = formatInputDate(today);
+        customOption.textContent =
+            formatDisplayDate(startInput.value) +
+            " – " +
+            formatDisplayDate(endInput.value);
 
     }
 
@@ -7926,8 +7915,8 @@ async function loadClientPerformanceHistory(userId) {
     // ========================================
     const updateCustomVisibility = () => {
 
-        customBox.hidden =
-            periodSelect.value !== "custom";
+        // KEEP DATE BOX CLOSED ON INITIAL LOAD
+        customBox.hidden = true;
 
     };
 
@@ -7937,10 +7926,11 @@ async function loadClientPerformanceHistory(userId) {
     // ========================================
     if (periodSelect.dataset.performanceBound !== "true") {
 
+
         // ========================================
         // PERIOD CHANGE
         // ========================================
-         periodSelect.addEventListener("change", () => {
+        periodSelect.addEventListener("change", () => {
 
             // SAVE SELECTED PERIOD
             localStorage.setItem(
@@ -7948,6 +7938,8 @@ async function loadClientPerformanceHistory(userId) {
                 periodSelect.value
             );
 
+
+            // CUSTOM PERIOD
             if (periodSelect.value === "custom") {
 
                 customBox.hidden = false;
@@ -7956,11 +7948,17 @@ async function loadClientPerformanceHistory(userId) {
 
             }
 
+
+            // RESTORE ORIGINAL CUSTOM LABEL
             customOption.textContent =
                 customOption.dataset.originalText;
 
+
+            // CLOSE CUSTOM BOX
             customBox.hidden = true;
 
+
+            // RELOAD PERFORMANCE
             loadClientPerformanceHistory(userId);
 
         });
@@ -8003,11 +8001,16 @@ async function loadClientPerformanceHistory(userId) {
 
             if (periodSelect.value !== "custom") return;
 
+
             // CHECK DATES
             if (!startInput.value || !endInput.value) {
+
                 profitEl.textContent = "Select dates";
+
                 return;
+
             }
+
 
             const start = new Date(
                 startInput.value + "T00:00:00"
@@ -8017,31 +8020,56 @@ async function loadClientPerformanceHistory(userId) {
                 endInput.value + "T00:00:00"
             );
 
+
             // VALIDATE DATES
             if (
                 isNaN(start.getTime()) ||
                 isNaN(end.getTime()) ||
                 start > end
             ) {
+
                 profitEl.textContent = "Invalid dates";
+
                 return;
+
             }
 
-            // SAVE CUSTOM PERIOD AND DATES
-            localStorage.setItem(periodStorageKey, "custom");
-            localStorage.setItem(startDateStorageKey, startInput.value);
-            localStorage.setItem(endDateStorageKey, endInput.value);
 
+            // ========================================
+            // SAVE CUSTOM PERIOD AND DATES
+            // ========================================
+            localStorage.setItem(
+                periodStorageKey,
+                "custom"
+            );
+
+            localStorage.setItem(
+                startDateStorageKey,
+                startInput.value
+            );
+
+            localStorage.setItem(
+                endDateStorageKey,
+                endInput.value
+            );
+
+
+            // ========================================
             // LOAD CUSTOM PERIOD DATA
+            // ========================================
             await loadClientPerformanceHistory(userId);
+
 
             // CHECK VALIDATION
             if (
                 profitEl.textContent === "Invalid dates" ||
                 profitEl.textContent === "Select dates"
             ) {
+
                 return;
+
             }
+
 
             // UPDATE DROPDOWN LABEL
             customOption.textContent =
@@ -8049,10 +8077,12 @@ async function loadClientPerformanceHistory(userId) {
                 " – " +
                 formatDisplayDate(endInput.value);
 
+
             // CLOSE CUSTOM BOX
             customBox.hidden = true;
 
         });
+
 
         applyButton.dataset.performanceBound = "true";
 
@@ -8159,6 +8189,7 @@ async function loadClientPerformanceHistory(userId) {
 
     endDate.setHours(0, 0, 0, 0);
 
+
     // INCLUDE SELECTED END DATE
     endDate.setDate(endDate.getDate() + 1);
 
@@ -8248,7 +8279,6 @@ async function loadClientPerformanceHistory(userId) {
 
         // ========================================
         // CALCULATE PROFIT PERCENTAGE
-        // USING ORIGINAL STARTING BALANCE
         // ========================================
         const profitPercentage = startingBalance > 0
             ? (totalProfit / startingBalance) * 100
@@ -8312,8 +8342,10 @@ async function loadClientPerformanceHistory(userId) {
 
     }
 
-}       
-
+}
+        
+    
+    
 // ========================================  
 // LOGIN SUCCESS  
 // ========================================  
