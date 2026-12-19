@@ -7646,37 +7646,6 @@ async function loadClientDashboardOverview() {
                     selector.value
                 );
 
-                // ========================================
-                // RESET PERFORMANCE PERIOD TO TODAY
-                // ========================================
-                const periodSelect =
-                    document.getElementById("performance_period");
-
-                const customBox =
-                    document.getElementById("performance_custom_period");
-
-                const startInput =
-                    document.getElementById("performance_start_date");
-
-                const endInput =
-                    document.getElementById("performance_end_date");
-
-                if (periodSelect) {
-                    periodSelect.value = "today";
-                }
-
-                if (customBox) {
-                    customBox.hidden = true;
-                }
-
-                if (startInput) {
-                    startInput.value = "";
-                }
-
-                if (endInput) {
-                    endInput.value = "";
-                }
-
                 // RELOAD SELECTED ACCOUNT
                 loadClientDashboardOverview();
 
@@ -7686,6 +7655,7 @@ async function loadClientDashboardOverview() {
 
         }
 
+       
         // ========================================
         // LOAD EA PERFORMANCE
         // ========================================
@@ -7758,6 +7728,40 @@ async function loadClientPerformanceHistory(userId) {
     ) {
         console.error("PERFORMANCE ELEMENTS MISSING");
         return;
+    }
+
+
+    // ========================================
+    // RESTORE SAVED PERFORMANCE PERIOD
+    // ========================================
+    const periodStorageKey =
+        "performancePeriod_" + userId;
+
+    const startDateStorageKey =
+        "performanceStartDate_" + userId;
+
+    const endDateStorageKey =
+        "performanceEndDate_" + userId;
+
+    const savedPeriod =
+        localStorage.getItem(periodStorageKey);
+
+    if (savedPeriod) {
+        periodSelect.value = savedPeriod;
+    }
+
+    const savedStartDate =
+        localStorage.getItem(startDateStorageKey);
+
+    const savedEndDate =
+        localStorage.getItem(endDateStorageKey);
+
+    if (savedStartDate) {
+        startInput.value = savedStartDate;
+    }
+
+    if (savedEndDate) {
+        endInput.value = savedEndDate;
     }
 
 
@@ -7905,7 +7909,13 @@ async function loadClientPerformanceHistory(userId) {
         // ========================================
         // PERIOD CHANGE
         // ========================================
-        periodSelect.addEventListener("change", () => {
+         periodSelect.addEventListener("change", () => {
+
+            // SAVE SELECTED PERIOD
+            localStorage.setItem(
+                periodStorageKey,
+                periodSelect.value
+            );
 
             if (periodSelect.value === "custom") {
 
@@ -7962,16 +7972,11 @@ async function loadClientPerformanceHistory(userId) {
 
             if (periodSelect.value !== "custom") return;
 
-
             // CHECK DATES
             if (!startInput.value || !endInput.value) {
-
                 profitEl.textContent = "Select dates";
-
                 return;
-
             }
-
 
             const start = new Date(
                 startInput.value + "T00:00:00"
@@ -7981,35 +7986,31 @@ async function loadClientPerformanceHistory(userId) {
                 endInput.value + "T00:00:00"
             );
 
-
             // VALIDATE DATES
             if (
                 isNaN(start.getTime()) ||
                 isNaN(end.getTime()) ||
                 start > end
             ) {
-
                 profitEl.textContent = "Invalid dates";
-
                 return;
-
             }
 
+            // SAVE CUSTOM PERIOD AND DATES
+            localStorage.setItem(periodStorageKey, "custom");
+            localStorage.setItem(startDateStorageKey, startInput.value);
+            localStorage.setItem(endDateStorageKey, endInput.value);
 
             // LOAD CUSTOM PERIOD DATA
             await loadClientPerformanceHistory(userId);
-
 
             // CHECK VALIDATION
             if (
                 profitEl.textContent === "Invalid dates" ||
                 profitEl.textContent === "Select dates"
             ) {
-
                 return;
-
             }
-
 
             // UPDATE DROPDOWN LABEL
             customOption.textContent =
@@ -8017,12 +8018,10 @@ async function loadClientPerformanceHistory(userId) {
                 " – " +
                 formatDisplayDate(endInput.value);
 
-
             // CLOSE CUSTOM BOX
             customBox.hidden = true;
 
         });
-
 
         applyButton.dataset.performanceBound = "true";
 
