@@ -5233,6 +5233,8 @@ function hideDashboardSheet() {
     const bottomSheet =
         document.getElementById("dashboard_bottom_sheet");
 
+    if (!bottomSheet || !overlay) return;
+
     bottomSheet.classList.remove("sheet-open");
 
     setTimeout(() => {
@@ -5242,18 +5244,11 @@ function hideDashboardSheet() {
 
         dashboardSheetHistory = [];
 
-        document.querySelectorAll(".dashboard-sheet-page")
-            .forEach(item => item.classList.add("hidden"));
-
-        document.querySelectorAll(".dashboard-nav-item")
-            .forEach(item => item.classList.remove("active"));
-
-        const homeButton =
-            document.querySelector(".dashboard-nav-item");
-
-        if (homeButton) {
-            homeButton.classList.add("active");
-        }
+        document.querySelectorAll(
+            "#dashboard_bottom_sheet .dashboard-sheet-page"
+        ).forEach(item => {
+            item.classList.add("hidden");
+        });
 
     }, 350);
 }
@@ -5270,12 +5265,12 @@ function closeDashboardSheet() {
             dashboardSheetHistory.length + 1;
 
         history.go(-stepsBack);
+
         return;
     }
 
     hideDashboardSheet();
 }
-
 
 // ========================================
 // DASHBOARD APPEARANCE
