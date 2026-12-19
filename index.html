@@ -4919,7 +4919,7 @@ async function loadClientProfile() {
 // ========================================
 let dashboardSheetHistory = [];
 
-function openDashboardSheet(page) {
+function openDashboardSheet(page, fromHistory = false) {
 
     const overlay =
         document.getElementById("dashboard_sheet_overlay");
@@ -4938,12 +4938,33 @@ function openDashboardSheet(page) {
     const currentPage =
         document.querySelector(".dashboard-sheet-page:not(.hidden)");
 
-    if (currentPage && currentPage.id !== selectedPage.id) {
-        dashboardSheetHistory.push(
-            currentPage.id.replace("sheet_", "")
-        );
-    } else if (!currentPage) {
-        dashboardSheetHistory = [];
+    if (!fromHistory) {
+
+        let nextHistory = [...dashboardSheetHistory];
+
+        if (currentPage && currentPage.id !== selectedPage.id) {
+            nextHistory.push(
+                currentPage.id.replace("sheet_", "")
+            );
+        } else if (!currentPage) {
+            nextHistory = [];
+        }
+
+        if (!currentPage || currentPage.id !== selectedPage.id) {
+
+            history.pushState(
+                {
+                    pageId: "dashboard_page",
+                    headerId: "dashboard_header",
+                    dashboardSheetPage: page,
+                    dashboardSheetHistory: nextHistory
+                },
+                "",
+                "#dashboard_page"
+            );
+        }
+
+        dashboardSheetHistory = nextHistory;
     }
 
     document.querySelectorAll(".dashboard-sheet-page")
@@ -4973,34 +4994,30 @@ function openDashboardSheet(page) {
 
     if (page === "strategies") {
         loadMyStrategies();
-     }
+    }
 
     updateDashboardLanguageLabel();
 }
 
 
+// ========================================
 // BACK BUTTON
+// ========================================
 function dashboardSheetBack() {
 
-    const previousPage =
-        dashboardSheetHistory.pop() || "profile";
-
-    document.querySelectorAll(".dashboard-sheet-page")
-        .forEach(item => item.classList.add("hidden"));
-
-    const page =
-        document.getElementById("sheet_" + previousPage);
-
-    if (page) {
-        page.classList.remove("hidden");
+    if (history.state?.dashboardSheetPage) {
+        history.back();
+        return;
     }
 
-    document.getElementById("dashboard_sheet_content").scrollTop = 0;
+    closeDashboardSheet();
 }
 
 
-// CLOSE BUTTON
-function closeDashboardSheet() {
+// ========================================
+// HIDE DASHBOARD SHEET
+// ========================================
+function hideDashboardSheet() {
 
     const overlay =
         document.getElementById("dashboard_sheet_overlay");
@@ -5020,7 +5037,6 @@ function closeDashboardSheet() {
         document.querySelectorAll(".dashboard-sheet-page")
             .forEach(item => item.classList.add("hidden"));
 
-        // RETURN ACTIVE NAVIGATION TO HOME
         document.querySelectorAll(".dashboard-nav-item")
             .forEach(item => item.classList.remove("active"));
 
@@ -5032,6 +5048,24 @@ function closeDashboardSheet() {
         }
 
     }, 350);
+}
+
+
+// ========================================
+// CLOSE DASHBOARD SHEET
+// ========================================
+function closeDashboardSheet() {
+
+    if (history.state?.dashboardSheetPage) {
+
+        const stepsBack =
+            dashboardSheetHistory.length + 1;
+
+        history.go(-stepsBack);
+        return;
+    }
+
+    hideDashboardSheet();
 }
 
 
@@ -6674,59 +6708,128 @@ window.scrollTo(0, 0);
 }
   
 
-// ========================================    
-// PHONE BACK BUTTON    
-// ========================================    
-window.addEventListener("popstate", function(event) {    
-    
-    if (    
-        event.state &&    
-        event.state.pageId &&    
-        event.state.pageId !== "home"    
-    ) {    
-    
-        displayPage(    
-            event.state.pageId,    
-            event.state.headerId || ""    
-        );    
-    
-    } else {    
-    
-        // HIDE ALL SECTIONS FIRST    
-        document.querySelectorAll("body > section").forEach(section => {    
-            section.classList.add("hidden");    
-        });    
-    
-        // SHOW ALL HOME SECTIONS    
-        document.querySelectorAll("body > section.home-section").forEach(section => {    
-        section.classList.remove("hidden");    
-        });    
-    
-        // HIDE ALL HEADERS    
-        document.querySelectorAll("body > header").forEach(header => {    
-            header.classList.add("hidden");    
-        });    
-    
-        // SHOW MAIN WEBSITE HEADER    
-        document.querySelector(".main-header").classList.remove("hidden");    
-    
-        // SHOW FOOTER    
-        document.querySelector("footer").classList.remove("hidden");    
-    
-        // HIDE NAVIGATION MENU    
-        if (sessionStorage.getItem("activePage") !== "language_page") {  
-            document.getElementById("main-menu").classList.add("hidden");  
-         }  
-    
-        // CLEAR SAVED PAGE    
-        sessionStorage.removeItem("activePage");    
-        sessionStorage.removeItem("activeHeader");    
-    
-        window.scrollTo(0, 0);    
-    }    
-    
-});    
-  
+// ========================================
+// PHONE BACK BUTTON - FULL NAVIGATION
+// ========================================
+window.addEventListener("popstate", function(event) {
+
+    const state = event.state;
+
+    // ========================================
+    // DASHBOARD SHEET PAGE
+    // ========================================
+    if (state && state.dashboardSheetPage) {
+
+        displayPage("dashboard_page", "dashboard_header");
+
+        document.getElementById("auth_area")?.classList.add("hidden");
+
+        const overview =
+            document.getElementById("client_dashboard_overview");
+
+        if (overview) {
+            overview.classList.remove("hidden");
+            overview.style.display = "block";
+            overview.style.visibility = "visible";
+            overview.style.opacity = "1";
+        }
+
+        dashboardSheetHistory =
+            state.dashboardSheetHistory || [];
+
+        openDashboardSheet(
+            state.dashboardSheetPage,
+            true
+        );
+
+        return;
+    }
+
+
+    // ========================================
+    // DASHBOARD HOME
+    // ========================================
+    if (state && state.pageId === "dashboard_page") {
+
+        displayPage("dashboard_page", "dashboard_header");
+
+        document.getElementById("auth_area")?.classList.add("hidden");
+
+        const overview =
+            document.getElementById("client_dashboard_overview");
+
+        if (overview) {
+            overview.classList.remove("hidden");
+            overview.style.display = "block";
+            overview.style.visibility = "visible";
+            overview.style.opacity = "1";
+        }
+
+        hideDashboardSheet();
+
+        window.scrollTo(0, 0);
+
+        return;
+    }
+
+
+    // ========================================
+    // OTHER PAGES (LOGIN / REGISTER)
+    // ========================================
+    if (state && state.pageId && state.pageId !== "home") {
+
+        hideDashboardSheet();
+
+        displayPage(
+            state.pageId,
+            state.headerId || ""
+        );
+
+        return;
+    }
+
+
+    // ========================================
+    // HOME PAGE
+    // ========================================
+
+    hideDashboardSheet();
+
+    // HIDE ALL SECTIONS
+    document.querySelectorAll("body > section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    // SHOW HOME SECTIONS
+    document.querySelectorAll("body > section.home-section").forEach(section => {
+        section.classList.remove("hidden");
+    });
+
+    // HIDE ALL HEADERS
+    document.querySelectorAll("body > header").forEach(header => {
+        header.classList.add("hidden");
+    });
+
+    // SHOW MAIN HEADER
+    document.querySelector(".main-header")?.classList.remove("hidden");
+
+    // SHOW FOOTER
+    document.querySelector("footer")?.classList.remove("hidden");
+
+    // HIDE NAVIGATION MENU
+    if (sessionStorage.getItem("activePage") !== "language_page") {
+        document.getElementById("main-menu")?.classList.add("hidden");
+    }
+
+    // CLEAR SAVED PAGE
+    sessionStorage.removeItem("activePage");
+    sessionStorage.removeItem("activeHeader");
+
+    window.scrollTo(0, 0);
+
+});
+
+   
 // ========================================  
 // OPEN ACCOUNT PAGE  
 // ========================================  
