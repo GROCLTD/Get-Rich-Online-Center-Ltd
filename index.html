@@ -6698,7 +6698,13 @@ document.getElementById(headerId).classList.remove("hidden");
 } else if (pageId === "language_page") {  
     document.querySelector(".main-header").classList.remove("hidden");  
 }  
+
 document.getElementById(pageId).classList.remove("hidden");
+
+// RESTORE REGISTRATION CONTENT
+if (pageId === "account_page") {
+    document.getElementById("auth_area")?.classList.remove("hidden");
+}
 
 // HIDE COPYRIGHT ON ALL OTHER PAGES
 document.querySelector("footer").classList.add("hidden");
