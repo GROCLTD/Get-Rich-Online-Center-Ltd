@@ -1073,6 +1073,48 @@ footer {
 }
 
 
+
+.dashboard-main-page {
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 95px;
+}
+
+.dashboard-main-page.hidden {
+    display: none !important;
+}
+
+.dashboard-page-header {
+    position: sticky;
+    top: 0;
+    z-index: 1500;
+    margin-left: calc(-1 * clamp(15px, 5vw, 50px));
+    margin-right: calc(-1 * clamp(15px, 5vw, 50px));
+    width: calc(100% + 2 * clamp(15px, 5vw, 50px));
+}
+
+.dashboard-page-header {
+    background: linear-gradient(135deg, #102b55, #1764a5);
+    color: #ffffff;
+}
+
+body.dashboard-theme-light .dashboard-page-header {
+    background: #ffffff !important;
+    color: #1a202c;
+}
+
+body.dashboard-theme-dark .dashboard-page-header {
+    background: #0b192b !important;
+    color: #ffffff;
+}
+
+#dashboard_home {
+    padding-bottom: 95px;
+}
+
+
+
+   
 /* DASHBOARD BOTTOM NAVIGATION */
 .dashboard-bottom-nav {
     position: fixed;
@@ -1118,10 +1160,6 @@ footer {
 
 .dashboard-nav-item.active {
     color: #1764a5;
-}
-
-#dashboard_home {
-    padding-bottom: 100px;
 }
 
 /* ========================================
@@ -3085,54 +3123,59 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 <!-- ========================================
      CLIENT DASHBOARD PAGE
 ======================================== -->
-<header class="main-header hidden" id="dashboard_header">
-
-    <div class="dashboard-header-content">
-
-        <div class="dashboard-header-text">
-            <h2 id="dashboard_header_title">Home</h2>
-        </div>
-
-        <!-- PROFILE ICON -->
-        <span class="dashboard-profile-button"
-              onclick="openDashboardSheet('profile')"
-              aria-label="Profile">
-
-            <svg viewBox="0 0 50 50"
-                 xmlns="http://www.w3.org/2000/svg"
-                 aria-hidden="true">
-
-                <circle cx="25" cy="25" r="21"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"/>
-
-                <circle cx="25" cy="18" r="7"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"/>
-
-                <path d="
-                    M12 39
-                    C13 31 19 28 25 28
-                    C31 28 37 31 38 39"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"/>
-
-            </svg>
-
-        </span>
-
-    </div>
-
-</header>
-                   
-
 <!-- DASHBOARD HOME -->
 <section id="dashboard_page" class="hidden">
 
+    <div id="dashboard_home" class="dashboard-main-page">
+
+        <header class="main-header dashboard-page-header" id="dashboard_header">
+
+            <div class="dashboard-header-content">
+
+                <div class="dashboard-header-text">
+                    <h2 id="dashboard_header_title">Home</h2>
+                </div>
+
+                <!-- PROFILE ICON -->
+                <span class="dashboard-profile-button"
+                      onclick="openDashboardSheet('profile')"
+                      aria-label="Profile">
+
+                    <svg viewBox="0 0 50 50"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+
+                        <circle cx="25" cy="25" r="21"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"/>
+
+                        <circle cx="25" cy="18" r="7"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"/>
+
+                        <path d="
+                            M12 39
+                            C13 31 19 28 25 28
+                            C31 28 37 31 38 39"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"/>
+
+                    </svg>
+
+                </span>
+
+            </div>
+
+        </header>
+
+
+       
+
+    <!-- DASHBOARD HOME -->
     <div id="dashboard_home">
        
         <div id="client_dashboard_overview">
@@ -3379,66 +3422,65 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
             </div>
 
         </div>
-           
-       
-        <!-- DASHBOARD BOTTOM NAVIGATION -->
-        <nav class="dashboard-bottom-nav" aria-label="Dashboard Navigation">
-
-            <button type="button"
-                    class="dashboard-nav-item active"
-                    onclick="closeDashboardSheet(); setDashboardNavActive(this);">
-
-                <svg viewBox="0 0 24 24">
-                    <path d="M3 10.5 12 3l9 7.5"/>
-                    <path d="M5.5 9.5V21h13V9.5"/>
-                    <path d="M9 21v-7h6v7"/>
-                </svg>
-                <span>Home</span>
-
-            </button>
-
-            <button type="button"
-                    class="dashboard-nav-item"
-                    onclick="openDashboardSheet('trading_accounts'); setDashboardNavActive(this);">
-
-                <svg viewBox="0 0 24 24">
-                    <rect x="3" y="5" width="18" height="14" rx="2"/>
-                    <path d="M3 10h18"/>
-                    <path d="M7 15h4"/>
-                </svg>
-                <span>Accounts</span>
-
-            </button>
-
-            <button type="button"
-                    class="dashboard-nav-item"
-                    onclick="openDashboardSheet('strategies'); setDashboardNavActive(this);">
-
-                <svg viewBox="0 0 24 24">
-                    <path d="M4 19V5"/>
-                    <path d="M4 19h17"/>
-                    <path d="m7 15 4-5 4 3 5-7"/>
-                </svg>
-                <span>Strategies</span>
-
-            </button>
-
-            <button type="button"
-                    class="dashboard-nav-item"
-                    onclick="openDashboardSheet('payments'); setDashboardNavActive(this);">
-
-                <svg viewBox="0 0 24 24">
-                    <rect x="3" y="5" width="18" height="14" rx="2"/>
-                    <path d="M3 10h18"/>
-                    <path d="M8 15h3"/>
-                </svg>
-                <span>Payments</span>
-
-            </button>
-
-        </nav>
        
     </div>
+
+   <!-- DASHBOARD BOTTOM NAVIGATION -->
+   <nav class="dashboard-bottom-nav" aria-label="Dashboard Navigation">
+
+       <button type="button"
+               class="dashboard-nav-item active"
+               onclick="showDashboardMainPage('home', this);">
+
+           <svg viewBox="0 0 24 24">
+               <path d="M3 10.5 12 3l9 7.5"/>
+               <path d="M5.5 9.5V21h13V9.5"/>
+               <path d="M9 21v-7h6v7"/>
+           </svg>
+           <span>Home</span>
+
+       </button>
+
+       <button type="button"
+               class="dashboard-nav-item"
+               onclick="showDashboardMainPage('trading_accounts', this);">
+
+           <svg viewBox="0 0 24 24">
+               <rect x="3" y="5" width="18" height="14" rx="2"/>
+               <path d="M3 10h18"/>
+               <path d="M7 15h4"/>
+           </svg>
+           <span>Accounts</span>
+
+       </button>
+
+       <button type="button"
+               class="dashboard-nav-item"
+               onclick="showDashboardMainPage('strategies', this);">
+
+           <svg viewBox="0 0 24 24">
+               <path d="M4 19V5"/>
+               <path d="M4 19h17"/>
+               <path d="m7 15 4-5 4 3 5-7"/>
+           </svg>
+           <span>Strategies</span>
+
+       </button>
+
+       <button type="button"
+               class="dashboard-nav-item"
+               onclick="showDashboardMainPage('payments', this);">
+
+           <svg viewBox="0 0 24 24">
+               <rect x="3" y="5" width="18" height="14" rx="2"/>
+               <path d="M3 10h18"/>
+               <path d="M8 15h3"/>
+           </svg>
+           <span>Payments</span>
+
+       </button>
+
+   </nav>
 
     <!-- ========================================
          BOTTOM SHEET OVERLAY
