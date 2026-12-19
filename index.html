@@ -5025,6 +5025,88 @@ async function loadClientProfile() {
 
 
 // ========================================
+// DASHBOARD MAIN-PAGE NAVIGATION
+// ========================================
+let dashboardMainPage = "home";
+
+function showDashboardMainPage(page, button = null, fromHistory = false) {
+
+    const pageIds = {
+        home: "dashboard_home",
+        trading_accounts: "sheet_trading_accounts",
+        strategies: "sheet_strategies",
+        payments: "sheet_payments"
+    };
+
+    const selectedPage = document.getElementById(pageIds[page]);
+
+    if (!selectedPage) {
+        console.error("Dashboard main page not found:", page);
+        return;
+    }
+
+    const overlay = document.getElementById("dashboard_sheet_overlay");
+    const bottomSheet = document.getElementById("dashboard_bottom_sheet");
+
+    if (bottomSheet) {
+        bottomSheet.classList.remove("sheet-open");
+        bottomSheet.classList.add("hidden");
+    }
+
+    if (overlay) {
+        overlay.classList.add("hidden");
+    }
+
+    document.querySelectorAll(".dashboard-main-page").forEach(item => {
+        item.classList.add("hidden");
+    });
+
+    selectedPage.classList.remove("hidden");
+
+    dashboardMainPage = page;
+
+    document.querySelectorAll(".dashboard-nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        const index = {
+            home: 0,
+            trading_accounts: 1,
+            strategies: 2,
+            payments: 3
+        }[page];
+
+        document.querySelectorAll(".dashboard-nav-item")[index]?.classList.add("active");
+    }
+
+    if (!fromHistory) {
+        history.pushState(
+            {
+                pageId: "dashboard_page",
+                headerId: "",
+                dashboardMainPage: page
+            },
+            "",
+            "#dashboard_" + page
+        );
+    }
+
+    window.scrollTo(0, 0);
+
+    if (page === "trading_accounts") {
+        loadMT5Accounts();
+    }
+
+    if (page === "strategies") {
+        loadMyStrategies();
+    }
+}
+
+
+// ========================================
 // DASHBOARD SHEET NAVIGATION
 // ========================================
 let dashboardSheetHistory = [];
@@ -5040,23 +5122,32 @@ function openDashboardSheet(page, fromHistory = false) {
     const selectedPage =
         document.getElementById("sheet_" + page);
 
-    if (!selectedPage) {
-        console.error("Dashboard sheet page not found:", page);
+    // Only allow actual Bottom Sheet pages
+    if (
+        !selectedPage ||
+        !selectedPage.classList.contains("dashboard-sheet-page")
+    ) {
+        console.error("Not a valid Dashboard Sheet page:", page);
         return;
     }
 
     const currentPage =
-        document.querySelector(".dashboard-sheet-page:not(.hidden)");
+        document.querySelector(
+            "#dashboard_bottom_sheet .dashboard-sheet-page:not(.hidden)"
+        );
 
     if (!fromHistory) {
 
         let nextHistory = [...dashboardSheetHistory];
 
         if (currentPage && currentPage.id !== selectedPage.id) {
+
             nextHistory.push(
                 currentPage.id.replace("sheet_", "")
             );
+
         } else if (!currentPage) {
+
             nextHistory = [];
         }
 
@@ -5065,45 +5156,52 @@ function openDashboardSheet(page, fromHistory = false) {
             history.pushState(
                 {
                     pageId: "dashboard_page",
-                    headerId: "dashboard_header",
+                    headerId: "",
                     dashboardSheetPage: page,
-                    dashboardSheetHistory: nextHistory
+                    dashboardSheetHistory: nextHistory,
+                    dashboardMainPage: dashboardMainPage || "home"
                 },
                 "",
-                "#dashboard_page"
+                "#dashboard_" + page
             );
         }
 
         dashboardSheetHistory = nextHistory;
     }
 
-    document.querySelectorAll(".dashboard-sheet-page")
-        .forEach(item => item.classList.add("hidden"));
+    document.querySelectorAll(
+        "#dashboard_bottom_sheet .dashboard-sheet-page"
+    ).forEach(item => {
+        item.classList.add("hidden");
+    });
 
     selectedPage.classList.remove("hidden");
 
-    document.getElementById("dashboard_sheet_content").scrollTop = 0;
+    const sheetContent =
+        document.getElementById("dashboard_sheet_content");
 
-    overlay.classList.remove("hidden");
-    bottomSheet.classList.remove("hidden");
-    bottomSheet.classList.remove("sheet-open");
+    if (sheetContent) {
+        sheetContent.scrollTop = 0;
+    }
 
-    requestAnimationFrame(() => {
+    if (overlay) {
+        overlay.classList.remove("hidden");
+    }
+
+    if (bottomSheet) {
+
+        bottomSheet.classList.remove("hidden");
+        bottomSheet.classList.remove("sheet-open");
+
         requestAnimationFrame(() => {
-            bottomSheet.classList.add("sheet-open");
+            requestAnimationFrame(() => {
+                bottomSheet.classList.add("sheet-open");
+            });
         });
-    });
+    }
 
     if (page === "appearance") {
         updateDashboardAppearance();
-    }
-
-    if (page === "trading_accounts") {
-        loadMT5Accounts();
-    }
-
-    if (page === "strategies") {
-        loadMyStrategies();
     }
 
     updateDashboardLanguageLabel();
@@ -6832,23 +6930,19 @@ window.addEventListener("popstate", function(event) {
     const state = event.state;
 
     // ========================================
-    // DASHBOARD SHEET PAGE
+    // DASHBOARD BOTTOM SHEET
     // ========================================
     if (state && state.dashboardSheetPage) {
 
-        displayPage("dashboard_page", "dashboard_header");
+        displayPage("dashboard_page", "");
 
         document.getElementById("auth_area")?.classList.add("hidden");
 
-        const overview =
-            document.getElementById("client_dashboard_overview");
-
-        if (overview) {
-            overview.classList.remove("hidden");
-            overview.style.display = "block";
-            overview.style.visibility = "visible";
-            overview.style.opacity = "1";
-        }
+        showDashboardMainPage(
+            state.dashboardMainPage || "home",
+            null,
+            true
+        );
 
         dashboardSheetHistory =
             state.dashboardSheetHistory || [];
@@ -6863,23 +6957,19 @@ window.addEventListener("popstate", function(event) {
 
 
     // ========================================
-    // DASHBOARD HOME
+    // DASHBOARD MAIN PAGES
     // ========================================
     if (state && state.pageId === "dashboard_page") {
 
-        displayPage("dashboard_page", "dashboard_header");
+        displayPage("dashboard_page", "");
 
         document.getElementById("auth_area")?.classList.add("hidden");
 
-        const overview =
-            document.getElementById("client_dashboard_overview");
-
-        if (overview) {
-            overview.classList.remove("hidden");
-            overview.style.display = "block";
-            overview.style.visibility = "visible";
-            overview.style.opacity = "1";
-        }
+        showDashboardMainPage(
+            state.dashboardMainPage || "home",
+            null,
+            true
+        );
 
         hideDashboardSheet();
 
@@ -6890,7 +6980,7 @@ window.addEventListener("popstate", function(event) {
 
 
     // ========================================
-    // OTHER PAGES (LOGIN / REGISTER)
+    // OTHER WEBSITE PAGES
     // ========================================
     if (state && state.pageId && state.pageId !== "home") {
 
@@ -6911,33 +7001,26 @@ window.addEventListener("popstate", function(event) {
 
     hideDashboardSheet();
 
-    // HIDE ALL SECTIONS
     document.querySelectorAll("body > section").forEach(section => {
         section.classList.add("hidden");
     });
 
-    // SHOW HOME SECTIONS
     document.querySelectorAll("body > section.home-section").forEach(section => {
         section.classList.remove("hidden");
     });
 
-    // HIDE ALL HEADERS
     document.querySelectorAll("body > header").forEach(header => {
         header.classList.add("hidden");
     });
 
-    // SHOW MAIN HEADER
     document.querySelector(".main-header")?.classList.remove("hidden");
 
-    // SHOW FOOTER
     document.querySelector("footer")?.classList.remove("hidden");
 
-    // HIDE NAVIGATION MENU
     if (sessionStorage.getItem("activePage") !== "language_page") {
         document.getElementById("main-menu")?.classList.add("hidden");
     }
 
-    // CLEAR SAVED PAGE
     sessionStorage.removeItem("activePage");
     sessionStorage.removeItem("activeHeader");
 
@@ -8607,9 +8690,9 @@ async function loadClientPerformanceHistory(userId) {
         
     
     
-// ========================================  
-// LOGIN SUCCESS  
-// ========================================  
+// ========================================
+// LOGIN SUCCESS
+// ========================================
 function openClientDashboard() {
 
     document.getElementById("login_email").value = "";
@@ -8624,11 +8707,14 @@ function openClientDashboard() {
 
     pendingLogin = null;
 
-    openPage("dashboard_page", "dashboard_header");
+    openPage("dashboard_page", "");
 
     document.getElementById("auth_area").classList.add("hidden");
 
-    const overview = document.getElementById("client_dashboard_overview");
+    showDashboardMainPage("home", null, true);
+
+    const overview =
+        document.getElementById("client_dashboard_overview");
 
     if (overview) {
         overview.classList.remove("hidden");
@@ -8648,31 +8734,33 @@ function openClientDashboard() {
 
 function setDashboardNavActive(button) {
 
-    document.querySelectorAll(".dashboard-nav-item").forEach(item => {
-        item.classList.remove("active");
-    });
+document.querySelectorAll(".dashboard-nav-item").forEach(item => {  
+    item.classList.remove("active");  
+});  
 
-    button.classList.add("active");
+button.classList.add("active");
 
 }
 
-// ========================================  
-// COMPLETE SUPABASE LOGIN AFTER OTP  
-// ========================================  
-async function completeVerifiedLogin() {  
-  
-    const { data, error } = await db.auth.signInWithPassword({  
-        email: pendingLogin.email,  
-        password: pendingLogin.password  
-    });  
-  
-    if (error) {  
-        showMessage(t("login_after_verification_failed"), "login_message");
-  
-        return;  
-    }  
-     openClientDashboard();  
-}  
+// ========================================
+// COMPLETE SUPABASE LOGIN AFTER OTP
+// ========================================
+async function completeVerifiedLogin() {
+
+const { data, error } = await db.auth.signInWithPassword({    
+    email: pendingLogin.email,    
+    password: pendingLogin.password    
+});    
+
+if (error) {    
+    showMessage(t("login_after_verification_failed"), "login_message");  
+
+    return;    
+}    
+ openClientDashboard();
+
+}
+                                                       
   
 // ========================================
 // OTP RESEND COUNTDOWN
