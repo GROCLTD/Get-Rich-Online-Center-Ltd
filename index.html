@@ -3423,6 +3423,269 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
       
     </div>
 
+
+
+   <!-- ========================================
+     MT5 TRADING ACCOUNTS MAIN PAGE
+   ======================================== -->
+   <div class="dashboard-main-page hidden" id="sheet_trading_accounts">
+
+       <header class="main-header dashboard-page-header">
+           <div class="dashboard-header-content">
+
+               <div class="dashboard-header-text">
+                   <h2>MT5 Trading Accounts</h2>
+               </div>
+
+               <span class="dashboard-profile-button"
+                     onclick="openDashboardSheet('profile')"
+                     aria-label="Profile">
+
+                   <svg viewBox="0 0 50 50"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+
+                       <circle cx="25" cy="25" r="21"
+                               fill="none"
+                               stroke="currentColor"
+                               stroke-width="2.5"/>
+
+                       <circle cx="25" cy="18" r="7"
+                               fill="none"
+                               stroke="currentColor"
+                               stroke-width="2.5"/>
+
+                       <path d="
+                           M12 39
+                           C13 31 19 28 25 28
+                           C31 28 37 31 38 39"
+                           fill="none"
+                           stroke="currentColor"
+                           stroke-width="2.5"
+                           stroke-linecap="round"/>
+
+                   </svg>
+
+               </span>
+
+           </div>
+       </header>
+
+       <div class="card">
+           <h3>Add Trading Account</h3>
+
+           <p>Enter your MT5 account details. Do not enter your MT5 password here.</p>
+
+           <label for="mt5_broker">Broker</label>
+           <select id="mt5_broker">
+               <option value="XM">XM</option>
+               <option value="HFM">HFM</option>
+               <option value="Exness">Exness</option>
+               <option value="IC Markets">IC Markets</option>
+               <option value="Pepperstone">Pepperstone</option>
+               <option value="RoboForex">RoboForex</option>
+               <option value="Deriv">Deriv</option>
+               <option value="Other">Other Broker</option>
+           </select>
+
+           <label for="mt5_server">MT5 Server</label>
+           <input type="text" id="mt5_server"
+                  placeholder="Example: XMGlobal-MT5 7">
+
+           <label for="mt5_account_login">MT5 Account Number</label>
+           <input type="text" id="mt5_account_login"
+                  inputmode="numeric"
+                  placeholder="Enter your MT5 account number">
+
+           <label for="mt5_account_type">Account Type</label>
+           <select id="mt5_account_type">
+               <option value="demo">Demo</option>
+               <option value="real">Real</option>
+           </select>
+
+           <label for="mt5_account_category">Account Category</label>
+           <select id="mt5_account_category">
+               <option value="standard">Standard</option>
+               <option value="micro">Micro</option>
+               <option value="cent">Cent</option>
+               <option value="zero">Zero</option>
+               <option value="ecn">ECN</option>
+               <option value="pro">Pro</option>
+               <option value="other">Other</option>
+           </select>
+
+           <button type="button" onclick="addMT5Account()">
+               Add MT5 Account
+           </button>
+
+           <p id="mt5_account_message" role="status"></p>
+       </div>
+
+       <div class="card">
+           <h3>My Trading Accounts</h3>
+
+           <div id="mt5_accounts_list">
+               Open this page to load your accounts.
+           </div>
+       </div>
+
+   </div>
+   
+
+   <!-- ========================================
+     STRATEGIES MAIN PAGE
+   ======================================== -->
+   <div class="dashboard-main-page hidden" id="sheet_strategies">
+
+       <header class="main-header dashboard-page-header">
+
+           <div class="dashboard-header-content">
+
+               <div class="dashboard-header-text">
+                   <h2>My Strategies</h2>
+               </div>
+
+               <span class="dashboard-profile-button"
+                     onclick="openDashboardSheet('profile')"
+                     aria-label="Profile">
+
+                   <svg viewBox="0 0 50 50"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+
+                       <circle cx="25" cy="25" r="21"
+                               fill="none"
+                               stroke="currentColor"
+                               stroke-width="2.5"/>
+
+                       <circle cx="25" cy="18" r="7"
+                               fill="none"
+                               stroke="currentColor"
+                               stroke-width="2.5"/>
+
+                       <path d="
+                           M12 39
+                           C13 31 19 28 25 28
+                           C31 28 37 31 38 39"
+                           fill="none"
+                           stroke="currentColor"
+                           stroke-width="2.5"
+                           stroke-linecap="round"/>
+
+                   </svg>
+
+               </span>
+
+           </div>
+
+       </header>
+
+       <div class="card">
+
+           <h3>Available Expert Advisors</h3>
+
+           <p>Select an EA and the MT5 account you want to use.</p>
+
+           <div id="ea_products_list">
+               Loading strategies...
+           </div>
+
+           <p id="ea_request_message" role="status"></p>
+
+       </div>
+
+       <div class="card">
+
+           <h3>My Strategy Requests</h3>
+
+           <div id="my_ea_assignments">
+               Loading requests...
+           </div>
+
+       </div>
+
+   </div>
+
+   
+   <!-- PAYMENTS MAIN PAGE -->
+   <div id="sheet_payments" class="dashboard-main-page hidden">
+
+       <header class="main-header dashboard-page-header">
+
+           <div class="dashboard-header-content">
+
+               <div class="dashboard-header-text">
+                   <h2>Payments</h2>
+               </div>
+
+               <span class="dashboard-profile-button"
+                     onclick="openDashboardSheet('profile')"
+                     aria-label="Profile">
+
+                   <svg viewBox="0 0 50 50"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+
+                       <circle cx="25" cy="25" r="21"
+                               fill="none"
+                               stroke="currentColor"
+                               stroke-width="2.5"/>
+
+                       <circle cx="25" cy="18" r="7"
+                               fill="none"
+                               stroke="currentColor"
+                               stroke-width="2.5"/>
+
+                       <path d="
+                           M12 39
+                           C13 31 19 28 25 28
+                           C31 28 37 31 38 39"
+                           fill="none"
+                           stroke="currentColor"
+                           stroke-width="2.5"
+                           stroke-linecap="round"/>
+
+                   </svg>
+
+               </span>
+
+           </div>
+
+       </header>
+
+       <div class="card">
+           <h3>My Earnings</h3>
+           <p id="payments_my_earnings">Earnings will appear here when payment records are connected.</p>
+       </div>
+
+       <div class="card">
+           <h3>Available Balance</h3>
+           <p id="payments_available_balance">Not available yet.</p>
+       </div>
+
+       <div class="card">
+           <h3>Pending Payments</h3>
+           <p id="payments_pending">No payment data available yet.</p>
+       </div>
+
+       <div class="card">
+           <h3>Payment History</h3>
+           <div id="payments_history">Payment history will appear here when records are connected.</div>
+       </div>
+
+       <div class="card">
+           <h3>Withdrawal History</h3>
+           <div id="payments_withdrawal_history">Payment history will appear here when records are connected.</div>
+       </div>
+
+       <div class="card">
+           <h3>Payment Methods</h3>
+           <div id="payments_methods">Payment methods have not been configured yet.</div>
+       </div>
+
+   </div>
+
+
    <!-- DASHBOARD BOTTOM NAVIGATION -->
    <nav class="dashboard-bottom-nav" aria-label="Dashboard Navigation">
 
