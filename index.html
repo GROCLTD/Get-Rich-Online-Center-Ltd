@@ -7891,6 +7891,32 @@ async function loadClientPerformanceHistory(userId) {
 
 
     // ========================================
+    // SET DEFAULT CUSTOM DATES IF EMPTY
+    // ========================================
+    if (!startInput.value || !endInput.value) {
+
+        const today = new Date();
+
+        const defaultStart = new Date(today);
+
+        defaultStart.setDate(defaultStart.getDate() - 6);
+
+        if (!startInput.value) {
+            startInput.value = formatInputDate(defaultStart);
+        }
+
+        if (!endInput.value) {
+            endInput.value = formatInputDate(today);
+        }
+
+        localStorage.setItem(startDateStorageKey, startInput.value);
+
+        localStorage.setItem(endDateStorageKey, endInput.value);
+
+    }
+
+   
+   // ========================================
     // RESTORE CUSTOM DROPDOWN LABEL
     // ========================================
     customOption.textContent =
@@ -7932,11 +7958,18 @@ async function loadClientPerformanceHistory(userId) {
         // ========================================
         periodSelect.addEventListener("change", () => {
 
-            // SAVE SELECTED PERIOD
-            localStorage.setItem(
-                periodStorageKey,
-                periodSelect.value
-            );
+            // SAVE SELECTED PERIOD FOR ACTIVE ACCOUNT
+           const activeAccountId = localStorage.getItem(
+               "selectedMT5Account_" + userId
+           );
+
+           const activePeriodStorageKey =
+               "performancePeriod_" + userId + "_" + activeAccountId;
+
+           localStorage.setItem(
+               activePeriodStorageKey,
+               periodSelect.value
+           );
 
 
             // CUSTOM PERIOD
@@ -8038,20 +8071,26 @@ async function loadClientPerformanceHistory(userId) {
             // ========================================
             // SAVE CUSTOM PERIOD AND DATES
             // ========================================
-            localStorage.setItem(
-                periodStorageKey,
-                "custom"
+            const activeAccountId = localStorage.getItem(
+                "selectedMT5Account_" + userId
             );
 
-            localStorage.setItem(
-                startDateStorageKey,
-                startInput.value
-            );
+            if (!activeAccountId) return;
+            
+            const activePeriodStorageKey =
+                "performancePeriod_" + userId + "_" + activeAccountId;
 
-            localStorage.setItem(
-                endDateStorageKey,
-                endInput.value
-            );
+            const activeStartDateStorageKey =
+                "performanceStartDate_" + userId + "_" + activeAccountId;
+
+            const activeEndDateStorageKey =
+                "performanceEndDate_" + userId + "_" + activeAccountId;
+
+            localStorage.setItem(activePeriodStorageKey, "custom");
+
+            localStorage.setItem(activeStartDateStorageKey, startInput.value);
+
+            localStorage.setItem(activeEndDateStorageKey, endInput.value);
 
 
             // ========================================
