@@ -2263,28 +2263,35 @@ footer {
     overflow: hidden;
 }
 
-
-/* ADD ACCOUNT CARD - DEVICE THEME */
-#sheet_trading_accounts .mt5-add-account-card {
-    background: var(--card-bg, #ffffff);
-    color: var(--text-color, #17243a);
+/* MT5 ACCOUNT FORM CARD */
+#sheet_trading_accounts .mt5-account-form-card {
+    display: block;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #17243a;
+    border: 1px solid #e5eaf1;
 }
 
+/* DARK DEVICE */
 @media (prefers-color-scheme: dark) {
-    #sheet_trading_accounts .mt5-add-account-card {
+    #sheet_trading_accounts .mt5-account-form-card {
         background: #1e293b;
         color: #f1f5f9;
         border-color: #334155;
     }
 }
 
+/* LIGHT DEVICE */
 @media (prefers-color-scheme: light) {
-    #sheet_trading_accounts .mt5-add-account-card {
-        background: #f3f5f8;
+    #sheet_trading_accounts .mt5-account-form-card {
+        background: #ffffff;
         color: #17243a;
         border-color: #e5eaf1;
     }
 }
+   
 
 
 #sheet_trading_accounts .mt5-add-account-card summary {
@@ -3589,7 +3596,6 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
 
 
-   
 <!-- ========================================
      MT5 TRADING ACCOUNTS MAIN PAGE
 ======================================== -->
@@ -3669,10 +3675,11 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
                 <span class="add-label">Add Account</span>
                 <span class="close-label">×</span>
             </div>
-           
         </summary>
 
-        <!-- ADD ACCOUNT FORM -->
+        <!-- ADD ACCOUNT FORM CARD -->
+        <div class="mt5-account-form-card">
+
             <h3>MT5 Account Details</h3>
 
             <p>
@@ -3693,11 +3700,13 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
             </select>
 
             <label for="mt5_server">MT5 Server</label>
-            <input type="text" id="mt5_server"
+            <input type="text"
+                   id="mt5_server"
                    placeholder="Example: XMGlobal-MT5 7">
 
             <label for="mt5_account_login">MT5 Account Number</label>
-            <input type="text" id="mt5_account_login"
+            <input type="text"
+                   id="mt5_account_login"
                    inputmode="numeric"
                    placeholder="Enter your MT5 account number">
 
@@ -3723,21 +3732,23 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
             </button>
 
             <p id="mt5_account_message" role="status"></p>
-       
+
+        </div>
+
     </details>
 
     <!-- EXISTING ACCOUNTS -->
     <div class="card mt5-existing-accounts-card">
+
         <h3>My Trading Accounts</h3>
 
         <div id="mt5_accounts_list">
             Open this page to load your accounts.
         </div>
+
     </div>
 
 </div>
-
-               
    
 
    <!-- ========================================
