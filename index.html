@@ -2319,6 +2319,7 @@ footer {
     text-align: left;
 }
 
+/* ADD ACCOUNT BUTTON */
 #sheet_trading_accounts .mt5-add-arrow {
     background: #2563eb;
     color: #ffffff !important;
@@ -2330,17 +2331,27 @@ footer {
     white-space: nowrap;
 }
 
+/* HIDE CLOSE AND ADD LABELS BY DEFAULT */
 #sheet_trading_accounts .close-label,
 #sheet_trading_accounts .mt5-add-account-card[open] .add-label {
     display: none;
 }
 
+/* ADD ACCOUNT WHEN CARD IS CLOSED */
+#sheet_trading_accounts .mt5-add-account-card:not([open]) .mt5-add-arrow {
+    background: #2563eb;
+    color: #ffffff !important;
+}
+
+/* CLOSE ICON WHEN CARD IS OPEN */
 #sheet_trading_accounts .mt5-add-account-card[open] .mt5-add-arrow {
     background: transparent;
     padding: 0;
-   
+    margin: 5px;
+    color: #000000 !important;
 }
 
+/* SHOW BLACK X */
 #sheet_trading_accounts .mt5-add-account-card[open] .close-label {
     display: inline;
     font-size: 30px;
