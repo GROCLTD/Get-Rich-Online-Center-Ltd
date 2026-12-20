@@ -5095,6 +5095,7 @@ function showDashboardMainPage(page, button = null, fromHistory = false) {
 
 
 
+
 // ========================================
 // DASHBOARD SHEET NAVIGATION
 // ========================================
@@ -5179,11 +5180,17 @@ function openDashboardSheet(page, fromHistory = false) {
 
     if (bottomSheet) {
 
+        // Check whether Bottom Sheet was closed before opening
+        const wasBottomSheetClosed =
+            bottomSheet.classList.contains("hidden");
+
         bottomSheet.classList.remove("hidden");
 
         // Animate only when Profile opens directly from its icon
         const animateProfileOpen =
-            page === "profile" && !fromHistory && !currentPage;
+            page === "profile" &&
+            !fromHistory &&
+            wasBottomSheetClosed;
 
         if (animateProfileOpen) {
 
@@ -5208,6 +5215,7 @@ function openDashboardSheet(page, fromHistory = false) {
 
     updateDashboardLanguageLabel();
 }
+
 
 
 
