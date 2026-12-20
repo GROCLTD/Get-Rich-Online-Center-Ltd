@@ -5094,11 +5094,11 @@ function showDashboardMainPage(page, button = null, fromHistory = false) {
 }
 
 
+
 // ========================================
 // DASHBOARD SHEET NAVIGATION
 // ========================================
 let dashboardSheetHistory = [];
-
 
 function openDashboardSheet(page, fromHistory = false) {
 
@@ -5119,12 +5119,6 @@ function openDashboardSheet(page, fromHistory = false) {
         console.error("Not a valid Dashboard Sheet page:", page);
         return;
     }
-
-    // Check whether the sheet is already open
-    const sheetAlreadyOpen =
-        bottomSheet &&
-        !bottomSheet.classList.contains("hidden") &&
-        bottomSheet.classList.contains("sheet-open");
 
     const currentPage =
         document.querySelector(
@@ -5186,18 +5180,13 @@ function openDashboardSheet(page, fromHistory = false) {
     if (bottomSheet) {
 
         bottomSheet.classList.remove("hidden");
+        bottomSheet.classList.remove("sheet-open");
 
-        // Animate only when opening the sheet for the first time
-        if (!sheetAlreadyOpen) {
-
-            bottomSheet.classList.remove("sheet-open");
-
+        requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    bottomSheet.classList.add("sheet-open");
-                });
+                bottomSheet.classList.add("sheet-open");
             });
-        }
+        });
     }
 
     if (page === "appearance") {
