@@ -5017,6 +5017,88 @@ async function loadClientProfile() {
 // ========================================
 let dashboardMainPage = "home";
 
+function showDashboardMainPage(page, button = null, fromHistory = false) {
+
+    const pageIds = {
+        home: "dashboard_home",
+        trading_accounts: "sheet_trading_accounts",
+        strategies: "sheet_strategies",
+        payments: "sheet_payments"
+    };
+
+    const selectedPage = document.getElementById(pageIds[page]);
+
+    if (!selectedPage) {
+        console.error("Dashboard main page not found:", page);
+        return;
+    }
+
+    const overlay = document.getElementById("dashboard_sheet_overlay");
+    const bottomSheet = document.getElementById("dashboard_bottom_sheet");
+
+    if (bottomSheet) {
+        bottomSheet.classList.remove("sheet-open");
+        bottomSheet.classList.add("hidden");
+    }
+
+    if (overlay) {
+        overlay.classList.add("hidden");
+    }
+
+    document.querySelectorAll(".dashboard-main-page").forEach(item => {
+        item.classList.add("hidden");
+    });
+
+    selectedPage.classList.remove("hidden");
+
+    dashboardMainPage = page;
+
+    document.querySelectorAll(".dashboard-nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        const index = {
+            home: 0,
+            trading_accounts: 1,
+            strategies: 2,
+            payments: 3
+        }[page];
+
+        document.querySelectorAll(".dashboard-nav-item")[index]?.classList.add("active");
+    }
+
+    if (!fromHistory) {
+        history.pushState(
+            {
+                pageId: "dashboard_page",
+                headerId: "",
+                dashboardMainPage: page
+            },
+            "",
+            "#dashboard_" + page
+        );
+    }
+
+    window.scrollTo(0, 0);
+
+    if (page === "trading_accounts") {
+        loadMT5Accounts();
+    }
+
+    if (page === "strategies") {
+        loadMyStrategies();
+    }
+}
+
+
+// ========================================
+// DASHBOARD SHEET NAVIGATION
+// ========================================
+let dashboardSheetHistory = [];
+
 
 function openDashboardSheet(page, fromHistory = false) {
 
@@ -5124,17 +5206,6 @@ function openDashboardSheet(page, fromHistory = false) {
 
     updateDashboardLanguageLabel();
 }
-
-
-    
-
-
-
-
-// ========================================
-// DASHBOARD SHEET NAVIGATION
-// ========================================
-let dashboardSheetHistory = [];
 
 
 // ========================================
