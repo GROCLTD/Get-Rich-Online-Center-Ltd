@@ -2199,25 +2199,26 @@ footer {
 /* MT5 SECURITY CARD */
 #sheet_trading_accounts .mt5-security-card {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 14px;
-    padding: 18px;
-    margin: 14px 0;
-    background: #edf6ff;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px;
+    margin: 0;
+    background: #f3f5f8;
     border: 1px solid #d8eaff;
-    border-radius: 14px;
+    border-radius: 10px;
     color: #174477;
+    text-align: left;
 }
 
 #sheet_trading_accounts .mt5-security-icon {
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    background: #dcecff;
+    background: transparent;
+    border: none;
+    padding: 0;
 }
 
 #sheet_trading_accounts .mt5-security-icon svg {
@@ -2225,11 +2226,18 @@ footer {
     height: 27px;
 }
 
+#sheet_trading_accounts .mt5-security-content {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
 #sheet_trading_accounts .mt5-security-content h3 {
     margin: 0 0 5px;
     font-size: 14px;
     font-weight: 750;
     color: #174477;
+    text-align: left;
 }
 
 #sheet_trading_accounts .mt5-security-content p {
@@ -2237,6 +2245,7 @@ footer {
     font-size: 12px;
     line-height: 1.5;
     color: #54718f;
+    text-align: left;
 }
 
 /* ADD ACCOUNT CARD */
@@ -3617,10 +3626,9 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
         </div>
 
         <div class="mt5-security-content">
-            <h3>Your account is secure</h3>
+            <h3>Your accounts are secure</h3>
             <p>
-                Your MT5 account information is protected.
-                We keep your trading account details secure.
+                You can add and manager your MT5 accounts here.
             </p>
         </div>
 
@@ -3635,8 +3643,8 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
             </div>
 
             <div class="mt5-add-content">
-                <h3>Add Account</h3>
-                <p>Add your MT5 trading account to get started.</p>
+                <h3>Add Trading Account</h3>
+                <p>Connect a new MT5 trading account to get started.</p>
             </div>
 
             <div class="mt5-add-arrow">＋</div>
