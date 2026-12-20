@@ -5130,38 +5130,47 @@ function openDashboardSheet(page, fromHistory = false) {
             "#dashboard_bottom_sheet .dashboard-sheet-page:not(.hidden)"
         );
 
-    if (!fromHistory) {
+       if (!fromHistory) {
 
-        let nextHistory = [...dashboardSheetHistory];
+       const wasBottomSheetClosed =
+           bottomSheet.classList.contains("hidden");
 
-        if (currentPage && currentPage.id !== selectedPage.id) {
+       let nextHistory = wasBottomSheetClosed
+           ? []
+           : [...dashboardSheetHistory];
 
-            nextHistory.push(
-                currentPage.id.replace("sheet_", "")
-            );
+       if (
+           !wasBottomSheetClosed &&
+           currentPage &&
+           currentPage.id !== selectedPage.id
+       ) {
+           nextHistory.push(
+               currentPage.id.replace("sheet_", "")
+           );
+       }
 
-        } else if (!currentPage) {
+       const shouldPushHistory =
+           wasBottomSheetClosed ||
+           !currentPage ||
+           currentPage.id !== selectedPage.id;
 
-            nextHistory = [];
-        }
+       if (shouldPushHistory) {
 
-        if (!currentPage || currentPage.id !== selectedPage.id) {
+           history.pushState(
+               {
+                   pageId: "dashboard_page",
+                   headerId: "",
+                   dashboardSheetPage: page,
+                   dashboardSheetHistory: nextHistory,
+                   dashboardMainPage: dashboardMainPage || "home"
+               },
+               "",
+               "#dashboard_" + page
+           );
+       }
 
-            history.pushState(
-                {
-                    pageId: "dashboard_page",
-                    headerId: "",
-                    dashboardSheetPage: page,
-                    dashboardSheetHistory: nextHistory,
-                    dashboardMainPage: dashboardMainPage || "home"
-                },
-                "",
-                "#dashboard_" + page
-            );
-        }
-
-        dashboardSheetHistory = nextHistory;
-    }
+       dashboardSheetHistory = nextHistory;
+   }
 
     document.querySelectorAll(
         "#dashboard_bottom_sheet .dashboard-sheet-page"
