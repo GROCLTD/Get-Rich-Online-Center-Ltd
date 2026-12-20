@@ -1039,10 +1039,7 @@ footer {
     color: #ffffff;
     position: sticky;
     top: 0;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px;
-    margin: 0;
+    padding: 10px clamp(15px, 5vw, 50px);
     z-index: 1500;
 }
    
@@ -1054,14 +1051,13 @@ footer {
     justify-content: space-between;
     gap: 5px;
     box-sizing: border-box;
-   position: sticky;
+
 }
    
 .dashboard-header-text {
     flex: 1;
     min-width: 0;
     text-align: left;
-   position: sticky;
 }
 
 .dashboard-brand-icon {
