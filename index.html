@@ -5017,81 +5017,116 @@ async function loadClientProfile() {
 // ========================================
 let dashboardMainPage = "home";
 
-function showDashboardMainPage(page, button = null, fromHistory = false) {
 
-    const pageIds = {
-        home: "dashboard_home",
-        trading_accounts: "sheet_trading_accounts",
-        strategies: "sheet_strategies",
-        payments: "sheet_payments"
-    };
+function openDashboardSheet(page, fromHistory = false) {
 
-    const selectedPage = document.getElementById(pageIds[page]);
+    const overlay =
+        document.getElementById("dashboard_sheet_overlay");
 
-    if (!selectedPage) {
-        console.error("Dashboard main page not found:", page);
+    const bottomSheet =
+        document.getElementById("dashboard_bottom_sheet");
+
+    const selectedPage =
+        document.getElementById("sheet_" + page);
+
+    // Only allow actual Bottom Sheet pages
+    if (
+        !selectedPage ||
+        !selectedPage.classList.contains("dashboard-sheet-page")
+    ) {
+        console.error("Not a valid Dashboard Sheet page:", page);
         return;
     }
 
-    const overlay = document.getElementById("dashboard_sheet_overlay");
-    const bottomSheet = document.getElementById("dashboard_bottom_sheet");
+    // Check whether the sheet is already open
+    const sheetAlreadyOpen =
+        bottomSheet &&
+        !bottomSheet.classList.contains("hidden") &&
+        bottomSheet.classList.contains("sheet-open");
 
-    if (bottomSheet) {
-        bottomSheet.classList.remove("sheet-open");
-        bottomSheet.classList.add("hidden");
+    const currentPage =
+        document.querySelector(
+            "#dashboard_bottom_sheet .dashboard-sheet-page:not(.hidden)"
+        );
+
+    if (!fromHistory) {
+
+        let nextHistory = [...dashboardSheetHistory];
+
+        if (currentPage && currentPage.id !== selectedPage.id) {
+
+            nextHistory.push(
+                currentPage.id.replace("sheet_", "")
+            );
+
+        } else if (!currentPage) {
+
+            nextHistory = [];
+        }
+
+        if (!currentPage || currentPage.id !== selectedPage.id) {
+
+            history.pushState(
+                {
+                    pageId: "dashboard_page",
+                    headerId: "",
+                    dashboardSheetPage: page,
+                    dashboardSheetHistory: nextHistory,
+                    dashboardMainPage: dashboardMainPage || "home"
+                },
+                "",
+                "#dashboard_" + page
+            );
+        }
+
+        dashboardSheetHistory = nextHistory;
     }
 
-    if (overlay) {
-        overlay.classList.add("hidden");
-    }
-
-    document.querySelectorAll(".dashboard-main-page").forEach(item => {
+    document.querySelectorAll(
+        "#dashboard_bottom_sheet .dashboard-sheet-page"
+    ).forEach(item => {
         item.classList.add("hidden");
     });
 
     selectedPage.classList.remove("hidden");
 
-    dashboardMainPage = page;
+    const sheetContent =
+        document.getElementById("dashboard_sheet_content");
 
-    document.querySelectorAll(".dashboard-nav-item").forEach(item => {
-        item.classList.remove("active");
-    });
-
-    if (button) {
-        button.classList.add("active");
-    } else {
-        const index = {
-            home: 0,
-            trading_accounts: 1,
-            strategies: 2,
-            payments: 3
-        }[page];
-
-        document.querySelectorAll(".dashboard-nav-item")[index]?.classList.add("active");
+    if (sheetContent) {
+        sheetContent.scrollTop = 0;
     }
 
-    if (!fromHistory) {
-        history.pushState(
-            {
-                pageId: "dashboard_page",
-                headerId: "",
-                dashboardMainPage: page
-            },
-            "",
-            "#dashboard_" + page
-        );
+    if (overlay) {
+        overlay.classList.remove("hidden");
     }
 
-    window.scrollTo(0, 0);
+    if (bottomSheet) {
 
-    if (page === "trading_accounts") {
-        loadMT5Accounts();
+        bottomSheet.classList.remove("hidden");
+
+        // Animate only when opening the sheet for the first time
+        if (!sheetAlreadyOpen) {
+
+            bottomSheet.classList.remove("sheet-open");
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    bottomSheet.classList.add("sheet-open");
+                });
+            });
+        }
     }
 
-    if (page === "strategies") {
-        loadMyStrategies();
+    if (page === "appearance") {
+        updateDashboardAppearance();
     }
+
+    updateDashboardLanguageLabel();
 }
+
+
+
 
 
 // ========================================
