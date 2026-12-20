@@ -2263,6 +2263,30 @@ footer {
     overflow: hidden;
 }
 
+
+/* ADD ACCOUNT CARD - DEVICE THEME */
+#sheet_trading_accounts .mt5-add-account-card {
+    background: var(--card-bg, #ffffff);
+    color: var(--text-color, #17243a);
+}
+
+@media (prefers-color-scheme: dark) {
+    #sheet_trading_accounts .mt5-add-account-card {
+        background: #1e293b;
+        color: #f1f5f9;
+        border-color: #334155;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    #sheet_trading_accounts .mt5-add-account-card {
+        background: #f3f5f8;
+        color: #17243a;
+        border-color: #e5eaf1;
+    }
+}
+
+
 #sheet_trading_accounts .mt5-add-account-card summary {
     display: flex;
     flex-direction: row;
@@ -2350,28 +2374,7 @@ footer {
 
 
 
-/* ADD ACCOUNT CARD - DEVICE THEME */
-#sheet_trading_accounts .mt5-add-account-card {
-    background: var(--card-bg, #ffffff);
-    color: var(--text-color, #17243a);
-    padding: 10px clamp(15px, 5vw, 50px);
-}
 
-@media (prefers-color-scheme: dark) {
-    #sheet_trading_accounts .mt5-add-account-card {
-        background: #1e293b;
-        color: #f1f5f9;
-        border-color: #334155;
-    }
-}
-
-@media (prefers-color-scheme: light) {
-    #sheet_trading_accounts .mt5-add-account-card {
-        background: #f3f5f8;
-        color: #17243a;
-        border-color: #e5eaf1;
-    }
-}
    
 /* ********************************************
    PARTICULAR COLOR
