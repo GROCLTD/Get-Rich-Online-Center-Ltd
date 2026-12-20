@@ -5017,6 +5017,7 @@ async function loadClientProfile() {
 // ========================================
 let dashboardMainPage = "home";
 
+
 function openDashboardSheet(page, fromHistory = false) {
 
     const overlay =
@@ -5123,6 +5124,9 @@ function openDashboardSheet(page, fromHistory = false) {
 
     updateDashboardLanguageLabel();
 }
+
+
+    
 
 
 
@@ -5131,115 +5135,6 @@ function openDashboardSheet(page, fromHistory = false) {
 // DASHBOARD SHEET NAVIGATION
 // ========================================
 let dashboardSheetHistory = [];
-
-
-function openDashboardSheet(page, fromHistory = false) {
-
-    const overlay =
-        document.getElementById("dashboard_sheet_overlay");
-
-    const bottomSheet =
-        document.getElementById("dashboard_bottom_sheet");
-
-    const selectedPage =
-        document.getElementById("sheet_" + page);
-
-    // Only allow actual Bottom Sheet pages
-    if (
-        !selectedPage ||
-        !selectedPage.classList.contains("dashboard-sheet-page")
-    ) {
-        console.error("Not a valid Dashboard Sheet page:", page);
-        return;
-    }
-
-    // Check whether the sheet is already open
-    const sheetAlreadyOpen =
-        bottomSheet &&
-        !bottomSheet.classList.contains("hidden") &&
-        bottomSheet.classList.contains("sheet-open");
-
-    const currentPage =
-        document.querySelector(
-            "#dashboard_bottom_sheet .dashboard-sheet-page:not(.hidden)"
-        );
-
-    if (!fromHistory) {
-
-        let nextHistory = [...dashboardSheetHistory];
-
-        if (currentPage && currentPage.id !== selectedPage.id) {
-
-            nextHistory.push(
-                currentPage.id.replace("sheet_", "")
-            );
-
-        } else if (!currentPage) {
-
-            nextHistory = [];
-        }
-
-        if (!currentPage || currentPage.id !== selectedPage.id) {
-
-            history.pushState(
-                {
-                    pageId: "dashboard_page",
-                    headerId: "",
-                    dashboardSheetPage: page,
-                    dashboardSheetHistory: nextHistory,
-                    dashboardMainPage: dashboardMainPage || "home"
-                },
-                "",
-                "#dashboard_" + page
-            );
-        }
-
-        dashboardSheetHistory = nextHistory;
-    }
-
-    document.querySelectorAll(
-        "#dashboard_bottom_sheet .dashboard-sheet-page"
-    ).forEach(item => {
-        item.classList.add("hidden");
-    });
-
-    selectedPage.classList.remove("hidden");
-
-    const sheetContent =
-        document.getElementById("dashboard_sheet_content");
-
-    if (sheetContent) {
-        sheetContent.scrollTop = 0;
-    }
-
-    if (overlay) {
-        overlay.classList.remove("hidden");
-    }
-
-    if (bottomSheet) {
-
-        bottomSheet.classList.remove("hidden");
-
-        // Animate only when opening the sheet for the first time
-        if (!sheetAlreadyOpen) {
-
-            bottomSheet.classList.remove("sheet-open");
-
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    bottomSheet.classList.add("sheet-open");
-                });
-            });
-        }
-    }
-
-    if (page === "appearance") {
-        updateDashboardAppearance();
-    }
-
-    updateDashboardLanguageLabel();
-}
-
 
 
 // ========================================
