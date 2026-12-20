@@ -2194,153 +2194,160 @@ footer {
 
 
 
-/* ========================================
-   MT5 ACCOUNTS - NEW CARD DESIGN
-   CSS ONLY - KEEP EXISTING JAVASCRIPT
-======================================== */
-#sheet_trading_accounts > .card {
-    background: #ffffff;
-    border: 1px solid #e8edf4;
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 16px;
-    box-shadow: 0 3px 12px rgba(20, 40, 70, 0.045);
-    color: #17243a;
-}
 
-#sheet_trading_accounts > .card h3 {
-    color: #17243a;
-    font-size: 15px;
-    font-weight: 750;
-    margin: 0 0 14px;
-}
-
-/* ACCOUNT LIST */
-#mt5_accounts_list {
+    
+/* MT5 SECURITY CARD */
+#sheet_trading_accounts .mt5-security-card {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    margin: 14px 0;
+    background: #edf6ff;
+    border: 1px solid #d8eaff;
+    border-radius: 14px;
+    color: #174477;
 }
 
-/* ACCOUNT CARD */
-#mt5_accounts_list > .profile-detail-item {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 7px 10px;
-    width: 100%;
-    padding: 15px;
-    margin: 0;
-    background: #ffffff;
-    border: 1px solid #e5eaf1;
-    border-radius: 13px;
-    box-shadow: 0 3px 10px rgba(20, 40, 70, 0.04);
-    color: #26364d;
+#sheet_trading_accounts .mt5-security-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #dcecff;
 }
 
-/* BROKER NAME */
-#mt5_accounts_list > .profile-detail-item > strong {
-    grid-column: 1;
-    grid-row: 1;
-    display: block;
-    color: #173b70;
-    font-size: 15px;
+#sheet_trading_accounts .mt5-security-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+#sheet_trading_accounts .mt5-security-content h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
     font-weight: 750;
-    line-height: 1.4;
-    margin: 0;
+    color: #174477;
 }
 
-/* SERVER AND ACCOUNT TYPE */
-#mt5_accounts_list > .profile-detail-item > div:nth-child(2) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    color: #718096;
+#sheet_trading_accounts .mt5-security-content p {
+    margin: 0;
     font-size: 12px;
     line-height: 1.5;
-    overflow-wrap: anywhere;
+    color: #54718f;
 }
 
-/* ACCOUNT STATUS */
-#mt5_accounts_list > .profile-detail-item > div:nth-child(3) {
-    grid-column: 1;
-    grid-row: 3;
-    width: fit-content;
-    padding: 4px 9px;
-    border-radius: 20px;
-    background: #fff4df;
-    color: #a76500;
-    font-size: 11px;
-    font-weight: 700;
+/* ADD ACCOUNT CARD */
+#sheet_trading_accounts .mt5-add-account-card {
+    margin: 0 0 16px;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #e5eaf1);
+    border-radius: 14px;
+    overflow: hidden;
 }
 
-/* VERIFICATION */
-#mt5_accounts_list > .profile-detail-item > div:nth-child(4) {
-    grid-column: 1;
-    grid-row: 4;
-    color: #68778b;
-    font-size: 11px;
-}
-
-/* BALANCE */
-#mt5_accounts_list > .profile-detail-item > div:nth-child(5) {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: center;
-    text-align: right;
-    color: #718096;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* HIDE EXTRA DETAILS WITHOUT CHANGING JAVASCRIPT */
-#mt5_accounts_list > .profile-detail-item > div:nth-child(n+6) {
-    display: none;
-}
-
-/* DELETE BUTTON */
-#mt5_accounts_list > .profile-detail-item > button {
-    grid-column: 1 / -1;
-    grid-row: 5;
-    width: 100%;
-    min-height: 38px;
-    margin: 5px 0 0 !important;
-    padding: 8px 12px;
-    border: 1px solid #f3d1d1;
-    border-radius: 9px;
-    background: #fff5f5;
-    color: #d12f36;
-    font-size: 12px;
-    font-weight: 700;
+#sheet_trading_accounts .mt5-add-account-card summary {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    list-style: none;
     cursor: pointer;
 }
 
-#mt5_accounts_list > .profile-detail-item > button:active {
-    transform: scale(.98);
-}
-
-/* EMPTY / LOADING MESSAGES */
-#mt5_accounts_list:empty {
+#sheet_trading_accounts .mt5-add-account-card summary::-webkit-details-marker {
     display: none;
 }
 
-#mt5_accounts_list:not(:has(.profile-detail-item)) {
-    color: #8491a3;
-    font-size: 13px;
-    line-height: 1.6;
+#sheet_trading_accounts .mt5-add-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eaf2ff;
+    color: #2468b5;
 }
 
-/* MOBILE WIDTH */
-@media (max-width: 480px) {
-    #sheet_trading_accounts > .card {
-        padding: 13px;
+#sheet_trading_accounts .mt5-add-icon span {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+#sheet_trading_accounts .mt5-add-content {
+    flex: 1;
+}
+
+#sheet_trading_accounts .mt5-add-content h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 750;
+    color: var(--text-color, #17243a);
+}
+
+#sheet_trading_accounts .mt5-add-content p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted-text, #7b8798);
+}
+
+#sheet_trading_accounts .mt5-add-arrow {
+    color: #2468b5;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+#sheet_trading_accounts .mt5-add-account-card[open] .mt5-add-arrow {
+    transform: rotate(45deg);
+}
+
+/* FORM INSIDE ADD ACCOUNT CARD */
+#sheet_trading_accounts .mt5-add-form {
+    padding: 16px;
+    border-top: 1px solid var(--border-color, #e5eaf1);
+}
+
+#sheet_trading_accounts .mt5-add-form h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+}
+
+#sheet_trading_accounts .mt5-add-form p {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#sheet_trading_accounts .mt5-existing-accounts-card {
+    margin-top: 16px;
+}
+
+/* DARK THEME */
+@media (prefers-color-scheme: dark) {
+    #sheet_trading_accounts .mt5-security-card {
+        background: #172c43;
+        border-color: #294866;
     }
 
-    #mt5_accounts_list > .profile-detail-item {
-        padding: 13px;
+    #sheet_trading_accounts .mt5-security-content h3 {
+        color: #c5e1ff;
+    }
+
+    #sheet_trading_accounts .mt5-security-content p {
+        color: #a5bed8;
+    }
+
+    #sheet_trading_accounts .mt5-add-icon {
+        background: #203a59;
+        color: #8fc1ff;
     }
 }
+
 
    
 /* ********************************************
@@ -3555,111 +3562,155 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
 
 
-   <!-- ========================================
+   
+<!-- ========================================
      MT5 TRADING ACCOUNTS MAIN PAGE
-   ======================================== -->
-   <div class="dashboard-main-page hidden" id="sheet_trading_accounts">
+======================================== -->
+<div class="dashboard-main-page hidden" id="sheet_trading_accounts">
 
-       <header class="main-header dashboard-page-header">
-           <div class="dashboard-header-content">
+    <header class="main-header dashboard-page-header">
+        <div class="dashboard-header-content">
+            <div class="dashboard-header-text">
+                <h2>MT5 Trading Accounts</h2>
+            </div>
 
-               <div class="dashboard-header-text">
-                   <h2>MT5 Trading Accounts</h2>
-               </div>
+            <span class="dashboard-profile-button"
+                  onclick="openDashboardSheet('profile')"
+                  aria-label="Profile">
+                <svg viewBox="0 0 50 50"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+                    <circle cx="25" cy="25" r="21"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"/>
+                    <circle cx="25" cy="19" r="7"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"/>
+                    <path d="M12 39c2-8 8-12 13-12s11 4 13 12"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          stroke-linecap="round"/>
+                </svg>
+            </span>
+        </div>
+    </header>
 
-               <span class="dashboard-profile-button"
-                     onclick="openDashboardSheet('profile')"
-                     aria-label="Profile">
+    <!-- SECURITY CARD -->
+    <div class="mt5-security-card">
 
-                   <svg viewBox="0 0 50 50"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
+        <div class="mt5-security-icon">
+            <svg viewBox="0 0 48 48" fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 4L40 10V21C40 31 33 39 24 44C15 39 8 31 8 21V10L24 4Z"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linejoin="round"/>
+                <path d="M16 24L21 29L32 18"
+                      stroke="currentColor"
+                      stroke-width="2.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
 
-                       <circle cx="25" cy="25" r="21"
-                               fill="none"
-                               stroke="currentColor"
-                               stroke-width="2.5"/>
+        <div class="mt5-security-content">
+            <h3>Your account is secure</h3>
+            <p>
+                Your MT5 account information is protected.
+                We keep your trading account details secure.
+            </p>
+        </div>
 
-                       <circle cx="25" cy="18" r="7"
-                               fill="none"
-                               stroke="currentColor"
-                               stroke-width="2.5"/>
+    </div>
 
-                       <path d="
-                           M12 39
-                           C13 31 19 28 25 28
-                           C31 28 37 31 38 39"
-                           fill="none"
-                           stroke="currentColor"
-                           stroke-width="2.5"
-                           stroke-linecap="round"/>
+    <!-- ADD ACCOUNT CARD -->
+    <details class="mt5-add-account-card">
 
-                   </svg>
+        <summary>
+            <div class="mt5-add-icon">
+                <span>+</span>
+            </div>
 
-               </span>
+            <div class="mt5-add-content">
+                <h3>Add Account</h3>
+                <p>Add your MT5 trading account to get started.</p>
+            </div>
 
-           </div>
-       </header>
+            <div class="mt5-add-arrow">＋</div>
+        </summary>
 
-       <div class="card">
-           <h3>Add Trading Account</h3>
+        <!-- ADD ACCOUNT FORM -->
+        <div class="mt5-add-form">
 
-           <p>Enter your MT5 account details. Do not enter your MT5 password here.</p>
+            <h3>MT5 Account Details</h3>
 
-           <label for="mt5_broker">Broker</label>
-           <select id="mt5_broker">
-               <option value="XM">XM</option>
-               <option value="HFM">HFM</option>
-               <option value="Exness">Exness</option>
-               <option value="IC Markets">IC Markets</option>
-               <option value="Pepperstone">Pepperstone</option>
-               <option value="RoboForex">RoboForex</option>
-               <option value="Deriv">Deriv</option>
-               <option value="Other">Other Broker</option>
-           </select>
+            <p>
+                Enter your MT5 account details.
+                Do not enter your MT5 password here.
+            </p>
 
-           <label for="mt5_server">MT5 Server</label>
-           <input type="text" id="mt5_server"
-                  placeholder="Example: XMGlobal-MT5 7">
+            <label for="mt5_broker">Broker</label>
+            <select id="mt5_broker">
+                <option value="XM">XM</option>
+                <option value="HFM">HFM</option>
+                <option value="Exness">Exness</option>
+                <option value="IC Markets">IC Markets</option>
+                <option value="Pepperstone">Pepperstone</option>
+                <option value="RoboForex">RoboForex</option>
+                <option value="Deriv">Deriv</option>
+                <option value="Other">Other Broker</option>
+            </select>
 
-           <label for="mt5_account_login">MT5 Account Number</label>
-           <input type="text" id="mt5_account_login"
-                  inputmode="numeric"
-                  placeholder="Enter your MT5 account number">
+            <label for="mt5_server">MT5 Server</label>
+            <input type="text" id="mt5_server"
+                   placeholder="Example: XMGlobal-MT5 7">
 
-           <label for="mt5_account_type">Account Type</label>
-           <select id="mt5_account_type">
-               <option value="demo">Demo</option>
-               <option value="real">Real</option>
-           </select>
+            <label for="mt5_account_login">MT5 Account Number</label>
+            <input type="text" id="mt5_account_login"
+                   inputmode="numeric"
+                   placeholder="Enter your MT5 account number">
 
-           <label for="mt5_account_category">Account Category</label>
-           <select id="mt5_account_category">
-               <option value="standard">Standard</option>
-               <option value="micro">Micro</option>
-               <option value="cent">Cent</option>
-               <option value="zero">Zero</option>
-               <option value="ecn">ECN</option>
-               <option value="pro">Pro</option>
-               <option value="other">Other</option>
-           </select>
+            <label for="mt5_account_type">Account Type</label>
+            <select id="mt5_account_type">
+                <option value="demo">Demo</option>
+                <option value="real">Real</option>
+            </select>
 
-           <button type="button" onclick="addMT5Account()">
-               Add MT5 Account
-           </button>
+            <label for="mt5_account_category">Account Category</label>
+            <select id="mt5_account_category">
+                <option value="standard">Standard</option>
+                <option value="micro">Micro</option>
+                <option value="cent">Cent</option>
+                <option value="zero">Zero</option>
+                <option value="ecn">ECN</option>
+                <option value="pro">Pro</option>
+                <option value="other">Other</option>
+            </select>
 
-           <p id="mt5_account_message" role="status"></p>
-       </div>
+            <button type="button" onclick="addMT5Account()">
+                Add MT5 Account
+            </button>
 
-       <div class="card">
-           <h3>My Trading Accounts</h3>
+            <p id="mt5_account_message" role="status"></p>
 
-           <div id="mt5_accounts_list">
-               Open this page to load your accounts.
-           </div>
-       </div>
+        </div>
+    </details>
 
-   </div>
+    <!-- EXISTING ACCOUNTS -->
+    <div class="card mt5-existing-accounts-card">
+        <h3>My Trading Accounts</h3>
+
+        <div id="mt5_accounts_list">
+            Open this page to load your accounts.
+        </div>
+    </div>
+
+</div>
+
+               
    
 
    <!-- ========================================
