@@ -5038,12 +5038,6 @@ function openDashboardSheet(page, fromHistory = false) {
         return;
     }
 
-    // Check whether the sheet is already open
-    const sheetAlreadyOpen =
-        bottomSheet &&
-        !bottomSheet.classList.contains("hidden") &&
-        bottomSheet.classList.contains("sheet-open");
-
     const currentPage =
         document.querySelector(
             "#dashboard_bottom_sheet .dashboard-sheet-page:not(.hidden)"
@@ -5104,18 +5098,13 @@ function openDashboardSheet(page, fromHistory = false) {
     if (bottomSheet) {
 
         bottomSheet.classList.remove("hidden");
+        bottomSheet.classList.remove("sheet-open");
 
-        // Animate only when opening the sheet for the first time
-        if (!sheetAlreadyOpen) {
-
-            bottomSheet.classList.remove("sheet-open");
-
+        requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    bottomSheet.classList.add("sheet-open");
-                });
+                bottomSheet.classList.add("sheet-open");
             });
-        }
+        });
     }
 
     if (page === "appearance") {
@@ -5124,8 +5113,6 @@ function openDashboardSheet(page, fromHistory = false) {
 
     updateDashboardLanguageLabel();
 }
-
-
 
 
 
