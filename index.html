@@ -2320,16 +2320,27 @@ footer {
 }
 
 #sheet_trading_accounts .mt5-add-arrow {
-    color: #2563eb;
-    font-size: 12px;
-    font-weight: 700;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 5px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
     white-space: nowrap;
 }
 
+#sheet_trading_accounts .close-label {
+    display: none;
+    font-size: 30px;
+    line-height: 12px;
+}
 
+#sheet_trading_accounts .mt5-add-account-card[open] .add-label {
+    display: none;
+}
 
-#sheet_trading_accounts .mt5-add-account-card[open] .mt5-add-arrow {
-    transform: rotate(45deg);
+#sheet_trading_accounts .mt5-add-account-card[open] .close-label {
+    display: inline;
 }
 
    
@@ -2469,6 +2480,7 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
 </style>
 
+   
 </head>
 
 <body>
@@ -3621,7 +3633,11 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
                 <p>Connect a new MT5 trading account to get started.</p>
             </div>
 
-            <div class="mt5-add-arrow">Add Account</div>
+            <div class="mt5-add-arrow">
+                <span class="add-label">Add Account</span>
+                <span class="close-label">×</span>
+            </div>
+           
         </summary>
 
         <!-- ADD ACCOUNT FORM -->
