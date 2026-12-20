@@ -2330,17 +2330,22 @@ footer {
     white-space: nowrap;
 }
 
-#sheet_trading_accounts .close-label {
-    display: none;
-    font-size: 30px;
-}
-
+#sheet_trading_accounts .close-label,
 #sheet_trading_accounts .mt5-add-account-card[open] .add-label {
     display: none;
 }
 
+#sheet_trading_accounts .mt5-add-account-card[open] .mt5-add-arrow {
+    background: transparent;
+    padding: 0;
+    color: #000000;
+}
+
+
 #sheet_trading_accounts .mt5-add-account-card[open] .close-label {
     display: inline;
+    font-size: 25px;
+    font-weight: 400;
 }
 
    
