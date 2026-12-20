@@ -2321,43 +2321,32 @@ footer {
 
 /* ADD ACCOUNT BUTTON */
 #sheet_trading_accounts .mt5-add-arrow {
-    background: #2563eb !important;
-    color: #ffffff !important;
-    padding: 5px;
-    margin: 5px;
-    border-radius: 5px;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
+   background: #2563eb;
+   color: #ffffff !important;
+   padding: 5px;
+   margin: 5px;
+   border-radius: 5px;
+   font-size: 11px;
+   font-weight: 600;
+   white-space: nowrap;
 }
 
-/* DEFAULT STATE - ADD ACCOUNT */
-#sheet_trading_accounts .mt5-add-account-card:not([open]) .add-label {
-    display: inline !important;
-}
-
-#sheet_trading_accounts .mt5-add-account-card:not([open]) .close-label {
-    display: none !important;
-}
-
-/* OPEN STATE - HIDE ADD ACCOUNT */
+#sheet_trading_accounts .close-label,
 #sheet_trading_accounts .mt5-add-account-card[open] .add-label {
-    display: none !important;
+   display: none;
 }
 
-/* OPEN STATE - SHOW BLACK X */
 #sheet_trading_accounts .mt5-add-account-card[open] .mt5-add-arrow {
-    background: transparent !important;
-    padding: 0;
-    margin: 5px;
-    color: #000000 !important;
+   background: transparent;
+   padding: 0;
+   color: #000000;
 }
 
 #sheet_trading_accounts .mt5-add-account-card[open] .close-label {
-    display: inline !important;
+    display: inline;
+    color: #000000 !important;
     font-size: 30px;
     font-weight: 400;
-    color: #000000 !important;
 }
 
    
