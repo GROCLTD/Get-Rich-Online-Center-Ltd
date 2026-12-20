@@ -5037,16 +5037,14 @@ function showDashboardMainPage(page, button = null, fromHistory = false) {
     const bottomSheet = document.getElementById("dashboard_bottom_sheet");
 
     // Close Bottom Sheet through its normal closing function
-    if (
-        bottomSheet &&
-        !bottomSheet.classList.contains("hidden")
-    ) {
-        hideDashboardSheet();
-    }
+    if (bottomSheet) {  
+        bottomSheet.classList.remove("sheet-open");  
+        bottomSheet.classList.add("hidden");  
+     }  
 
-    if (overlay) {
-        overlay.classList.add("hidden");
-    }
+     if (overlay) {  
+         overlay.classList.add("hidden");  
+     }  
 
     document.querySelectorAll(".dashboard-main-page").forEach(item => {
         item.classList.add("hidden");
