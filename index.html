@@ -2203,7 +2203,6 @@ footer {
     align-items: center;
     justify-content: flex-start;
     gap: 5px;
-    padding: 5px;
     margin-block: 20px;
     background: #d8eaff;
     border-radius: 10px;
@@ -2215,7 +2214,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #16a34a;
+    background: transparent;
     border: none;
     padding: 0;
 }
@@ -2223,8 +2222,11 @@ footer {
 #sheet_trading_accounts .mt5-security-icon svg {
     width: 30px;
     height: 30px;
-    stroke: #ffffff;
-    color: #ffffff;
+    fill: #16a34a;
+}
+
+#sheet_trading_accounts .mt5-security-icon svg path:last-child {
+    fill: #ffffff;
 }
 
 #sheet_trading_accounts .mt5-security-content {
