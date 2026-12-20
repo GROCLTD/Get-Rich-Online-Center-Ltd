@@ -5094,6 +5094,7 @@ function showDashboardMainPage(page, button = null, fromHistory = false) {
 }
 
 
+
 // ========================================
 // DASHBOARD SHEET NAVIGATION
 // ========================================
@@ -5179,13 +5180,26 @@ function openDashboardSheet(page, fromHistory = false) {
     if (bottomSheet) {
 
         bottomSheet.classList.remove("hidden");
-        bottomSheet.classList.remove("sheet-open");
 
-        requestAnimationFrame(() => {
+        // Animate only when Profile opens directly from its icon
+        const animateProfileOpen =
+            page === "profile" && !fromHistory && !currentPage;
+
+        if (animateProfileOpen) {
+
+            bottomSheet.classList.add("profile-sheet-animation");
+            bottomSheet.classList.remove("sheet-open");
+
             requestAnimationFrame(() => {
-                bottomSheet.classList.add("sheet-open");
+                requestAnimationFrame(() => {
+                    bottomSheet.classList.add("sheet-open");
+                });
             });
-        });
+
+        } else {
+
+            bottomSheet.classList.add("sheet-open");
+        }
     }
 
     if (page === "appearance") {
@@ -5194,6 +5208,7 @@ function openDashboardSheet(page, fromHistory = false) {
 
     updateDashboardLanguageLabel();
 }
+
 
 
 
@@ -5224,11 +5239,15 @@ function hideDashboardSheet() {
 
     if (!bottomSheet || !overlay) return;
 
+    const animateProfileClose =
+        bottomSheet.classList.contains("profile-sheet-animation");
+
     bottomSheet.classList.remove("sheet-open");
 
-    setTimeout(() => {
+    const finishClosing = () => {
 
         bottomSheet.classList.add("hidden");
+        bottomSheet.classList.remove("profile-sheet-animation");
         overlay.classList.add("hidden");
 
         dashboardSheetHistory = [];
@@ -5238,10 +5257,14 @@ function hideDashboardSheet() {
         ).forEach(item => {
             item.classList.add("hidden");
         });
+    };
 
-    }, 350);
+    if (animateProfileClose) {
+        setTimeout(finishClosing, 350);
+    } else {
+        finishClosing();
+    }
 }
-
 
 // ========================================
 // CLOSE DASHBOARD SHEET
