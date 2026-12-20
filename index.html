@@ -5036,9 +5036,12 @@ function showDashboardMainPage(page, button = null, fromHistory = false) {
     const overlay = document.getElementById("dashboard_sheet_overlay");
     const bottomSheet = document.getElementById("dashboard_bottom_sheet");
 
-    if (bottomSheet) {
-        bottomSheet.classList.remove("sheet-open");
-        bottomSheet.classList.add("hidden");
+    // Close Bottom Sheet through its normal closing function
+    if (
+        bottomSheet &&
+        !bottomSheet.classList.contains("hidden")
+    ) {
+        hideDashboardSheet();
     }
 
     if (overlay) {
