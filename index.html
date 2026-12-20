@@ -2319,6 +2319,17 @@ footer {
     text-align: left;
 }
 
+#sheet_trading_accounts .mt5-add-button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 #sheet_trading_accounts .mt5-add-arrow {
     color: #2468b5;
     font-size: 22px;
@@ -3618,7 +3629,11 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
                 <p>Connect a new MT5 trading account to get started.</p>
             </div>
 
-            <div class="mt5-add-arrow">＋</div>
+            <div class="mt5-add-arrow">
+                <button type="button" class="mt5-add-button">
+                    Add Account
+                </button>
+            </div>
         </summary>
 
         <!-- ADD ACCOUNT FORM -->
