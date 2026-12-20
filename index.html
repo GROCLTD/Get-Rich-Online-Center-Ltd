@@ -2189,7 +2189,10 @@ footer {
 }
 
 
-/* MT5 SECURITY CARD */
+
+/* ========================================
+   MT5 SECURITY CARD
+======================================== */
 #sheet_trading_accounts .mt5-security-card {
     display: flex;
     flex-direction: row;
@@ -2229,7 +2232,6 @@ footer {
     stroke: #ffffff;
 }
 
-
 #sheet_trading_accounts .mt5-security-content {
     flex: 1;
     min-width: 0;
@@ -2253,47 +2255,19 @@ footer {
 }
 
 
-   
-/* ADD ACCOUNT CARD */
+/* ========================================
+   ADD ACCOUNT CARD
+======================================== */
 #sheet_trading_accounts .mt5-add-account-card {
-    margin-bottom: 20px;
-    background: #f3f5f8;
-    border: 1px solid #e5eaf1;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-/* MT5 ACCOUNT FORM CARD */
-#sheet_trading_accounts .mt5-account-form-card {
     display: block;
-    margin: 10px 0;
-    padding: 15px;
+    margin-bottom: 20px;
+    background: transparent !important;
+    border: none !important;
     border-radius: 10px;
-    background: #ffffff;
-    color: #17243a;
-    border: 1px solid #e5eaf1;
+    overflow: visible;
 }
 
-/* DARK DEVICE */
-@media (prefers-color-scheme: dark) {
-    #sheet_trading_accounts .mt5-account-form-card {
-        background: #1e293b;
-        color: #f1f5f9;
-        border-color: #334155;
-    }
-}
-
-/* LIGHT DEVICE */
-@media (prefers-color-scheme: light) {
-    #sheet_trading_accounts .mt5-account-form-card {
-        background: #ffffff;
-        color: #17243a;
-        border-color: #e5eaf1;
-    }
-}
-   
-
-
+/* ADD ACCOUNT SUMMARY */
 #sheet_trading_accounts .mt5-add-account-card summary {
     display: flex;
     flex-direction: row;
@@ -2304,6 +2278,8 @@ footer {
     text-align: left;
     list-style: none;
     background: #d8eaff !important;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
 }
 
 #sheet_trading_accounts .mt5-add-account-card summary::-webkit-details-marker {
@@ -2349,36 +2325,75 @@ footer {
     text-align: left;
 }
 
+
 /* ADD ACCOUNT BUTTON */
 #sheet_trading_accounts .mt5-add-arrow {
-   background: #2563eb;
-   color: #ffffff !important;
-   padding: 5px;
-   margin: 5px;
-   border-radius: 5px;
-   font-size: 11px;
-   font-weight: 600;
-   white-space: nowrap;
+    background: #2563eb;
+    color: #ffffff !important;
+    padding: 5px;
+    margin: 5px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-#sheet_trading_accounts .close-label,
+#sheet_trading_accounts .mt5-add-account-card:not([open]) .add-label {
+    display: inline !important;
+}
+
+#sheet_trading_accounts .mt5-add-account-card:not([open]) .close-label {
+    display: none !important;
+}
+
 #sheet_trading_accounts .mt5-add-account-card[open] .add-label {
-   display: none;
+    display: none !important;
 }
 
 #sheet_trading_accounts .mt5-add-account-card[open] .mt5-add-arrow {
-   background: transparent;
-   padding: 0;
-   color: #000000;
+    background: transparent !important;
+    color: #000000 !important;
+    padding: 0;
 }
 
 #sheet_trading_accounts .mt5-add-account-card[open] .close-label {
-    display: inline;
+    display: inline !important;
     color: #000000 !important;
     font-size: 30px;
     font-weight: 400;
 }
 
+
+/* ========================================
+   MT5 ACCOUNT FORM CARD
+======================================== */
+#sheet_trading_accounts .mt5-account-form-card {
+    display: block;
+    margin: 10px 0 0;
+    padding: 15px;
+    border-radius: 10px;
+    background: #ffffff !important;
+    color: #17243a;
+    border: 1px solid #e5eaf1;
+}
+
+/* DARK DEVICE */
+@media (prefers-color-scheme: dark) {
+    #sheet_trading_accounts .mt5-account-form-card {
+        background: #1e293b !important;
+        color: #f1f5f9;
+        border-color: #334155;
+    }
+}
+
+/* LIGHT DEVICE */
+@media (prefers-color-scheme: light) {
+    #sheet_trading_accounts .mt5-account-form-card {
+        background: #ffffff !important;
+        color: #17243a;
+        border-color: #e5eaf1;
+    }
+}
 
 
 
