@@ -3885,164 +3885,160 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
 
 
-<!-- ========================================
+    <!-- ========================================
      MT5 TRADING ACCOUNTS MAIN PAGE
-======================================== -->
-<div class="dashboard-main-page hidden" id="sheet_trading_accounts">
+    ======================================== -->
+    <div class="dashboard-main-page hidden" id="sheet_trading_accounts">
 
-    <header class="main-header dashboard-page-header">
-        <div class="dashboard-header-content">
-            <div class="dashboard-header-text">
-                <h2>MT5 Trading Accounts</h2>
+        <header class="main-header dashboard-page-header">
+            <div class="dashboard-header-content">
+                <div class="dashboard-header-text">
+                    <h2>MT5 Trading Accounts</h2>
+                </div>
+
+                <span class="dashboard-profile-button"
+                      onclick="openDashboardSheet('profile')"
+                      aria-label="Profile">
+                    <svg viewBox="0 0 50 50"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+                        <circle cx="25" cy="25" r="21"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"/>
+                        <circle cx="25" cy="19" r="7"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"/>
+                        <path d="M12 39c2-8 8-12 13-12s11 4 13 12"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.5"
+                              stroke-linecap="round"/>
+                    </svg>
+                </span>
             </div>
+        </header>
 
-            <span class="dashboard-profile-button"
-                  onclick="openDashboardSheet('profile')"
-                  aria-label="Profile">
-                <svg viewBox="0 0 50 50"
-                     xmlns="http://www.w3.org/2000/svg"
-                     aria-hidden="true">
-                    <circle cx="25" cy="25" r="21"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2.5"/>
-                    <circle cx="25" cy="19" r="7"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2.5"/>
-                    <path d="M12 39c2-8 8-12 13-12s11 4 13 12"
-                          fill="none"
+        <!-- SECURITY CARD -->
+        <div class="mt5-security-card">
+
+            <div class="mt5-security-icon">
+                <svg viewBox="0 0 48 48" fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 4L40 10V21C40 31 33 39 24 44C15 39 8 31 8 21V10L24 4Z"
                           stroke="currentColor"
                           stroke-width="2.5"
-                          stroke-linecap="round"/>
+                          stroke-linejoin="round"/>
+                    <path class="security-check" d="M16 24L21 29L32 18"
+                          stroke="#ffffff"
+                          stroke-width="2.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
                 </svg>
-            </span>
+            </div>
+
+            <div class="mt5-security-content">
+                <h3>Your accounts are secure</h3>
+                <p>
+                    You can add and manage your MT5 accounts here.
+                </p>
+            </div>
+
         </div>
-    </header>
-
-    <!-- SECURITY CARD -->
-    <div class="mt5-security-card">
-
-        <div class="mt5-security-icon">
-            <svg viewBox="0 0 48 48" fill="none"
-                 xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 4L40 10V21C40 31 33 39 24 44C15 39 8 31 8 21V10L24 4Z"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                      stroke-linejoin="round"/>
-                <path class="security-check" d="M16 24L21 29L32 18"
-                      stroke="#ffffff"
-                      stroke-width="2.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-            </svg>
-        </div>
-
-        <div class="mt5-security-content">
-            <h3>Your accounts are secure</h3>
-            <p>
-                You can add and manage your MT5 accounts here.
-            </p>
-        </div>
-
-    </div>
 
     
-     <!-- ADD ACCOUNT CARD -->
-    <details class="mt5-add-account-card">
+         <!-- ADD ACCOUNT CARD -->
+         <details class="mt5-add-account-card">
 
-        <summary>
-            <div class="mt5-add-icon">
-                <span>+</span>
+            <summary>
+                    <div class="mt5-add-icon">
+                    <span>+</span>
+                </div>
+
+                <div class="mt5-add-content">
+                    <h3>Add Trading Account</h3>
+                    <p>Connect a new MT5 trading account to get started.</p>
+                </div>
+
+                <div class="mt5-add-arrow">
+                    <span class="add-label">Add Account</span>
+                    <span class="close-label">×</span>
+                </div>
+            </summary>
+
+            <!-- ADD ACCOUNT FORM CARD -->
+             <div class="card">
+
+                <h3>MT5 Account Details</h3>
+
+                <p>
+                    Enter your MT5 account details.
+                    Do not enter your MT5 password here.
+                </p>
+
+                <label for="mt5_broker">Broker</label>
+                <select id="mt5_broker">
+                    <option value="XM">XM</option>
+                    <option value="HFM">HFM</option>
+                    <option value="Exness">Exness</option>
+                    <option value="IC Markets">IC Markets</option>
+                    <option value="Pepperstone">Pepperstone</option>
+                    <option value="RoboForex">RoboForex</option>
+                    <option value="Deriv">Deriv</option>
+                    <option value="Other">Other Broker</option>
+                </select>
+
+                <label for="mt5_server">MT5 Server</label>
+                <input type="text"
+                       id="mt5_server"
+                       placeholder="Example: XMGlobal-MT5 7">
+
+                <label for="mt5_account_login">MT5 Account Number</label>
+                <input type="text"
+                       id="mt5_account_login"
+                       inputmode="numeric"
+                       placeholder="Enter your MT5 account number">
+
+                <label for="mt5_account_type">Account Type</label>
+                <select id="mt5_account_type">
+                    <option value="demo">Demo</option>
+                    <option value="real">Real</option>
+                </select>
+
+                <label for="mt5_account_category">Account Category</label>
+                <select id="mt5_account_category">
+                    <option value="standard">Standard</option>
+                    <option value="micro">Micro</option>
+                    <option value="cent">Cent</option>
+                    <option value="zero">Zero</option>
+                    <option value="ecn">ECN</option>
+                    <option value="pro">Pro</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <button type="button" onclick="addMT5Account()">
+                    Add MT5 Account
+                </button>
+
+                <p id="mt5_account_message" role="status"></p>
+
             </div>
 
-            <div class="mt5-add-content">
-                <h3>Add Trading Account</h3>
-                <p>Connect a new MT5 trading account to get started.</p>
-            </div>
+        </details>
 
-            <div class="mt5-add-arrow">
-                <span class="add-label">Add Account</span>
-                <span class="close-label">×</span>
-            </div>
-        </summary>
-
-        <!-- ADD ACCOUNT FORM CARD -->
-         <div class="card">
-
-            <h3>MT5 Account Details</h3>
-
-            <p>
-                Enter your MT5 account details.
-                Do not enter your MT5 password here.
-            </p>
-
-            <label for="mt5_broker">Broker</label>
-            <select id="mt5_broker">
-                <option value="XM">XM</option>
-                <option value="HFM">HFM</option>
-                <option value="Exness">Exness</option>
-                <option value="IC Markets">IC Markets</option>
-                <option value="Pepperstone">Pepperstone</option>
-                <option value="RoboForex">RoboForex</option>
-                <option value="Deriv">Deriv</option>
-                <option value="Other">Other Broker</option>
-            </select>
-
-            <label for="mt5_server">MT5 Server</label>
-            <input type="text"
-                   id="mt5_server"
-                   placeholder="Example: XMGlobal-MT5 7">
-
-            <label for="mt5_account_login">MT5 Account Number</label>
-            <input type="text"
-                   id="mt5_account_login"
-                   inputmode="numeric"
-                   placeholder="Enter your MT5 account number">
-
-            <label for="mt5_account_type">Account Type</label>
-            <select id="mt5_account_type">
-                <option value="demo">Demo</option>
-                <option value="real">Real</option>
-            </select>
-
-            <label for="mt5_account_category">Account Category</label>
-            <select id="mt5_account_category">
-                <option value="standard">Standard</option>
-                <option value="micro">Micro</option>
-                <option value="cent">Cent</option>
-                <option value="zero">Zero</option>
-                <option value="ecn">ECN</option>
-                <option value="pro">Pro</option>
-                <option value="other">Other</option>
-            </select>
-
-            <button type="button" onclick="addMT5Account()">
-                Add MT5 Account
-            </button>
-
-            <p id="mt5_account_message" role="status"></p>
-
-        </div>
-
-    </details>
-
-    <!-- EXISTING ACCOUNTS -->
-    <div class="card">
-
+        <!-- EXISTING ACCOUNTS -->
         <div class="mt5-accounts-heading">
             <h3>My Trading Accounts</h3>
-        </div>
 
-        <div id="mt5_accounts_dots"></div>
+            <div id="mt5_accounts_dots"></div>
+        </div>
 
         <div id="mt5_accounts_list">
             Open this page to load your accounts.
         </div>
-
-    </div>
    
-</div>
+    </div>
 
 
    <!-- ========================================
