@@ -2704,6 +2704,48 @@ footer {
 }
 
 
+
+
+
+/* FIX MT5 ACCOUNT CARD OVERFLOW */
+
+#sheet_trading_accounts #mt5_accounts_list {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+#sheet_trading_accounts .mt5-account-card {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+#sheet_trading_accounts .mt5-account-header {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#sheet_trading_accounts .mt5-account-details {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+#sheet_trading_accounts .mt5-account-row {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+   
+
 /* SMALL PHONES */
 @media (max-width: 390px) {
 
