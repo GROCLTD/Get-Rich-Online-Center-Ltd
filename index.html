@@ -5162,7 +5162,6 @@ function toggleMT5Accounts() {
 // ========================================
 // LOAD MY MT5 ACCOUNTS
 // ========================================
-
 async function loadMT5Accounts() {
 
     const list = document.getElementById("mt5_accounts_list");
@@ -5213,8 +5212,30 @@ async function loadMT5Accounts() {
 
     list.replaceChildren();
 
-    const viewButton = document.getElementById(
-        "mt5_view_all_accounts_btn"
+    // MY TRADING ACCOUNTS HEADING
+    const heading = document.createElement("div");
+    heading.className = "mt5-accounts-heading";
+
+    const headingTitle = document.createElement("h3");
+    headingTitle.textContent = "My Trading Accounts";
+
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.id = "mt5_view_all_accounts_btn";
+    viewButton.innerHTML =
+        'View All Accounts <span>›</span>';
+
+    viewButton.onclick = toggleMT5Accounts;
+
+    heading.append(headingTitle, viewButton);
+
+    // HEADING ABOVE BROKER ACCOUNT CARDS
+    list.appendChild(heading);
+
+   
+
+    const viewButton = heading.querySelector(
+    "#mt5_view_all_accounts_btn"
     );
 
     if (!accounts || accounts.length === 0) {
