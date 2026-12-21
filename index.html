@@ -4119,23 +4119,17 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
     <!-- EXISTING ACCOUNTS -->
     <div class="card">
 
-       <div class="mt5-accounts-heading">
-           <h3>My Trading Accounts</h3>
+        <div class="mt5-accounts-heading">
+            <h3>My Trading Accounts</h3>
+        </div>
 
-           <button
-               type="button"
-               id="mt5_view_all_accounts_btn"
-               onclick="toggleMT5Accounts()">
-               View All Accounts
-               <span>›</span>
-           </button>
-       </div>
+        <div id="mt5_accounts_dots"></div>
 
-       <div id="mt5_accounts_list">
+        <div id="mt5_accounts_list">
             Open this page to load your accounts.
-       </div>
+        </div>
 
-  </div>
+    </div>
    
 </div>
 
@@ -5161,16 +5155,22 @@ function toggleMT5Accounts() {
 
 
 
+
 // ========================================
 // LOAD MY MT5 ACCOUNTS
 // ========================================
 async function loadMT5Accounts() {
 
     const list = document.getElementById("mt5_accounts_list");
+    const indicators = document.getElementById("mt5_accounts_dots");
 
     if (!list) return;
 
     list.textContent = "Loading accounts...";
+
+    if (indicators) {
+        indicators.replaceChildren();
+    }
 
     const { data: authData, error: authError } =
         await db.auth.getUser();
@@ -5212,9 +5212,7 @@ async function loadMT5Accounts() {
         return;
     }
 
-    // ========================================
-    // REMOVE OLD VIEW ALL BUTTON
-    // ========================================
+    // REMOVE OLD VIEW ALL BUTTON IF IT STILL EXISTS
     const viewButton = document.getElementById(
         "mt5_view_all_accounts_btn"
     );
@@ -5223,14 +5221,7 @@ async function loadMT5Accounts() {
         viewButton.remove();
     }
 
-    // ========================================
-    // FIND EXISTING HEADING
-    // ========================================
-    const heading = document.querySelector(
-        "#sheet_trading_accounts .mt5-accounts-heading"
-    );
-
-    // REMOVE OLD ACCOUNT CARDS
+    // CLEAR OLD CARDS
     list.replaceChildren();
 
     // ========================================
@@ -5239,24 +5230,26 @@ async function loadMT5Accounts() {
     list.style.display = "flex";
     list.style.flexDirection = "row";
     list.style.flexWrap = "nowrap";
+    list.style.width = "100%";
+    list.style.minWidth = "0";
+    list.style.boxSizing = "border-box";
+    list.style.gap = "0";
     list.style.overflowX = "auto";
     list.style.overflowY = "hidden";
     list.style.scrollSnapType = "x mandatory";
     list.style.scrollBehavior = "smooth";
     list.style.webkitOverflowScrolling = "touch";
-    list.style.gap = "12px";
+
+    // RESET TO FIRST ACCOUNT
+    list.scrollLeft = 0;
 
     // ========================================
     // NO ACCOUNTS
     // ========================================
     if (!accounts || accounts.length === 0) {
 
-        if (heading) {
-            const oldDots = heading.querySelector(
-                ".mt5-account-indicators"
-            );
-
-            if (oldDots) oldDots.remove();
+        if (indicators) {
+            indicators.replaceChildren();
         }
 
         list.style.display = "block";
@@ -5268,30 +5261,41 @@ async function loadMT5Accounts() {
     }
 
     // ========================================
-    // ACCOUNT INDICATORS
+    // INDICATOR DOTS
     // ========================================
-    let indicators = null;
+    const dots = [];
 
-    if (heading) {
+    if (indicators) {
 
-        const oldDots = heading.querySelector(
-            ".mt5-account-indicators"
-        );
-
-        if (oldDots) oldDots.remove();
-
-        indicators = document.createElement("div");
-        indicators.className = "mt5-account-indicators";
+        indicators.replaceChildren();
 
         indicators.style.display = "flex";
         indicators.style.alignItems = "center";
         indicators.style.justifyContent = "center";
         indicators.style.gap = "6px";
 
-        heading.appendChild(indicators);
-    }
+        indicators.style.width = "100%";
+        indicators.style.padding = "8px 0";
 
-    const dots = [];
+        accounts.forEach((account, index) => {
+
+            const dot = document.createElement("span");
+
+            dot.style.display = "block";
+            dot.style.width = index === 0 ? "18px" : "7px";
+            dot.style.height = "7px";
+            dot.style.borderRadius = "10px";
+            dot.style.background = index === 0
+                ? "#3987e8"
+                : "#8b98a8";
+            dot.style.opacity = index === 0 ? "1" : "0.45";
+            dot.style.transition = "all 0.2s ease";
+
+            indicators.appendChild(dot);
+            dots.push(dot);
+
+        });
+    }
 
     // ========================================
     // CREATE ACCOUNT CARDS
@@ -5301,7 +5305,6 @@ async function loadMT5Accounts() {
         const card = document.createElement("div");
         card.className = "mt5-account-card";
 
-        // EACH CARD OCCUPIES ONE FULL SLIDE
         card.hidden = false;
         card.style.display = "block";
         card.style.flex = "0 0 100%";
@@ -5317,6 +5320,7 @@ async function loadMT5Accounts() {
 
         const brokerMark = document.createElement("div");
         brokerMark.className = "mt5-account-broker-mark";
+
         brokerMark.textContent = String(
             account.broker || "MT5"
         ).substring(0, 3).toUpperCase();
@@ -5328,17 +5332,20 @@ async function loadMT5Accounts() {
         title.textContent = account.broker + " - MT5";
 
         const type = document.createElement("span");
+
         type.textContent =
             String(account.account_type || "Demo").toUpperCase() +
             " · " +
             String(account.account_category || "Standard").toUpperCase();
 
         const login = document.createElement("small");
+
         login.textContent =
             "#" + account.account_login + " · " + account.server;
 
         identity.append(title, type, login);
 
+        // NO CHEVRON ICON
         header.append(brokerMark, identity);
 
         // ACCOUNT DETAILS
@@ -5354,12 +5361,12 @@ async function loadMT5Accounts() {
         const currency = account.account_currency || "USD";
 
         const money = value => {
+
             if (value === null || value === undefined) {
                 return "Not connected";
             }
 
-            return currency + " " +
-                Number(value).toFixed(2);
+            return currency + " " + Number(value).toFixed(2);
         };
 
         const connectionStatus =
@@ -5370,6 +5377,7 @@ async function loadMT5Accounts() {
             : "Not synchronized";
 
         details.append(
+
             createMT5AccountRow(
                 "status",
                 "Account Status",
@@ -5414,20 +5422,25 @@ async function loadMT5Accounts() {
                 "Last Sync",
                 lastSync
             )
+
         );
 
         if (account.verification_message) {
+
             const message = document.createElement("p");
+
             message.className = "mt5-account-verification-message";
             message.textContent = account.verification_message;
+
             details.appendChild(message);
         }
 
-        // REMOVE ACCOUNT
+        // DELETE ACCOUNT
         const actions = document.createElement("div");
         actions.className = "mt5-account-actions";
 
         const deleteButton = document.createElement("button");
+
         deleteButton.type = "button";
         deleteButton.className = "mt5-remove-account-button";
 
@@ -5443,47 +5456,24 @@ async function loadMT5Accounts() {
             deleteMT5Account(account.id);
 
         actions.appendChild(deleteButton);
-
         details.appendChild(actions);
 
-        // EXPAND / COLLAPSE ACCOUNT DETAILS
+        // EXPAND / COLLAPSE DETAILS
         header.addEventListener("click", () => {
-
             details.hidden = !details.hidden;
-
         });
+
+        // FIRST ACCOUNT OPEN BY DEFAULT
+        details.hidden = index !== 0;
 
         card.append(header, details);
 
-        // ADD CARD TO HORIZONTAL LIST
         list.appendChild(card);
-
-        // ========================================
-        // CREATE INDICATOR DOT
-        // ========================================
-        if (indicators) {
-
-            const dot = document.createElement("span");
-
-            dot.style.width = "7px";
-            dot.style.height = "7px";
-            dot.style.borderRadius = "50%";
-            dot.style.background = "#8b98a8";
-            dot.style.opacity = "0.45";
-            dot.style.transition = "all 0.2s ease";
-
-            indicators.appendChild(dot);
-
-            dots.push(dot);
-        }
-
-        // LATEST ACCOUNT OPEN BY DEFAULT
-        details.hidden = index !== 0;
 
     });
 
     // ========================================
-    // UPDATE ACTIVE INDICATOR
+    // UPDATE ACTIVE DOT
     // ========================================
     function updateAccountIndicator() {
 
@@ -5503,31 +5493,24 @@ async function loadMT5Accounts() {
 
         dots.forEach((dot, index) => {
 
-            dot.style.background =
-                index === currentIndex ? "#3987e8" : "#8b98a8";
+            const active = index === currentIndex;
 
-            dot.style.opacity =
-                index === currentIndex ? "1" : "0.45";
+            dot.style.width = active ? "18px" : "7px";
+            dot.style.background = active
+                ? "#3987e8"
+                : "#8b98a8";
 
-            dot.style.width =
-                index === currentIndex ? "18px" : "7px";
-
-            dot.style.borderRadius = "10px";
+            dot.style.opacity = active ? "1" : "0.45";
 
         });
     }
 
-    // UPDATE WHEN USER SWIPES
-    list.addEventListener(
-        "scroll",
-        updateAccountIndicator,
-        { passive: true }
-    );
+    // UPDATE WHEN SWIPING
+    list.onscroll = updateAccountIndicator;
 
     updateAccountIndicator();
 
 }
-
 
 
         
