@@ -5160,6 +5160,7 @@ function toggleMT5Accounts() {
 
 
 
+
 // ========================================
 // LOAD MY MT5 ACCOUNTS
 // ========================================
@@ -5168,15 +5169,6 @@ async function loadMT5Accounts() {
     const list = document.getElementById("mt5_accounts_list");
 
     if (!list) return;
-
-    // GET EXISTING HEADING AND BUTTON
-    const heading = document.querySelector(
-        "#sheet_trading_accounts .mt5-accounts-heading"
-    );
-
-    const viewButton = document.getElementById(
-        "mt5_view_all_accounts_btn"
-    );
 
     list.textContent = "Loading accounts...";
 
@@ -5220,45 +5212,104 @@ async function loadMT5Accounts() {
         return;
     }
 
-    // CLEAR OLD ACCOUNT CARDS
-    list.replaceChildren();
+    // ========================================
+    // REMOVE OLD VIEW ALL BUTTON
+    // ========================================
+    const viewButton = document.getElementById(
+        "mt5_view_all_accounts_btn"
+    );
 
-    // MOVE EXISTING HEADING ABOVE BROKER CARDS
-    if (heading) {
-        list.appendChild(heading);
+    if (viewButton) {
+        viewButton.remove();
     }
 
+    // ========================================
+    // FIND EXISTING HEADING
+    // ========================================
+    const heading = document.querySelector(
+        "#sheet_trading_accounts .mt5-accounts-heading"
+    );
+
+    // REMOVE OLD ACCOUNT CARDS
+    list.replaceChildren();
+
+    // ========================================
+    // HORIZONTAL SWIPE CONTAINER
+    // ========================================
+    list.style.display = "flex";
+    list.style.flexDirection = "row";
+    list.style.flexWrap = "nowrap";
+    list.style.overflowX = "auto";
+    list.style.overflowY = "hidden";
+    list.style.scrollSnapType = "x mandatory";
+    list.style.scrollBehavior = "smooth";
+    list.style.webkitOverflowScrolling = "touch";
+    list.style.gap = "12px";
+
+    // ========================================
+    // NO ACCOUNTS
+    // ========================================
     if (!accounts || accounts.length === 0) {
 
-        if (viewButton) {
-            viewButton.disabled = true;
+        if (heading) {
+            const oldDots = heading.querySelector(
+                ".mt5-account-indicators"
+            );
+
+            if (oldDots) oldDots.remove();
         }
 
-        const emptyMessage = document.createElement("p");
-        emptyMessage.textContent =
-            "You have no active MT5 accounts.";
+        list.style.display = "block";
+        list.style.overflow = "visible";
 
-        list.appendChild(emptyMessage);
+        list.textContent = "You have no active MT5 accounts.";
 
         return;
     }
 
-    if (viewButton) {
-        viewButton.disabled = false;
-        viewButton.innerHTML =
-            'View All Accounts <span>›</span>';
-        viewButton.setAttribute("aria-expanded", "false");
+    // ========================================
+    // ACCOUNT INDICATORS
+    // ========================================
+    let indicators = null;
+
+    if (heading) {
+
+        const oldDots = heading.querySelector(
+            ".mt5-account-indicators"
+        );
+
+        if (oldDots) oldDots.remove();
+
+        indicators = document.createElement("div");
+        indicators.className = "mt5-account-indicators";
+
+        indicators.style.display = "flex";
+        indicators.style.alignItems = "center";
+        indicators.style.justifyContent = "center";
+        indicators.style.gap = "6px";
+
+        heading.appendChild(indicators);
     }
 
+    const dots = [];
+
+    // ========================================
+    // CREATE ACCOUNT CARDS
+    // ========================================
     accounts.forEach((account, index) => {
 
         const card = document.createElement("div");
         card.className = "mt5-account-card";
 
-        if (index > 0) {
-            card.classList.add("is-extra");
-            card.hidden = true;
-        }
+        // EACH CARD OCCUPIES ONE FULL SLIDE
+        card.hidden = false;
+        card.style.display = "block";
+        card.style.flex = "0 0 100%";
+        card.style.width = "100%";
+        card.style.maxWidth = "100%";
+        card.style.minWidth = "0";
+        card.style.boxSizing = "border-box";
+        card.style.scrollSnapAlign = "start";
 
         // ACCOUNT HEADER
         const header = document.createElement("div");
@@ -5288,11 +5339,7 @@ async function loadMT5Accounts() {
 
         identity.append(title, type, login);
 
-        const arrow = document.createElement("span");
-        arrow.className = "mt5-account-chevron";
-        arrow.textContent = "⌄";
-
-        header.append(brokerMark, identity, arrow);
+        header.append(brokerMark, identity);
 
         // ACCOUNT DETAILS
         const details = document.createElement("div");
@@ -5404,25 +5451,84 @@ async function loadMT5Accounts() {
 
             details.hidden = !details.hidden;
 
-            arrow.textContent = details.hidden ? "⌄" : "⌃";
         });
 
         card.append(header, details);
 
-        // ADD EXISTING BROKER CARD
+        // ADD CARD TO HORIZONTAL LIST
         list.appendChild(card);
 
-        // LATEST ACCOUNT IS OPEN BY DEFAULT
-        if (index === 0) {
-            details.hidden = false;
-            arrow.textContent = "⌃";
-        } else {
-            details.hidden = true;
-            arrow.textContent = "⌄";
+        // ========================================
+        // CREATE INDICATOR DOT
+        // ========================================
+        if (indicators) {
+
+            const dot = document.createElement("span");
+
+            dot.style.width = "7px";
+            dot.style.height = "7px";
+            dot.style.borderRadius = "50%";
+            dot.style.background = "#8b98a8";
+            dot.style.opacity = "0.45";
+            dot.style.transition = "all 0.2s ease";
+
+            indicators.appendChild(dot);
+
+            dots.push(dot);
         }
 
+        // LATEST ACCOUNT OPEN BY DEFAULT
+        details.hidden = index !== 0;
+
     });
+
+    // ========================================
+    // UPDATE ACTIVE INDICATOR
+    // ========================================
+    function updateAccountIndicator() {
+
+        if (!dots.length) return;
+
+        const slideWidth = list.clientWidth;
+
+        if (!slideWidth) return;
+
+        const currentIndex = Math.min(
+            accounts.length - 1,
+            Math.max(
+                0,
+                Math.round(list.scrollLeft / slideWidth)
+            )
+        );
+
+        dots.forEach((dot, index) => {
+
+            dot.style.background =
+                index === currentIndex ? "#3987e8" : "#8b98a8";
+
+            dot.style.opacity =
+                index === currentIndex ? "1" : "0.45";
+
+            dot.style.width =
+                index === currentIndex ? "18px" : "7px";
+
+            dot.style.borderRadius = "10px";
+
+        });
+    }
+
+    // UPDATE WHEN USER SWIPES
+    list.addEventListener(
+        "scroll",
+        updateAccountIndicator,
+        { passive: true }
+    );
+
+    updateAccountIndicator();
+
 }
+
+
 
         
 // ========================================
