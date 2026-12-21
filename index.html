@@ -2380,7 +2380,356 @@ footer {
     position: relative;
     z-index: 1;
 }
+
+
+
+
+
+
+
    
+/* ========================================
+   PREMIUM MT5 TRADING ACCOUNTS DESIGN
+======================================== */
+#sheet_trading_accounts .mt5-accounts-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+#sheet_trading_accounts .mt5-accounts-heading h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+    color: #ffffff;
+}
+
+#sheet_trading_accounts #mt5_view_all_accounts_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border-radius: 25px;
+    border: 1px solid #168bff;
+    background: linear-gradient(135deg, #0754c9, #06378e);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#sheet_trading_accounts #mt5_view_all_accounts_btn span {
+    font-size: 20px;
+    line-height: 12px;
+}
+
+#sheet_trading_accounts #mt5_view_all_accounts_btn:disabled {
+    opacity: .5;
+}
+
+
+/* ACCOUNT LIST */
+#sheet_trading_accounts #mt5_accounts_list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* ACCOUNT CARD */
+#sheet_trading_accounts .mt5-account-card {
+    overflow: hidden;
+    border: 1px solid #176fd0;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        #061b42 0%,
+        #03132f 100%
+    );
+    box-shadow: 0 5px 18px rgba(0, 80, 190, .16);
+}
+
+#sheet_trading_accounts .mt5-account-card[hidden],
+#sheet_trading_accounts .mt5-account-details[hidden] {
+    display: none !important;
+}
+
+
+/* ACCOUNT HEADER */
+#sheet_trading_accounts .mt5-account-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    background: linear-gradient(
+        110deg,
+        #0878dc,
+        #073b91 55%,
+        #061b4d
+    );
+    border-bottom: 1px solid rgba(65, 165, 255, .55);
+    cursor: pointer;
+}
+
+#sheet_trading_accounts .mt5-account-broker-mark {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #020817;
+    border: 1px solid rgba(255,255,255,.2);
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 850;
+}
+
+#sheet_trading_accounts .mt5-account-identity {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #ffffff;
+}
+
+#sheet_trading_accounts .mt5-account-identity strong {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+#sheet_trading_accounts .mt5-account-identity span {
+    font-size: 13px;
+    color: #dcecff;
+}
+
+#sheet_trading_accounts .mt5-account-identity small {
+    font-size: 11px;
+    color: #c5dcff;
+    overflow-wrap: anywhere;
+}
+
+#sheet_trading_accounts .mt5-account-chevron {
+    color: #ffffff;
+    font-size: 25px;
+    padding: 0 5px;
+}
+
+
+/* ACCOUNT DETAILS */
+#sheet_trading_accounts .mt5-account-details {
+    padding: 10px 13px 13px;
+    color: #ffffff;
+}
+
+#sheet_trading_accounts .mt5-account-row {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid rgba(90, 155, 220, .18);
+}
+
+#sheet_trading_accounts .mt5-account-row-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+#sheet_trading_accounts .mt5-account-row-icon {
+    width: 27px;
+    min-width: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #26aaff;
+}
+
+#sheet_trading_accounts .mt5-account-row-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+#sheet_trading_accounts .mt5-account-row-label {
+    color: #dce9ff;
+    font-size: 13px;
+}
+
+#sheet_trading_accounts .mt5-account-row-value {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+#sheet_trading_accounts .mt5-value-approved {
+    color: #16d66a;
+}
+
+#sheet_trading_accounts .mt5-value-disconnected {
+    color: #ff6573;
+}
+
+#sheet_trading_accounts .mt5-account-verification-message {
+    color: #ffcf70;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+
+/* REMOVE ACCOUNT */
+#sheet_trading_accounts .mt5-account-actions {
+    display: flex;
+    margin-top: 13px;
+}
+
+#sheet_trading_accounts .mt5-remove-account-button {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid #ff5367;
+    border-radius: 30px;
+    background: rgba(255, 60, 80, .07);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+#sheet_trading_accounts .mt5-remove-account-button svg {
+    width: 22px;
+    height: 22px;
+    color: #ffffff;
+}
+
+
+/* ADD ACCOUNT - PREMIUM BLUE */
+#sheet_trading_accounts .mt5-add-account-card summary {
+    background: linear-gradient(
+        115deg,
+        #1597f5,
+        #0751c7 55%,
+        #062e83
+    ) !important;
+    border: 1px solid #299dff !important;
+    border-radius: 17px;
+    padding: 15px;
+    min-height: 90px;
+}
+
+#sheet_trading_accounts .mt5-add-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    border-radius: 50%;
+    background: #ffffff !important;
+    color: #0754c9 !important;
+}
+
+#sheet_trading_accounts .mt5-add-icon span {
+    color: #0754c9 !important;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+#sheet_trading_accounts .mt5-add-content h3,
+#sheet_trading_accounts .mt5-add-content p {
+    color: #ffffff !important;
+}
+
+#sheet_trading_accounts .mt5-add-arrow {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+
+/* NOTE */
+#sheet_trading_accounts .mt5-security-card {
+    border-radius: 17px;
+    padding: 12px;
+    margin-top: 18px;
+    background: #9ec5fe !important;
+}
+
+#sheet_trading_accounts .mt5-security-icon svg {
+    width: 48px;
+    height: 48px;
+}
+
+/* PREMIUM DELETE ACCOUNT BUTTON */
+#sheet_trading_accounts .mt5-remove-account-button {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #102b55,
+        #071a38
+    ) !important;
+
+    border: 1.5px solid #ef5265 !important;
+    border-radius: 12px;
+
+    color: #ff7180 !important;
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow: 0 3px 10px rgba(239, 82, 101, .12);
+    transition: background .2s ease;
+}
+
+#sheet_trading_accounts .mt5-remove-account-button svg {
+    width: 21px;
+    height: 21px;
+    stroke: #ff7180;
+    stroke-width: 2;
+}
+
+#sheet_trading_accounts .mt5-remove-account-button:active {
+    background: #301523 !important;
+}
+
+
+/* SMALL PHONES */
+@media (max-width: 390px) {
+
+    #sheet_trading_accounts .mt5-account-broker-mark {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        font-size: 17px;
+    }
+
+    #sheet_trading_accounts .mt5-account-identity strong {
+        font-size: 15px;
+    }
+
+    #sheet_trading_accounts .mt5-account-row-label,
+    #sheet_trading_accounts .mt5-account-row-value {
+        font-size: 11px;
+    }
+
+    #sheet_trading_accounts .mt5-account-row-left {
+        gap: 7px;
+    }
+
+}
+
+
 /* ********************************************
    PARTICULAR COLOR
 ******************************************** */
@@ -4684,6 +5033,126 @@ async function addMT5Account() {
 
 
 // ========================================
+// MT5 ACCOUNT ICONS
+// ========================================
+
+function mt5AccountIcon(type) {
+
+    const icons = {
+        status: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+        verification: '<path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
+        balance: '<path d="M12 3v18M5 7h14M7 7l-4 8h8L7 7Zm10 0-4 8h8l-4-8ZM5 21h14"/>',
+        equity: '<path d="M3 17 9 11l4 4 8-9"/><path d="M15 6h6v6"/>',
+        margin: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
+        connection: '<path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/>',
+        sync: '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        trash: '<path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/>'
+    };
+
+    const svg = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg"
+    );
+
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.innerHTML = icons[type] || icons.status;
+
+    return svg;
+}
+
+
+// ========================================
+// MT5 ACCOUNT DETAIL ROW
+// ========================================
+
+function createMT5AccountRow(type, label, value) {
+
+    const row = document.createElement("div");
+    row.className = "mt5-account-row";
+
+    const left = document.createElement("div");
+    left.className = "mt5-account-row-left";
+
+    const icon = document.createElement("span");
+    icon.className = "mt5-account-row-icon";
+    icon.appendChild(mt5AccountIcon(type));
+
+    const name = document.createElement("span");
+    name.className = "mt5-account-row-label";
+    name.textContent = label;
+
+    const result = document.createElement("span");
+    result.className = "mt5-account-row-value";
+    result.textContent = value;
+
+    left.append(icon, name);
+    row.append(left, result);
+
+    if (
+        type === "status" &&
+        String(value).toLowerCase() === "approved"
+    ) {
+        result.classList.add("mt5-value-approved");
+    }
+
+    if (
+        type === "verification" &&
+        String(value).toLowerCase() === "verified"
+    ) {
+        result.classList.add("mt5-value-approved");
+    }
+
+    if (
+        type === "connection" &&
+        String(value).toLowerCase() !== "connected"
+    ) {
+        result.classList.add("mt5-value-disconnected");
+    }
+
+    return row;
+}
+
+
+// ========================================
+// VIEW ALL MT5 ACCOUNTS
+// ========================================
+
+function toggleMT5Accounts() {
+
+    const list = document.getElementById("mt5_accounts_list");
+    const button = document.getElementById(
+        "mt5_view_all_accounts_btn"
+    );
+
+    if (!list || !button) return;
+
+    const extraAccounts = list.querySelectorAll(
+        ".mt5-account-card.is-extra"
+    );
+
+    if (!extraAccounts.length) return;
+
+    const showAll = extraAccounts[0].hidden;
+
+    extraAccounts.forEach(card => {
+        card.hidden = !showAll;
+    });
+
+    button.innerHTML = showAll
+        ? 'Hide Other Accounts <span>‹</span>'
+        : 'View All Accounts <span>›</span>';
+
+    button.setAttribute("aria-expanded", String(showAll));
+}
+
+
+// ========================================
 // LOAD MY MT5 ACCOUNTS
 // ========================================
 
@@ -4737,116 +5206,200 @@ async function loadMT5Accounts() {
 
     list.replaceChildren();
 
+    const viewButton = document.getElementById(
+        "mt5_view_all_accounts_btn"
+    );
+
     if (!accounts || accounts.length === 0) {
         list.textContent = "You have no active MT5 accounts.";
+
+        if (viewButton) {
+            viewButton.disabled = true;
+        }
+
         return;
     }
 
-    accounts.forEach(account => {
+    if (viewButton) {
+        viewButton.disabled = false;
+        viewButton.innerHTML =
+            'View All Accounts <span>›</span>';
+        viewButton.setAttribute("aria-expanded", "false");
+    }
+
+    accounts.forEach((account, index) => {
 
         const card = document.createElement("div");
-        card.className = "profile-detail-item";
+        card.className = "mt5-account-card";
 
-        const title = document.createElement("strong");
-
-        title.textContent =
-            account.broker + " - " + account.account_login;
-
-        const details = document.createElement("div");
-
-        details.textContent =
-            account.server + " | " +
-            String(account.account_type).toUpperCase() + " | " +
-            String(account.account_category || "Other").toUpperCase();
-
-        const status = document.createElement("div");
-
-        status.textContent =
-        "Account Status: " + (account.status || "pending");
-
-        const verification = document.createElement("div");
-
-        const verificationStatus =
-            (account.verification_status || "pending").toLowerCase();
-
-        verification.textContent =
-            "Verification: " +
-            verificationStatus.charAt(0).toUpperCase() +
-            verificationStatus.slice(1);
-
-        if (account.verification_message) {
-            const verificationMessage = document.createElement("div");
-            verificationMessage.textContent =
-                "Message: " + account.verification_message;
-            card.appendChild(verificationMessage);
+        if (index > 0) {
+            card.classList.add("is-extra");
+            card.hidden = true;
         }
 
-        const balance = document.createElement("div");
+        // ACCOUNT HEADER
+        const header = document.createElement("div");
+        header.className = "mt5-account-header";
 
-        balance.textContent =
-            "Balance: " +
-            (account.balance !== null
-                ? (account.account_currency || "") + " " + account.balance
-                : "Not connected");
+        const brokerMark = document.createElement("div");
+        brokerMark.className = "mt5-account-broker-mark";
+        brokerMark.textContent = String(
+            account.broker || "MT5"
+        ).substring(0, 3).toUpperCase();
 
-        const equity = document.createElement("div");
+        const identity = document.createElement("div");
+        identity.className = "mt5-account-identity";
 
-        equity.textContent =
-            "Equity: " +
-            (account.equity !== null
-                ? (account.account_currency || "") + " " + account.equity
-                : "Not connected");
+        const title = document.createElement("strong");
+        title.textContent = account.broker + " - MT5";
 
-        const margin = document.createElement("div");
+        const type = document.createElement("span");
+        type.textContent =
+            String(account.account_type || "Demo").toUpperCase() +
+            " · " +
+            String(account.account_category || "Standard").toUpperCase();
 
-        margin.textContent =
-            "Free Margin: " +
-            (account.free_margin !== null
-                ? (account.account_currency || "") + " " + account.free_margin
-                : "Not connected");
+        const login = document.createElement("small");
+        login.textContent =
+            "#" + account.account_login + " · " + account.server;
 
-        const connection = document.createElement("div");
+        identity.append(title, type, login);
 
-        connection.textContent =
-            "Connection: " + (account.connection_status || "disconnected");
+        const arrow = document.createElement("span");
+        arrow.className = "mt5-account-chevron";
+        arrow.textContent = "⌄";
 
-        const lastSync = document.createElement("div");
+        header.append(brokerMark, identity, arrow);
 
-        lastSync.textContent =
-            "Last Sync: " +
-            (account.last_sync_at
-                ? new Date(account.last_sync_at).toLocaleString()
-                : "Not synchronized");
+        // ACCOUNT DETAILS
+        const details = document.createElement("div");
+        details.className = "mt5-account-details";
 
-        // DELETE ACCOUNT BUTTON
+        const accountStatus =
+            String(account.status || "pending");
+
+        const verificationStatus =
+            String(account.verification_status || "pending");
+
+        const currency = account.account_currency || "USD";
+
+        const money = value => {
+            if (value === null || value === undefined) {
+                return "Not connected";
+            }
+
+            return currency + " " +
+                Number(value).toFixed(2);
+        };
+
+        const connectionStatus =
+            String(account.connection_status || "disconnected");
+
+        const lastSync = account.last_sync_at
+            ? new Date(account.last_sync_at).toLocaleString()
+            : "Not synchronized";
+
+        details.append(
+            createMT5AccountRow(
+                "status",
+                "Account Status",
+                accountStatus.charAt(0).toUpperCase() +
+                accountStatus.slice(1)
+            ),
+
+            createMT5AccountRow(
+                "verification",
+                "Verification",
+                verificationStatus.charAt(0).toUpperCase() +
+                verificationStatus.slice(1)
+            ),
+
+            createMT5AccountRow(
+                "balance",
+                "Balance",
+                money(account.balance)
+            ),
+
+            createMT5AccountRow(
+                "equity",
+                "Equity",
+                money(account.equity)
+            ),
+
+            createMT5AccountRow(
+                "margin",
+                "Free Margin",
+                money(account.free_margin)
+            ),
+
+            createMT5AccountRow(
+                "connection",
+                "Connection",
+                connectionStatus.charAt(0).toUpperCase() +
+                connectionStatus.slice(1)
+            ),
+
+            createMT5AccountRow(
+                "clock",
+                "Last Sync",
+                lastSync
+            )
+        );
+
+        if (account.verification_message) {
+            const message = document.createElement("p");
+            message.className = "mt5-account-verification-message";
+            message.textContent = account.verification_message;
+            details.appendChild(message);
+        }
+
+        // REMOVE ACCOUNT
+        const actions = document.createElement("div");
+        actions.className = "mt5-account-actions";
+
         const deleteButton = document.createElement("button");
-
         deleteButton.type = "button";
-        deleteButton.textContent = "Remove Account";
+        deleteButton.className = "mt5-remove-account-button";
 
-        deleteButton.style.marginTop = "10px";
+        const trashIcon = document.createElement("span");
+        trashIcon.appendChild(mt5AccountIcon("trash"));
+
+        const deleteText = document.createElement("span");
+        deleteText.textContent = "Delete Account";
+
+        deleteButton.append(trashIcon, deleteText);
 
         deleteButton.onclick = () =>
             deleteMT5Account(account.id);
 
-        card.append(
-            title,
-            details,
-            status,
-            verification,
-            balance,
-            equity,
-            margin,
-            connection,
-            lastSync,
-            deleteButton
-        );
+        actions.appendChild(deleteButton);
 
+        details.appendChild(actions);
+
+        // EXPAND / COLLAPSE ACCOUNT DETAILS
+        header.addEventListener("click", () => {
+
+            details.hidden = !details.hidden;
+
+            arrow.textContent = details.hidden ? "⌄" : "⌃";
+        });
+
+        card.append(header, details);
         list.appendChild(card);
+
+        // LATEST ACCOUNT IS OPEN BY DEFAULT
+        if (index === 0) {
+            details.hidden = false;
+            arrow.textContent = "⌃";
+        } else {
+            details.hidden = true;
+            arrow.textContent = "⌄";
+        }
+
     });
 }
 
-
+        
 // ========================================
 // DELETE / ARCHIVE MT5 ACCOUNT
 // ========================================
