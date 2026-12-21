@@ -2256,64 +2256,40 @@ footer {
 
 
 
-
-
-/* ========================================
-   ADD ACCOUNT AND MY ACCOUNTS GROUP
-======================================== */
-#sheet_trading_accounts .mt5-accounts-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    width: 100%;
-}
-
 /* ========================================
    ADD ACCOUNT CARD
 ======================================== */
 #sheet_trading_accounts .mt5-add-account-card {
     display: block;
-    width: 100%;
-    margin: 0;
-    padding: 0;
+    margin-bottom: 20px;
     background: transparent !important;
     border: none !important;
     border-radius: 10px;
     overflow: visible;
 }
 
-/* ========================================
-   ADD ACCOUNT SUMMARY
-======================================== */
+/* ADD ACCOUNT SUMMARY */
 #sheet_trading_accounts .mt5-add-account-card summary {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
     gap: 5px;
-    width: 100%;
-    box-sizing: border-box;
     padding: 7px;
-    margin: 0;
     text-align: left;
     list-style: none;
     background: #d8eaff !important;
     border: 1px solid #e5eaf1;
     border-radius: 10px;
-    cursor: pointer;
 }
 
 #sheet_trading_accounts .mt5-add-account-card summary::-webkit-details-marker {
     display: none;
 }
 
-/* ========================================
-   ADD ACCOUNT ICON
-======================================== */
 #sheet_trading_accounts .mt5-add-icon {
     width: 45px;
     height: 45px;
-    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2329,9 +2305,6 @@ footer {
     color: #ffffff;
 }
 
-/* ========================================
-   ADD ACCOUNT TEXT
-======================================== */
 #sheet_trading_accounts .mt5-add-content {
     flex: 1;
     min-width: 0;
@@ -2353,11 +2326,9 @@ footer {
     text-align: left;
 }
 
-/* ========================================
-   ADD ACCOUNT BUTTON
-======================================== */
+
+/* ADD ACCOUNT BUTTON */
 #sheet_trading_accounts .mt5-add-arrow {
-    flex-shrink: 0;
     background: #2563eb;
     color: #ffffff !important;
     padding: 5px;
@@ -2368,9 +2339,6 @@ footer {
     white-space: nowrap;
 }
 
-/* ========================================
-   ADD / CLOSE LABELS
-======================================== */
 #sheet_trading_accounts .mt5-add-account-card:not([open]) .add-label {
     display: inline !important;
 }
@@ -2395,35 +2363,6 @@ footer {
     font-size: 30px;
     font-weight: 400;
 }
-
-/* ========================================
-   ADD ACCOUNT FORM CARD
-======================================== */
-#sheet_trading_accounts .mt5-account-form-card {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    margin: 10px 0;
-    border-radius: 10px;
-    background: #ffffff;
-}
-
-/* ========================================
-   MY TRADING ACCOUNTS CARD
-======================================== */
-#sheet_trading_accounts .mt5-existing-accounts-card {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    margin: 0;
-    border-radius: 10px;
-}
-
-
-
-
-
 
    
 /* ********************************************
@@ -3702,10 +3641,7 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
     </div>
 
     
-<!-- ADD ACCOUNT AND EXISTING ACCOUNTS GROUP -->
-<div class="mt5-accounts-group">
-
-    <!-- ADD ACCOUNT CARD -->
+     <!-- ADD ACCOUNT CARD -->
     <details class="mt5-add-account-card">
 
         <summary>
@@ -3725,7 +3661,7 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
         </summary>
 
         <!-- ADD ACCOUNT FORM CARD -->
-        <div class="mt5-account-form-card">
+         <div class="card">
 
             <h3>MT5 Account Details</h3>
 
@@ -3785,7 +3721,7 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
     </details>
 
     <!-- EXISTING ACCOUNTS -->
-    <div class="card mt5-existing-accounts-card">
+    <div class="card">
 
         <h3>My Trading Accounts</h3>
 
@@ -3795,8 +3731,32 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
     </div>
 
- </div>
-   
+   <div class="mt5-security-card">
+
+        <div class="mt5-security-icon">
+            <svg viewBox="0 0 48 48" fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 4L40 10V21C40 31 33 39 24 44C15 39 8 31 8 21V10L24 4Z"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linejoin="round"/>
+                <path class="security-check" d="M16 24L21 29L32 18"
+                      stroke="#ffffff"
+                      stroke-width="2.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <div class="mt5-security-content">
+            <h3>Note</h3>
+            <p>
+                You can delete an account if you no longer want to use it.
+            </p>
+        </div>
+
+   </div>
+
 </div>
 
 
