@@ -3739,15 +3739,29 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
     <!-- EXISTING ACCOUNTS -->
     <div class="card">
 
-        <h3>My Trading Accounts</h3>
+       <div class="mt5-accounts-heading">
+           <h3>My Trading Accounts</h3>
 
-        <div id="mt5_accounts_list">
+           <button
+               type="button"
+               id="mt5_view_all_accounts_btn"
+               onclick="toggleMT5Accounts()">
+               View All Accounts
+               <span>›</span>
+           </button>
+       </div>
+
+       <div id="mt5_accounts_list">
             Open this page to load your accounts.
-        </div>
+       </div>
 
-    
+       <div id="mt5_accounts_list">
+            Open this page to load your accounts.
+       </div>
 
-   <div class="mt5-security-card">
+    </div>
+   
+    <div class="mt5-security-card">
 
         <div class="mt5-security-icon">
             <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
@@ -3757,7 +3771,7 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
                       rx="2.5" fill="#FFFFFF"/>
             </svg>
         </div>
-
+   
         <div class="mt5-security-content">
             <h3>Note</h3>
             <p>
@@ -3766,7 +3780,6 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
         </div>
 
    </div>
-    </div>
 
 </div>
 
