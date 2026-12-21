@@ -2378,12 +2378,19 @@ footer {
     display: none !important;
 }
 
+#sheet_trading_accounts .mt5-add-account-card[open] .mt5-add-arrow {
+    background: transparent !important;
+    color: #000000 !important;
+    padding: 0;
+}
+
 #sheet_trading_accounts .mt5-add-account-card[open] .close-label {
     display: inline !important;
-    color: #ffffff !important;
+    color: #000000 !important;
     font-size: 30px;
     font-weight: 400;
 }
+
 
 #sheet_trading_accounts .mt5-add-account-card[open] summary {
     margin-bottom: 0 !important;
@@ -2406,8 +2413,9 @@ footer {
 #sheet_trading_accounts .mt5-accounts-heading {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
     width: 100%;
+    gap: 5px;
 }
 
 #sheet_trading_accounts .mt5-accounts-heading h3 {
@@ -2415,19 +2423,28 @@ footer {
     font-size: 15px;
     font-weight: 750;
     color: #ffffff;
+    flex-shrink: 0;
 }
 
-/* ========================================
-   ACCOUNT INDICATORS
-======================================== */
 #sheet_trading_accounts #mt5_accounts_dots {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 5px;
-    width: 100%;
-    padding: 10px;
+    width: auto;
+    padding: 0;
+    margin-left: auto;
+    flex-shrink: 0;
 }
+
+
+
+
+
+
+
+
+   
 
 /* ========================================
    HORIZONTAL ACCOUNT LIST
