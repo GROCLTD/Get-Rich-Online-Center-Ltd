@@ -2355,6 +2355,31 @@ footer {
     white-space: nowrap;
 }
 
+#sheet_trading_accounts .mt5-add-account-card:not([open]) .add-label {
+    display: inline !important;
+}
+
+#sheet_trading_accounts .mt5-add-account-card:not([open]) .close-label {
+    display: none !important;
+}
+
+#sheet_trading_accounts .mt5-add-account-card[open] .add-label {
+    display: none !important;
+}
+
+#sheet_trading_accounts .mt5-add-account-card[open] .mt5-add-arrow {
+    background: transparent !important;
+    color: #000000 !important;
+    padding: 0;
+}
+
+#sheet_trading_accounts .mt5-add-account-card[open] .close-label {
+    display: inline !important;
+    color: #000000 !important;
+    font-size: 30px;
+    font-weight: 400;
+}
+
 #sheet_trading_accounts details[open] summary {
     margin-bottom: 0 !important;
     position: relative;
