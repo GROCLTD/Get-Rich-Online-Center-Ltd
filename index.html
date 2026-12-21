@@ -2364,6 +2364,32 @@ footer {
 }
 
 
+/* CONNECT ADD ACCOUNT AND MY ACCOUNTS */
+#sheet_trading_accounts .mt5-accounts-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ADD ACCOUNT CARD */
+#sheet_trading_accounts .mt5-add-account-card {
+    margin-bottom: 0;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 10px 10px 0 0;
+}
+
+/* KEEP ADD ACCOUNT SUMMARY BACKGROUND */
+#sheet_trading_accounts .mt5-add-account-card summary {
+    background: #d8eaff !important;
+    border-radius: 10px 10px 0 0;
+}
+
+/* KEEP FORM CARD BACKGROUND */
+#sheet_trading_accounts .mt5-account-form-card {
+    background: #ffffff;
+    border-radius: 10px;
+}
 
 
    
@@ -3642,6 +3668,10 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
 
     </div>
 
+    
+<!-- ADD ACCOUNT AND EXISTING ACCOUNTS GROUP -->
+<div class="mt5-accounts-group">
+
     <!-- ADD ACCOUNT CARD -->
     <details class="mt5-add-account-card">
 
@@ -3662,7 +3692,7 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
         </summary>
 
         <!-- ADD ACCOUNT FORM CARD -->
-         <div class="card">
+        <div class="mt5-account-form-card">
 
             <h3>MT5 Account Details</h3>
 
@@ -3733,6 +3763,7 @@ body.dashboard-theme-dark .dashboard-bottom-nav {
     </div>
 
 </div>
+
    
 
    <!-- ========================================
