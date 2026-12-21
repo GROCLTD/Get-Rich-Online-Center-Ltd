@@ -5159,6 +5159,7 @@ function toggleMT5Accounts() {
 }
 
 
+
 // ========================================
 // LOAD MY MT5 ACCOUNTS
 // ========================================
@@ -5167,6 +5168,15 @@ async function loadMT5Accounts() {
     const list = document.getElementById("mt5_accounts_list");
 
     if (!list) return;
+
+    // GET EXISTING HEADING AND BUTTON
+    const heading = document.querySelector(
+        "#sheet_trading_accounts .mt5-accounts-heading"
+    );
+
+    const viewButton = document.getElementById(
+        "mt5_view_all_accounts_btn"
+    );
 
     list.textContent = "Loading accounts...";
 
@@ -5210,18 +5220,25 @@ async function loadMT5Accounts() {
         return;
     }
 
+    // CLEAR OLD ACCOUNT CARDS
     list.replaceChildren();
 
-    const viewButton = document.getElementById(
-    "mt5_view_all_accounts_btn"
-    );
+    // MOVE EXISTING HEADING ABOVE BROKER CARDS
+    if (heading) {
+        list.appendChild(heading);
+    }
 
     if (!accounts || accounts.length === 0) {
-        list.textContent = "You have no active MT5 accounts.";
 
         if (viewButton) {
             viewButton.disabled = true;
         }
+
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent =
+            "You have no active MT5 accounts.";
+
+        list.appendChild(emptyMessage);
 
         return;
     }
@@ -5391,6 +5408,8 @@ async function loadMT5Accounts() {
         });
 
         card.append(header, details);
+
+        // ADD EXISTING BROKER CARD
         list.appendChild(card);
 
         // LATEST ACCOUNT IS OPEN BY DEFAULT
