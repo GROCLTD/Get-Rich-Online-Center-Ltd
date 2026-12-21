@@ -2272,6 +2272,7 @@ footer {
 
 
    
+
 /* ========================================
    ADD ACCOUNT CARD
 ======================================== */
@@ -2284,19 +2285,25 @@ footer {
     overflow: visible;
 }
 
-/* ADD ACCOUNT SUMMARY */
 #sheet_trading_accounts .mt5-add-account-card summary {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 5px;
-    padding: 7px;
+    gap: 10px;
+    padding: 15px;
+    min-height: 90px;
     text-align: left;
     list-style: none;
-    background: #d8eaff !important;
-    border: 1px solid #e5eaf1;
-    border-radius: 10px;
+    background: linear-gradient(
+        115deg,
+        #1597f5,
+        #0751c7 55%,
+        #062e83
+    ) !important;
+    border: 1px solid #299dff !important;
+    border-radius: 17px;
+    box-sizing: border-box;
 }
 
 #sheet_trading_accounts .mt5-add-account-card summary::-webkit-details-marker {
@@ -2304,21 +2311,23 @@ footer {
 }
 
 #sheet_trading_accounts .mt5-add-icon {
-    width: 45px;
-    height: 45px;
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    flex: 0 0 55px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50px;
-    background: #2563EB !important;
-    color: #ffffff;
+    border-radius: 50%;
+    background: #ffffff !important;
+    color: #0754c9 !important;
 }
-   
+
 #sheet_trading_accounts .mt5-add-icon span {
-    font-size: 30px;
-    font-weight: 400;
+    font-size: 36px;
+    font-weight: 700;
     line-height: 1;
-    color: #ffffff;
+    color: #0754c9 !important;
 }
 
 #sheet_trading_accounts .mt5-add-content {
@@ -2331,21 +2340,22 @@ footer {
     margin: 0;
     font-size: 14px;
     font-weight: 750;
-    color: var(--text-color, #17243a);
+    color: #ffffff !important;
     text-align: left;
 }
 
 #sheet_trading_accounts .mt5-add-content p {
     margin: 0;
     font-size: 11px;
-    color: var(--muted-text, #7b8798);
+    color: #ffffff !important;
     text-align: left;
 }
 
-
-/* ADD ACCOUNT BUTTON */
 #sheet_trading_accounts .mt5-add-arrow {
-    background: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
     color: #ffffff !important;
     padding: 5px;
     margin: 5px;
@@ -2367,42 +2377,30 @@ footer {
     display: none !important;
 }
 
-#sheet_trading_accounts .mt5-add-account-card[open] .mt5-add-arrow {
-    background: transparent !important;
-    color: #000000 !important;
-    padding: 0;
-}
-
 #sheet_trading_accounts .mt5-add-account-card[open] .close-label {
     display: inline !important;
-    color: #000000 !important;
+    color: #ffffff !important;
     font-size: 30px;
     font-weight: 400;
 }
 
-#sheet_trading_accounts details[open] summary {
+#sheet_trading_accounts .mt5-add-account-card[open] summary {
     margin-bottom: 0 !important;
     position: relative;
     z-index: 2;
 }
 
-#sheet_trading_accounts details[open] > .card {
+#sheet_trading_accounts .mt5-add-account-card[open] > .card {
     margin-top: -20px !important;
     position: relative;
     z-index: 1;
-   background: #d8eaff !important;
+    background: #d8eaff !important;
     border: 1px solid #e5eaf1;
 }
 
 
-
-
-
-
-
-   
 /* ========================================
-   PREMIUM MT5 TRADING ACCOUNTS DESIGN
+   MY TRADING ACCOUNTS HEADING
 ======================================== */
 #sheet_trading_accounts .mt5-accounts-heading {
     display: flex;
@@ -2427,11 +2425,16 @@ footer {
     padding: 9px 12px;
     border-radius: 25px;
     border: 1px solid #168bff;
-    background: linear-gradient(135deg, #0754c9, #06378e);
+    background: linear-gradient(
+        135deg,
+        #0754c9,
+        #06378e
+    );
     color: #ffffff;
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
+    cursor: pointer;
 }
 
 #sheet_trading_accounts #mt5_view_all_accounts_btn span {
@@ -2441,19 +2444,31 @@ footer {
 
 #sheet_trading_accounts #mt5_view_all_accounts_btn:disabled {
     opacity: .5;
+    cursor: not-allowed;
 }
 
 
-/* ACCOUNT LIST */
+/* ========================================
+   ACCOUNT LIST
+======================================== */
 #sheet_trading_accounts #mt5_accounts_list {
     display: flex;
     flex-direction: column;
     gap: 14px;
+    width: 100%;
+    min-width: 0;
 }
 
 
-/* ACCOUNT CARD */
+/* ========================================
+   ACCOUNT CARD
+======================================== */
 #sheet_trading_accounts .mt5-account-card {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     overflow: hidden;
     border: 1px solid #176fd0;
     border-radius: 20px;
@@ -2471,10 +2486,16 @@ footer {
 }
 
 
-/* ACCOUNT HEADER */
+/* ========================================
+   ACCOUNT HEADER
+======================================== */
 #sheet_trading_accounts .mt5-account-header {
     display: flex;
     align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     gap: 12px;
     padding: 14px 12px;
     background: linear-gradient(
@@ -2491,6 +2512,7 @@ footer {
     width: 76px;
     height: 76px;
     min-width: 76px;
+    flex: 0 0 76px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2528,24 +2550,35 @@ footer {
 }
 
 #sheet_trading_accounts .mt5-account-chevron {
+    flex: 0 0 auto;
     color: #ffffff;
     font-size: 25px;
     padding: 0 5px;
 }
 
 
-/* ACCOUNT DETAILS */
+/* ========================================
+   ACCOUNT DETAILS
+======================================== */
 #sheet_trading_accounts .mt5-account-details {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     padding: 10px 13px 13px;
     color: #ffffff;
 }
 
 #sheet_trading_accounts .mt5-account-row {
+    width: 100%;
+    min-width: 0;
     min-height: 42px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    box-sizing: border-box;
     border-bottom: 1px solid rgba(90, 155, 220, .18);
 }
 
@@ -2553,12 +2586,14 @@ footer {
     display: flex;
     align-items: center;
     gap: 11px;
+    flex: 1;
     min-width: 0;
 }
 
 #sheet_trading_accounts .mt5-account-row-icon {
     width: 27px;
     min-width: 27px;
+    flex: 0 0 27px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2576,6 +2611,8 @@ footer {
 }
 
 #sheet_trading_accounts .mt5-account-row-value {
+    flex: 0 1 52%;
+    min-width: 0;
     color: #ffffff;
     font-size: 13px;
     font-weight: 700;
@@ -2598,88 +2635,15 @@ footer {
 }
 
 
-/* REMOVE ACCOUNT */
+/* ========================================
+   DELETE ACCOUNT BUTTON
+======================================== */
 #sheet_trading_accounts .mt5-account-actions {
     display: flex;
+    width: 100%;
     margin-top: 13px;
 }
 
-#sheet_trading_accounts .mt5-remove-account-button {
-    width: 100%;
-    min-height: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    border: 1px solid #ff5367;
-    border-radius: 30px;
-    background: rgba(255, 60, 80, .07);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 750;
-}
-
-#sheet_trading_accounts .mt5-remove-account-button svg {
-    width: 22px;
-    height: 22px;
-    color: #ffffff;
-}
-
-
-/* ADD ACCOUNT - PREMIUM BLUE */
-#sheet_trading_accounts .mt5-add-account-card summary {
-    background: linear-gradient(
-        115deg,
-        #1597f5,
-        #0751c7 55%,
-        #062e83
-    ) !important;
-    border: 1px solid #299dff !important;
-    border-radius: 17px;
-    padding: 15px;
-    min-height: 90px;
-}
-
-#sheet_trading_accounts .mt5-add-icon {
-    width: 55px;
-    height: 55px;
-    min-width: 55px;
-    border-radius: 50%;
-    background: #ffffff !important;
-    color: #0754c9 !important;
-}
-
-#sheet_trading_accounts .mt5-add-icon span {
-    color: #0754c9 !important;
-    font-size: 36px;
-    font-weight: 700;
-}
-
-#sheet_trading_accounts .mt5-add-content h3,
-#sheet_trading_accounts .mt5-add-content p {
-    color: #ffffff !important;
-}
-
-#sheet_trading_accounts .mt5-add-arrow {
-    background: transparent !important;
-    color: #ffffff !important;
-}
-
-
-/* NOTE */
-#sheet_trading_accounts .mt5-security-card {
-    border-radius: 17px;
-    padding: 12px;
-    margin-top: 18px;
-    background: #9ec5fe !important;
-}
-
-#sheet_trading_accounts .mt5-security-icon svg {
-    width: 48px;
-    height: 48px;
-}
-
-/* PREMIUM DELETE ACCOUNT BUTTON */
 #sheet_trading_accounts .mt5-remove-account-button {
     width: 100%;
     min-height: 48px;
@@ -2687,6 +2651,7 @@ footer {
     align-items: center;
     justify-content: center;
     gap: 10px;
+    box-sizing: border-box;
 
     background: linear-gradient(
         135deg,
@@ -2717,48 +2682,84 @@ footer {
 }
 
 
-
-
-
-/* FIX MT5 ACCOUNT CARD OVERFLOW */
-#sheet_trading_accounts #mt5_accounts_list {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    min-width: 0 !important;
+/* ========================================
+   NOTE CARD
+======================================== */
+#sheet_trading_accounts .mt5-security-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 17px;
+    padding: 12px;
+    margin-top: 18px;
+    background: #9ec5fe !important;
+    box-sizing: border-box;
 }
 
-#sheet_trading_accounts .mt5-account-card {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
+#sheet_trading_accounts .mt5-security-icon {
+    flex: 0 0 auto;
 }
 
-#sheet_trading_accounts .mt5-account-header {
-    display: flex !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
+#sheet_trading_accounts .mt5-security-icon svg {
+    width: 48px;
+    height: 48px;
 }
 
-#sheet_trading_accounts .mt5-account-details {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
+
+/* ========================================
+   SMALL PHONE RESPONSIVENESS
+======================================== */
+@media (max-width: 390px) {
+
+    #sheet_trading_accounts .mt5-account-broker-mark {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        flex: 0 0 60px;
+        font-size: 17px;
+    }
+
+    #sheet_trading_accounts .mt5-account-header {
+        gap: 9px;
+        padding: 12px 9px;
+    }
+
+    #sheet_trading_accounts .mt5-account-identity strong {
+        font-size: 15px;
+    }
+
+    #sheet_trading_accounts .mt5-account-identity span {
+        font-size: 12px;
+    }
+
+    #sheet_trading_accounts .mt5-account-identity small {
+        font-size: 10px;
+    }
+
+    #sheet_trading_accounts .mt5-account-row-label,
+    #sheet_trading_accounts .mt5-account-row-value {
+        font-size: 11px;
+    }
+
+    #sheet_trading_accounts .mt5-account-row-left {
+        gap: 7px;
+    }
+
+    #sheet_trading_accounts .mt5-accounts-heading {
+        gap: 6px;
+    }
+
+    #sheet_trading_accounts .mt5-accounts-heading h3 {
+        font-size: 16px;
+    }
+
+    #sheet_trading_accounts #mt5_view_all_accounts_btn {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
 }
 
-#sheet_trading_accounts .mt5-account-row {
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
    
-
-
 
 /* ********************************************
    PARTICULAR COLOR
