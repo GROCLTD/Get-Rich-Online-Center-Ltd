@@ -5374,8 +5374,8 @@ async function loadMT5Accounts() {
             details.hidden = !details.hidden;
         });
 
-        // FIRST ACCOUNT OPEN BY DEFAULT
-        details.hidden = index !== 0;
+        // SHOW DETAILS FOR EVERY ACCOUNT
+        details.hidden = false;
 
         card.append(header, details);
 
