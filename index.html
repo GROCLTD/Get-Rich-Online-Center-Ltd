@@ -2463,60 +2463,6 @@ border-bottom: 1px solid rgba(65, 165, 255, .55);
 cursor: pointer;
 }
 
-#sheet_trading_accounts .mt5-account-broker-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #e8f0ff !important;
-    font-size: 15px;
-    font-weight: 800;
-    flex-shrink: 0;
-    margin: 0;
-}
-
-
-#sheet_trading_accounts .mt5-account-identity {
-    flex: 1;
-    min-width: 0;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 5px;
-    color: #ffffff;
-    text-align: left;
-}
-
-
-/* ALL TEXT START AT THE SAME POSITION */
-#sheet_trading_accounts .mt5-account-identity strong,
-#sheet_trading_accounts .mt5-account-identity span,
-#sheet_trading_accounts .mt5-account-identity small {
-    display: block;
-    width: 100%;
-    text-align: left;
-    margin-left: 0;
-}
-
-#sheet_trading_accounts .mt5-account-identity strong {
-    font-size: 17px;
-    font-weight: 800;
-}
-
-#sheet_trading_accounts .mt5-account-identity span {
-    font-size: 13px;
-    color: #dcecff;
-}
-
-#sheet_trading_accounts .mt5-account-identity small {
-    font-size: 11px;
-    color: #c5dcff;
-    overflow-wrap: anywhere;
-}
 
 /* ========================================
 ACCOUNT DETAILS
@@ -5163,40 +5109,58 @@ async function loadMT5Accounts() {
         card.style.boxSizing = "border-box";
         card.style.scrollSnapAlign = "start";
 
+        
         // ACCOUNT HEADER
         const header = document.createElement("div");
         header.className = "mt5-account-header";
 
-        const brokerMark = document.createElement("div");
-        brokerMark.className = "mt5-account-broker-mark";
+        // LEFT SIDE
+        const left = document.createElement("div");
+        left.className = "mt5-account-left";
 
-        brokerMark.textContent = String(
+        // BROKER
+        const broker = document.createElement("div");
+        broker.className = "mt5-account-broker";
+
+        // BROKER ICON
+        const brokerIcon = document.createElement("div");
+        brokerIcon.className = "mt5-account-broker-icon";
+
+        brokerIcon.textContent = String(
             account.broker || "MT5"
         ).substring(0, 3).toUpperCase();
 
-        const identity = document.createElement("div");
-        identity.className = "mt5-account-identity";
+        // BROKER TEXT
+        const brokerText = document.createElement("div");
+        brokerText.className = "mt5-account-broker-text";
 
         const title = document.createElement("strong");
         title.textContent = account.broker + " - MT5";
 
-        const type = document.createElement("span");
+        const type = document.createElement("div");
+        type.className = "mt5-account-type";
 
         type.textContent =
             String(account.account_type || "Demo").toUpperCase() +
             " · " +
             String(account.account_category || "Standard").toUpperCase();
 
-        const login = document.createElement("small");
+        brokerText.append(title, type);
+        broker.append(brokerIcon, brokerText);
+
+        // ACCOUNT NUMBER AND SERVER
+        const login = document.createElement("div");
+        login.className = "mt5-account-info";
 
         login.textContent =
             "#" + account.account_login + " · " + account.server;
 
-        identity.append(title, type, login);
+        left.append(broker, login);
 
-        // NO CHEVRON ICON
-        header.append(brokerMark, identity);
+        // ACCOUNT HEADER
+        header.append(left);
 
+       
         // ACCOUNT DETAILS
         const details = document.createElement("div");
         details.className = "mt5-account-details";
