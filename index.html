@@ -2258,28 +2258,35 @@ footer {
 ADD ACCOUNT CARD
 ======================================== */
 #sheet_trading_accounts .mt5-add-account-card {
-    display: block;
-    margin-bottom: 20px;
-    overflow: visible;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    overflow: hidden;
-    border: 1px solid #176fd0;
-    border-radius: 10px;
-    background: linear-gradient(
-        145deg,
-        #061b42 0%,
-        #03132f 100%
-    );
-   
-    box-shadow: 0 5px 18px rgba(0, 80, 190, .16);
+display: block;
+margin-bottom: 20px;
+background: transparent !important;
+border: none !important;
+border-radius: 10px;
+overflow: visible;
+}
+
+
+#sheet_trading_accounts .mt5-account-card {
+display: block;
+width: 100%;
+max-width: 100%;
+min-width: 0;
+box-sizing: border-box;
+overflow: hidden;
+border: 1px solid #176fd0;
+border-radius: 20px;
+background: linear-gradient(
+145deg,
+#061b42 0%,
+#03132f 100%
+);
+box-shadow: 0 5px 18px rgba(0, 80, 190, .16);
 }
 
 #sheet_trading_accounts .mt5-account-card[hidden],
 #sheet_trading_accounts .mt5-account-details[hidden] {
-    display: none !important;
+display: none !important;
 }
 
 
@@ -2618,62 +2625,62 @@ font-size: 12px;
 margin: 10px 0;
 }
 
+
+
+
+
+
+
+
+
+
+   
 /* ========================================
 DELETE ACCOUNT BUTTON
 ======================================== */
 #sheet_trading_accounts .mt5-account-actions {
-display: flex;
-width: 100%;
-margin-top: 13px;
+    display: flex;
+    width: 100%;
+    margin: 10px;
 }
 
 #sheet_trading_accounts .mt5-remove-account-button {
-width: 100%;
-min-height: 48px;
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 10px;
-box-sizing: border-box;
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-sizing: border-box;
 
-background: linear-gradient(  
-    135deg,  
-    #102b55,  
-    #071a38  
-) !important;  
+    background: linear-gradient(  
+        135deg,  
+        #102b55,  
+        #071a38  
+    ) !important;  
 
-border: 1.5px solid #ef5265 !important;  
-border-radius: 12px;  
+    border: 1px solid #ef5265 !important;  
+    border-radius: 10px;  
 
-color: #ff7180 !important;  
-font-size: 14px;  
-font-weight: 700;  
+    color: #ff7180 !important;  
+    font-size: 15px;  
+    font-weight: 700;  
 
-box-shadow: 0 3px 10px rgba(239, 82, 101, .12);  
-transition: background .2s ease;
+    box-shadow: 0 3px 10px rgba(239, 82, 101, .12);  
+    transition: background .2s ease;
 
 }
 
 #sheet_trading_accounts .mt5-remove-account-button svg {
-width: 21px;
-height: 21px;
-stroke: #ff7180;
-stroke-width: 2;
+    width: 21px;
+    height: 21px;
+    stroke: #ff7180;
+    stroke-width: 2;
 }
 
 #sheet_trading_accounts .mt5-remove-account-button:active {
-background: #301523 !important;
+    background: #301523 !important;
 }
-
-
-
-
-
-
-
-
-
-
    
 
 /* ********************************************
