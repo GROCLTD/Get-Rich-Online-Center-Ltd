@@ -1373,10 +1373,21 @@ footer {
 }
 
 .mt5-section-title svg {
-    width: 25px;
-    height: 25px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
 }
+
+/* ========================================
+MY TRADING ACCOUNTS HEADING
+======================================== */
+#sheet_trading_accounts .mt5-accounts-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
 
 /* MT5 ACCOUNT SELECTOR */
 .mt5-account-selector {
@@ -3625,7 +3636,7 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
                                  stroke-linecap="round"/>
                          </svg>
     
-                        My MT5 Accounts
+                        My Accounts
 
                     </h3>
 
@@ -3942,7 +3953,8 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
         <!-- EXISTING ACCOUNTS -->
        <div class="card">
           
-
+           <div class="mt5-accounts-heading">
+   
                     <h3 class="mt5-section-title">
                                             
                          <svg
@@ -3970,12 +3982,12 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
                                  stroke-linecap="round"/>
                          </svg>
     
-                        My MT5 Accounts
+                        My Accounts
 
                     </h3>
 
                 <div id="mt5_accounts_dots"></div>
-      
+           </div>
        </div>
        
             <div id="mt5_accounts_list">
