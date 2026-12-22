@@ -4810,6 +4810,7 @@ const db = supabase.createClient(
 );  
 
 
+
 // ========================================
 // MT5 TRADING ACCOUNTS
 // ========================================
@@ -4845,11 +4846,11 @@ async function addMT5Account() {
 
     // CHECK WHETHER THIS ACCOUNT NUMBER ALREADY EXISTS
     const { data: existing, error: checkError } = await db
-       .from("mt5_accounts")
-       .select("id")
-       .eq("account_login", accountLogin)
-       .is("deleted_at", null)
-       .limit(1);
+        .from("mt5_accounts")
+        .select("id")
+        .eq("account_login", accountLogin)
+        .is("deleted_at", null)
+        .limit(1);
 
     if (checkError) {
         console.error(checkError);
@@ -4879,6 +4880,17 @@ async function addMT5Account() {
 
     if (error) {
         console.error(error);
+
+        // MT5 ACCOUNT LIMIT REACHED
+        if (
+            error.message &&
+            error.message.includes("MT5_ACCOUNT_LIMIT_REACHED")
+        ) {
+            message.textContent =
+                "Account Limit Reached. You have reached the maximum number of MT5 accounts allowed (5). If you wish to add another account, you can delete an account you no longer need and then add the new account you want to use.";
+
+            return;
+        }
 
         message.textContent =
             error.code === "23505"
