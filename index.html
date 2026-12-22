@@ -1731,7 +1731,6 @@ footer {
     overflow-y: auto;
     overscroll-behavior: contain;
     height: 100%;
-    overflow-y: auto;
     background: Canvas;
     color: CanvasText;
 }
@@ -2426,36 +2425,6 @@ font-weight: 750;
 color: #ffffff;
 }
 
-#sheet_trading_accounts #mt5_view_all_accounts_btn {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 7px;
-padding: 9px 12px;
-border-radius: 25px;
-border: 1px solid #168bff;
-background: linear-gradient(
-135deg,
-#0754c9,
-#06378e
-);
-color: #ffffff;
-font-size: 12px;
-font-weight: 700;
-white-space: nowrap;
-cursor: pointer;
-}
-
-#sheet_trading_accounts #mt5_view_all_accounts_btn span {
-font-size: 20px;
-line-height: 12px;
-}
-
-#sheet_trading_accounts #mt5_view_all_accounts_btn:disabled {
-opacity: .5;
-cursor: not-allowed;
-}
-
 /* ========================================
 ACCOUNT LIST
 ======================================== */
@@ -2466,8 +2435,6 @@ gap: 14px;
 width: 100%;
 min-width: 0;
 }
-
-
 
 /* ========================================
 ACCOUNT HEADER
@@ -2532,12 +2499,6 @@ color: #c5dcff;
 overflow-wrap: anywhere;
 }
 
-#sheet_trading_accounts .mt5-account-chevron {
-flex: 0 0 auto;
-color: #ffffff;
-font-size: 25px;
-padding: 0 5px;
-}
 
 /* ========================================
 ACCOUNT DETAILS
@@ -2784,6 +2745,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet .card {
 
 body.dashboard-theme-dark .dashboard-bottom-nav {
     background: #14243a;
+    border-top: 1px solid #1b2b40;
    
 }
 
@@ -2798,10 +2760,6 @@ body.dashboard-theme-dark .dashboard-nav-item.active {
 
 body.dashboard-theme-dark .dashboard-overview-section h3 {
     color: #ffffff;
-}
-
-body.dashboard-theme-dark .dashboard-bottom-nav {
-       border-top: 1px solid #1b2b40;
 }
 
 </style>
@@ -4945,7 +4903,6 @@ async function addMT5Account() {
 // ========================================
 // MT5 ACCOUNT ICONS
 // ========================================
-
 function mt5AccountIcon(type) {
 
     const icons = {
@@ -4980,7 +4937,6 @@ function mt5AccountIcon(type) {
 // ========================================
 // MT5 ACCOUNT DETAIL ROW
 // ========================================
-
 function createMT5AccountRow(type, label, value) {
 
     const row = document.createElement("div");
@@ -5027,42 +4983,6 @@ function createMT5AccountRow(type, label, value) {
 
     return row;
 }
-
-
-// ========================================
-// VIEW ALL MT5 ACCOUNTS
-// ========================================
-
-function toggleMT5Accounts() {
-
-    const list = document.getElementById("mt5_accounts_list");
-    const button = document.getElementById(
-        "mt5_view_all_accounts_btn"
-    );
-
-    if (!list || !button) return;
-
-    const extraAccounts = list.querySelectorAll(
-        ".mt5-account-card.is-extra"
-    );
-
-    if (!extraAccounts.length) return;
-
-    const showAll = extraAccounts[0].hidden;
-
-    extraAccounts.forEach(card => {
-        card.hidden = !showAll;
-    });
-
-    button.innerHTML = showAll
-        ? 'Hide Other Accounts <span>‹</span>'
-        : 'View All Accounts <span>›</span>';
-
-    button.setAttribute("aria-expanded", String(showAll));
-}
-
-
-
 
 
 // ========================================
@@ -5121,14 +5041,6 @@ async function loadMT5Accounts() {
         return;
     }
 
-    // REMOVE OLD VIEW ALL BUTTON IF IT STILL EXISTS
-    const viewButton = document.getElementById(
-        "mt5_view_all_accounts_btn"
-    );
-
-    if (viewButton) {
-        viewButton.remove();
-    }
 
     // CLEAR OLD CARDS
     list.replaceChildren();
