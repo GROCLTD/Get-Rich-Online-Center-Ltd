@@ -1667,8 +1667,6 @@ footer {
     background-color: #7135C5 !important;
 }
 
-
-
 /* ========================================
    BOTTOM SHEET OVERLAY
 ======================================== */
@@ -2253,40 +2251,43 @@ footer {
     text-align: left;
 }
 
+   
 
 /* ========================================
-ADD ACCOUNT CARD
+   ADD ACCOUNT CARD
 ======================================== */
 #sheet_trading_accounts .mt5-add-account-card {
-display: block;
-margin-bottom: 20px;
-background: transparent !important;
-border: none !important;
-border-radius: 10px;
-overflow: visible;
+    display: block;
+    margin-bottom: 20px;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 10px;
+    overflow: visible;
 }
 
-
+/* ========================================
+   ACCOUNT CARD
+======================================== */
 #sheet_trading_accounts .mt5-account-card {
-display: block;
-width: 100%;
-max-width: 100%;
-min-width: 0;
-box-sizing: border-box;
-overflow: hidden;
-border: 1px solid #176fd0;
-border-radius: 20px;
-background: linear-gradient(
-145deg,
-#061b42 0%,
-#03132f 100%
-);
-box-shadow: 0 5px 18px rgba(0, 80, 190, .16);
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid #176fd0;
+    border-radius: 10px;
+    background: linear-gradient(
+    145deg,
+    #061b42 0%,
+    #03132f 100%
+    );
+    box-shadow: 0 5px 18px rgba(0, 80, 190, .16);
 }
 
 #sheet_trading_accounts .mt5-account-card[hidden],
 #sheet_trading_accounts .mt5-account-details[hidden] {
-display: none !important;
+    display: none !important;
 }
 
 
@@ -2634,15 +2635,63 @@ margin: 10px 0;
 
 
 
+   /* ========================================
+   ACCOUNT CARD - PREMIUM NAVY TEAL
+======================================== */
+#sheet_trading_accounts .mt5-account-card {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border: 1px solid #20A6A6;
+    border-radius: 17px;
+
+    background: linear-gradient(
+        145deg,
+        #102B45 0%,
+        #071A2E 100%
+    );
+
+    box-shadow: 0 5px 18px rgba(0, 166, 166, .13);
+}
+
+/* ACCOUNT HEADER */
+#sheet_trading_accounts .mt5-account-header {
+    background: linear-gradient(
+        110deg,
+        #145477 0%,
+        #103B55 55%,
+        #102B45 100%
+    );
+
+    border-bottom: 1px solid rgba(32, 166, 166, .4);
+}
+
+/* ACCOUNT DETAILS */
+#sheet_trading_accounts .mt5-account-details {
+    background: linear-gradient(
+        145deg,
+        #0B2038 0%,
+        #071A2E 100%
+    );
+    color: #ffffff;
+}
+
+
+
+
+
    
 /* ========================================
-DELETE ACCOUNT BUTTON
+   DELETE ACCOUNT BUTTON
 ======================================== */
 #sheet_trading_accounts .mt5-account-actions {
     display: flex;
     width: 100%;
-    margin: 10px;
-}
+    margin-top: 10px;
 
 #sheet_trading_accounts .mt5-remove-account-button {
     width: 100%;
