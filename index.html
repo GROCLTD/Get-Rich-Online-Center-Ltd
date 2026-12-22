@@ -1416,6 +1416,7 @@ footer {
    flex-direction: column;
    gap: 0;
    min-width: 0;
+   align-items: flex-start;
 }
 
 .mt5-account-broker strong {
@@ -5133,7 +5134,7 @@ async function loadMT5Accounts() {
 
         brokerIcon.textContent = String(
             account.broker || "MT5"
-        ).substring(0, 3).toUpperCase();
+        ).substring(0, 2).toUpperCase();
 
         // BROKER TEXT
         const brokerText = document.createElement("div");
@@ -5162,11 +5163,8 @@ async function loadMT5Accounts() {
 
         left.append(broker, login);
 
-
-       // ACCOUNT HEADER
-header.appendChild(left);
-left.style.width = "100%";
-left.style.minWidth = "0";
+        // ACCOUNT HEADER
+        header.append(left);
 
        
         // ACCOUNT DETAILS
