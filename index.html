@@ -2257,17 +2257,58 @@ footer {
 
 
 
+
+   
+
 /* ========================================
 ADD ACCOUNT CARD
 ======================================== */
 #sheet_trading_accounts .mt5-add-account-card {
-display: block;
-margin-bottom: 20px;
-background: transparent !important;
-border: none !important;
-border-radius: 10px;
-overflow: visible;
+    display: block;
+    margin-bottom: 20px;
+    overflow: visible;
+   
+
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid #176fd0;
+    border-radius: 10px;
+    background: linear-gradient(
+    145deg,
+    #061b42 0%,
+    #03132f 100%
+);
+    box-shadow: 0 5px 18px rgba(0, 80, 190, .16);
 }
+
+   #sheet_trading_accounts .mt5-account-card[hidden],
+   #sheet_trading_accounts .mt5-account-details[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+ACCOUNT HEADER
+======================================== */
+#sheet_trading_accounts .mt5-account-header {
+display: flex;
+align-items: center;
+width: 100%;
+max-width: 100%;
+min-width: 0;
+box-sizing: border-box;
+gap: 12px;
+padding: 14px 12px;
+background: linear-gradient(
+110deg,
+#0878dc,
+#073b91 55%,
+#061b4d
+);
+border-bottom: 1px solid rgba(65, 165, 255, .55);
+cursor: pointer;
+}
+
+   
 
 #sheet_trading_accounts .mt5-add-account-card summary {
 display: flex;
@@ -2382,6 +2423,9 @@ background: #d8eaff !important;
 border: 1px solid #e5eaf1;
 }
 
+
+
+
 /* ========================================
 MY TRADING ACCOUNTS HEADING
 ======================================== */
@@ -2441,52 +2485,7 @@ width: 100%;
 min-width: 0;
 }
 
-/* ========================================
-ACCOUNT CARD
-======================================== */
-#sheet_trading_accounts .mt5-account-card {
-display: block;
-width: 100%;
-max-width: 100%;
-min-width: 0;
-box-sizing: border-box;
-overflow: hidden;
-border: 1px solid #176fd0;
-border-radius: 20px;
-background: linear-gradient(
-145deg,
-#061b42 0%,
-#03132f 100%
-);
-box-shadow: 0 5px 18px rgba(0, 80, 190, .16);
-}
 
-#sheet_trading_accounts .mt5-account-card[hidden],
-#sheet_trading_accounts .mt5-account-details[hidden] {
-display: none !important;
-}
-
-/* ========================================
-ACCOUNT HEADER
-======================================== */
-#sheet_trading_accounts .mt5-account-header {
-display: flex;
-align-items: center;
-width: 100%;
-max-width: 100%;
-min-width: 0;
-box-sizing: border-box;
-gap: 12px;
-padding: 14px 12px;
-background: linear-gradient(
-110deg,
-#0878dc,
-#073b91 55%,
-#061b4d
-);
-border-bottom: 1px solid rgba(65, 165, 255, .55);
-cursor: pointer;
-}
 
 #sheet_trading_accounts .mt5-account-broker-mark {
 width: 76px;
@@ -2660,48 +2659,12 @@ stroke-width: 2;
 background: #301523 !important;
 }
 
-/* ========================================
-NOTE CARD
-======================================== */
-#sheet_trading_accounts .mt5-security-card {
-display: flex;
-align-items: center;
-gap: 12px;
-border-radius: 17px;
-padding: 12px;
-margin-top: 18px;
-background: #9ec5fe !important;
-box-sizing: border-box;
-}
-
-#sheet_trading_accounts .mt5-security-icon {
-flex: 0 0 auto;
-}
-
-#sheet_trading_accounts .mt5-security-icon svg {
-width: 48px;
-height: 48px;
-}
 
 
 
 
 
 
-
-
-
-
-
-
-
-   
-
-
-
-
-
-   
 
 
 
