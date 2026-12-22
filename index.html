@@ -5369,64 +5369,67 @@ async function deleteMT5Account(accountId) {
     `;
 
     modal.innerHTML = `
-        <div style="
-            width: 100%;
-            max-width: 350px;
-            background: var(--card-bg, #ffffff);
-            color: var(--text-color, #172033);
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.25);
-        ">
+    <div style="  
+        width: 100%;  
+        max-width: 250px; 
+        box-sizing: border-box;
+        background: var(--card-bg, #ffffff);  
+        color: var(--text-color, #172033);  
+        border-radius: 15px;  
+        padding: 20px;  
+        box-shadow: 0 12px 40px rgba(0,0,0,0.25);  
+    ">  
 
-            <h3 style="
-                margin: 0;
-                font-size: 18px;
-                font-weight: 700;
-            ">
-                Delete MT5 Account?
-            </h3>
+        <h3 style="  
+            margin: 0 0 12px;  
+            font-size: 18px;  
+            font-weight: 700;  
+        ">  
+            Delete MT5 Account?  
+        </h3>  
 
-            <p style="
-                margin: 0;
-                font-size: 14px;
-                line-height: 1.5;
-                opacity: 0.8;
-            ">
-                Are you sure you want to delete this MT5 account?
-            </p>
+        <p style="  
+            margin: 0 0 24px;  
+            font-size: 14px;  
+            line-height: 1.6;  
+            opacity: 0.8;  
+        ">  
+            Are you sure you want to remove this MT5 account?  
+        </p>  
 
-            <div style="
-                display: flex;
-                gap: 10px;
-                justify-content: flex-end;
-            ">
+        <div style="  
+            display: flex;  
+            gap: 10px;  
+            justify-content: center;  
+        ">  
 
-                <button id="mt5_delete_cancel" style="
-                    padding: 20px;
-                    border: 1px solid #d1d5db;
-                    border-radius: 10px;
-                    background: transparent;
-                    color: inherit;
-                    font-weight: 600;
-                ">
-                    Cancel
-                </button>
+            <button id="mt5_delete_cancel" style="  
+                padding: 10px 20px;  
+                border: 1px solid #d1d5db;  
+                border-radius: 10px;  
+                background: transparent;  
+                color: inherit;  
+                font-weight: 600;  
+            ">  
+                Cancel  
+            </button>  
 
-                <button id="mt5_delete_confirm" style="
-                    padding: 20px;
-                    border: none;
-                    border-radius: 10px;
-                    background: #dc3545;
-                    color: #ffffff;
-                    font-weight: 600;
-                ">
-                    Delete
-                </button>
+            <button id="mt5_delete_confirm" style="  
+                padding: 10px 20px;  
+                border: none;  
+                border-radius: 10px;  
+                background: #dc3545;  
+                color: #ffffff;  
+                font-weight: 600;  
+            ">  
+                Delete   
+            </button>  
 
-            </div>
-        </div>
-    `;
+        </div>  
+    </div>  
+`;  
+
+document.body.appendChild(modal);
 
     document.body.appendChild(modal);
 
