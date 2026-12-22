@@ -2452,6 +2452,7 @@ ACCOUNT LIST
 #sheet_trading_accounts .mt5-account-header {
 display: flex;
 align-items: center;
+justify-content: flex-start;
 width: 100%;
 max-width: 100%;
 min-width: 0;
@@ -2468,7 +2469,23 @@ border-bottom: 1px solid rgba(65, 165, 255, .55);
 cursor: pointer;
 }
 
+#sheet_trading_accounts .mt5-account-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
 
+#sheet_trading_accounts .mt5-account-broker {
+    justify-content: flex-start;
+    align-self: flex-start;
+}
+
+   
 /* ========================================
 ACCOUNT DETAILS
 ======================================== */
