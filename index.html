@@ -3400,8 +3400,6 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
             </button>
 
         </div>
-       
-    </div>
 
 </section>
    
@@ -7597,22 +7595,7 @@ function closeHomeMenu() {
     document.querySelector('.main-header').classList.remove('menu-open');    
 }    
   
-// ========================================  
-// DASHBOARD MENU  
-// ========================================  
-function toggleDashboardMenu(event) {  
-    event.stopPropagation();  
-  
-    const sidebar = document.getElementById("dashboard_sidebar");  
-    sidebar.classList.toggle("hidden");  
-  
-    updateMenuIcon(  
-        "dashboard_menu_button",  
-        !sidebar.classList.contains("hidden")  
-    );  
-    updatePageScroll();  
-}  
-  
+
 // ========================================    
 // CLOSE MENUS WHEN CLICKING OUTSIDE    
 // ========================================    
@@ -7637,17 +7620,6 @@ document.addEventListener("click", function(event) {
        closeHomeMenu();  
    }  
     
-    // DASHBOARD MENU    
-    const dashboardMenu = document.getElementById("dashboard_sidebar");    
-    const dashboardButton = document.getElementById("dashboard_menu_button");    
-    
-    if (    
-        !dashboardMenu.contains(event.target) &&    
-        !dashboardButton.contains(event.target)    
-    ) {    
-        dashboardMenu.classList.add("hidden");    
-        updateMenuIcon("dashboard_menu_button", false);    
-    }    
     updatePageScroll();    
 });    
       
@@ -7821,15 +7793,6 @@ function openAccountPage() {
     openPage("account_page", "account_header");  
   
 }  
-  
-  
-// ========================================  
-// BACK TO HOME  
-// ========================================  
-function closeAccountPage() {  
-  
-    history.back();  
- }  
   
 // ========================================  
 // RESTORE PAGE AFTER REFRESH  
