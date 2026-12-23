@@ -4046,27 +4046,41 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
 
        </header>
 
+       
        <div class="card">
 
            <h3>Available Expert Advisors</h3>
 
-           <p>Select an EA and the MT5 account you want to use.</p>
+           <p>Select a strategy and the MT5 account you want to use.</p>
 
-           <div id="ea_products_list">
-               Loading strategies...
+           <div id="ea_strategy_selector">
+               <select id="ea_strategy_select">
+                   <option value="">Select Strategy</option>
+               </select>
            </div>
+
+           <div id="ea_selected_strategy"></div>
+
+           <div id="ea_account_selector"></div>
+
+           <button
+               type="button"
+               id="ea_request_button"
+               disabled
+               onclick="submitSelectedEARequest()">
+               Request Activation
+           </button>
 
            <p id="ea_request_message" role="status"></p>
 
        </div>
 
+
        <div class="card">
 
            <h3>My Strategy Requests</h3>
 
-           <div id="my_ea_assignments">
-               Loading requests...
-           </div>
+           <div id="my_ea_assignments"></div>
 
        </div>
 
