@@ -4080,7 +4080,8 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
 
            <h3>My Strategy Requests</h3>
 
-           <div id="my_ea_assignments"></div>
+          <div id="my_ea_requests_dots"></div>
+          <div id="my_ea_assignments"></div>
 
        </div>
 
@@ -5550,6 +5551,7 @@ async function loadMyStrategies() {
     const accountBox = document.getElementById("ea_account_selector");
     const requestButton = document.getElementById("ea_request_button");
     const requestsList = document.getElementById("my_ea_assignments");
+    const indicators = document.getElementById("my_ea_requests_dots");
     const message = document.getElementById("ea_request_message");
 
     if (!productsList || !requestsList) return;
@@ -5563,6 +5565,7 @@ async function loadMyStrategies() {
 
         const userId = authData.user.id;
 
+        // LOAD AVAILABLE STRATEGIES
         const { data: products, error: productsError } = await db
             .from("ea_products")
             .select("id, ea_code, ea_name, description")
@@ -5570,16 +5573,16 @@ async function loadMyStrategies() {
 
         if (productsError) throw productsError;
 
-        const { data: accounts, error: accountsError } = await db
+        // LOAD CLIENT ACCOUNTS
+        const { data: allAccounts, error: accountsError } = await db
             .from("mt5_accounts")
-            .select("id, broker, account_login, account_type")
+            .select("id, broker, account_login, account_type, status, verification_status")
             .eq("client_id", userId)
-            .eq("status", "approved")
-            .eq("verification_status", "verified")
             .is("deleted_at", null);
 
         if (accountsError) throw accountsError;
 
+        // LOAD EA REQUESTS
         const { data: assignments, error: assignmentsError } = await db
             .from("client_ea_assignments")
             .select("id, mt5_account_id, ea_product_id, assignment_status")
@@ -5588,32 +5591,53 @@ async function loadMyStrategies() {
         if (assignmentsError) throw assignmentsError;
 
         availableEAStrategies = products || [];
-        approvedEAAccounts = accounts || [];
 
+        const clientAccounts = allAccounts || [];
+
+        approvedEAAccounts = clientAccounts.filter(account =>
+            String(account.status).toLowerCase() === "approved" &&
+            String(account.verification_status).toLowerCase() === "verified"
+        );
+
+        // ========================================
         // STRATEGY DROPDOWN
+        // ========================================
+        const previousStrategy = productsList.value;
+
         productsList.replaceChildren();
 
         const firstOption = document.createElement("option");
         firstOption.value = "";
         firstOption.textContent = "Select Strategy";
+
         productsList.appendChild(firstOption);
 
         availableEAStrategies.forEach(product => {
 
             const option = document.createElement("option");
+
             option.value = product.id;
             option.textContent = product.ea_name;
 
             productsList.appendChild(option);
         });
 
-        // ACCOUNT MESSAGE AND SELECTOR
+        if (availableEAStrategies.some(p => p.id === previousStrategy)) {
+            productsList.value = previousStrategy;
+        }
+
+        // ========================================
+        // MT5 ACCOUNT SELECTOR
+        // ========================================
         accountBox.replaceChildren();
 
         if (approvedEAAccounts.length > 0) {
 
             const approvedMessage = document.createElement("p");
-            approvedMessage.textContent = "✓ Approved MT5 Account Found";
+
+            approvedMessage.textContent =
+                "✓ Approved MT5 Account Found";
+
             approvedMessage.style.color = "#16a34a";
             approvedMessage.style.fontWeight = "600";
 
@@ -5623,6 +5647,7 @@ async function loadMyStrategies() {
             accountSelect.id = "ea_selected_account";
 
             const accountOption = document.createElement("option");
+
             accountOption.value = "";
             accountOption.textContent = "Choose MT5 Account";
 
@@ -5631,7 +5656,9 @@ async function loadMyStrategies() {
             approvedEAAccounts.forEach(account => {
 
                 const option = document.createElement("option");
+
                 option.value = account.id;
+
                 option.textContent =
                     account.broker + " - " +
                     account.account_login + " (" +
@@ -5645,15 +5672,19 @@ async function loadMyStrategies() {
         } else {
 
             const noAccount = document.createElement("p");
+
             noAccount.textContent =
                 "No approved MT5 account found. Please add and verify your MT5 account first.";
 
             noAccount.style.color = "#dc2626";
+
             accountBox.appendChild(noAccount);
         }
 
-        // STRATEGY SELECTION
-        productsList.onchange = function () {
+        // ========================================
+        // SELECTED STRATEGY DETAILS
+        // ========================================
+        function showSelectedStrategy() {
 
             const product = availableEAStrategies.find(
                 item => item.id === productsList.value
@@ -5673,7 +5704,9 @@ async function loadMyStrategies() {
             }
 
             updateEARequestButton();
-        };
+        }
+
+        productsList.onchange = showSelectedStrategy;
 
         if (accountBox.querySelector("#ea_selected_account")) {
             accountBox.querySelector("#ea_selected_account").onchange =
@@ -5689,43 +5722,219 @@ async function loadMyStrategies() {
             );
         }
 
-        updateEARequestButton();
+        showSelectedStrategy();
 
+        // ========================================
         // MY STRATEGY REQUESTS
+        // HORIZONTAL SWIPE + DOT INDICATORS
+        // ========================================
         requestsList.replaceChildren();
+
+        if (indicators) {
+            indicators.replaceChildren();
+        }
+
+        requestsList.style.display = "flex";
+        requestsList.style.flexDirection = "row";
+        requestsList.style.flexWrap = "nowrap";
+        requestsList.style.width = "100%";
+        requestsList.style.minWidth = "0";
+        requestsList.style.boxSizing = "border-box";
+        requestsList.style.gap = "0";
+        requestsList.style.overflowX = "auto";
+        requestsList.style.overflowY = "hidden";
+        requestsList.style.scrollSnapType = "x mandatory";
+        requestsList.style.scrollBehavior = "smooth";
+        requestsList.style.webkitOverflowScrolling = "touch";
 
         if (!assignments || assignments.length === 0) {
 
             requestsList.textContent = "No strategy requests yet.";
 
+            if (indicators) {
+                indicators.style.display = "none";
+            }
+
         } else {
 
+            const dots = [];
+
+            // CREATE DOTS
+            if (indicators) {
+
+                indicators.style.display = "flex";
+                indicators.style.alignItems = "center";
+                indicators.style.justifyContent = "center";
+                indicators.style.gap = "6px";
+                indicators.style.width = "100%";
+                indicators.style.padding = "8px 0";
+
+                assignments.forEach((item, index) => {
+
+                    const dot = document.createElement("span");
+
+                    dot.style.display = "block";
+                    dot.style.width = index === 0 ? "18px" : "7px";
+                    dot.style.height = "7px";
+                    dot.style.borderRadius = "10px";
+                    dot.style.background =
+                        index === 0 ? "#3987e8" : "#8b98a8";
+                    dot.style.opacity = index === 0 ? "1" : "0.45";
+                    dot.style.transition = "all 0.2s ease";
+
+                    indicators.appendChild(dot);
+                    dots.push(dot);
+                });
+            }
+
+            // CREATE REQUEST CARDS
             assignments.forEach(item => {
 
                 const product = availableEAStrategies.find(
                     p => p.id === item.ea_product_id
                 );
 
-                const account = approvedEAAccounts.find(
+                const account = clientAccounts.find(
                     a => a.id === item.mt5_account_id
                 );
-
-                const row = document.createElement("div");
-                row.className = "profile-detail-item";
-
-                const title = document.createElement("strong");
-                title.textContent = product?.ea_name || "Expert Advisor";
-
-                const accountInfo = document.createElement("div");
-                accountInfo.textContent = account
-                    ? account.broker + " - " + account.account_login
-                    : "MT5 Account: Not currently available";
-
-                const status = document.createElement("div");
 
                 const assignmentStatus = String(
                     item.assignment_status || "unknown"
                 ).toLowerCase();
+
+                const row = document.createElement("div");
+
+                row.className = "profile-detail-item";
+                row.style.position = "relative";
+                row.style.flex = "0 0 100%";
+                row.style.width = "100%";
+                row.style.maxWidth = "100%";
+                row.style.minWidth = "0";
+                row.style.boxSizing = "border-box";
+                row.style.scrollSnapAlign = "start";
+
+                // CARD HEADER
+                const cardHeader = document.createElement("div");
+
+                cardHeader.style.display = "flex";
+                cardHeader.style.alignItems = "center";
+                cardHeader.style.justifyContent = "space-between";
+                cardHeader.style.gap = "10px";
+
+                const title = document.createElement("strong");
+
+                title.textContent =
+                    product?.ea_name || "Expert Advisor";
+
+                // THREE DOTS MENU
+                const menuWrapper = document.createElement("div");
+
+                menuWrapper.style.position = "relative";
+                menuWrapper.style.flexShrink = "0";
+
+                const menuButton = document.createElement("button");
+
+                menuButton.type = "button";
+                menuButton.textContent = "⋮";
+                menuButton.setAttribute("aria-label", "Request options");
+
+                menuButton.style.width = "34px";
+                menuButton.style.height = "34px";
+                menuButton.style.border = "none";
+                menuButton.style.borderRadius = "8px";
+                menuButton.style.background = "transparent";
+                menuButton.style.fontSize = "24px";
+                menuButton.style.cursor = "pointer";
+
+                // ACTION MENU
+                const actionMenu = document.createElement("div");
+
+                actionMenu.style.display = "none";
+                actionMenu.style.position = "absolute";
+                actionMenu.style.top = "36px";
+                actionMenu.style.right = "0";
+                actionMenu.style.minWidth = "155px";
+                actionMenu.style.padding = "6px";
+                actionMenu.style.background = "#ffffff";
+                actionMenu.style.border = "1px solid #d1d5db";
+                actionMenu.style.borderRadius = "10px";
+                actionMenu.style.boxShadow =
+                    "0 5px 18px rgba(0,0,0,0.18)";
+                actionMenu.style.zIndex = "100";
+
+                let actionLabel = "";
+
+                if (assignmentStatus === "pending") {
+                    actionLabel = "Cancel Request";
+                } else if (assignmentStatus === "approved") {
+                    actionLabel = "Disconnect EA";
+                }
+
+                if (actionLabel) {
+
+                    const actionButton = document.createElement("button");
+
+                    actionButton.type = "button";
+                    actionButton.textContent = actionLabel;
+
+                    actionButton.style.width = "100%";
+                    actionButton.style.padding = "10px";
+                    actionButton.style.border = "none";
+                    actionButton.style.borderRadius = "7px";
+                    actionButton.style.background = "#fff1f2";
+                    actionButton.style.color = "#dc2626";
+                    actionButton.style.fontWeight = "600";
+                    actionButton.style.textAlign = "left";
+                    actionButton.style.cursor = "pointer";
+
+                    actionButton.onclick = () => {
+
+                        actionMenu.style.display = "none";
+
+                        removeEARequest(
+                            item.id,
+                            assignmentStatus
+                        );
+                    };
+
+                    actionMenu.appendChild(actionButton);
+
+                } else {
+
+                    const noAction = document.createElement("div");
+
+                    noAction.textContent = "No action available";
+                    noAction.style.padding = "9px";
+                    noAction.style.fontSize = "12px";
+                    noAction.style.color = "#6b7280";
+
+                    actionMenu.appendChild(noAction);
+                }
+
+                menuButton.onclick = event => {
+
+                    event.stopPropagation();
+
+                    actionMenu.style.display =
+                        actionMenu.style.display === "none"
+                            ? "block"
+                            : "none";
+                };
+
+                menuWrapper.append(menuButton, actionMenu);
+                cardHeader.append(title, menuWrapper);
+
+                // ACCOUNT DETAILS
+                const accountInfo = document.createElement("div");
+
+                accountInfo.style.marginTop = "8px";
+
+                accountInfo.textContent = account
+                    ? account.broker + " - " + account.account_login
+                    : "MT5 Account: Not currently available";
+
+                // STATUS BADGE
+                const status = document.createElement("div");
 
                 const statusStyles = {
                     pending: {
@@ -5735,7 +5944,7 @@ async function loadMyStrategies() {
                         border: "#f59e0b"
                     },
                     approved: {
-                        label: "Approved",
+                        label: "Connected",
                         color: "#166534",
                         background: "#dcfce7",
                         border: "#22c55e"
@@ -5755,21 +5964,58 @@ async function loadMyStrategies() {
                     border: "#9ca3af"
                 };
 
-                status.textContent = "Request Status: " + statusStyle.label;
+                status.textContent = statusStyle.label;
                 status.style.display = "inline-block";
                 status.style.width = "fit-content";
                 status.style.marginTop = "10px";
                 status.style.padding = "6px 12px";
                 status.style.borderRadius = "10px";
-                status.style.border = "1px solid " + statusStyle.border;
-                status.style.backgroundColor = statusStyle.background;
+                status.style.border =
+                    "1px solid " + statusStyle.border;
+                status.style.backgroundColor =
+                    statusStyle.background;
                 status.style.color = statusStyle.color;
                 status.style.fontWeight = "600";
                 status.style.fontSize = "12px";
 
-                row.append(title, accountInfo, status);
+                row.append(cardHeader, accountInfo, status);
+
                 requestsList.appendChild(row);
             });
+
+            // UPDATE ACTIVE DOT
+            function updateRequestIndicator() {
+
+                if (!dots.length) return;
+
+                const slideWidth = requestsList.clientWidth;
+
+                if (!slideWidth) return;
+
+                const currentIndex = Math.min(
+                    assignments.length - 1,
+                    Math.max(
+                        0,
+                        Math.round(requestsList.scrollLeft / slideWidth)
+                    )
+                );
+
+                dots.forEach((dot, index) => {
+
+                    const active = index === currentIndex;
+
+                    dot.style.width = active ? "18px" : "7px";
+                    dot.style.background =
+                        active ? "#3987e8" : "#8b98a8";
+                    dot.style.opacity = active ? "1" : "0.45";
+                });
+            }
+
+            requestsList.onscroll = updateRequestIndicator;
+
+            requestsList.scrollLeft = 0;
+
+            updateRequestIndicator();
         }
 
     } catch (error) {
@@ -5777,10 +6023,110 @@ async function loadMyStrategies() {
         console.error("MY STRATEGIES ERROR:", error);
 
         if (message) {
-            message.textContent = "Could not load strategies. Please try again.";
+            message.textContent =
+                "Could not load strategies. Please try again.";
         }
     }
 }
+
+
+// ========================================
+// CANCEL REQUEST / DISCONNECT EA
+// ========================================
+async function removeEARequest(assignmentId, currentStatus) {
+
+    const message = document.getElementById("ea_request_message");
+
+    const isPending = currentStatus === "pending";
+
+    const confirmed = confirm(
+        isPending
+            ? "Are you sure you want to cancel this EA request?"
+            : "Are you sure you want to disconnect this EA from your MT5 account?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const { data: authData, error: authError } =
+            await db.auth.getUser();
+
+        if (authError || !authData.user) {
+            message.textContent = "Please sign in again.";
+            return;
+        }
+
+        const userId = authData.user.id;
+
+        // CONFIRM REQUEST BELONGS TO THIS CLIENT
+        const { data: assignment, error: checkError } = await db
+            .from("client_ea_assignments")
+            .select("id, assignment_status")
+            .eq("id", assignmentId)
+            .eq("client_id", userId)
+            .maybeSingle();
+
+        if (checkError) throw checkError;
+
+        if (!assignment) {
+            message.textContent = "This request is no longer available.";
+            await loadMyStrategies();
+            return;
+        }
+
+        const actualStatus = String(
+            assignment.assignment_status || ""
+        ).toLowerCase();
+
+        if (actualStatus !== currentStatus) {
+            message.textContent =
+                "The request status has changed. Please refresh and try again.";
+            await loadMyStrategies();
+            return;
+        }
+
+        // REMOVE ONLY THE EA REQUEST / CONNECTION
+        const { error: deleteError } = await db
+            .from("client_ea_assignments")
+            .delete()
+            .eq("id", assignmentId)
+            .eq("client_id", userId)
+            .eq("assignment_status", currentStatus);
+
+        if (deleteError) throw deleteError;
+
+        // VERIFY THAT THE REQUEST WAS REMOVED
+        const { data: remaining, error: verifyError } = await db
+            .from("client_ea_assignments")
+            .select("id")
+            .eq("id", assignmentId)
+            .eq("client_id", userId)
+            .maybeSingle();
+
+        if (verifyError) throw verifyError;
+
+        if (remaining) {
+            throw new Error(
+                "The request could not be removed. Check database permissions."
+            );
+        }
+
+        message.textContent = isPending
+            ? "EA request cancelled successfully."
+            : "EA disconnected successfully.";
+
+        await loadMyStrategies();
+
+    } catch (error) {
+
+        console.error("EA REQUEST REMOVE ERROR:", error);
+
+        message.textContent =
+            "Could not complete this action. Please try again.";
+    }
+}
+                    
 
 
 // ========================================
