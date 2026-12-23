@@ -5555,6 +5555,7 @@ async function deleteMT5Account(accountId) {
 
 
 
+
 // ========================================
 // LOAD MY STRATEGIES
 // ========================================
@@ -5821,16 +5822,20 @@ async function loadMyStrategies() {
 
                 const row = document.createElement("div");
 
-                row.className = "profile-detail-item";
+                // REUSE EXISTING MT5 ACCOUNT CARD STYLE
+                row.className = "mt5-account-card";
+                row.style.display = "flex";
                 row.style.flex = "0 0 100%";
+                row.style.flexDirection = "column";
+                row.style.alignItems = "stretch";
                 row.style.width = "100%";
                 row.style.maxWidth = "100%";
                 row.style.minWidth = "0";
                 row.style.boxSizing = "border-box";
                 row.style.scrollSnapAlign = "start";
-                row.style.padding = "10px 0";
+                row.style.padding = "10px";
 
-                // STATUS
+                // STATUS COLORS - KEEP EXISTING COLORS
                 const statusStyles = {
                     pending: {
                         label: "Pending",
@@ -5851,7 +5856,9 @@ async function loadMyStrategies() {
                     color: "#6b7280"
                 };
 
+                // ========================================
                 // REQUEST DETAILS
+                // ========================================
                 function addRequestRow(label, value, color) {
 
                     const detailRow = document.createElement("div");
@@ -5861,8 +5868,9 @@ async function loadMyStrategies() {
                     detailRow.style.alignItems = "center";
                     detailRow.style.gap = "12px";
                     detailRow.style.padding = "11px 0";
+
                     detailRow.style.borderBottom =
-                    document.body.classList.contains("dashboard-theme-dark")
+                        document.body.classList.contains("dashboard-theme-dark")
                             ? "1px solid rgba(255,255,255,0.30)"
                             : "1px solid rgba(15,23,42,0.20)";
 
@@ -5889,7 +5897,9 @@ async function loadMyStrategies() {
                 addRequestRow("Account", account?.account_login || "Not available");
                 addRequestRow("Status", statusInfo.label, statusInfo.color);
 
+                // ========================================
                 // ACTION BUTTON
+                // ========================================
                 if (
                     assignmentStatus === "pending" ||
                     assignmentStatus === "approved"
@@ -5969,7 +5979,7 @@ async function loadMyStrategies() {
         }
     }
 }
- 
+
 
 
 // ========================================
