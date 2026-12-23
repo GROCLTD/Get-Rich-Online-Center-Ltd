@@ -5915,41 +5915,70 @@ async function loadMyStrategies() {
                             ? "Cancel Request"
                             : "Disconnect EA";
 
-                    // FULL WIDTH
-                    actionButton.style.width = "100%";
-                    actionButton.style.boxSizing = "border-box";
-                    actionButton.style.marginTop = "12px";
-                    actionButton.style.display = "block";
+                    // ========================================
+                    // ACTION BUTTON - SOFT COLORS + FULL WIDTH
+                    // ========================================
+                    if (
+                        assignmentStatus === "pending" ||
+                        assignmentStatus === "approved"
+                    ) {
 
-                    // COLOR ACCORDING TO ACTION
-                    actionButton.style.background =
-                        assignmentStatus === "pending"
-                            ? "#d97706"
-                            : "#dc2626";
+                        const actionButton = document.createElement("button");
 
-                    actionButton.style.border = "none";
-                    actionButton.style.color = "#ffffff";
-                    actionButton.style.borderRadius = "10px";
-                    actionButton.style.padding = "9px 12px";
-                    actionButton.style.fontWeight = "600";
+                        actionButton.type = "button";
+                        actionButton.className = "mt5-remove-account-button";
 
-                    actionButton.onclick = () => {
-                        removeEARequest(item.id, assignmentStatus);
-                    };
+                        actionButton.textContent =
+                            assignmentStatus === "pending"
+                                ? "Cancel Request"
+                                : "Disconnect EA";
 
-                    const actionWrapper = document.createElement("div");
+                        // FULL WIDTH
+                        actionButton.style.width = "100%";
+                        actionButton.style.boxSizing = "border-box";
+                        actionButton.style.marginTop = "12px";
+                        actionButton.style.display = "block";
 
-                    actionWrapper.className = "mt5-account-actions";
-                    actionWrapper.style.width = "100%";
+                        // SOFT BACKGROUND COLORS
+                        actionButton.style.background =
+                            assignmentStatus === "pending"
+                                ? "#fef3c7"
+                                : "#fee2e2";
 
-                    actionWrapper.appendChild(actionButton);
+                        actionButton.style.border = "none";
 
-                    row.appendChild(actionWrapper);
-                }
+                        // TEXT COLORS
+                        actionButton.style.color =
+                            assignmentStatus === "pending"
+                                ? "#92400e"
+                                : "#991b1b";
 
-                requestsList.appendChild(row);
+                        actionButton.style.borderRadius = "10px";
+                        actionButton.style.padding = "10px 12px";
+                        actionButton.style.fontWeight = "600";
+                        actionButton.style.fontSize = "14px";
+                        actionButton.style.cursor = "pointer";
+
+                        actionButton.onclick = () => {
+                            removeEARequest(item.id, assignmentStatus);
+                        };
+
+                        const actionWrapper = document.createElement("div");
+
+                        actionWrapper.className = "mt5-account-actions";
+                        actionWrapper.style.width = "100%";
+                        actionWrapper.style.boxSizing = "border-box";
+
+                        actionWrapper.appendChild(actionButton);
+
+                        row.appendChild(actionWrapper);
+                    }
+
+                    requestsList.appendChild(row);
+                    
             });
 
+           
             // ========================================
             // UPDATE ACTIVE DOT
             // ========================================
