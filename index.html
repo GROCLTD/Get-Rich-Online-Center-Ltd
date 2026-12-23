@@ -5921,23 +5921,25 @@ async function loadMyStrategies() {
                         actionButton.style.marginTop = "12px";
                         actionButton.style.display = "block";
 
-                        // SOFT BACKGROUND COLORS
+                        // LIGHT + DARK MODE FRIENDLY COLORS
                         actionButton.style.background =
                             assignmentStatus === "pending"
                                 ? "#fef3c7"
                                 : "#fee2e2";
 
-                        actionButton.style.border = "none";
+                        actionButton.style.border =
+                            assignmentStatus === "pending"
+                                ? "1px solid #f59e0b"
+                                : "1px solid #ef4444";
 
-                        // TEXT COLORS
                         actionButton.style.color =
                             assignmentStatus === "pending"
-                                ? "#92400e"
-                                : "#991b1b";
+                                ? "#78350f"
+                                : "#7f1d1d";
 
                         actionButton.style.borderRadius = "10px";
-                        actionButton.style.padding = "10px 12px";
-                        actionButton.style.fontWeight = "600";
+                        actionButton.style.padding = "11px 12px";
+                        actionButton.style.fontWeight = "700";
                         actionButton.style.fontSize = "14px";
                         actionButton.style.cursor = "pointer";
 
