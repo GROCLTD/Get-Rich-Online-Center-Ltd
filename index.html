@@ -5915,7 +5915,23 @@ async function loadMyStrategies() {
                             ? "Cancel Request"
                             : "Disconnect EA";
 
+                    // FULL WIDTH
+                    actionButton.style.width = "100%";
+                    actionButton.style.boxSizing = "border-box";
                     actionButton.style.marginTop = "12px";
+                    actionButton.style.display = "block";
+
+                    // COLOR ACCORDING TO ACTION
+                    actionButton.style.background =
+                        assignmentStatus === "pending"
+                            ? "#d97706"
+                            : "#dc2626";
+
+                    actionButton.style.border = "none";
+                    actionButton.style.color = "#ffffff";
+                    actionButton.style.borderRadius = "10px";
+                    actionButton.style.padding = "9px 12px";
+                    actionButton.style.fontWeight = "600";
 
                     actionButton.onclick = () => {
                         removeEARequest(item.id, assignmentStatus);
@@ -5924,13 +5940,15 @@ async function loadMyStrategies() {
                     const actionWrapper = document.createElement("div");
 
                     actionWrapper.className = "mt5-account-actions";
+                    actionWrapper.style.width = "100%";
+
                     actionWrapper.appendChild(actionButton);
 
                     row.appendChild(actionWrapper);
                 }
 
                 requestsList.appendChild(row);
-            });
+               
 
             // ========================================
             // UPDATE ACTIVE DOT
