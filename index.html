@@ -3988,15 +3988,16 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
 
                 <div id="mt5_accounts_dots"></div>
            </div>
+          
+          <div id="mt5_no_accounts_message"></div>
+          
        </div>
        
-            <div id="mt5_accounts_list">
-                Open this page to load your accounts.
-            </div>
+            <div id="mt5_accounts_list"></div>
        
    </div>
 
-
+   
    <!-- ========================================
      STRATEGIES MAIN PAGE
    ======================================== -->
@@ -5066,7 +5067,7 @@ async function loadMT5Accounts() {
 
     // RESET TO FIRST ACCOUNT
     list.scrollLeft = 0;
-
+   
     // ========================================
     // NO ACCOUNTS
     // ========================================
@@ -5078,11 +5079,16 @@ async function loadMT5Accounts() {
             indicators.replaceChildren();
         }
 
-        list.style.display = "block";
-        list.style.overflow = "visible";
+        const message = document.getElementById("mt5_no_accounts_message");
+
+        if (message) {
+            message.textContent =
+                "No MT5 accounts yet. Add your first MT5 account to get started.";
+        }
 
         return;
     }
+   
 
     // ========================================
     // INDICATOR DOTS
@@ -5124,6 +5130,12 @@ async function loadMT5Accounts() {
     // ========================================
     // CREATE ACCOUNT CARDS
     // ========================================
+    const message = document.getElementById("mt5_no_accounts_message");
+
+    if (message) {
+        message.textContent = "";
+    }
+   
     accounts.forEach((account, index) => {
 
         const card = document.createElement("div");
