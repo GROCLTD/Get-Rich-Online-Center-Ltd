@@ -5925,7 +5925,7 @@ async function loadMyStrategies() {
                         right.style.background = badge.bg;
                         right.style.color = badge.text;
                         right.style.border = "1px solid " + badge.border;
-                        right.style.borderRadius = "10px";
+                        right.style.borderRadius = "5px";
                         right.style.padding = "5px 10px";
                         right.style.fontSize = "12px";
                         right.style.fontWeight = "700";
@@ -5949,7 +5949,7 @@ async function loadMyStrategies() {
                 addRequestRow("Status", statusInfo.label, statusInfo.color);
 
                 // ========================================
-                // ACTION BUTTON - FULL WIDTH
+                // ACTION BUTTON - FULL WIDTH + EQUAL SPACING
                 // ========================================
                 if (
                     assignmentStatus === "pending" ||
@@ -5966,10 +5966,13 @@ async function loadMyStrategies() {
                             ? "Cancel Request"
                             : "Disconnect EA";
 
-                    actionButton.style.width = "100%";
-                    actionButton.style.boxSizing = "border-box";
-                    actionButton.style.marginTop = "10px";
                     actionButton.style.display = "block";
+                    actionButton.style.width = "100%";
+                    actionButton.style.maxWidth = "100%";
+                    actionButton.style.minWidth = "0";
+                    actionButton.style.margin = "0";
+                    actionButton.style.padding = "11px 12px";
+                    actionButton.style.boxSizing = "border-box";
 
                     actionButton.style.background =
                         assignmentStatus === "pending"
@@ -5987,12 +5990,10 @@ async function loadMyStrategies() {
                             : "#7f1d1d";
 
                     actionButton.style.borderRadius = "10px";
-                    actionButton.style.padding = "10px";
                     actionButton.style.fontWeight = "700";
                     actionButton.style.fontSize = "14px";
                     actionButton.style.cursor = "pointer";
                     actionButton.style.outline = "none";
-                    actionButton.style.overflow = "hidden";
                     actionButton.style.backgroundClip = "padding-box";
 
                     actionButton.onclick = () => {
@@ -6002,7 +6003,12 @@ async function loadMyStrategies() {
                     const actionWrapper = document.createElement("div");
 
                     actionWrapper.className = "mt5-account-actions";
+                    actionWrapper.style.display = "block";
                     actionWrapper.style.width = "100%";
+                    actionWrapper.style.maxWidth = "100%";
+                    actionWrapper.style.minWidth = "0";
+                    actionWrapper.style.margin = "12px 0 0";
+                    actionWrapper.style.padding = "0";
                     actionWrapper.style.boxSizing = "border-box";
 
                     actionWrapper.appendChild(actionButton);
