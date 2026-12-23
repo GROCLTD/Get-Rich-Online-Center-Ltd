@@ -2544,7 +2544,7 @@ ACCOUNT DETAILS
 
 #sheet_trading_accounts .mt5-remove-account-button {
     width: 100%;
-    max-height: 30px;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -5421,7 +5421,8 @@ async function deleteMT5Account(accountId) {
                     border-radius: 10px;  
                     background: transparent;  
                     color: inherit;  
-                    font-weight: 600;  
+                    font-weight: 600; 
+                    max-height: 30px;
                 ">  
                     Cancel  
                 </button>  
@@ -5434,6 +5435,7 @@ async function deleteMT5Account(accountId) {
                     background: #dc3545;  
                     color: #ffffff;  
                     font-weight: 600;  
+                    max-height: 30px;
                 ">  
                     Yes  
                 </button>  
