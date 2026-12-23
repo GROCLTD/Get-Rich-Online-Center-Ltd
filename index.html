@@ -5538,6 +5538,7 @@ async function deleteMT5Account(accountId) {
 
 
 
+
 // ========================================
 // LOAD MY STRATEGIES
 // ========================================
@@ -5576,7 +5577,7 @@ async function loadMyStrategies() {
         // LOAD CLIENT ACCOUNTS
         const { data: allAccounts, error: accountsError } = await db
             .from("mt5_accounts")
-            .select("id, broker, account_login, account_type, status, verification_status")
+            .select("id, broker, server, account_login, account_type, status, verification_status")
             .eq("client_id", userId)
             .is("deleted_at", null);
 
@@ -5787,7 +5788,7 @@ async function loadMyStrategies() {
                 });
             }
 
-            // CREATE REQUEST CARDS
+            // CREATE REQUEST ROWS
             assignments.forEach(item => {
 
                 const product = availableEAStrategies.find(
@@ -5805,185 +5806,107 @@ async function loadMyStrategies() {
                 const row = document.createElement("div");
 
                 row.className = "profile-detail-item";
-                row.style.position = "relative";
                 row.style.flex = "0 0 100%";
                 row.style.width = "100%";
                 row.style.maxWidth = "100%";
                 row.style.minWidth = "0";
                 row.style.boxSizing = "border-box";
                 row.style.scrollSnapAlign = "start";
+                row.style.padding = "10px 0";
 
-                // CARD HEADER
-                const cardHeader = document.createElement("div");
+                // STATUS
+                const statusStyles = {
+                    pending: {
+                        label: "Pending",
+                        color: "#d97706"
+                    },
+                    approved: {
+                        label: "Connected",
+                        color: "#16a34a"
+                    },
+                    rejected: {
+                        label: "Rejected",
+                        color: "#dc2626"
+                    }
+                };
 
-                cardHeader.style.display = "flex";
-                cardHeader.style.alignItems = "center";
-                cardHeader.style.justifyContent = "space-between";
-                cardHeader.style.gap = "10px";
+                const statusInfo = statusStyles[assignmentStatus] || {
+                    label: String(item.assignment_status || "Unknown"),
+                    color: "#6b7280"
+                };
 
-                const title = document.createElement("strong");
+                // REQUEST DETAILS
+                function addRequestRow(label, value, color) {
 
-                title.textContent =
-                    product?.ea_name || "Expert Advisor";
+                    const detailRow = document.createElement("div");
 
-                // THREE DOTS MENU
-                const menuWrapper = document.createElement("div");
+                    detailRow.style.display = "flex";
+                    detailRow.style.justifyContent = "space-between";
+                    detailRow.style.alignItems = "center";
+                    detailRow.style.gap = "12px";
+                    detailRow.style.padding = "11px 0";
+                    detailRow.style.borderBottom =
+                        "1px solid var(--border-color, #e5e7eb)";
 
-                menuWrapper.style.position = "relative";
-                menuWrapper.style.flexShrink = "0";
+                    const left = document.createElement("span");
+                    left.textContent = label;
+                    left.style.color = "var(--text-muted, #6b7280)";
 
-                const menuButton = document.createElement("button");
+                    const right = document.createElement("strong");
+                    right.textContent = value;
+                    right.style.textAlign = "right";
+                    right.style.overflowWrap = "anywhere";
 
-                menuButton.type = "button";
-                menuButton.textContent = "⋮";
-                menuButton.setAttribute("aria-label", "Request options");
+                    if (color) {
+                        right.style.color = color;
+                    }
 
-                menuButton.style.width = "34px";
-                menuButton.style.height = "34px";
-                menuButton.style.border = "none";
-                menuButton.style.borderRadius = "8px";
-                menuButton.style.background = "transparent";
-                menuButton.style.fontSize = "24px";
-                menuButton.style.cursor = "pointer";
-
-                // ACTION MENU
-                const actionMenu = document.createElement("div");
-
-                actionMenu.style.display = "none";
-                actionMenu.style.position = "absolute";
-                actionMenu.style.top = "36px";
-                actionMenu.style.right = "0";
-                actionMenu.style.minWidth = "155px";
-                actionMenu.style.padding = "6px";
-                actionMenu.style.background = "#ffffff";
-                actionMenu.style.border = "1px solid #d1d5db";
-                actionMenu.style.borderRadius = "10px";
-                actionMenu.style.boxShadow =
-                    "0 5px 18px rgba(0,0,0,0.18)";
-                actionMenu.style.zIndex = "100";
-
-                let actionLabel = "";
-
-                if (assignmentStatus === "pending") {
-                    actionLabel = "Cancel Request";
-                } else if (assignmentStatus === "approved") {
-                    actionLabel = "Disconnect EA";
+                    detailRow.append(left, right);
+                    row.appendChild(detailRow);
                 }
 
-                if (actionLabel) {
+                addRequestRow("Strategy", product?.ea_name || "Expert Advisor");
+                addRequestRow("Broker", account?.broker || "Not available");
+                addRequestRow("Server", account?.server || "Not available");
+                addRequestRow("Account", account?.account_login || "Not available");
+                addRequestRow("Status", statusInfo.label, statusInfo.color);
+
+                // ACTION BUTTON
+                if (
+                    assignmentStatus === "pending" ||
+                    assignmentStatus === "approved"
+                ) {
 
                     const actionButton = document.createElement("button");
 
                     actionButton.type = "button";
-                    actionButton.textContent = actionLabel;
+                    actionButton.className = "mt5-remove-account-button";
 
-                    actionButton.style.width = "100%";
-                    actionButton.style.padding = "10px";
-                    actionButton.style.border = "none";
-                    actionButton.style.borderRadius = "7px";
-                    actionButton.style.background = "#fff1f2";
-                    actionButton.style.color = "#dc2626";
-                    actionButton.style.fontWeight = "600";
-                    actionButton.style.textAlign = "left";
-                    actionButton.style.cursor = "pointer";
+                    actionButton.textContent =
+                        assignmentStatus === "pending"
+                            ? "Cancel Request"
+                            : "Disconnect EA";
+
+                    actionButton.style.marginTop = "12px";
 
                     actionButton.onclick = () => {
-
-                        actionMenu.style.display = "none";
-
-                        removeEARequest(
-                            item.id,
-                            assignmentStatus
-                        );
+                        removeEARequest(item.id, assignmentStatus);
                     };
 
-                    actionMenu.appendChild(actionButton);
+                    const actionWrapper = document.createElement("div");
 
-                } else {
+                    actionWrapper.className = "mt5-account-actions";
+                    actionWrapper.appendChild(actionButton);
 
-                    const noAction = document.createElement("div");
-
-                    noAction.textContent = "No action available";
-                    noAction.style.padding = "9px";
-                    noAction.style.fontSize = "12px";
-                    noAction.style.color = "#6b7280";
-
-                    actionMenu.appendChild(noAction);
+                    row.appendChild(actionWrapper);
                 }
-
-                menuButton.onclick = event => {
-
-                    event.stopPropagation();
-
-                    actionMenu.style.display =
-                        actionMenu.style.display === "none"
-                            ? "block"
-                            : "none";
-                };
-
-                menuWrapper.append(menuButton, actionMenu);
-                cardHeader.append(title, menuWrapper);
-
-                // ACCOUNT DETAILS
-                const accountInfo = document.createElement("div");
-
-                accountInfo.style.marginTop = "8px";
-
-                accountInfo.textContent = account
-                    ? account.broker + " - " + account.account_login
-                    : "MT5 Account: Not currently available";
-
-                // STATUS BADGE
-                const status = document.createElement("div");
-
-                const statusStyles = {
-                    pending: {
-                        label: "Pending",
-                        color: "#92400e",
-                        background: "#fef3c7",
-                        border: "#f59e0b"
-                    },
-                    approved: {
-                        label: "Connected",
-                        color: "#166534",
-                        background: "#dcfce7",
-                        border: "#22c55e"
-                    },
-                    rejected: {
-                        label: "Rejected",
-                        color: "#991b1b",
-                        background: "#fee2e2",
-                        border: "#ef4444"
-                    }
-                };
-
-                const statusStyle = statusStyles[assignmentStatus] || {
-                    label: String(item.assignment_status || "Unknown"),
-                    color: "#374151",
-                    background: "#f3f4f6",
-                    border: "#9ca3af"
-                };
-
-                status.textContent = statusStyle.label;
-                status.style.display = "inline-block";
-                status.style.width = "fit-content";
-                status.style.marginTop = "10px";
-                status.style.padding = "6px 12px";
-                status.style.borderRadius = "10px";
-                status.style.border =
-                    "1px solid " + statusStyle.border;
-                status.style.backgroundColor =
-                    statusStyle.background;
-                status.style.color = statusStyle.color;
-                status.style.fontWeight = "600";
-                status.style.fontSize = "12px";
-
-                row.append(cardHeader, accountInfo, status);
 
                 requestsList.appendChild(row);
             });
 
+            // ========================================
             // UPDATE ACTIVE DOT
+            // ========================================
             function updateRequestIndicator() {
 
                 if (!dots.length) return;
@@ -6028,6 +5951,7 @@ async function loadMyStrategies() {
         }
     }
 }
+ 
 
 
 // ========================================
