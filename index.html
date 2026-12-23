@@ -5868,6 +5868,7 @@ async function loadMyStrategies() {
                     color: "#6b7280"
                 };
 
+                
                 // ========================================
                 // REQUEST DETAILS
                 // ========================================
@@ -5878,7 +5879,7 @@ async function loadMyStrategies() {
                     detailRow.style.display = "flex";
                     detailRow.style.justifyContent = "space-between";
                     detailRow.style.alignItems = "center";
-                    detailRow.style.gap = "12px";
+                    detailRow.style.gap = "10px";
                     detailRow.style.padding = "11px 0";
 
                     detailRow.style.borderBottom =
@@ -5924,8 +5925,8 @@ async function loadMyStrategies() {
                         right.style.background = badge.bg;
                         right.style.color = badge.text;
                         right.style.border = "1px solid " + badge.border;
-                        right.style.borderRadius = "20px";
-                        right.style.padding = "5px 12px";
+                        right.style.borderRadius = "10px";
+                        right.style.padding = "5px 10px";
                         right.style.fontSize = "12px";
                         right.style.fontWeight = "700";
                         right.style.whiteSpace = "nowrap";
@@ -5936,7 +5937,83 @@ async function loadMyStrategies() {
 
                     detailRow.append(left, right);
                     row.appendChild(detailRow);
-            }
+                }
+
+                // ========================================
+                // ADD REQUEST DETAILS
+                // ========================================
+                addRequestRow("Strategy", product?.ea_name || "Expert Advisor");
+                addRequestRow("Broker", account?.broker || "Not available");
+                addRequestRow("Server", account?.server || "Not available");
+                addRequestRow("Account", account?.account_login || "Not available");
+                addRequestRow("Status", statusInfo.label, statusInfo.color);
+
+                // ========================================
+                // ACTION BUTTON - FULL WIDTH
+                // ========================================
+                if (
+                    assignmentStatus === "pending" ||
+                    assignmentStatus === "approved"
+                ) {
+
+                    const actionButton = document.createElement("button");
+
+                    actionButton.type = "button";
+                    actionButton.className = "mt5-remove-account-button";
+
+                    actionButton.textContent =
+                        assignmentStatus === "pending"
+                            ? "Cancel Request"
+                            : "Disconnect EA";
+
+                    actionButton.style.width = "100%";
+                    actionButton.style.boxSizing = "border-box";
+                    actionButton.style.marginTop = "10px";
+                    actionButton.style.display = "block";
+
+                    actionButton.style.background =
+                        assignmentStatus === "pending"
+                            ? "#fef3c7"
+                            : "#fee2e2";
+
+                    actionButton.style.border =
+                        assignmentStatus === "pending"
+                            ? "1px solid #f59e0b"
+                            : "1px solid #ef4444";
+
+                    actionButton.style.color =
+                        assignmentStatus === "pending"
+                            ? "#78350f"
+                            : "#7f1d1d";
+
+                    actionButton.style.borderRadius = "10px";
+                    actionButton.style.padding = "10px";
+                    actionButton.style.fontWeight = "700";
+                    actionButton.style.fontSize = "14px";
+                    actionButton.style.cursor = "pointer";
+                    actionButton.style.outline = "none";
+                    actionButton.style.overflow = "hidden";
+                    actionButton.style.backgroundClip = "padding-box";
+
+                    actionButton.onclick = () => {
+                        removeEARequest(item.id, assignmentStatus);
+                    };
+
+                    const actionWrapper = document.createElement("div");
+
+                    actionWrapper.className = "mt5-account-actions";
+                    actionWrapper.style.width = "100%";
+                    actionWrapper.style.boxSizing = "border-box";
+
+                    actionWrapper.appendChild(actionButton);
+                    row.appendChild(actionWrapper);
+                }
+
+                // ADD CARD TO REQUEST LIST
+                requestsList.appendChild(row);
+
+            });
+
 
            
             // ========================================
