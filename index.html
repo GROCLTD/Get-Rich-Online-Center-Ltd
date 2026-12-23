@@ -2718,6 +2718,22 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
     color: #ffffff;
 }
 
+/* ========================================
+   STRATEGY REQUEST DIVIDERS
+======================================== */
+.ea-request-detail-row {
+    border-bottom: 1px solid rgba(15, 23, 42, .20) !important;
+}
+
+body.dashboard-theme-dark .ea-request-detail-row {
+    border-bottom-color: rgba(255, 255, 255, .30) !important;
+}
+
+body.dashboard-theme-light .ea-request-detail-row {
+    border-bottom-color: rgba(15, 23, 42, .20) !important;
+}
+
+   
 </style>
 
    
@@ -5846,7 +5862,9 @@ async function loadMyStrategies() {
                     detailRow.style.gap = "12px";
                     detailRow.style.padding = "11px 0";
                     detailRow.style.borderBottom =
-                        "1px solid var(--border-color, #e5e7eb)";
+                    document.body.classList.contains("dashboard-theme-dark")
+                            ? "1px solid rgba(255,255,255,0.30)"
+                            : "1px solid rgba(15,23,42,0.20)";
 
                     const left = document.createElement("span");
                     left.textContent = label;
@@ -5963,11 +5981,99 @@ async function removeEARequest(assignmentId, currentStatus) {
 
     const isPending = currentStatus === "pending";
 
-    const confirmed = confirm(
-        isPending
-            ? "Are you sure you want to cancel this EA request?"
-            : "Are you sure you want to disconnect this EA from your MT5 account?"
-    );
+    // CUSTOM CONFIRMATION POPUP - SAME AS MT5 DELETE
+    const modal = document.createElement("div");
+
+    modal.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        padding: 10px;
+    `;
+
+    modal.innerHTML = `
+        <div style="
+            width: 100%;
+            max-width: 300px;
+            box-sizing: border-box;
+            background: var(--card-bg, #ffffff);
+            color: var(--text-color, #172033);
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+        ">
+            <h3 style="
+                margin: 0 0 10px;
+                font-size: 18px;
+                font-weight: 700;
+            ">
+            ${isPending ? "Cancel Request?" : "Disconnect EA?"}
+            </h3>
+
+            <p style="
+                margin: 0 0 20px;
+                font-size: 14px;
+                line-height: 1.5;
+                opacity: 0.8;
+            ">
+                ${isPending
+                    ? "Are you sure you want to cancel this EA request?"
+                    : "Are you sure you want to disconnect this EA from your MT5 account?"}
+            </p>
+
+            <div style="
+                display: flex;
+                gap: 15px;
+                justify-content: center;
+            ">
+                <button id="ea_remove_cancel" type="button" style="
+                    width: 100px;
+                    padding: 5px;
+                    border: 1px solid #d1d5db;
+                    border-radius: 10px;
+                    background: transparent;
+                    color: inherit;
+                    font-weight: 600;
+                ">
+                    Cancel
+                </button>
+
+                <button id="ea_remove_confirm" type="button" style="
+                    width: 100px;
+                    padding: 5px;
+                    border: none;
+                    border-radius: 10px;
+                    background: #dc3545;
+                    color: #ffffff;
+                    font-weight: 600;
+                ">
+                    Yes
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const confirmed = await new Promise(resolve => {
+
+        modal.querySelector("#ea_remove_cancel")
+            .addEventListener("click", () => resolve(false));
+
+        modal.querySelector("#ea_remove_confirm")
+            .addEventListener("click", () => resolve(true));
+
+        modal.addEventListener("click", event => {
+            if (event.target === modal) resolve(false);
+        });
+
+    });
+
+    modal.remove();
 
     if (!confirmed) return;
 
