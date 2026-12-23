@@ -5895,84 +5895,48 @@ async function loadMyStrategies() {
                     right.style.textAlign = "right";
                     right.style.overflowWrap = "anywhere";
 
-                    if (color) {
+                    if (label === "Status") {
+
+                        const badgeColors = {
+                            pending: {
+                                bg: "#fef3c7",
+                                text: "#92400e",
+                                border: "#f59e0b"
+                            },
+                            approved: {
+                                bg: "#dcfce7",
+                                text: "#166534",
+                                border: "#22c55e"
+                            },
+                            rejected: {
+                                bg: "#fee2e2",
+                                text: "#991b1b",
+                                border: "#ef4444"
+                            }
+                        };
+
+                        const badge = badgeColors[assignmentStatus] || {
+                            bg: "#f3f4f6",
+                            text: "#374151",
+                            border: "#9ca3af"
+                        };
+
+                        right.style.background = badge.bg;
+                        right.style.color = badge.text;
+                        right.style.border = "1px solid " + badge.border;
+                        right.style.borderRadius = "20px";
+                        right.style.padding = "5px 12px";
+                        right.style.fontSize = "12px";
+                        right.style.fontWeight = "700";
+                        right.style.whiteSpace = "nowrap";
+
+                    } else if (color) {
                         right.style.color = color;
                     }
 
                     detailRow.append(left, right);
                     row.appendChild(detailRow);
-                }
-
-                addRequestRow("Strategy", product?.ea_name || "Expert Advisor");
-                addRequestRow("Broker", account?.broker || "Not available");
-                addRequestRow("Server", account?.server || "Not available");
-                addRequestRow("Account", account?.account_login || "Not available");
-                addRequestRow("Status", statusInfo.label, statusInfo.color);
-
-                // ========================================
-                // ACTION BUTTON - SOFT COLORS + FULL WIDTH
-                // ========================================
-                if (
-                    assignmentStatus === "pending" ||
-                    assignmentStatus === "approved"
-                 ) {
-
-                    const actionButton = document.createElement("button");
-
-                    actionButton.type = "button";
-                     actionButton.className = "mt5-remove-account-button";
-
-                        actionButton.textContent =
-                            assignmentStatus === "pending"
-                                ? "Cancel Request"
-                                : "Disconnect EA";
-
-                        // FULL WIDTH
-                        actionButton.style.width = "100%";
-                        actionButton.style.boxSizing = "border-box";
-                        actionButton.style.marginTop = "12px";
-                        actionButton.style.display = "block";
-
-                        // LIGHT + DARK MODE FRIENDLY COLORS
-                        actionButton.style.background =
-                            assignmentStatus === "pending"
-                                ? "#fef3c7"
-                                : "#fee2e2";
-
-                        actionButton.style.border =
-                            assignmentStatus === "pending"
-                                ? "1px solid #f59e0b"
-                                : "1px solid #ef4444";
-
-                        actionButton.style.color =
-                            assignmentStatus === "pending"
-                                ? "#78350f"
-                                : "#7f1d1d";
-
-                        actionButton.style.borderRadius = "10px";
-                        actionButton.style.padding = "11px 12px";
-                        actionButton.style.fontWeight = "700";
-                        actionButton.style.fontSize = "14px";
-                        actionButton.style.cursor = "pointer";
-
-                        actionButton.onclick = () => {
-                            removeEARequest(item.id, assignmentStatus);
-                        };
-
-                        const actionWrapper = document.createElement("div");
-
-                        actionWrapper.className = "mt5-account-actions";
-                        actionWrapper.style.width = "100%";
-                        actionWrapper.style.boxSizing = "border-box";
-
-                        actionWrapper.appendChild(actionButton);
-
-                        row.appendChild(actionWrapper);
-                    }
-
-                    requestsList.appendChild(row);
-                    
-            });
+            }
 
            
             // ========================================
