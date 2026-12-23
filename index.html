@@ -5898,35 +5898,17 @@ async function loadMyStrategies() {
                 addRequestRow("Status", statusInfo.label, statusInfo.color);
 
                 // ========================================
-                // ACTION BUTTON
+                // ACTION BUTTON - SOFT COLORS + FULL WIDTH
                 // ========================================
                 if (
                     assignmentStatus === "pending" ||
                     assignmentStatus === "approved"
-                ) {
+                 ) {
 
                     const actionButton = document.createElement("button");
 
                     actionButton.type = "button";
-                    actionButton.className = "mt5-remove-account-button";
-
-                    actionButton.textContent =
-                        assignmentStatus === "pending"
-                            ? "Cancel Request"
-                            : "Disconnect EA";
-
-                    // ========================================
-                    // ACTION BUTTON - SOFT COLORS + FULL WIDTH
-                    // ========================================
-                    if (
-                        assignmentStatus === "pending" ||
-                        assignmentStatus === "approved"
-                    ) {
-
-                        const actionButton = document.createElement("button");
-
-                        actionButton.type = "button";
-                        actionButton.className = "mt5-remove-account-button";
+                     actionButton.className = "mt5-remove-account-button";
 
                         actionButton.textContent =
                             assignmentStatus === "pending"
