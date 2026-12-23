@@ -5003,17 +5003,13 @@ async function loadMT5Accounts() {
 
     if (!list) return;
 
-    list.textContent = "Loading accounts...";
-
-    if (indicators) {
-        indicators.replaceChildren();
-    }
+    // KEEP EXISTING ACCOUNTS VISIBLE
+    // Do not clear cards or dots before fetching.
 
     const { data: authData, error: authError } =
         await db.auth.getUser();
 
     if (authError || !authData.user) {
-        list.textContent = "Please sign in again.";
         return;
     }
 
@@ -5045,7 +5041,6 @@ async function loadMT5Accounts() {
 
     if (error) {
         console.error(error);
-        list.textContent = "Could not load accounts.";
         return;
     }
 
@@ -5077,14 +5072,14 @@ async function loadMT5Accounts() {
     // ========================================
     if (!accounts || accounts.length === 0) {
 
+        list.replaceChildren();
+
         if (indicators) {
             indicators.replaceChildren();
         }
 
         list.style.display = "block";
         list.style.overflow = "visible";
-
-        list.textContent = "You have no active MT5 accounts.";
 
         return;
     }
