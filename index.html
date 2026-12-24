@@ -2461,6 +2461,143 @@ ACCOUNT LIST
     cursor: pointer;
 }
 
+
+
+
+
+
+
+/* ACCOUNT FORM CARD */
+#sheet_trading_accounts .mt5-add-account-card > .card {
+    margin: 12px 0 0 !important;
+    padding: 20px 16px 18px;
+    border: 1px solid rgba(96, 165, 250, .20);
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 8px 22px rgba(0,0,0,.08);
+}
+
+#sheet_trading_accounts .mt5-add-account-card > .card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: left;
+}
+
+#sheet_trading_accounts .mt5-add-account-card > .card > p:first-of-type {
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+    opacity: .78;
+}
+
+#sheet_trading_accounts .mt5-add-account-card > .card label {
+    display: block;
+    margin: 13px 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+
+#sheet_trading_accounts .mt5-add-account-card > .card input,
+#sheet_trading_accounts .mt5-add-account-card > .card select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    height: 46px;
+    max-height: none;
+    margin: 0;
+    padding: 0 13px;
+    border: 1px solid #345779;
+    border-radius: 10px;
+    background: #0b1b30;
+    color: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#sheet_trading_accounts .mt5-add-account-card > .card input:focus,
+#sheet_trading_accounts .mt5-add-account-card > .card select:focus {
+    outline: none;
+    border-color: #2588ff;
+    box-shadow: 0 0 0 3px rgba(37,136,255,.13);
+}
+
+#sheet_trading_accounts .mt5-add-account-card > .card button[onclick="addMT5Account()"] {
+    display: block;
+    width: 100%;
+    min-height: 49px;
+    margin: 20px 0 0;
+    padding: 12px 16px;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #1684ff, #075bd5) !important;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(0, 93, 220, .22);
+}
+
+#sheet_trading_accounts #mt5_account_message {
+    margin: 10px 0 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+   
+
+/* MY ACCOUNTS EMPTY STATE + LIST HEADER */
+#sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
+    margin: 18px 0 12px;
+    padding: 15px;
+    border: 1px solid rgba(65, 145, 230, .22);
+    border-radius: 15px;
+    box-shadow: 0 7px 20px rgba(0,0,0,.08);
+}
+
+#sheet_trading_accounts .mt5-accounts-heading {
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(128,145,165,.22);
+}
+
+#sheet_trading_accounts .mt5-section-title {
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#sheet_trading_accounts .mt5-section-title svg {
+    width: 27px;
+    height: 27px;
+}
+
+#sheet_trading_accounts #mt5_no_accounts_message {
+    padding: 22px 8px 18px;
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#sheet_trading_accounts #mt5_no_accounts_message:not(:empty)::before {
+    content: "▥";
+    display: block;
+    margin: 0 auto 10px;
+    color: #2990ff;
+    font-size: 58px;
+    line-height: 1.1;
+    font-weight: 400;
+    text-shadow: 0 5px 18px rgba(41,144,255,.20);
+}
+
+
+
+   
+
+
    
 /* ========================================
 ACCOUNT DETAILS
@@ -2607,6 +2744,135 @@ ACCOUNT DETAILS
 }
 
 
+
+
+/* STRATEGIES PAGE */
+#sheet_strategies > .card {
+    margin: 14px 0 18px;
+    padding: 20px 16px;
+    border: 1px solid rgba(65,145,230,.20);
+    border-radius: 15px;
+    box-shadow: 0 7px 20px rgba(0,0,0,.08);
+}
+
+#sheet_strategies > .card:first-of-type h3 {
+    margin: 0 0 9px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+#sheet_strategies > .card:first-of-type > p:first-of-type {
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: .78;
+}
+
+#sheet_strategies #ea_strategy_selector {
+    margin: 0 0 14px;
+}
+
+#sheet_strategies #ea_strategy_selector select,
+#sheet_strategies #ea_account_selector select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    height: 46px;
+    margin: 0;
+    padding: 0 13px;
+    border: 1px solid #345779;
+    border-radius: 10px;
+    background: #0b1b30;
+    color: #ffffff;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#sheet_strategies #ea_account_selector::before {
+    content: "MT5 Account";
+    display: block;
+    margin: 13px 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+
+#sheet_strategies #ea_account_selector p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: left;
+}
+
+#sheet_strategies #ea_selected_strategy {
+    text-align: left;
+}
+
+#sheet_strategies #ea_selected_strategy h4 {
+    margin: 10px 0 4px;
+    font-size: 15px;
+}
+
+#sheet_strategies #ea_selected_strategy p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    opacity: .78;
+}
+
+#sheet_strategies #ea_request_button {
+    display: block;
+    width: 100%;
+    min-height: 49px;
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #1684ff, #075bd5) !important;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(0,93,220,.20);
+}
+
+#sheet_strategies #ea_request_button:disabled {
+    opacity: .58;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#sheet_strategies #ea_request_message {
+    margin: 10px 0 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+
+#sheet_strategies > .card:last-of-type {
+    padding: 15px;
+}
+
+#sheet_strategies > .card:last-of-type h3 {
+    gap: 9px !important;
+    padding: 5px 2px 13px !important;
+    border-bottom: 1px solid rgba(128,145,165,.22);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#sheet_strategies #my_ea_requests_dots {
+    margin: 0 !important;
+    padding: 10px 0 4px;
+}
+
+#sheet_strategies #my_ea_assignments {
+    border-radius: 11px;
+}
+
+
+
+
+
 /* ********************************************
    PARTICULAR COLOR
 ******************************************** */
@@ -2746,7 +3012,48 @@ body.dashboard-theme-dark .ea-request-detail-row {
     border-bottom-color: rgba(255, 255, 255, .30) !important;
 }
 
-   
+
+
+
+
+/* THEME-AWARE SURFACES */
+body.dashboard-theme-dark #sheet_trading_accounts .mt5-add-account-card > .card,
+body.dashboard-theme-dark #sheet_strategies > .card {
+    background: linear-gradient(145deg, #1b3049 0%, #14263d 100%) !important;
+    color: #f4f8ff;
+}
+
+body.dashboard-theme-dark #sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
+    background: linear-gradient(145deg, #1b3049 0%, #14263d 100%) !important;
+    color: #f4f8ff;
+}
+
+body.dashboard-theme-dark #sheet_strategies #ea_strategy_selector select,
+body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
+    background: #0b1b30 !important;
+    color: #ffffff !important;
+    border-color: #345779 !important;
+}
+
+body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card,
+body.dashboard-theme-light #sheet_strategies > .card,
+body.dashboard-theme-light #sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
+    background: linear-gradient(145deg, #ffffff 0%, #f2f7ff 100%) !important;
+    color: #17243a;
+    border-color: #d9e6f5;
+}
+
+body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card input,
+body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card select,
+body.dashboard-theme-light #sheet_strategies #ea_strategy_selector select,
+body.dashboard-theme-light #sheet_strategies #ea_account_selector select {
+    background: #ffffff !important;
+    color: #17243a !important;
+    border-color: #cbd8e8 !important;
+}
+
+
+
 </style>
 
    
