@@ -6259,12 +6259,13 @@ async function removeEARequest(assignmentId, currentStatus) {
 
         await loadMyStrategies();
 
-    } catch (error) {
+        } catch (error) {
 
         console.error("EA REQUEST REMOVE ERROR:", error);
 
         message.textContent =
-            "Could not complete this action. Please try again.";
+            error.message || "Could not complete this action.";
+
     }
 }
                     
