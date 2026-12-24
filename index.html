@@ -5538,21 +5538,23 @@ async function deleteMT5Account(accountId) {
         return;
     }
 
-    // CHECK EXISTING EA REQUESTS
+    // CHECK ONLY ACTIVE EA REQUESTS
     const { data: assignments, error: assignmentError } = await db
-        .from("client_ea_assignments")
-        .select("id")
-        .eq("mt5_account_id", accountId)
-        .limit(1);
+            .from("client_ea_assignments")
+            .select("id")
+            .eq("mt5_account_id", accountId)
+            .in("assignment_status", ["pending", "approved"])
+            .limit(1);
 
     if (assignmentError) {
+        console.error("EA ASSIGNMENT CHECK ERROR:", assignmentError);
         message.textContent = "Could not check EA assignments.";
         return;
     }
 
     if (assignments && assignments.length > 0) {
         message.textContent =
-            "This account has EA requests. Contact support before removing it.";
+            "This account has active EA requests. Cancel or disconnect them before removing it.";
         return;
     }
 
