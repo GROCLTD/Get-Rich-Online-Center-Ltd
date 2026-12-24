@@ -5596,6 +5596,8 @@ async function loadMyStrategies() {
 
     if (!productsList || !requestsList) return;
 
+    if (!selectedBox || !accountBox || !requestButton) return;
+
     try {
 
         const { data: authData, error: authError } =
@@ -5615,20 +5617,26 @@ async function loadMyStrategies() {
 
         // LOAD CLIENT ACCOUNTS
         const { data: allAccounts, error: accountsError } = await db
-            .from("mt5_accounts")
-            .select("id, broker, server, account_login, account_type, status, verification_status")
-            .eq("client_id", userId)
-            .is("deleted_at", null);
+               .from("mt5_accounts")
+               .select("id, broker, server, account_login, account_type, status, verification_status")
+               .eq("client_id", userId)
+               .is("deleted_at", null);
 
-        if (accountsError) throw accountsError;
+               if (accountsError) throw accountsError;
 
-        // LOAD EA REQUESTS
-        const { data: assignments, error: assignmentsError } = await db
-            .from("client_ea_assignments")
-            .select("id, mt5_account_id, ea_product_id, assignment_status")
-            .eq("client_id", userId);
+          // LOAD EA REQUESTS
+          const { data: assignments, error: assignmentsError } = await db
+                 .from("client_ea_assignments")
+                 .select("id, mt5_account_id, ea_product_id, assignment_status")
+                 .eq("client_id", userId);
 
-        if (assignmentsError) throw assignmentsError;
+                 if (assignmentsError) throw assignmentsError;
+
+           const activeAssignments = (assignments || []).filter(item =>
+            ["pending", "approved", "rejected"].includes(
+                String(item.assignment_status || "").toLowerCase()
+            )
+        );
 
         availableEAStrategies = products || [];
 
@@ -5787,7 +5795,7 @@ async function loadMyStrategies() {
         requestsList.style.scrollBehavior = "smooth";
         requestsList.style.webkitOverflowScrolling = "touch";
 
-        if (!assignments || assignments.length === 0) {
+        if (activeAssignments.length === 0) {
 
             requestsList.textContent = "No strategy requests yet.";
 
@@ -5809,7 +5817,7 @@ async function loadMyStrategies() {
                 indicators.style.width = "100%";
                 indicators.style.padding = "8px 0";
 
-                assignments.forEach((item, index) => {
+                activeAssignments.forEach((item, index) => {
 
                     const dot = document.createElement("span");
 
@@ -5828,7 +5836,7 @@ async function loadMyStrategies() {
             }
 
             // CREATE REQUEST ROWS
-            assignments.forEach(item => {
+            activeAssignments.forEach(item => {
 
                 const product = availableEAStrategies.find(
                     p => p.id === item.ea_product_id
@@ -6044,7 +6052,7 @@ async function loadMyStrategies() {
                 if (!slideWidth) return;
 
                 const currentIndex = Math.min(
-                    assignments.length - 1,
+                    activeAssignments.length - 1,
                     Math.max(
                         0,
                         Math.round(requestsList.scrollLeft / slideWidth)
@@ -6226,30 +6234,23 @@ async function removeEARequest(assignmentId, currentStatus) {
             return;
         }
 
-        // REMOVE ONLY THE EA REQUEST / CONNECTION
-        const { error: deleteError } = await db
+        // UPDATE EA REQUEST STATUS - DO NOT DELETE
+        const newStatus = isPending ? "cancelled" : "disconnected";
+
+        const { data: updated, error: updateError } = await db
             .from("client_ea_assignments")
-            .delete()
+            .update({
+                assignment_status: newStatus
+            })
             .eq("id", assignmentId)
             .eq("client_id", userId)
-            .eq("assignment_status", currentStatus);
+            .eq("assignment_status", currentStatus)
+            .select("id");
 
-        if (deleteError) throw deleteError;
+        if (updateError) throw updateError;
 
-        // VERIFY THAT THE REQUEST WAS REMOVED
-        const { data: remaining, error: verifyError } = await db
-            .from("client_ea_assignments")
-            .select("id")
-            .eq("id", assignmentId)
-            .eq("client_id", userId)
-            .maybeSingle();
-
-        if (verifyError) throw verifyError;
-
-        if (remaining) {
-            throw new Error(
-                "The request could not be removed. Check database permissions."
-            );
+        if (!updated || updated.length === 0) {
+            throw new Error("EA request status could not be updated.");
         }
 
         message.textContent = isPending
