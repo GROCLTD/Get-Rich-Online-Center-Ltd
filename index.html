@@ -2518,7 +2518,6 @@ ACCOUNT LIST
 #sheet_trading_accounts .mt5-add-account-card > .card select:focus {
     outline: none;
     border-color: #2588ff;
-    box-shadow: 0 0 0 3px rgba(37,136,255,.13);
 }
 
    
@@ -2590,7 +2589,7 @@ ACCOUNT LIST
 }
 
 #sheet_trading_accounts #mt5_no_accounts_message {
-    padding: 22px 8px 18px;
+    padding: 20px 15px 10px;
     font-size: 14px;
     line-height: 1.55;
     font-weight: 600;
@@ -2823,7 +2822,6 @@ ACCOUNT DETAILS
     color: #ffffff !important;
     font-size: 14px;
     font-weight: 800;
-    box-shadow: 0 6px 16px rgba(0,93,220,.20);
 }
 
 #sheet_strategies #ea_request_button:disabled {
@@ -2887,7 +2885,7 @@ ACCOUNT DETAILS
    EMPTY STRATEGY REQUESTS
 ======================================== */
 #sheet_strategies #my_ea_assignments:empty {
-    min-height: 100px;
+    min-height: 50px;
 }
 
 #sheet_strategies #my_ea_assignments .ea-empty-state {
@@ -2899,7 +2897,7 @@ ACCOUNT DETAILS
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 130px;
+    min-height: 50px;
     padding: 15px 5px;
     gap: 12px;
     text-align: center;
@@ -6211,6 +6209,7 @@ async function loadMyStrategies() {
                              stroke="currentColor" stroke-width="2.5"
                              stroke-linecap="round" stroke-linejoin="round">
                             <path d="M13 5h27l12 12v20"/>
+                            <path d="M13 5v45h27"/>
                             <path d="M40 5v13h12"/>
                             <path d="M20 27h23M20 35h17"/>
                             <path d="M20 43h12"/>
