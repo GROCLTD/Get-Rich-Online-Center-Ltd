@@ -2521,7 +2521,6 @@ ACCOUNT LIST
     box-shadow: 0 0 0 3px rgba(37,136,255,.13);
 }
 
-
    
 #sheet_trading_accounts .mt5-account-type-category {
     display: grid;
@@ -2857,10 +2856,11 @@ ACCOUNT DETAILS
 }
 
 #sheet_strategies .ea-section-heading svg,
-#sheet_trading_accounts .mt5-form-heading svg {
-    width: 25px;
-    height: 25px;
-    flex: 0 0 25px;
+#sheet_trading_accounts .mt5-form-heading svg,
+#sheet_strategies > .card:last-of-type h3 svg {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
     color: #159cff;
 }
 
@@ -2880,15 +2880,8 @@ ACCOUNT DETAILS
     font-weight: 800;
 }
 
-#sheet_strategies > .card:last-of-type h3 svg {
-    width: 25px;
-    height: 25px;
-    flex: 0 0 25px;
-    color: #159cff;
-}
-
 #sheet_strategies #my_ea_assignments:empty {
-    min-height: 115px;
+    min-height: 100px;
 }
 
 #sheet_strategies .ea-empty-state {
