@@ -6094,27 +6094,16 @@ async function loadMyStrategies() {
         // ========================================
         accountBox.replaceChildren();
 
+        const accountSelect = document.createElement("select");
+        accountSelect.id = "ea_selected_account";
+
+        const accountOption = document.createElement("option");
+        accountOption.value = "";
+        accountOption.textContent = "Select MT5 Account";
+
+        accountSelect.appendChild(accountOption);
+
         if (approvedEAAccounts.length > 0) {
-
-            const approvedMessage = document.createElement("p");
-
-            approvedMessage.textContent =
-                "✓ Approved MT5 Account Found";
-
-            approvedMessage.style.color = "#16a34a";
-            approvedMessage.style.fontWeight = "600";
-
-            accountBox.appendChild(approvedMessage);
-
-            const accountSelect = document.createElement("select");
-            accountSelect.id = "ea_selected_account";
-
-            const accountOption = document.createElement("option");
-
-            accountOption.value = "";
-            accountOption.textContent = "Choose MT5 Account";
-
-            accountSelect.appendChild(accountOption);
 
             approvedEAAccounts.forEach(account => {
 
@@ -6130,20 +6119,24 @@ async function loadMyStrategies() {
                 accountSelect.appendChild(option);
             });
 
-            accountBox.appendChild(accountSelect);
-
         } else {
 
-            const noAccount = document.createElement("p");
+            const noAccountOption = document.createElement("option");
 
-            noAccount.textContent =
-                "No approved MT5 account found. Please add and verify your MT5 account first.";
+            noAccountOption.value = "";
+            noAccountOption.textContent =
+                "No approved MT5 account found. Add and verify your account first.";
 
-            noAccount.style.color = "#dc2626";
+            noAccountOption.disabled = true;
 
-            accountBox.appendChild(noAccount);
+            accountSelect.appendChild(noAccountOption);
         }
 
+        accountBox.appendChild(accountSelect);
+
+        accountSelect.onchange = updateEARequestButton;
+
+       
         // ========================================
         // SELECTED STRATEGY DETAILS
         // ========================================
