@@ -2521,6 +2521,27 @@ ACCOUNT LIST
     box-shadow: 0 0 0 3px rgba(37,136,255,.13);
 }
 
+
+   
+#sheet_trading_accounts .mt5-account-type-category {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    align-items: end;
+}
+
+#sheet_trading_accounts .mt5-account-type-category label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+#sheet_trading_accounts .mt5-account-type-category select {
+    width: 100%;
+    min-width: 0;
+}
+
+   
 #sheet_trading_accounts .mt5-add-account-card > .card button[onclick="addMT5Account()"] {
     display: block;
     width: 100%;
@@ -2817,6 +2838,81 @@ ACCOUNT DETAILS
     font-size: 13px;
     overflow-wrap: anywhere;
 }
+
+
+
+/* STRATEGY SECTION HEADINGS */
+#sheet_strategies .ea-section-heading,
+#sheet_trading_accounts .mt5-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-align: left;
+}
+
+#sheet_strategies .ea-section-heading {
+    margin: 0 0 14px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+#sheet_strategies .ea-section-heading svg,
+#sheet_trading_accounts .mt5-form-heading svg {
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    color: #159cff;
+}
+
+#sheet_trading_accounts .mt5-form-heading {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#sheet_strategies > .card:last-of-type h3 {
+    display: flex !important;
+    align-items: center;
+    gap: 5px !important;
+    margin: 0 0 14px !important;
+    padding: 5px 2px 13px !important;
+    border-bottom: 1px solid rgba(41,144,255,.40);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+#sheet_strategies > .card:last-of-type h3 svg {
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    color: #159cff;
+}
+
+#sheet_strategies #my_ea_assignments:empty {
+    min-height: 115px;
+}
+
+#sheet_strategies .ea-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 135px;
+    gap: 10px;
+    text-align: center;
+}
+
+#sheet_strategies .ea-empty-state svg {
+    width: 58px;
+    height: 58px;
+    color: #80adf5;
+}
+
+#sheet_strategies .ea-empty-state p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
 
 
 
@@ -4169,7 +4265,15 @@ body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
             <!-- ADD ACCOUNT FORM CARD -->
              <div class="card">
 
-                <h3>MT5 Account Details</h3>
+                <h3 class="mt5-form-heading">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/>
+                        <path d="M7 8h10M7 12h6M7 16h10"/>
+                    </svg>
+                    <span>MT5 Account Details</span>
+                </h3>
 
                 <p>
                     Enter your MT5 account details.
@@ -4199,22 +4303,30 @@ body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
                        inputmode="numeric"
                        placeholder="Enter your MT5 account number">
 
-                <label for="mt5_account_type">Account Type</label>
-                <select id="mt5_account_type">
-                    <option value="demo">Demo</option>
-                    <option value="real">Real</option>
-                </select>
+                <div class="mt5-account-type-category">
 
-                <label for="mt5_account_category">Account Category</label>
-                <select id="mt5_account_category">
-                    <option value="standard">Standard</option>
-                    <option value="micro">Micro</option>
-                    <option value="cent">Cent</option>
-                    <option value="zero">Zero</option>
-                    <option value="ecn">ECN</option>
-                    <option value="pro">Pro</option>
-                    <option value="other">Other</option>
-                </select>
+                    <div>
+                        <label for="mt5_account_type">Account Type</label>
+                        <select id="mt5_account_type">
+                            <option value="demo">Demo</option>
+                            <option value="real">Real</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="mt5_account_category">Account Category</label>
+                        <select id="mt5_account_category">
+                            <option value="standard">Standard</option>
+                            <option value="micro">Micro</option>
+                            <option value="cent">Cent</option>
+                            <option value="zero">Zero</option>
+                            <option value="ecn">ECN</option>
+                            <option value="pro">Pro</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
 
                 <button type="button" onclick="addMT5Account()">
                     Add MT5 Account
@@ -4325,7 +4437,16 @@ body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
        
        <div class="card">
 
-           <h3>Available Expert Advisors</h3>
+           <h3 class="ea-section-heading">
+               <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                   <path d="m12 3 9 5-9 5-9-5 9-5z"/>
+                   <path d="m3 12 9 5 9-5"/>
+                   <path d="m3 16 9 5 9-5"/>
+               </svg>
+               <span>Available Expert Advisors</span>
+           </h3>
 
            <p>Select a strategy and the MT5 account you want to use.</p>
 
@@ -6046,13 +6167,28 @@ async function loadMyStrategies() {
 
         if (activeAssignments.length === 0) {
 
-            requestsList.textContent = "No strategy requests yet.";
+                requestsList.innerHTML = `
+                    <div class="ea-empty-state">
+                        <svg viewBox="0 0 64 64" fill="none"
+                             stroke="currentColor" stroke-width="2.5"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 5h27l12 12v20"/>
+                            <path d="M40 5v13h12"/>
+                            <path d="M20 27h23M20 35h17"/>
+                            <path d="M20 43h12"/>
+                            <circle cx="45" cy="45" r="13"/>
+                            <path d="M45 38v8l5 3"/>
+                        </svg>
 
-            if (indicators) {
-                indicators.style.display = "none";
-            }
+                        <p>No strategy requests yet.</p>
+                    </div>
+                `;
 
-        } else {
+                if (indicators) {
+                    indicators.style.display = "none";
+                }
+
+            } else {
 
             const dots = [];
 
