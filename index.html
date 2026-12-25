@@ -2514,12 +2514,6 @@ ACCOUNT LIST
     box-sizing: border-box;
 }
 
-#sheet_trading_accounts .mt5-add-account-card > .card input:focus,
-#sheet_trading_accounts .mt5-add-account-card > .card select:focus {
-    outline: none;
-    border-color: #2588ff;
-}
-
    
 #sheet_trading_accounts .mt5-account-type-category {
     display: grid;
@@ -2553,6 +2547,9 @@ ACCOUNT LIST
     font-size: 14px;
     font-weight: 800;
     box-shadow: 0 6px 16px rgba(0, 93, 220, .22);
+    -webkit-text-fill-color: #ffffff !important;
+    color-scheme: light;
+    text-shadow: none;
 }
 
 #sheet_trading_accounts #mt5_account_message {
@@ -2937,6 +2934,9 @@ ACCOUNT DETAILS
 
 #sheet_strategies #ea_request_button span {
     display: inline-block;
+   -webkit-text-fill-color: #ffffff !important;
+    color-scheme: light;
+    text-shadow: none;
 }
 
 
@@ -3039,23 +3039,6 @@ body.dashboard-theme-light .ea-request-detail-row {
     border-bottom-color: rgba(15, 23, 42, .20) !important;
 }
 
-body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card,
-body.dashboard-theme-light #sheet_strategies > .card,
-body.dashboard-theme-light #sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
-    background: linear-gradient(145deg, #ffffff 0%, #f2f7ff 100%) !important;
-    color: #17243a;
-    border-color: #d9e6f5;
-}
-
-body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card input,
-body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card select,
-body.dashboard-theme-light #sheet_strategies #ea_strategy_selector select,
-body.dashboard-theme-light #sheet_strategies #ea_account_selector select {
-    background: #ffffff !important;
-    color: #17243a !important;
-    border-color: #cbd8e8 !important;
-}
-
 
    
 /* DASHBOARD DARK THEME */
@@ -3097,21 +3080,6 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
 
 body.dashboard-theme-dark .ea-request-detail-row {
     border-bottom-color: rgba(255, 255, 255, .30) !important;
-}
-
-
-body.dashboard-theme-dark #sheet_trading_accounts .mt5-add-account-card > .card,
-body.dashboard-theme-dark #sheet_strategies > .card,
-body.dashboard-theme-dark #sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
-    background: linear-gradient(145deg, #1b3049 0%, #14263d 100%) !important;
-    color: #f4f8ff;
-}
-
-body.dashboard-theme-dark #sheet_strategies #ea_strategy_selector select,
-body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
-    background: #0b1b30 !important;
-    color: #ffffff !important;
-    border-color: #345779 !important;
 }
 
 
@@ -4306,7 +4274,7 @@ body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
                 </p>
 
                 <label for="mt5_broker">Broker</label>
-                <select id="mt5_broker">
+                <select id="mt5_broker" onchange="toggleOtherBrokerInput()">
                     <option value="XM">XM</option>
                     <option value="HFM">HFM</option>
                     <option value="Exness">Exness</option>
@@ -4316,6 +4284,14 @@ body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
                     <option value="Deriv">Deriv</option>
                     <option value="Other">Other Broker</option>
                 </select>
+
+                <div id="mt5_other_broker_wrapper" style="display:none;">
+                    <label for="mt5_other_broker">Broker Name</label>
+                    <input
+                        type="text"
+                        id="mt5_other_broker"
+                        placeholder="Enter broker name">
+                </div>
 
                 <label for="mt5_server">MT5 Server</label>
                 <input type="text"
@@ -5271,7 +5247,32 @@ const db = supabase.createClient(
 );  
 
 
+// ========================================
+// TYPE OTHER BROKER NAME 
+// ========================================
+function toggleOtherBrokerInput() {
 
+    const brokerSelect =
+        document.getElementById("mt5_broker");
+
+    const wrapper =
+        document.getElementById("mt5_other_broker_wrapper");
+
+    const otherInput =
+        document.getElementById("mt5_other_broker");
+
+    const isOther = brokerSelect.value === "Other";
+
+    wrapper.style.display = isOther ? "block" : "none";
+
+    if (isOther) {
+        otherInput.focus();
+    } else {
+        otherInput.value = "";
+    }
+}
+
+   
 // ========================================
 // MT5 TRADING ACCOUNTS
 // ========================================
@@ -5279,7 +5280,20 @@ async function addMT5Account() {
 
     const message = document.getElementById("mt5_account_message");
 
-    const broker = document.getElementById("mt5_broker").value;
+    const brokerSelect =
+    document.getElementById("mt5_broker");
+
+    const otherBroker =
+    document.getElementById("mt5_other_broker").value.trim();
+
+    const broker = brokerSelect.value === "Other"
+    ? otherBroker
+    : brokerSelect.value;
+
+    if (!broker) {
+         message.textContent = "Please enter your broker name.";
+         return;
+    }
     const server = document.getElementById("mt5_server").value.trim();
     const accountLogin = document.getElementById("mt5_account_login").value.trim();
     const accountType = document.getElementById("mt5_account_type").value;
@@ -6203,13 +6217,18 @@ async function loadMyStrategies() {
                         <svg viewBox="0 0 64 64" fill="none"
                              stroke="currentColor" stroke-width="2.5"
                              stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M13 5h27l12 12v20"/>
-                            <path d="M13 5v45h27"/>
-                            <path d="M40 5v13h12"/>
-                            <path d="M20 27h23M20 35h17"/>
-                            <path d="M20 43h12"/>
-                            <circle cx="45" cy="45" r="13"/>
-                            <path d="M45 38v8l5 3"/>
+
+                             <!-- Document -->
+                             <path d="M8 5h23l5 5v28H8z"/>
+                             <path d="M31 5v5h5"/>
+                             <path d="M14 20h16"/>
+                             <path d="M14 27h16"/>
+                             <path d="M14 34h12"/>
+
+                             <!-- Clock -->
+                             <circle cx="49" cy="45" r="11"/>
+                             <path d="M49 39v6l4 3"/>
+
                         </svg>
 
                         <p>No strategy requests yet.</p>
