@@ -61,15 +61,17 @@ input,
     border: 1px solid #345779;
     background: #0b1b30;
     font: inherit;
-    border-color: #3b82f6;
-    
 
 }
 
 
 
 input:focus,
-#country_selector:focus {
+#country_selector:focus,
+#sheet_trading_accounts .mt5-add-account-card > .card input:focus,
+#sheet_trading_accounts .mt5-add-account-card > .card select:focus,
+#sheet_strategies #ea_strategy_selector select:focus,
+#sheet_strategies #ea_account_selector select:focus {
     border-color: #3b82f6 !important;
 }
 
@@ -2521,7 +2523,6 @@ ACCOUNT LIST
     font: inherit;
     font-size: 14px;
     box-sizing: border-box;
-    border-color: #3b82f6;
     outline: none;
 }
 
