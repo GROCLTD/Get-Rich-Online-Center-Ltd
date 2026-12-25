@@ -2465,7 +2465,6 @@ ACCOUNT LIST
 
 /* ACCOUNT FORM CARD */
 #sheet_trading_accounts .mt5-add-account-card > .card {
-    margin: 10px 0 0 !important;
     padding: 20px 15px 10px;
     border: 1px solid rgba(96, 165, 250, .20);
     border-radius: 15px;
@@ -2735,11 +2734,8 @@ ACCOUNT DETAILS
 }
 
 
-
-
 /* STRATEGIES PAGE */
 #sheet_strategies > .card {
-    margin: 10px 0 0 !important;
     padding: 20px 15px 10px;
     border: 1px solid rgba(65,145,230,.20);
     border-radius: 15px;
@@ -2922,6 +2918,25 @@ body.dashboard-theme-light .ea-request-detail-row {
     border-bottom-color: rgba(15, 23, 42, .20) !important;
 }
 
+body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card,
+body.dashboard-theme-light #sheet_strategies > .card,
+body.dashboard-theme-light #sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
+    background: linear-gradient(145deg, #ffffff 0%, #f2f7ff 100%) !important;
+    color: #17243a;
+    border-color: #d9e6f5;
+}
+
+body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card input,
+body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card select,
+body.dashboard-theme-light #sheet_strategies #ea_strategy_selector select,
+body.dashboard-theme-light #sheet_strategies #ea_account_selector select {
+    background: #ffffff !important;
+    color: #17243a !important;
+    border-color: #cbd8e8 !important;
+}
+
+
+   
 /* DASHBOARD DARK THEME */
 body.dashboard-theme-dark #dashboard_page,
 body.dashboard-theme-dark .dashboard-page-header,
@@ -2964,16 +2979,8 @@ body.dashboard-theme-dark .ea-request-detail-row {
 }
 
 
-
-
-
-/* THEME-AWARE SURFACES */
 body.dashboard-theme-dark #sheet_trading_accounts .mt5-add-account-card > .card,
-body.dashboard-theme-dark #sheet_strategies > .card {
-    background: linear-gradient(145deg, #1b3049 0%, #14263d 100%) !important;
-    color: #f4f8ff;
-}
-
+body.dashboard-theme-dark #sheet_strategies > .card,
 body.dashboard-theme-dark #sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
     background: linear-gradient(145deg, #1b3049 0%, #14263d 100%) !important;
     color: #f4f8ff;
@@ -2985,24 +2992,6 @@ body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
     color: #ffffff !important;
     border-color: #345779 !important;
 }
-
-body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card,
-body.dashboard-theme-light #sheet_strategies > .card,
-body.dashboard-theme-light #sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
-    background: linear-gradient(145deg, #ffffff 0%, #f2f7ff 100%) !important;
-    color: #17243a;
-    border-color: #d9e6f5;
-}
-
-body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card input,
-body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card select,
-body.dashboard-theme-light #sheet_strategies #ea_strategy_selector select,
-body.dashboard-theme-light #sheet_strategies #ea_account_selector select {
-    background: #ffffff !important;
-    color: #17243a !important;
-    border-color: #cbd8e8 !important;
-}
-
 
 
 </style>
