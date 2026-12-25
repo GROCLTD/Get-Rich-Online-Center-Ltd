@@ -64,11 +64,12 @@ input,
 
 input:focus,
 #country_selector:focus,
-#sheet_trading_accounts .mt5-add-account-card > .card input:focus,
 #sheet_trading_accounts .mt5-add-account-card > .card select:focus,
 #sheet_strategies #ea_strategy_selector select:focus,
 #sheet_strategies #ea_account_selector select:focus {
-   border-color: #3b82f6;
+    border-color: #3b82f6 !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 /* COUNTRY SELECTOR */
@@ -2415,6 +2416,10 @@ MY TRADING ACCOUNTS HEADING
     display: none !important;
 }
 
+#sheet_trading_accounts .mt5-account-card:has(> .mt5-account-details[hidden]) {
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
 
 /* ========================================
 ACCOUNT LIST
@@ -2515,10 +2520,7 @@ ACCOUNT LIST
     font: inherit;
     font-size: 14px;
     box-sizing: border-box;
-    outline: none;
     border-color: #3b82f6;
-
-   
 }
 
 
