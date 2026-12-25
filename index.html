@@ -63,7 +63,9 @@ input,
 
 
 input:focus,
-#country_selector:focus {
+#country_selector:focus,
+#sheet_trading_accounts .mt5-add-account-card > .card input:focus,
+#sheet_trading_accounts .mt5-add-account-card > .card select:focus {
    border-color: #3b82f6;
 }
 
@@ -2516,12 +2518,7 @@ ACCOUNT LIST
    
 }
 
-#sheet_trading_accounts .mt5-add-account-card > .card input:focus,
-#sheet_trading_accounts .mt5-add-account-card > .card select:focus {
-    outline: none;
-    border-color: #2588ff;
-}
-   
+
 #sheet_trading_accounts .mt5-account-type-category {
     display: grid;
     grid-template-columns: 1fr 1fr;
