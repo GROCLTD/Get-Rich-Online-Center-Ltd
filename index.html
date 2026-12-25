@@ -2514,6 +2514,11 @@ ACCOUNT LIST
     box-sizing: border-box;
 }
 
+#sheet_trading_accounts .mt5-add-account-card > .card input:focus,
+#sheet_trading_accounts .mt5-add-account-card > .card select:focus {
+    outline: none;
+    border-color: #2588ff;
+}
    
 #sheet_trading_accounts .mt5-account-type-category {
     display: grid;
@@ -3039,6 +3044,22 @@ body.dashboard-theme-light .ea-request-detail-row {
     border-bottom-color: rgba(15, 23, 42, .20) !important;
 }
 
+body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card,
+body.dashboard-theme-light #sheet_strategies > .card,
+body.dashboard-theme-light #sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
+    background: linear-gradient(145deg, #ffffff 0%, #f2f7ff 100%) !important;
+    color: #17243a;
+    border-color: #d9e6f5;
+}
+
+body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card input,
+body.dashboard-theme-light #sheet_trading_accounts .mt5-add-account-card > .card select,
+body.dashboard-theme-light #sheet_strategies #ea_strategy_selector select,
+body.dashboard-theme-light #sheet_strategies #ea_account_selector select {
+    background: #ffffff !important;
+    color: #17243a !important;
+    border-color: #cbd8e8 !important;
+}
 
    
 /* DASHBOARD DARK THEME */
@@ -3080,6 +3101,21 @@ body.dashboard-theme-dark .dashboard-overview-section h3 {
 
 body.dashboard-theme-dark .ea-request-detail-row {
     border-bottom-color: rgba(255, 255, 255, .30) !important;
+}
+
+
+body.dashboard-theme-dark #sheet_trading_accounts .mt5-add-account-card > .card,
+body.dashboard-theme-dark #sheet_strategies > .card,
+body.dashboard-theme-dark #sheet_trading_accounts .card:has(> .mt5-accounts-heading) {
+    background: linear-gradient(145deg, #1b3049 0%, #14263d 100%) !important;
+    color: #f4f8ff;
+}
+
+body.dashboard-theme-dark #sheet_strategies #ea_strategy_selector select,
+body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
+    background: #0b1b30 !important;
+    color: #ffffff !important;
+    border-color: #345779 !important;
 }
 
 
@@ -6213,27 +6249,27 @@ async function loadMyStrategies() {
         if (activeAssignments.length === 0) {
 
                 requestsList.innerHTML = `
-                    <div class="ea-empty-state">
-                        <svg viewBox="0 0 64 64" fill="none"
-                             stroke="currentColor" stroke-width="2.5"
-                             stroke-linecap="round" stroke-linejoin="round">
+                <div class="ea-empty-state">
+                    <svg viewBox="0 0 64 64" fill="none"
+                         stroke="currentColor" stroke-width="2.5"
+                         stroke-linecap="round" stroke-linejoin="round">
 
-                             <!-- Document -->
-                             <path d="M8 5h23l5 5v28H8z"/>
-                             <path d="M31 5v5h5"/>
-                             <path d="M14 20h16"/>
-                             <path d="M14 27h16"/>
-                             <path d="M14 34h12"/>
+                        <!-- Document -->
+                        <path d="M13 5h27l12 12v20"/>
+                        <path d="M13 5v45h23"/>
+                        <path d="M40 5v13h12"/>
+                        <path d="M20 27h16M20 35h12"/>
+                        <path d="M20 43h10"/>
 
-                             <!-- Clock -->
-                             <circle cx="49" cy="45" r="11"/>
-                             <path d="M49 39v6l4 3"/>
+                        <!-- Clock -->
+                        <circle cx="49" cy="45" r="11"/>
+                        <path d="M49 39v6l4 3"/>
 
-                        </svg>
+                    </svg>
 
-                        <p>No strategy requests yet.</p>
-                    </div>
-                `;
+                    <p>No strategy requests yet.</p>
+                </div>
+            `;
 
                 if (indicators) {
                     indicators.style.display = "none";
