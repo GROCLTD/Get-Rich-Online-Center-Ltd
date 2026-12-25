@@ -2463,13 +2463,9 @@ ACCOUNT LIST
 
 
 
-
-
-
-
 /* ACCOUNT FORM CARD */
 #sheet_trading_accounts .mt5-add-account-card > .card {
-    margin: 12px 0 0 !important;
+    margin: 10px 0 0 !important;
     padding: 20px 15px 10px;
     border: 1px solid rgba(96, 165, 250, .20);
     border-radius: 15px;
@@ -2529,9 +2525,10 @@ ACCOUNT LIST
 #sheet_trading_accounts .mt5-add-account-card > .card button[onclick="addMT5Account()"] {
     display: block;
     width: 100%;
-    min-height: 49px;
+    min-height: 40px;
+    max-height: 40px;
     margin: 20px 0 0;
-    padding: 12px 16px;
+    padding: 10px 15px;
     border-radius: 11px;
     background: linear-gradient(110deg, #1684ff, #075bd5) !important;
     color: #ffffff !important;
@@ -2592,12 +2589,6 @@ ACCOUNT LIST
     font-weight: 400;
     text-shadow: 0 5px 18px rgba(41,144,255,.20);
 }
-
-
-
-   
-
-
    
 /* ========================================
 ACCOUNT DETAILS
@@ -2748,7 +2739,8 @@ ACCOUNT DETAILS
 
 /* STRATEGIES PAGE */
 #sheet_strategies > .card {
-    padding: 10px;
+    margin: 10px 0 0 !important;
+    padding: 20px 15px 10px;
     border: 1px solid rgba(65,145,230,.20);
     border-radius: 15px;
     box-shadow: 0 7px 20px rgba(0,0,0,.08);
@@ -2768,29 +2760,14 @@ ACCOUNT DETAILS
 }
 
 #sheet_strategies #ea_strategy_selector {
-    margin: 0 0 14px;
+    margin: 0 0 15px;
 }
 
-#sheet_strategies #ea_strategy_selector select,
-#sheet_strategies #ea_account_selector select {
-    display: block;
-    width: 100%;
-    min-height: 30px;
-    height: 30px;
-    margin: 0;
-    padding: 0 10px;
-    border: 1px solid #345779;
-    border-radius: 10px;
-    background: #0b1b30;
-    color: #ffffff;
-    font-size: 14px;
-    box-sizing: border-box;
-}
 
 #sheet_strategies #ea_account_selector::before {
     content: "MT5 Account";
     display: block;
-    margin: 13px 0 6px;
+    margin: 10px 0 5px;
     font-size: 13px;
     font-weight: 700;
     text-align: left;
@@ -2824,7 +2801,7 @@ ACCOUNT DETAILS
     width: 100%;
     min-height: 40px;
     margin: 18px 0 0;
-    padding: 12px 16px;
+    padding: 10px 15px;
     border-radius: 10px;
     background: linear-gradient(110deg, #1684ff, #075bd5) !important;
     color: #ffffff !important;
@@ -2844,10 +2821,6 @@ ACCOUNT DETAILS
     font-size: 13px;
     overflow-wrap: anywhere;
 }
-
-
-
-
 
 
 
