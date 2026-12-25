@@ -2840,7 +2840,10 @@ ACCOUNT DETAILS
 
 
 
-/* STRATEGY SECTION HEADINGS */
+
+/* ========================================
+   STRATEGY SECTION HEADINGS
+======================================== */
 #sheet_strategies .ea-section-heading,
 #sheet_trading_accounts .mt5-form-heading {
     display: flex;
@@ -2880,32 +2883,68 @@ ACCOUNT DETAILS
     font-weight: 800;
 }
 
+/* ========================================
+   EMPTY STRATEGY REQUESTS
+======================================== */
 #sheet_strategies #my_ea_assignments:empty {
     min-height: 100px;
 }
 
-#sheet_strategies .ea-empty-state {
+#sheet_strategies #my_ea_assignments .ea-empty-state {
+    width: 100%;
+    min-width: 100%;
+    flex: 0 0 100%;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100px;
-    gap: 10px;
+    min-height: 130px;
+    padding: 15px 5px;
+    gap: 12px;
     text-align: center;
+    border: none !important;
+    border-left: none !important;
+    box-shadow: none !important;
 }
 
-#sheet_strategies .ea-empty-state svg {
+#sheet_strategies #my_ea_assignments .ea-empty-state svg {
+    display: block;
     width: 50px;
     height: 50px;
+    margin: 0 auto;
     color: #80adf5;
 }
 
-#sheet_strategies .ea-empty-state p {
+#sheet_strategies #my_ea_assignments .ea-empty-state p {
+    width: 100%;
     margin: 0;
     font-size: 13px;
     font-weight: 700;
+    text-align: center;
 }
 
+/* ========================================
+   ADD ACCOUNT AND ACTIVATION BUTTON ICON
+======================================== */
+#sheet_trading_accounts .mt5-add-account-card > .card button[onclick="addMT5Account()"],
+#sheet_strategies #ea_request_button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+#sheet_trading_accounts .mt5-add-account-card > .card button[onclick="addMT5Account()"] svg,
+#sheet_strategies #ea_request_button svg {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+}
+
+#sheet_strategies #ea_request_button span {
+    display: inline-block;
+}
 
 
 
@@ -4322,7 +4361,12 @@ body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
                 </div>
 
                 <button type="button" onclick="addMT5Account()">
-                    Add MT5 Account
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.8"
+                         stroke-linecap="round">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span>Add MT5 Account</span>
                 </button>
 
                 <p id="mt5_account_message" role="status"></p>
@@ -4458,7 +4502,15 @@ body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
                id="ea_request_button"
                disabled
                onclick="submitSelectedEARequest()">
-               Request Activation
+
+               <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                   <path d="m5 12 14-7-4 14-3-6-7-1z"/>
+                   <path d="m12 13 7-8"/>
+               </svg>
+
+               <span>Request Activation</span>
            </button>
 
            <p id="ea_request_message" role="status"></p>
