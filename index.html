@@ -2516,7 +2516,6 @@ ACCOUNT LIST
 
 #sheet_trading_accounts .mt5-add-account-card > .card input:focus,
 #sheet_trading_accounts .mt5-add-account-card > .card select:focus {
-    outline: none;
     border-color: #2588ff;
 }
 
@@ -2884,10 +2883,6 @@ ACCOUNT DETAILS
 /* ========================================
    EMPTY STRATEGY REQUESTS
 ======================================== */
-#sheet_strategies #my_ea_assignments:empty {
-    min-height: 50px;
-}
-
 #sheet_strategies #my_ea_assignments .ea-empty-state {
     width: 100%;
     min-width: 100%;
@@ -2897,9 +2892,8 @@ ACCOUNT DETAILS
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 50px;
     padding: 15px 5px;
-    gap: 12px;
+    gap: 5px;
     text-align: center;
     border: none !important;
     border-left: none !important;
