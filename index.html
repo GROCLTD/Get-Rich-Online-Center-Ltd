@@ -2410,6 +2410,17 @@ MY TRADING ACCOUNTS HEADING
     box-shadow: 0 5px 18px rgba(0, 80, 190, .16);
 }
 
+/* ACCOUNT DETAILS TOGGLE ICON */
+#sheet_trading_accounts .mt5-account-toggle-icon {
+    color: #ffffff !important;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 0 10px;
+}
+
 #sheet_trading_accounts .mt5-account-card[hidden],
 #sheet_trading_accounts .mt5-account-details[hidden] {
     display: none !important;
@@ -5736,8 +5747,13 @@ async function loadMT5Accounts() {
 
         left.append(broker, login);
 
+        // ACCOUNT DETAILS TOGGLE ICON
+        const toggleIcon = document.createElement("span");
+        toggleIcon.className = "mt5-account-toggle-icon";
+        toggleIcon.textContent = "⌃";
+
         // ACCOUNT HEADER
-        header.append(left);
+        header.append(left, toggleIcon);
 
        
         // ACCOUNT DETAILS
@@ -5852,11 +5868,17 @@ async function loadMT5Accounts() {
 
         // EXPAND / COLLAPSE DETAILS
         header.addEventListener("click", () => {
+
             details.hidden = !details.hidden;
+
+            toggleIcon.textContent =
+                details.hidden ? "⌄" : "⌃";
+
         });
 
         // SHOW DETAILS FOR EVERY ACCOUNT
         details.hidden = false;
+        toggleIcon.textContent = "⌃";
 
         card.append(header, details);
 
