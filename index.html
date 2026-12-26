@@ -3023,6 +3023,17 @@ select:-webkit-autofill {
 }
 
 /* DASHBOARD LIGHT THEME */
+body.dashboard-theme-light input:-webkit-autofill,
+body.dashboard-theme-light input:-webkit-autofill:hover,
+body.dashboard-theme-light input:-webkit-autofill:focus,
+body.dashboard-theme-light input:-webkit-autofill:active,
+body.dashboard-theme-light textarea:-webkit-autofill,
+body.dashboard-theme-light select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px Canvas inset !important;
+    -webkit-text-fill-color: CanvasText !important;
+    caret-color: CanvasText;
+    transition: background-color 999999s ease-in-out 0s;
+}
 
 
 
@@ -3072,14 +3083,7 @@ body.dashboard-theme-light #sheet_strategies #ea_account_selector select {
 
    
 /* DASHBOARD DARK THEME */
-body.dashboard-theme-dark input:-webkit-autofill,
-body.dashboard-theme-dark input:-webkit-autofill:hover,
-body.dashboard-theme-dark input:-webkit-autofill:focus,
-body.dashboard-theme-dark input:-webkit-autofill:active,
-body.dashboard-theme-dark textarea:-webkit-autofill,
-body.dashboard-theme-dark select:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px #0b192b inset !important;
-}
+
    
 body.dashboard-theme-dark #dashboard_page,
 body.dashboard-theme-dark .dashboard-page-header,
