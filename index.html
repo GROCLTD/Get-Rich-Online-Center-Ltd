@@ -2414,11 +2414,14 @@ MY TRADING ACCOUNTS HEADING
 #sheet_trading_accounts .mt5-account-toggle-icon {
     color: #ffffff !important;
     font-size: 25px;
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1;
-    flex-shrink: 0;
     margin-left: auto;
-    padding: 0 10px;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 #sheet_trading_accounts .mt5-account-card[hidden],
@@ -5750,7 +5753,7 @@ async function loadMT5Accounts() {
         // ACCOUNT DETAILS TOGGLE ICON
         const toggleIcon = document.createElement("span");
         toggleIcon.className = "mt5-account-toggle-icon";
-        toggleIcon.textContent = "⌃";
+        toggleIcon.textContent = details.hidden ? "⌄" : "⌃";
 
         // ACCOUNT HEADER
         header.append(left, toggleIcon);
