@@ -2407,7 +2407,7 @@ MY TRADING ACCOUNTS HEADING
     #061b42 0%,
     #03132f 100%
     ) !important;
-    
+    box-shadow: 0 5px 18px rgba(0, 80, 190, .16);
 }
 
 #sheet_trading_accounts .mt5-account-toggle-icon {
@@ -2428,6 +2428,27 @@ MY TRADING ACCOUNTS HEADING
 #sheet_trading_accounts .mt5-account-details[hidden] {
     display: none !important;
 }
+
+   
+
+/* ACTIVE BOTTOM NAV INDICATOR */
+.dashboard-nav-item {
+    position: relative;
+}
+
+.dashboard-nav-item.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: currentColor;
+}
+
+
+   
 
 /* COLLAPSED MT5 ACCOUNT CARD */
 #sheet_trading_accounts .mt5-account-card:has(> .mt5-account-details[hidden]) {
