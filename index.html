@@ -3146,28 +3146,6 @@ body.dashboard-theme-dark #sheet_strategies #ea_account_selector select {
     color: #ffffff !important;
 }
 
-
-/* WEBKIT AUTOFILL - DEVICE MODE OUTSIDE DASHBOARD */
-@media (prefers-color-scheme: light) {
-    body:not(.dashboard-theme-light):not(.dashboard-theme-dark) input:-webkit-autofill,
-    body:not(.dashboard-theme-light):not(.dashboard-theme-dark) textarea:-webkit-autofill,
-    body:not(.dashboard-theme-light):not(.dashboard-theme-dark) select:-webkit-autofill {
-        -webkit-box-shadow: 0 0 0 1000px Canvas inset !important;
-        -webkit-text-fill-color: CanvasText !important;
-        caret-color: CanvasText;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    body:not(.dashboard-theme-light):not(.dashboard-theme-dark) input:-webkit-autofill,
-    body:not(.dashboard-theme-light):not(.dashboard-theme-dark) textarea:-webkit-autofill,
-    body:not(.dashboard-theme-light):not(.dashboard-theme-dark) select:-webkit-autofill {
-        -webkit-box-shadow: 0 0 0 1000px #0b192b inset !important;
-        -webkit-text-fill-color: #ffffff !important;
-        caret-color: #ffffff;
-    }
-}
-
 </style>
 
    
@@ -7341,10 +7319,32 @@ function applyDashboardTheme(mode) {
         "dashboard-theme-" + effectiveMode
     );
 
+    document.documentElement.style.colorScheme = effectiveMode;
+
     localStorage.setItem("dashboardTheme", mode);
 
     updateDashboardAppearance();
 }
+
+
+// RESTORE SAVED APPEARANCE
+applyDashboardTheme(
+    localStorage.getItem("dashboardTheme") || "device"
+);
+
+
+// FOLLOW DEVICE THEME CHANGES
+const dashboardThemeMedia =
+    window.matchMedia("(prefers-color-scheme: dark)");
+
+dashboardThemeMedia.addEventListener("change", () => {
+
+    if (localStorage.getItem("dashboardTheme") === "device") {
+        applyDashboardTheme("device");
+    }
+});
+
+
 
 // ========================================
 // OPEN DASHBOARD LANGUAGE
@@ -7387,23 +7387,6 @@ function updateDashboardLanguageLabel() {
     }
 }
 
-
-// RESTORE SAVED APPEARANCE
-applyDashboardTheme(
-    localStorage.getItem("dashboardTheme") || "device"
-);
-
-
-// FOLLOW DEVICE THEME CHANGES
-const dashboardThemeMedia =
-    window.matchMedia("(prefers-color-scheme: dark)");
-
-dashboardThemeMedia.addEventListener("change", () => {
-
-    if (localStorage.getItem("dashboardTheme") === "device") {
-        applyDashboardTheme("device");
-    }
-});
 
 // ========================================  
 // LANGUAGE SELECTION  
