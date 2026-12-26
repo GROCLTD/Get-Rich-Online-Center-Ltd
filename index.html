@@ -2415,13 +2415,23 @@ MY TRADING ACCOUNTS HEADING
     display: none !important;
 }
 
+/* COLLAPSED MT5 ACCOUNT CARD */
 #sheet_trading_accounts .mt5-account-card:has(> .mt5-account-details[hidden]) {
     border: none !important;
+    border-radius: 10px !important;
     box-shadow: none !important;
     background: transparent !important;
-    height: auto !important;
-    min-height: 0 !important;
+    overflow: hidden !important;
 }
+
+/* ROUNDED ACCOUNT HEADER WHEN COLLAPSED */
+#sheet_trading_accounts .mt5-account-card:has(> .mt5-account-details[hidden]) > .mt5-account-header {
+    border-radius: 10px !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
 
 /* ========================================
 ACCOUNT LIST
@@ -2788,7 +2798,7 @@ ACCOUNT DETAILS
 
 
 #sheet_strategies #ea_strategy_selector::before {
-    content: "Select Available EA";
+    content: "Expert Advisor";
     display: block;
     margin: 10px 0 5px;
     font-size: 13px;
