@@ -7319,8 +7319,6 @@ function applyDashboardTheme(mode) {
         "dashboard-theme-" + effectiveMode
     );
 
-    document.documentElement.style.colorScheme = effectiveMode;
-
     localStorage.setItem("dashboardTheme", mode);
 
     updateDashboardAppearance();
@@ -8864,6 +8862,25 @@ document.getElementById(headerId).classList.remove("hidden");
 }  
 
 document.getElementById(pageId).classList.remove("hidden");
+
+
+// SYNC WEBKIT AUTOFILL WITH PAGE THEME
+if (pageId === "dashboard_page") {
+
+    document.documentElement.style.colorScheme =
+        document.body.classList.contains("dashboard-theme-dark")
+            ? "dark"
+            : "light";
+
+} else {
+
+    document.documentElement.style.colorScheme =
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+}
+
+   
 
 // RESTORE REGISTRATION CONTENT
 if (pageId === "account_page") {
@@ -10658,6 +10675,12 @@ function openClientDashboard() {
     pendingLogin = null;
 
     openPage("dashboard_page", "");
+
+    document.documentElement.style.colorScheme =
+    document.body.classList.contains("dashboard-theme-dark")
+        ? "dark"
+        : "light";
+   
 
     document.getElementById("auth_area").classList.add("hidden");
 
