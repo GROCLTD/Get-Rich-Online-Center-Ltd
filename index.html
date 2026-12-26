@@ -4900,7 +4900,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
 
                 <div class="dashboard-profile-intro">
 
-                    <div class="dashboard-avatar">👤</div>
+                    <div class="dashboard-avatar" id="dashboard_avatar_initials">👤</div>
 
                     <div class="dashboard-profile-greeting">
 
@@ -7061,10 +7061,6 @@ async function submitSelectedEARequest() {
 }
 
 
-
-
-
-
 // ========================================
 // LOAD CLIENT PROFILE
 // ========================================
@@ -7119,6 +7115,8 @@ async function loadClientProfile() {
 
     document.getElementById("dashboard_profile_name").textContent =
         firstName;
+   
+   updateDashboardAvatar(fullName);
 
     document.getElementById("dashboard_profile_email").textContent =
         email;
@@ -7144,7 +7142,20 @@ async function loadClientProfile() {
 
 }
 
+function updateDashboardAvatar(name) {
+    const avatar = document.getElementById("dashboard_avatar_initials");
 
+    if (!avatar || !name) return;
+
+    const initials = name.trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(word => word.charAt(0).toUpperCase())
+        .join("");
+
+    avatar.textContent = initials;
+}
+   
 
 // ========================================
 // DASHBOARD MAIN-PAGE NAVIGATION
