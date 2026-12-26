@@ -1139,16 +1139,17 @@ footer {
     stroke-linejoin: round;
 }
 
-.dashboard-nav-item.active {
-    color: #2588ff;
-}
+.dashboard-nav-item.active,
+.dashboard-nav-item.active .dashboard-nav-label {
+    color: #2588ff !important;
+ }
 
 .dashboard-nav-item.active::before {
     content: "";
     position: absolute;
     top: 0;
-    left: 30%;
-    right: 30%;
+    left: 20%;
+    right: 20%;
     height: 3px;
     border-radius: 0 0 5px 5px;
     background: currentColor;
