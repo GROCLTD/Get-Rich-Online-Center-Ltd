@@ -2416,8 +2416,11 @@ MY TRADING ACCOUNTS HEADING
 }
 
 #sheet_trading_accounts .mt5-account-card:has(> .mt5-account-details[hidden]) {
-    border-color: transparent !important;
+    border: none !important;
     box-shadow: none !important;
+    background: transparent !important;
+    height: auto !important;
+    min-height: 0 !important;
 }
 
 /* ========================================
@@ -2783,6 +2786,15 @@ ACCOUNT DETAILS
     margin: 0 0 15px;
 }
 
+
+#sheet_strategies #ea_strategy_selector::before {
+    content: "Select Available EA";
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
 
 #sheet_strategies #ea_account_selector::before {
     content: "MT5 Account";
