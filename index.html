@@ -5753,9 +5753,17 @@ async function loadMT5Accounts() {
         // ACCOUNT DETAILS TOGGLE ICON
         const toggleIcon = document.createElement("span");
         toggleIcon.className = "mt5-account-toggle-icon";
-        toggleIcon.textContent = "⌃";
+        toggleIcon.innerHTML = `
+            <svg viewBox="0 0 20 20" width="20" height="20">
+                <path d="M5 12 L10 7 L15 12"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        `;
 
-        // ACCOUNT HEADER
         header.append(left, toggleIcon);
 
        
@@ -5874,14 +5882,27 @@ async function loadMT5Accounts() {
 
             details.hidden = !details.hidden;
 
-            toggleIcon.textContent =
-                details.hidden ? "⌄" : "⌃";
+            toggleIcon.innerHTML = details.hidden
+            ? `<svg viewBox="0 0 20 20" width="20" height="20">
+                   <path d="M5 8 L10 13 L15 8" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"/>
+               </svg>`
+            : `<svg viewBox="0 0 20 20" width="20" height="20">
+                   <path d="M5 12 L10 7 L15 12" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"/>
+               </svg>`;
 
         });
 
         // SHOW DETAILS FOR EVERY ACCOUNT
         details.hidden = false;
-        toggleIcon.textContent = "⌃";
+        toggleIcon.innerHTML = `<svg viewBox="0 0 20 20" width="20" height="20">
+            <path d="M5 12 L10 7 L15 12" fill="none"
+                  stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
 
         card.append(header, details);
 
