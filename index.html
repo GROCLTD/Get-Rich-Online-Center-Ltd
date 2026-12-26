@@ -4726,6 +4726,74 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
    </div>
 
 
+   
+
+   <!-- MORE MAIN PAGE -->
+   <div id="sheet_more" class="dashboard-main-page hidden">
+
+       <header class="main-header dashboard-page-header">
+
+           <div class="dashboard-header-content">
+
+               <div class="dashboard-header-text">
+                   <h2>More</h2>
+               </div>
+
+               <span class="dashboard-profile-button"
+                     onclick="openDashboardSheet('profile')"
+                     aria-label="Profile">
+
+                   <svg viewBox="0 0 50 50"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+
+                       <circle cx="25" cy="25" r="21"
+                               fill="none"
+                               stroke="currentColor"
+                               stroke-width="2.5"/>
+
+                       <circle cx="25" cy="18" r="7"
+                               fill="none"
+                               stroke="currentColor"
+                               stroke-width="2.5"/>
+
+                       <path d="M12 39 C13 31 19 28 25 28 C31 28 37 31 38 39"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.5"
+                             stroke-linecap="round"/>
+
+                   </svg>
+
+               </span>
+
+           </div>
+
+       </header>
+
+       <div class="card">
+           <h3>Account & Security</h3>
+           <p>Manage your account and security settings.</p>
+       </div>
+
+       <div class="card">
+           <h3>Notifications</h3>
+           <p>Manage your notifications and updates.</p>
+       </div>
+
+       <div class="card">
+           <h3>Support</h3>
+           <p>Get help and contact support.</p>
+       </div>
+
+       <div class="card">
+           <h3>About</h3>
+           <p>Learn more about our platform.</p>
+       </div>
+
+   </div>
+
+
    <!-- DASHBOARD BOTTOM NAVIGATION -->
    <nav class="dashboard-bottom-nav" aria-label="Dashboard Navigation">
 
@@ -7077,6 +7145,7 @@ async function loadClientProfile() {
 }
 
 
+
 // ========================================
 // DASHBOARD MAIN-PAGE NAVIGATION
 // ========================================
@@ -7088,7 +7157,8 @@ function showDashboardMainPage(page, button = null, fromHistory = false) {
         home: "dashboard_home",
         trading_accounts: "sheet_trading_accounts",
         strategies: "sheet_strategies",
-        payments: "sheet_payments"
+        payments: "sheet_payments",
+        more: "sheet_more"
     };
 
     const selectedPage = document.getElementById(pageIds[page]);
@@ -7133,7 +7203,8 @@ function showDashboardMainPage(page, button = null, fromHistory = false) {
             home: 0,
             trading_accounts: 1,
             strategies: 2,
-            payments: 3
+            payments: 3,
+            more: 4
         }[page];
 
         document.querySelectorAll(".dashboard-nav-item")[index]?.classList.add("active");
@@ -7161,7 +7232,6 @@ function showDashboardMainPage(page, button = null, fromHistory = false) {
         loadMyStrategies();
     }
 }
-
 
 
 
