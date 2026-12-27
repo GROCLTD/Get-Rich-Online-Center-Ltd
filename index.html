@@ -4651,7 +4651,24 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
           
            <div id="ea_selected_strategy"></div>
 
-           <div id="ea_account_selector"></div>
+           <div id="ea_account_selector">
+               <div class="custom-select-wrapper">
+
+                   <select id="ea_selected_account">
+                       <option value="">Select MT5 Account</option>
+                   </select>
+
+                   <span class="custom-select-chevron">
+                       <svg viewBox="0 0 20 20" width="20" height="20">
+                           <path d="M5 8 L10 13 L15 8"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round"/>
+                       </svg>
+                   </span>
+
+               </div>
+           </div>
 
            <button
                type="button"
@@ -6402,11 +6419,9 @@ async function loadMyStrategies() {
         // ========================================
         // MT5 ACCOUNT SELECTOR
         // ========================================
-        accountBox.replaceChildren();
-        accountBox.classList.add("custom-select-wrapper");
+        const accountSelect = document.getElementById("ea_selected_account");
 
-        const accountSelect = document.createElement("select");
-        accountSelect.id = "ea_selected_account";
+        accountSelect.replaceChildren();
 
         const accountOption = document.createElement("option");
         accountOption.value = "";
@@ -6442,23 +6457,6 @@ async function loadMyStrategies() {
 
             accountSelect.appendChild(noAccountOption);
         }
-
-        // CUSTOM CHEVRON
-        const accountChevron = document.createElement("span");
-        accountChevron.className = "custom-select-chevron";
-
-        accountChevron.innerHTML = `
-            <svg viewBox="0 0 20 20" width="20" height="20">
-                <path d="M5 8 L10 13 L15 8"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-            </svg>
-        `;
-
-        accountBox.append(accountSelect, accountChevron);
 
         accountSelect.onchange = updateEARequestButton;
 
