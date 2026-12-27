@@ -3199,6 +3199,33 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
     -webkit-text-fill-color: #ffffff !important;
     caret-color: #ffffff !important;
 }
+
+
+
+/* CUSTOM SELECT ARROWS */
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.custom-select-wrapper select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    padding-right: 35px !important;
+}
+
+.custom-select-chevron {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+   
 </style>
 
    
@@ -4377,94 +4404,121 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                 </div>
             </summary>
 
-            <!-- ADD ACCOUNT FORM CARD -->
-             <div class="card">
+            
+<!-- ADD ACCOUNT FORM CARD -->
+<div class="card">
 
-                <h3 class="mt5-form-heading">
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2.2"
-                         stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="3"/>
-                        <path d="M7 8h10M7 12h6M7 16h10"/>
-                    </svg>
-                    <span>MT5 Account Details</span>
-                </h3>
+    <h3 class="mt5-form-heading">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <path d="M7 8h10M7 12h6M7 16h10"/>
+        </svg>
+        <span>MT5 Account Details</span>
+    </h3>
 
-                <p>
-                    Enter your MT5 account details.
-                    Do not enter your MT5 password here.
-                </p>
+    <p>
+        Enter your MT5 account details.
+        Do not enter your MT5 password here.
+    </p>
 
-                <label for="mt5_broker">Broker</label>
-                <select id="mt5_broker" onchange="toggleOtherBrokerInput()">
-                    <option value="XM">XM</option>
-                    <option value="HFM">HFM</option>
-                    <option value="Exness">Exness</option>
-                    <option value="IC Markets">IC Markets</option>
-                    <option value="Pepperstone">Pepperstone</option>
-                    <option value="RoboForex">RoboForex</option>
-                    <option value="Deriv">Deriv</option>
-                    <option value="Other">Other Broker</option>
+    <label for="mt5_broker">Broker</label>
+    <div class="custom-select-wrapper">
+        <select id="mt5_broker" onchange="toggleOtherBrokerInput()">
+            <option value="XM">XM</option>
+            <option value="HFM">HFM</option>
+            <option value="Exness">Exness</option>
+            <option value="IC Markets">IC Markets</option>
+            <option value="Pepperstone">Pepperstone</option>
+            <option value="RoboForex">RoboForex</option>
+            <option value="Deriv">Deriv</option>
+            <option value="Other">Other Broker</option>
+        </select>
+        <span class="custom-select-chevron">
+            <svg viewBox="0 0 20 20" width="20" height="20">
+                <path d="M5 8 L10 13 L15 8"
+                      fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </span>
+    </div>
+
+    <div id="mt5_other_broker_wrapper" style="display:none;">
+        <label for="mt5_other_broker">Broker Name</label>
+        <input type="text" id="mt5_other_broker"
+               placeholder="Enter broker name">
+    </div>
+
+    <label for="mt5_server">MT5 Server</label>
+    <input type="text" id="mt5_server"
+           placeholder="Example: XMGlobal-MT5 7">
+
+    <label for="mt5_account_login">MT5 Account Number</label>
+    <input type="text" id="mt5_account_login"
+           inputmode="numeric"
+           placeholder="Enter your MT5 account number">
+
+    <div class="mt5-account-type-category">
+
+        <div>
+            <label for="mt5_account_type">Account Type</label>
+            <div class="custom-select-wrapper">
+                <select id="mt5_account_type">
+                    <option value="demo">Demo</option>
+                    <option value="real">Real</option>
                 </select>
-
-                <div id="mt5_other_broker_wrapper" style="display:none;">
-                    <label for="mt5_other_broker">Broker Name</label>
-                    <input
-                        type="text"
-                        id="mt5_other_broker"
-                        placeholder="Enter broker name">
-                </div>
-
-                <label for="mt5_server">MT5 Server</label>
-                <input type="text"
-                       id="mt5_server"
-                       placeholder="Example: XMGlobal-MT5 7">
-
-                <label for="mt5_account_login">MT5 Account Number</label>
-                <input type="text"
-                       id="mt5_account_login"
-                       inputmode="numeric"
-                       placeholder="Enter your MT5 account number">
-
-                <div class="mt5-account-type-category">
-
-                    <div>
-                        <label for="mt5_account_type">Account Type</label>
-                        <select id="mt5_account_type">
-                            <option value="demo">Demo</option>
-                            <option value="real">Real</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="mt5_account_category">Account Category</label>
-                        <select id="mt5_account_category">
-                            <option value="standard">Standard</option>
-                            <option value="micro">Micro</option>
-                            <option value="cent">Cent</option>
-                            <option value="zero">Zero</option>
-                            <option value="ecn">ECN</option>
-                            <option value="pro">Pro</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-
-                </div>
-
-                <button type="button" onclick="addMT5Account()">
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2.8"
-                         stroke-linecap="round">
-                        <path d="M12 5v14M5 12h14"/>
+                <span class="custom-select-chevron">
+                    <svg viewBox="0 0 20 20" width="20" height="20">
+                        <path d="M5 8 L10 13 L15 8"
+                              fill="none" stroke="currentColor"
+                              stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"/>
                     </svg>
-                    <span>Add MT5 Account</span>
-                </button>
-
-                <p id="mt5_account_message" role="status"></p>
-
+                </span>
             </div>
+        </div>
 
-        </details>
+        <div>
+            <label for="mt5_account_category">Account Category</label>
+            <div class="custom-select-wrapper">
+                <select id="mt5_account_category">
+                    <option value="standard">Standard</option>
+                    <option value="micro">Micro</option>
+                    <option value="cent">Cent</option>
+                    <option value="zero">Zero</option>
+                    <option value="ecn">ECN</option>
+                    <option value="pro">Pro</option>
+                    <option value="other">Other</option>
+                </select>
+                <span class="custom-select-chevron">
+                    <svg viewBox="0 0 20 20" width="20" height="20">
+                        <path d="M5 8 L10 13 L15 8"
+                              fill="none" stroke="currentColor"
+                              stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+    <button type="button" onclick="addMT5Account()">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.8"
+             stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Add MT5 Account</span>
+    </button>
+
+    <p id="mt5_account_message" role="status"></p>
+
+</div>
+</details>
+
 
         <!-- EXISTING ACCOUNTS -->
        <div class="card">
@@ -4514,7 +4568,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
    </div>
 
    
-   <!-- ========================================
+  <!-- ========================================
      STRATEGIES MAIN PAGE
    ======================================== -->
    <div class="dashboard-main-page hidden" id="sheet_strategies">
@@ -4563,74 +4617,71 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
        </header>
 
        
-       <div class="card">
+       
 
-           <h3 class="ea-section-heading">
-               <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                   <path d="m12 3 9 5-9 5-9-5 9-5z"/>
-                   <path d="m3 12 9 5 9-5"/>
-                   <path d="m3 16 9 5 9-5"/>
-               </svg>
-               <span>Available Expert Advisors</span>
-           </h3>
+    <div class="card">
 
-           <p>Select a strategy and the MT5 account you want to use.</p>
+        <h3 class="ea-section-heading">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3 9 5-9 5-9-5 9-5z"/>
+                <path d="m3 12 9 5 9-5"/>
+                <path d="m3 16 9 5 9-5"/>
+            </svg>
 
-           <div id="ea_strategy_selector">
-               <select id="ea_strategy_select">
-                   <option value="">Select Strategy</option>
-               </select>
-           </div>
+            <span>Available Expert Advisors</span>
+        </h3>
 
-           <div id="ea_selected_strategy"></div>
+        <p>Select a strategy and the MT5 account you want to use.</p>
 
-           <div id="ea_account_selector"></div>
+        <div id="ea_strategy_selector" class="custom-select-wrapper">
 
-           <button
-               type="button"
-               id="ea_request_button"
-               disabled
-               onclick="submitSelectedEARequest()">
+            <select id="ea_strategy_select">
+                <option value="">Select Strategy</option>
+            </select>
 
-               <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                   <path d="m5 12 14-7-4 14-3-6-7-1z"/>
-                   <path d="m12 13 7-8"/>
-               </svg>
-
-               <span>Request Activation</span>
-           </button>
-
-           <p id="ea_request_message" role="status"></p>
-
-       </div>
-
-
-       <div class="card">
-
-           <h3 style="display:flex; align-items:center; justify-content:flex-start; text-align:left; gap:5px; margin: 0; padding: 10px;">
-               <svg width="22" height="22" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="m12 3 9 5-9 5-9-5 9-5z"/>
-                    <path d="m3 12 9 5 9-5"/>
-                    <path d="m3 16 9 5 9-5"/>
+            <span class="custom-select-chevron">
+                <svg viewBox="0 0 20 20" width="20" height="20">
+                    <path d="M5 8 L10 13 L15 8"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
                 </svg>
-                My Strategy Requests
-          </h3>
-          
-          <div id="my_ea_requests_dots"
-               style="margin-bottom:20px;">
-          </div>
-          <div id="my_ea_assignments"></div>
+            </span>
 
-       </div>
+        </div>
 
-   </div>
+        <div id="ea_selected_strategy"></div>
+
+        <div id="ea_account_selector"></div>
+
+        <button
+            type="button"
+            id="ea_request_button"
+            disabled
+            onclick="submitSelectedEARequest()">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 14-7-4 14-3-6-7-1z"/>
+                <path d="m12 13 7-8"/>
+            </svg>
+
+            <span>Request Activation</span>
+
+        </button>
+
+        <p id="ea_request_message" role="status"></p>
+
+    </div>
+
+</div>
+
+
 
    
    <!-- PAYMENTS MAIN PAGE -->
