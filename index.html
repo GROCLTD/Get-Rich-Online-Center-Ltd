@@ -2971,7 +2971,7 @@ ACCOUNT DETAILS
 
 
 
-/* CUSTOM SELECT ARROWS */
+/* CUSTOM SELECT ARROWS - MY ACCOUNT */
 .custom-select-wrapper {
     position: relative;
     width: 100%;
@@ -2994,6 +2994,32 @@ ACCOUNT DETAILS
     pointer-events: none;
 }
 
+
+/* CUSTOM SELECT ARROW - STRATEGIES */
+#ea_strategy_selector {
+    position: relative;
+}
+
+#ea_strategy_selector select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    padding-right: 35px !important;
+}
+
+#ea_strategy_selector::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+   
 
 /* ********************************************
    PARTICULAR COLOR
@@ -4627,29 +4653,15 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                    <path d="m3 12 9 5 9-5"/>
                    <path d="m3 16 9 5 9-5"/>
                </svg>
-
                <span>Available Expert Advisors</span>
            </h3>
 
            <p>Select a strategy and the MT5 account you want to use.</p>
 
-           <div id="ea_strategy_selector" class="custom-select-wrapper">
-
+           <div id="ea_strategy_selector">
                <select id="ea_strategy_select">
                    <option value="">Select Strategy</option>
                </select>
-
-               <span class="custom-select-chevron">
-                   <svg viewBox="0 0 20 20" width="20" height="20">
-                       <path d="M5 8 L10 13 L15 8"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round"/>
-                   </svg>
-               </span>
-
            </div>
 
            <div id="ea_selected_strategy"></div>
@@ -4670,16 +4682,35 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                </svg>
 
                <span>Request Activation</span>
-
            </button>
 
            <p id="ea_request_message" role="status"></p>
 
        </div>
 
+
+       <div class="card">
+
+           <h3 style="display:flex; align-items:center; justify-content:flex-start; text-align:left; gap:5px; margin: 0; padding: 10px;">
+               <svg width="22" height="22" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="m12 3 9 5-9 5-9-5 9-5z"/>
+                    <path d="m3 12 9 5 9-5"/>
+                    <path d="m3 16 9 5 9-5"/>
+                </svg>
+                My Strategy Requests
+          </h3>
+          
+          <div id="my_ea_requests_dots"
+               style="margin-bottom:20px;">
+          </div>
+          <div id="my_ea_assignments"></div>
+
+       </div>
+
    </div>
-
-
 
    
    <!-- PAYMENTS MAIN PAGE -->
@@ -6383,72 +6414,54 @@ async function loadMyStrategies() {
         }
 
         
-        // ========================================
-        // MT5 ACCOUNT SELECTOR
-        // ========================================
-        accountBox.replaceChildren();
+        // ========================================  
+        // MT5 ACCOUNT SELECTOR  
+        // ========================================  
+        accountBox.replaceChildren();  
 
-        accountBox.classList.add("custom-select-wrapper");
+        const accountSelect = document.createElement("select");  
+        accountSelect.id = "ea_selected_account";  
 
-        const accountSelect = document.createElement("select");
-        accountSelect.id = "ea_selected_account";
+        const accountOption = document.createElement("option");  
+        accountOption.value = "";  
+        accountOption.textContent = "Select MT5 Account";  
 
-        const accountOption = document.createElement("option");
-        accountOption.value = "";
-        accountOption.textContent = "Select MT5 Account";
+        accountSelect.appendChild(accountOption);  
 
-        accountSelect.appendChild(accountOption);
+        if (approvedEAAccounts.length > 0) {  
 
-        if (approvedEAAccounts.length > 0) {
+            approvedEAAccounts.forEach(account => {  
 
-            approvedEAAccounts.forEach(account => {
+                const option = document.createElement("option");  
 
-                const option = document.createElement("option");
+                option.value = account.id;  
 
-                option.value = account.id;
+                option.textContent =  
+                    account.broker + " - " +  
+                    account.account_login + " (" +  
+                    account.account_type + ")";  
 
-                option.textContent =
-                    account.broker + " - " +
-                    account.account_login + " (" +
-                    account.account_type + ")";
+                accountSelect.appendChild(option);  
+            });  
 
-                accountSelect.appendChild(option);
-            });
+        } else {  
 
-        } else {
+            const noAccountOption = document.createElement("option");  
 
-            const noAccountOption = document.createElement("option");
+            noAccountOption.value = "";  
+            noAccountOption.textContent =  
+                "No approved MT5 account found. Add and verify your account first.";  
 
-            noAccountOption.value = "";
-            noAccountOption.textContent =
-                "No approved MT5 account found. Add and verify your account first.";
+            noAccountOption.disabled = true;  
 
-            noAccountOption.disabled = true;
+            accountSelect.appendChild(noAccountOption);  
+        }  
 
-            accountSelect.appendChild(noAccountOption);
-        }
-
-        // CREATE CUSTOM SVG ARROW
-        const accountChevron = document.createElement("span");
-
-        accountChevron.className = "custom-select-chevron";
-
-        accountChevron.innerHTML = `
-            <svg viewBox="0 0 20 20" width="20" height="20">
-                <path d="M5 8 L10 13 L15 8"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-            </svg>
-        `;
-
-        accountBox.append(accountSelect, accountChevron);
+        accountBox.appendChild(accountSelect);  
 
         accountSelect.onchange = updateEARequestButton;
 
-
+       
         // ========================================
         // SELECTED STRATEGY DETAILS
         // ========================================
