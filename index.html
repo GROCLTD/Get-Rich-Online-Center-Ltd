@@ -6399,50 +6399,66 @@ async function loadMyStrategies() {
         }
 
         
-        // ========================================  
-        // MT5 ACCOUNT SELECTOR  
-        // ========================================  
-        accountBox.replaceChildren();  
+        // ========================================
+        // MT5 ACCOUNT SELECTOR
+        // ========================================
+        accountBox.replaceChildren();
+        accountBox.classList.add("custom-select-wrapper");
 
-        const accountSelect = document.createElement("select");  
-        accountSelect.id = "ea_selected_account";  
+        const accountSelect = document.createElement("select");
+        accountSelect.id = "ea_selected_account";
 
-        const accountOption = document.createElement("option");  
-        accountOption.value = "";  
-        accountOption.textContent = "Select MT5 Account";  
+        const accountOption = document.createElement("option");
+        accountOption.value = "";
+        accountOption.textContent = "Select MT5 Account";
 
-        accountSelect.appendChild(accountOption);  
+        accountSelect.appendChild(accountOption);
 
-        if (approvedEAAccounts.length > 0) {  
+        if (approvedEAAccounts.length > 0) {
 
-            approvedEAAccounts.forEach(account => {  
+            approvedEAAccounts.forEach(account => {
 
-                const option = document.createElement("option");  
+                const option = document.createElement("option");
 
-                option.value = account.id;  
+                option.value = account.id;
 
-                option.textContent =  
-                    account.broker + " - " +  
-                    account.account_login + " (" +  
-                    account.account_type + ")";  
+                option.textContent =
+                    account.broker + " - " +
+                    account.account_login + " (" +
+                    account.account_type + ")";
 
-                accountSelect.appendChild(option);  
-            });  
+                accountSelect.appendChild(option);
+            });
 
-        } else {  
+        } else {
 
-            const noAccountOption = document.createElement("option");  
+            const noAccountOption = document.createElement("option");
 
-            noAccountOption.value = "";  
-            noAccountOption.textContent =  
-                "No approved MT5 account found. Add and verify your account first.";  
+            noAccountOption.value = "";
+            noAccountOption.textContent =
+                "No approved MT5 account found. Add and verify your account first.";
 
-            noAccountOption.disabled = true;  
+            noAccountOption.disabled = true;
 
-            accountSelect.appendChild(noAccountOption);  
-        }  
+            accountSelect.appendChild(noAccountOption);
+        }
 
-        accountBox.appendChild(accountSelect);  
+        // CUSTOM CHEVRON
+        const accountChevron = document.createElement("span");
+        accountChevron.className = "custom-select-chevron";
+
+        accountChevron.innerHTML = `
+            <svg viewBox="0 0 20 20" width="20" height="20">
+                <path d="M5 8 L10 13 L15 8"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        `;
+
+        accountBox.append(accountSelect, accountChevron);
 
         accountSelect.onchange = updateEARequestButton;
 
