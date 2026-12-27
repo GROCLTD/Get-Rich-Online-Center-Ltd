@@ -2995,32 +2995,6 @@ ACCOUNT DETAILS
 }
 
 
-/* CUSTOM SELECT ARROW - STRATEGIES */
-#ea_strategy_selector {
-    position: relative;
-}
-
-#ea_strategy_selector select {
-    appearance: none !important;
-    -webkit-appearance: none !important;
-    padding-right: 35px !important;
-}
-
-#ea_strategy_selector::after {
-    content: "";
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    width: 8px;
-    height: 8px;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: translateY(-70%) rotate(45deg);
-    pointer-events: none;
-}
-
-   
-
 /* ********************************************
    PARTICULAR COLOR
 ******************************************** */
@@ -4543,10 +4517,10 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
              <p id="mt5_account_message" role="status"></p>
 
          </div>
-         </details>
+       </details>
 
 
-        <!-- EXISTING ACCOUNTS -->
+       <!-- EXISTING ACCOUNTS -->
        <div class="card">
           
            <div class="mt5-accounts-heading">
@@ -4659,11 +4633,22 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
            <p>Select a strategy and the MT5 account you want to use.</p>
 
            <div id="ea_strategy_selector">
-               <select id="ea_strategy_select">
-                   <option value="">Select Strategy</option>
-               </select>
-           </div>
+               <div class="custom-select-wrapper">
+                   <select id="ea_strategy_select">
+                       <option value="">Select Strategy</option>
+                   </select>
 
+                   <span class="custom-select-chevron">
+                       <svg viewBox="0 0 20 20" width="20" height="20">
+                           <path d="M5 8 L10 13 L15 8"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round"/>
+                       </svg>
+                   </span>
+               </div>
+           </div>
+          
            <div id="ea_selected_strategy"></div>
 
            <div id="ea_account_selector"></div>
