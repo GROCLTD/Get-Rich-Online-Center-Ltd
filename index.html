@@ -2377,10 +2377,22 @@ MY TRADING ACCOUNTS HEADING
     z-index: 1;
 }
 
+
+/* MATCH MY ACCOUNTS CARD BACKGROUND TO THE BROKER HEADER ONLY WHEN ACCOUNTS EXIST */
+#sheet_trading_accounts #mt5_existing_accounts_card.has-mt5-accounts {
+    background: linear-gradient(
+        110deg,
+        #0878dc,
+        #073b91 55%,
+        #061b4d
+    ) !important;
+    border-bottom: 1px solid rgba(65, 165, 255, .55);
+}
    
 #mt5_existing_accounts_card {
     position: relative;
     z-index: 1;
+    padding-top: 2px !important;
     margin-bottom: 0 !important;
 }
 
@@ -5784,6 +5796,7 @@ async function loadMT5Accounts() {
 
     const list = document.getElementById("mt5_accounts_list");
     const indicators = document.getElementById("mt5_accounts_dots");
+    const existingAccountsCard = document.getElementById("mt5_existing_accounts_card");
 
     if (!list) return;
 
@@ -5856,6 +5869,10 @@ async function loadMT5Accounts() {
     // ========================================
     if (!accounts || accounts.length === 0) {
 
+        if (existingAccountsCard) {
+            existingAccountsCard.classList.remove("has-mt5-accounts");
+        }
+
         list.replaceChildren();
 
         if (indicators) {
@@ -5872,7 +5889,11 @@ async function loadMT5Accounts() {
         return;
     }
    
-
+    // Apply the broker-header background only when accounts exist.
+    if (existingAccountsCard) {
+        existingAccountsCard.classList.add("has-mt5-accounts");
+    }
+   
     // ========================================
     // INDICATOR DOTS
     // ========================================
