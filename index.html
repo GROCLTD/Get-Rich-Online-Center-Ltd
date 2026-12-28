@@ -4127,13 +4127,12 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                         <rect x="17" y="2" width="5" height="19" rx="1"/>
                     </svg>
 
-                    <h3>ACCOUNT OVERVIEW</h3>
+                    <h3 data-i18n="account_overview">ACCOUNT OVERVIEW</h3>
 
                 </div>
 
                 <span class="dashboard-live-badge">
-                    <span class="dashboard-live-dot"></span>
-                    Live
+                    <span data-i18n="live">Live</span>
                 </span>
 
             </div>
@@ -4144,25 +4143,33 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                 <div class="dashboard-summary-card">
                     <div class="summary-icon">💳</div>
                     <div class="summary-value" id="overview_accounts_count">—</div>
-                    <div class="summary-label">MT5 Accounts</div>
+                    <div class="summary-label" data-i18n="mt5_accounts">
+                        MT5 Accounts
+                    </div>
                 </div>
 
                 <div class="dashboard-summary-card">
                     <div class="summary-icon">🤖</div>
                     <div class="summary-value" id="overview_active_eas">—</div>
-                    <div class="summary-label">Approved EAs</div>
+                    <div class="summary-label" data-i18n="approved_eas">
+                         Approved EAs
+                    </div>
                 </div>
 
                 <div class="dashboard-summary-card">
                     <div class="summary-icon">⏳</div>
                     <div class="summary-value" id="overview_pending_requests">—</div>
-                    <div class="summary-label">Pending Requests</div>
+                    <div class="summary-label" data-i18n="pending_requests">
+                         Pending Requests
+                    </div>
                 </div>
 
                 <div class="dashboard-summary-card">
                     <div class="summary-icon">🔌</div>
                     <div class="summary-value" id="overview_connected_accounts">—</div>
-                    <div class="summary-label">Connected Accounts</div>
+                    <div class="summary-label" data-i18n="connected_accounts">
+                         Connected Accounts
+                    </div>
                 </div>
 
             </div>
@@ -4301,18 +4308,18 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
             <div class="performance-heading">
 
                 <h3>
-                    <span>🏆</span>
-                     EA Performance
+                   <span>🏆</span>
+                   <span data-i18n="ea_performance">EA Performance</span>
                 </h3>
 
                 <select id="performance_period"
                         class="performance-period-selector">
 
-                    <option value="today">Today</option>
-                    <option value="last_week">Last week</option>
-                    <option value="last_month">Last month</option>
-                    <option value="last_3_months">Last 3 months</option>
-                    <option value="custom">Custom period</option>
+                    <option value="today" data-i18n="today">Today</option>
+                    <option value="last_week" data-i18n="last_week">Last week</option>
+                    <option value="last_month" data-i18n="last_month">Last month</option>
+                    <option value="last_3_months" data-i18n="last_3_months">Last 3 months</option>
+                    <option value="custom" data-i18n="custom_period">Custom period</option>
 
                 </select>
 
@@ -4326,20 +4333,21 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                 <div class="performance-date-inputs">
 
                     <label class="performance-date-field">
-                        <span>Start Date</span>
+                        <span data-i18n="start_date">Start Date</span>
                         <input type="date" id="performance_start_date">
                     </label>
 
                     <label class="performance-date-field">
-                        <span>End Date</span>
+                        <span data-i18n="end_date">End Date</span>
                         <input type="date" id="performance_end_date">
                     </label>
 
                 </div>
 
                 <button type="button"
-                        id="performance_apply_period">
-                    Apply
+                        id="performance_apply_period"
+                        data-i18n="apply">
+                        Apply
                 </button>
 
             </div>
