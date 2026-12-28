@@ -2392,6 +2392,7 @@ MY TRADING ACCOUNTS HEADING
     ) !important;
     border: 1px solid #176fd0;
     padding-left: 10px;
+    cursor: pointer;
 }
 
 #sheet_trading_accounts #mt5_existing_accounts_card.has-mt5-accounts
@@ -6205,72 +6206,64 @@ async function loadMT5Accounts() {
 
 
     // ========================================
-    // MY ACCOUNTS HEADER: SHOW / HIDE ALL DETAILS
+    // MY ACCOUNTS CARD: SHOW / HIDE ALL DETAILS
     // ========================================
     if (
         existingAccountsCard &&
         !existingAccountsCard.dataset.toggleBound
     ) {
 
-        const accountsHeading =
-            existingAccountsCard.querySelector(
-                ".mt5-accounts-heading"
-            );
+        existingAccountsCard.addEventListener("click", () => {
 
-        if (accountsHeading) {
+            const accountCards = [
+                ...list.querySelectorAll(".mt5-account-card")
+            ];
 
-            accountsHeading.style.cursor = "pointer";
+            if (!accountCards.length) return;
 
-            accountsHeading.addEventListener("click", () => {
+            const firstDetails =
+                accountCards[0].querySelector(
+                    ".mt5-account-details"
+                );
 
-                const accountCards = [
-                    ...list.querySelectorAll(".mt5-account-card")
-                ];
+            if (!firstDetails) return;
 
-                if (!accountCards.length) return;
+            const shouldHide = !firstDetails.hidden;
 
-                const firstDetails =
-                    accountCards[0].querySelector(
-                        ".mt5-account-details"
-                    );
+            accountCards.forEach(card => {
 
-                const shouldHide = !firstDetails.hidden;
+                const details = card.querySelector(
+                    ".mt5-account-details"
+                );
 
-                accountCards.forEach(card => {
+                const icon = card.querySelector(
+                    ".mt5-account-toggle-icon"
+                );
 
-                    const details = card.querySelector(
-                        ".mt5-account-details"
-                    );
+                if (!details || !icon) return;
 
-                    const icon = card.querySelector(
-                        ".mt5-account-toggle-icon"
-                    );
+                details.hidden = shouldHide;
 
-                    if (!details || !icon) return;
-
-                    details.hidden = shouldHide;
-
-                    icon.innerHTML = shouldHide
-                        ? `<svg viewBox="0 0 20 20" width="20" height="20">
-                               <path d="M5 8 L10 13 L15 8"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"/>
-                           </svg>`
-                        : `<svg viewBox="0 0 20 20" width="20" height="20">
-                               <path d="M5 12 L10 7 L15 12"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"/>
-                           </svg>`;
-                });
-
+                icon.innerHTML = shouldHide
+                    ? `<svg viewBox="0 0 20 20" width="20" height="20">
+                           <path d="M5 8 L10 13 L15 8"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"/>
+                       </svg>`
+                    : `<svg viewBox="0 0 20 20" width="20" height="20">
+                           <path d="M5 12 L10 7 L15 12"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"/>
+                       </svg>`;
             });
-        }
+
+        });
 
         existingAccountsCard.dataset.toggleBound = "true";
     }
