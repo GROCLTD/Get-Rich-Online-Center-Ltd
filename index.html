@@ -2384,19 +2384,20 @@ MY TRADING ACCOUNTS HEADING
 ======================================== */
 /* MATCH MY ACCOUNTS CARD BACKGROUND TO THE BROKER HEADER ONLY WHEN ACCOUNTS EXIST */
 #sheet_trading_accounts #mt5_existing_accounts_card.has-mt5-accounts {
+    border: 1px solid #176fd0;
+    padding-top: 2px !important;
+    padding-left: 10px;
+    padding-bottom: 50px !important;
+    cursor: pointer;
+    box-sizing: border-box;
+    width: 100%;
+    height: fit-content;
     background: linear-gradient(
         110deg,
         #0878dc,
         #073b91 55%,
         #061b4d
     ) !important;
-    border: 1px solid #176fd0;
-    padding-left: 10px;
-    cursor: pointer;
-    box-sizing: border-box;
-    width: 100%;
-    height: fit-content;
-    clip-path: inset(0 round 10px);
 }
 
 #sheet_trading_accounts #mt5_existing_accounts_card.has-mt5-accounts
@@ -2407,8 +2408,6 @@ MY TRADING ACCOUNTS HEADING
 #mt5_existing_accounts_card {
     position: relative;
     z-index: 1;
-    padding-top: 2px !important;
-    
 }
 
 #sheet_trading_accounts #mt5_accounts_list {
