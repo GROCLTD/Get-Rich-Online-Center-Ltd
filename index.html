@@ -4071,7 +4071,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
             <div class="dashboard-header-content">
 
                 <div class="dashboard-header-text">
-                    <h2 id="dashboard_header_title">Home</h2>
+                    <h2 id="dashboard_header_title" data-i18n="home">Home</h2>
                 </div>
 
                 <!-- PROFILE ICON -->
@@ -4184,7 +4184,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                 <!-- MT5 SECTION HEADER -->
                 <div class="mt5-selector-wrapper">
 
-                    <h3 class="mt5-section-title">
+                  <h3 class="mt5-section-title" data-i18n="my_accounts">
                                             
                          <svg
                              viewBox="0 0 100 100"
@@ -4219,7 +4219,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                         class="mt5-account-selector"
                         id="overview_mt5_account_selector">
 
-                        <option value="">Loading...</option>
+                        <option value="" data-i18n="loading">Loading...</option>
 
                     </select>
 
@@ -4276,7 +4276,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                     <!-- RIGHT SIDE -->
                     <div class="mt5-account-right">
 
-                        <span>Balance</span>
+                        <span data-i18n="balance">Balance</span>
 
                         <strong id="overview_mt5_balance">
                             —
@@ -4288,8 +4288,8 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
 
 
                 <!-- EMPTY ACCOUNTS MESSAGE -->
-                <div id="overview_mt5_empty" hidden>
-                    You have no MT5 accounts yet.
+                <div id="overview_mt5_empty" hidden data-i18n="no_mt5_accounts_yet">
+                     You have no MT5 accounts yet.
                 </div>
 
 
@@ -4356,17 +4356,17 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
             <div class="performance-stats">
 
                 <div class="performance-stat">
-                    <span>Balance</span>
+                    <span data-i18n="balance">Balance</span>
                     <strong id="performance_balance">0.00</strong>
                 </div>
 
                 <div class="performance-stat">
-                    <span>Equity</span>
+                    <span data-i18n="equity">Equity</span>
                     <strong id="performance_equity">0.00</strong>
                 </div>
 
                 <div class="performance-stat performance-profit-stat">
-                    <span>Profit</span>
+                    <span data-i18n="profit">Profit</span>
 
                     <div class="performance-profit-values">
                         <strong id="performance_profit">0.00</strong>
@@ -4640,7 +4640,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
            <div class="dashboard-header-content">
 
                <div class="dashboard-header-text">
-                   <h2>My Strategies</h2>
+                   <h2 data-i18n="my_strategies">My Strategies</h2>
                </div>
 
                <span class="dashboard-profile-button"
@@ -4689,15 +4689,21 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                    <path d="m3 12 9 5 9-5"/>
                    <path d="m3 16 9 5 9-5"/>
                </svg>
-               <span>Available Expert Advisors</span>
+               <span data-i18n="available_expert_advisors">
+                     Available Expert Advisors
+               </span>
            </h3>
 
-           <p>Select a strategy and the MT5 account you want to use.</p>
+           <p data-i18n="select_strategy_description">
+              Select a strategy and the MT5 account you want to use.
+           </p>
 
            <div id="ea_strategy_selector">
                <div class="custom-select-wrapper">
                    <select id="ea_strategy_select">
-                       <option value="">Select Strategy</option>
+                       <option value="" data-i18n="select_strategy">
+                               Select Strategy
+                       </option>
                    </select>
 
                    <span class="custom-select-chevron">
@@ -4717,7 +4723,9 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                <div class="custom-select-wrapper">
 
                    <select id="ea_selected_account">
-                       <option value="">Select MT5 Account</option>
+                       <option value="" data-i18n="select_mt5_account">
+                               Select MT5 Account
+                       </option>
                    </select>
 
                    <span class="custom-select-chevron">
@@ -4745,7 +4753,9 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                    <path d="m12 13 7-8"/>
                </svg>
 
-               <span>Request Activation</span>
+               <span data-i18n="request_activation">
+                     Request Activation
+               </span>
            </button>
 
            <p id="ea_request_message" role="status"></p>
@@ -4755,17 +4765,21 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
 
        <div class="card">
 
-           <h3 style="display:flex; align-items:center; justify-content:flex-start; text-align:left; gap:5px; margin: 0; padding: 10px;">
+           <h3 style="display:flex; align-items:center; justify-content:flex-start; text-align:left; gap:5px; margin: 0; padding: 10px;"
+               data-i18n="my_strategy_requests">
+
                <svg width="22" height="22" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">
-                    <path d="m12 3 9 5-9 5-9-5 9-5z"/>
-                    <path d="m3 12 9 5 9-5"/>
-                    <path d="m3 16 9 5 9-5"/>
-                </svg>
-                My Strategy Requests
-          </h3>
+                   <path d="m12 3 9 5-9 5-9-5 9-5z"/>
+                   <path d="m3 12 9 5 9-5"/>
+                   <path d="m3 16 9 5 9-5"/>
+               </svg>
+
+               My Strategy Requests
+
+           </h3>
           
           <div id="my_ea_requests_dots"
                style="margin-bottom:20px;">
