@@ -1590,11 +1590,13 @@ MY TRADING ACCOUNTS HEADING
 ======================================== */
 .performance-profit-values {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     align-items: baseline;
     gap: 5px;
     flex-wrap: wrap;
 }
-
+   
 .performance-profit-values small {
     font-size: 11px;
 }
@@ -2384,7 +2386,8 @@ MY TRADING ACCOUNTS HEADING
 ======================================== */
 /* MATCH MY ACCOUNTS CARD BACKGROUND TO THE BROKER HEADER ONLY WHEN ACCOUNTS EXIST */
 #sheet_trading_accounts #mt5_existing_accounts_card.has-mt5-accounts {
-    padding: 5px 10px !important;
+    padding-top: 5px !important;
+    padding-left: 10px !important;
     clip-path: inset(0 round 10px);
     cursor: pointer;
     border: 1px solid #176fd0;
