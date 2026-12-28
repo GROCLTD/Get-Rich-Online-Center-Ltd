@@ -2460,8 +2460,7 @@ MY TRADING ACCOUNTS HEADING
 
 /* COLLAPSED MT5 ACCOUNT CARD */
 #sheet_trading_accounts .mt5-account-card:has(> .mt5-account-details[hidden]) {
-    border: 1px solid #176fd0;
-    border-top: none;
+    border: none !important;
     border-radius: 10px !important;
     box-shadow: none !important;
     background: transparent !important;
@@ -2470,8 +2469,9 @@ MY TRADING ACCOUNTS HEADING
 
 /* ROUNDED ACCOUNT HEADER WHEN COLLAPSED */
 #sheet_trading_accounts .mt5-account-card:has(> .mt5-account-details[hidden]) > .mt5-account-header {
-    border-radius: 10px !important;
-    border: none !important;
+    border-radius: 2px 2px 10px 10px;
+    border: 1px solid #176fd0;
+    border-top: none;
     box-shadow: none !important;
     overflow: hidden !important;
 }
@@ -2486,7 +2486,16 @@ ACCOUNT LIST
     gap: 14px;
     width: 100%;
     min-width: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
+
+#sheet_trading_accounts #mt5_accounts_list::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
 
 /* ========================================
    MT5 ACCOUNT HEADER ALIGNMENT FIX
@@ -2524,8 +2533,6 @@ ACCOUNT LIST
     cursor: pointer;
     border-bottom: 1px solid rgba(65, 165, 255, .55);
 }
-
-
 
 /* ACCOUNT FORM CARD */
 #sheet_trading_accounts .mt5-add-account-card > .card {
