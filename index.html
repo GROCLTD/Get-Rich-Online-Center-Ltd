@@ -4392,7 +4392,8 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
         <header class="main-header dashboard-page-header">
             <div class="dashboard-header-content">
                 <div class="dashboard-header-text">
-                    <h2>MT5 Trading Accounts</h2>
+                    <h2 data-i18n="mt5_trading_accounts">MT5 Trading Accounts</h2>
+                </div>
                 </div>
 
                 <span class="dashboard-profile-button"
@@ -4438,10 +4439,12 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
             </div>
 
             <div class="mt5-security-content">
-                <h3>Your accounts are secure</h3>
-                <p>
-                    You can add and manage your MT5 accounts here.
+                <h3 data-i18n="your_accounts_are_secure">Your accounts are secure</h3>
+               
+                <p data-i18n="manage_mt5_accounts_description">
+                   You can add and manage your MT5 accounts here.
                 </p>
+            
             </div>
 
         </div>
@@ -4456,12 +4459,14 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                 </div>
 
                 <div class="mt5-add-content">
-                    <h3>Add Trading Account</h3>
-                    <p>Connect a new MT5 trading account to get started.</p>
+                     <h3 data-i18n="add_trading_account">Add Trading Account</h3>
+                     <p data-i18n="connect_new_mt5_account">
+                        Connect a new MT5 trading account to get started.
+                     </p>
                 </div>
 
                 <div class="mt5-add-arrow">
-                    <span class="add-label">Add Account</span>
+                    <span class="add-label" data-i18n="add_account">Add Account</span>
                     <span class="close-label">×</span>
                 </div>
             </summary>
@@ -4477,12 +4482,17 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                      <rect x="3" y="3" width="18" height="18" rx="3"/>
                      <path d="M7 8h10M7 12h6M7 16h10"/>
                  </svg>
-                 <span>MT5 Account Details</span>
+                 <span data-i18n="mt5_account_details">MT5 Account Details</span>
              </h3>
 
              <p>
-                 Enter your MT5 account details.
-                 Do not enter your MT5 password here.
+                <span data-i18n="enter_mt5_account_details">
+                   Enter your MT5 account details.
+                </span>
+
+                <span data-i18n="do_not_enter_mt5_password">
+                     Do not enter your MT5 password here.
+                </span>
              </p>
 
              <label for="mt5_broker">Broker</label>
@@ -4506,31 +4516,49 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                      </svg>
                  </span>
              </div>
+            
 
              <div id="mt5_other_broker_wrapper" style="display:none;">
-                 <label for="mt5_other_broker">Broker Name</label>
-                 <input type="text" id="mt5_other_broker"
-                        placeholder="Enter broker name">
-             </div>
+                 <label for="mt5_other_broker" data-i18n="broker_name">
+                        Broker Name
+                 </label>
 
-             <label for="mt5_server">MT5 Server</label>
-             <input type="text" id="mt5_server"
-                    placeholder="Example: XMGlobal-MT5 7">
+                 <input type="text"
+                        id="mt5_other_broker"
+                        placeholder="Enter broker name"
+                        data-i18n-placeholder="enter_broker_name">
+                 </div>
 
-             <label for="mt5_account_login">MT5 Account Number</label>
-             <input type="text" id="mt5_account_login"
-                    inputmode="numeric"
-                    placeholder="Enter your MT5 account number">
+                 <label for="mt5_server" data-i18n="mt5_server">MT5 Server</label>
 
-             <div class="mt5-account-type-category">
+                 <input type="text"
+                        id="mt5_server"
+                        placeholder="Example: XMGlobal-MT5 7"
+                        data-i18n-placeholder="example_mt5_server">
 
-                 <div>
-                     <label for="mt5_account_type">Account Type</label>
-                     <div class="custom-select-wrapper">
-                         <select id="mt5_account_type">
-                             <option value="demo">Demo</option>
-                             <option value="real">Real</option>
-                         </select>
+                 <label for="mt5_account_login" data-i18n="mt5_account_number">
+                        MT5 Account Number
+                 </label>
+
+                 <input type="text"
+                        id="mt5_account_login"
+                        inputmode="numeric"
+                        placeholder="Enter your MT5 account number"
+                        data-i18n-placeholder="enter_mt5_account_number">
+
+                 <div class="mt5-account-type-category">
+
+                     <div>
+                         <label for="mt5_account_type" data-i18n="account_type">
+                             Account Type
+                         </label>
+
+                         <div class="custom-select-wrapper">
+                             <select id="mt5_account_type">
+                                 <option value="demo">Demo</option>
+                                 <option value="real">Real</option>
+                             </select>
+                       
                          <span class="custom-select-chevron">
                              <svg viewBox="0 0 20 20" width="20" height="20">
                                  <path d="M5 8 L10 13 L15 8"
@@ -4543,7 +4571,9 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                  </div>
 
                  <div>
-                     <label for="mt5_account_category">Account Category</label>
+                     <label for="mt5_account_category" data-i18n="account_category">
+                        Account Category
+                    </label>
                      <div class="custom-select-wrapper">
                          <select id="mt5_account_category">
                              <option value="standard">Standard</option>
@@ -4552,7 +4582,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                              <option value="zero">Zero</option>
                              <option value="ecn">ECN</option>
                              <option value="pro">Pro</option>
-                             <option value="other">Other</option>
+                             <option value="other" data-i18n="other">Other</option>
                          </select>
                          <span class="custom-select-chevron">
                              <svg viewBox="0 0 20 20" width="20" height="20">
@@ -4573,7 +4603,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                       stroke-linecap="round">
                      <path d="M12 5v14M5 12h14"/>
                  </svg>
-                 <span>Add MT5 Account</span>
+                 <span data-i18n="add_mt5_account">Add MT5 Account</span>
              </button>
 
              <p id="mt5_account_message" role="status"></p>
@@ -4587,7 +4617,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
           
            <div class="mt5-accounts-heading">
    
-                    <h3 class="mt5-section-title">
+                    <h3 class="mt5-section-title" data-i18n="my_accounts">
                                             
                          <svg
                              viewBox="0 0 100 100"
