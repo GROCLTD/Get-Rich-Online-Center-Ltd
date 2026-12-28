@@ -2391,7 +2391,7 @@ MY TRADING ACCOUNTS HEADING
         #061b4d
     ) !important;
     border: 1px solid #176fd0;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 
 #sheet_trading_accounts #mt5_existing_accounts_card.has-mt5-accounts
@@ -2460,7 +2460,8 @@ MY TRADING ACCOUNTS HEADING
 
 /* COLLAPSED MT5 ACCOUNT CARD */
 #sheet_trading_accounts .mt5-account-card:has(> .mt5-account-details[hidden]) {
-    border: 1px solid #176fd0 !important;
+    border: 1px solid #176fd0;
+    border-top: none;
     border-radius: 10px !important;
     box-shadow: none !important;
     background: transparent !important;
@@ -2512,7 +2513,7 @@ ACCOUNT LIST
     min-width: 0;
     box-sizing: border-box;
     gap: 5px;
-    padding: 5px;
+    padding: 10px;
     margin-top: -10px;
     background: linear-gradient(
         110deg,
@@ -5299,7 +5300,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                                      stroke-width="1.8"
                                      stroke-linecap="round"
                                      stroke-linejoin="round"
-                                     style="margin-right:10px;">
+                                     style="margin-right:10px; flex-shrink:0;">
 
                                     <circle cx="12" cy="12" r="10"/>
                                     <path d="M2 12h20"/>
@@ -5308,17 +5309,20 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
 
                                 </svg>
 
-                                <span data-i18n="language"
-                                      style="flex:0 0 auto;">
-                                    Language
-                                </span>
+                                <div style="display:flex; flex-direction:column; align-items:flex-start; min-width:0;">
 
-                                <small id="dashboard_language_name"
-                                       style="display:inline-flex;
-                                              align-items:center;
-                                              margin-left:8px;
-                                              white-space:nowrap;">
-                                </small>
+                                    <span data-i18n="language">
+                                        Language
+                                    </span>
+
+                                    <small id="dashboard_language_name"
+                                           style="display:inline-flex;
+                                                  align-items:center;
+                                                  white-space:nowrap;
+                                                  margin-top:3px;">
+                                    </small>
+
+                                </div>
 
                             </div>
 
