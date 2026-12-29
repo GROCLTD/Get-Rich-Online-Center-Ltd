@@ -2696,13 +2696,15 @@ ACCOUNT DETAILS
 
 
 
-
 #sheet_trading_accounts .mt5-account-row {
-    min-height: 35px;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 5px;
+    box-sizing: border-box;
     border-bottom: 1px solid rgba(90, 155, 220, .18);
 }
 
@@ -2710,14 +2712,15 @@ ACCOUNT DETAILS
     display: flex;
     align-items: center;
     gap: 5px;
-    flex: 1 1 auto;
+    flex: 1;
     min-width: 0;
 }
 
 #sheet_trading_accounts .mt5-account-row-label {
-    color: #dce9ff;
+    color: #dce9ff !important;
     font-size: 13px;
     text-align: left;
+    flex: 1;
     min-width: 0;
 }
 
@@ -2726,48 +2729,50 @@ ACCOUNT DETAILS
     font-size: 13px;
     font-weight: 700;
     text-align: right;
-    flex: 0 0 48%;
+    flex: 0 1 auto;
     max-width: 48%;
     overflow-wrap: anywhere;
 }
 
 
 
+
+   
 #sheet_trading_accounts .mt5-account-row {
-    min-height: 42px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 48%);
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    display: flex;
     align-items: center;
-    column-gap: 8px;
+    justify-content: space-between;
+    gap: 5px;
+    box-sizing: border-box;
     border-bottom: 1px solid rgba(90, 155, 220, .18);
 }
 
 #sheet_trading_accounts .mt5-account-row-left {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 5px;
+    flex: 1;
     min-width: 0;
 }
 
+
 #sheet_trading_accounts .mt5-account-row-label {
-    color: #dce9ff;
+    color: #dce9ff !important;
     font-size: 13px;
-    text-align: left;
-    min-width: 0;
 }
 
 #sheet_trading_accounts .mt5-account-row-value {
-    color: #ffffff;
+    flex: 0 1 52%;
+    min-width: 0;
+    color: #ffffff !important;
     font-size: 13px;
     font-weight: 700;
-    text-align: left;
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
+    text-align: right;
     overflow-wrap: anywhere;
 }
-
-   
 
 
 
