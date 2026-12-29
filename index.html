@@ -6136,46 +6136,46 @@ async function loadMT5Accounts() {
 
             createMT5AccountRow(
                 "status",
-                "Account Status",
+                t("mt5_account_status"),
                 accountStatus.charAt(0).toUpperCase() +
                 accountStatus.slice(1)
             ),
 
             createMT5AccountRow(
                 "verification",
-                "Verification",
+                t("mt5_verification"),
                 verificationStatus.charAt(0).toUpperCase() +
                 verificationStatus.slice(1)
             ),
 
             createMT5AccountRow(
                 "balance",
-                "Balance",
+                t("balance"),
                 money(account.balance)
             ),
 
             createMT5AccountRow(
                 "equity",
-                "Equity",
+                t("equity"),
                 money(account.equity)
             ),
 
             createMT5AccountRow(
                 "margin",
-                "Free Margin",
+                t("mt5_free_margin"),
                 money(account.free_margin)
             ),
 
             createMT5AccountRow(
                 "connection",
-                "Connection",
+                t("mt5_connection"),
                 connectionStatus.charAt(0).toUpperCase() +
                 connectionStatus.slice(1)
             ),
 
             createMT5AccountRow(
                 "clock",
-                "Last Sync",
+                t("mt5_last_sync"),
                 lastSync
             )
 
@@ -6204,7 +6204,7 @@ async function loadMT5Accounts() {
         trashIcon.appendChild(mt5AccountIcon("trash"));
 
         const deleteText = document.createElement("span");
-        deleteText.textContent = "Delete Account";
+        deleteText.textContent = t("mt5_delete_account");
 
         deleteButton.append(trashIcon, deleteText);
 
