@@ -6847,7 +6847,8 @@ async function loadMyStrategies() {
                             : "1px solid rgba(15,23,42,0.20)";
 
                     const left = document.createElement("span");
-                    left.textContent = label;
+                    left.textContent = label === "Status" ? t("ea_status") : label;
+                   
                     left.style.color = "var(--text-muted, #6b7280)";
 
                     const right = document.createElement("strong");
@@ -6901,11 +6902,12 @@ async function loadMyStrategies() {
                 // ========================================
                 // ADD REQUEST DETAILS
                 // ========================================
-                addRequestRow("Strategy", product?.ea_name || "Expert Advisor");
-                addRequestRow("Broker", account?.broker || "Not available");
-                addRequestRow("Server", account?.server || "Not available");
-                addRequestRow("Account", account?.account_login || "Not available");
+                addRequestRow(t("ea_strategy"), product?.ea_name || t("ea_expert_advisor"));
+                addRequestRow(t("ea_broker"), account?.broker || t("ea_not_available"));
+                addRequestRow(t("ea_server"), account?.server || t("ea_not_available"));
+                addRequestRow(t("ea_account"), account?.account_login || t("ea_not_available"));
                 addRequestRow("Status", statusInfo.label, statusInfo.color);
+         
 
                 // ========================================
                 // ACTION BUTTON - FULL WIDTH + EQUAL SPACING
@@ -6922,8 +6924,8 @@ async function loadMyStrategies() {
 
                     actionButton.textContent =
                         assignmentStatus === "pending"
-                            ? "Cancel Request"
-                            : "Disconnect EA";
+                            ? t("ea_cancel_request")
+                            : t("ea_disconnect");
 
                     actionButton.style.display = "block";
                     actionButton.style.width = "100%";
@@ -7024,7 +7026,7 @@ async function loadMyStrategies() {
 
         if (message) {
             message.textContent =
-                "Could not load strategies. Please try again.";
+             t("ea_could_not_load_strategies");
         }
     }
 }
@@ -7070,7 +7072,9 @@ async function removeEARequest(assignmentId, currentStatus) {
                 font-size: 18px;
                 font-weight: 700;
             ">
-            ${isPending ? "Cancel Request?" : "Disconnect EA?"}
+            ${isPending
+                ? t("ea_cancel_request_title")
+                : t("ea_disconnect_title")}
             </h3>
 
             <p style="
@@ -7080,8 +7084,8 @@ async function removeEARequest(assignmentId, currentStatus) {
                 opacity: 0.8;
             ">
                 ${isPending
-                    ? "Are you sure you want to cancel this EA request?"
-                    : "Are you sure you want to disconnect this EA from your MT5 account?"}
+                    ? t("ea_confirm_cancel_request")
+                    : t("ea_confirm_disconnect")}
             </p>
 
             <div style="
@@ -7098,7 +7102,7 @@ async function removeEARequest(assignmentId, currentStatus) {
                     color: inherit;
                     font-weight: 600;
                 ">
-                    Cancel
+                    ${t("cancel")}
                 </button>
 
                 <button id="ea_remove_confirm" type="button" style="
@@ -7110,7 +7114,7 @@ async function removeEARequest(assignmentId, currentStatus) {
                     color: #ffffff;
                     font-weight: 600;
                 ">
-                    Yes
+                    ${t("yes")}
                 </button>
             </div>
         </div>
@@ -7142,7 +7146,7 @@ async function removeEARequest(assignmentId, currentStatus) {
             await db.auth.getUser();
 
         if (authError || !authData.user) {
-            message.textContent = "Please sign in again.";
+            message.textContent = t("mt5_please_sign_in");
             return;
         }
 
@@ -7159,7 +7163,7 @@ async function removeEARequest(assignmentId, currentStatus) {
         if (checkError) throw checkError;
 
         if (!assignment) {
-            message.textContent = "This request is no longer available.";
+            message.textContent = t("ea_request_no_longer_available");
             await loadMyStrategies();
             return;
         }
@@ -7170,7 +7174,7 @@ async function removeEARequest(assignmentId, currentStatus) {
 
         if (actualStatus !== currentStatus) {
             message.textContent =
-                "The request status has changed. Please refresh and try again.";
+               t("ea_request_status_changed");
             await loadMyStrategies();
             return;
         }
@@ -7191,12 +7195,12 @@ async function removeEARequest(assignmentId, currentStatus) {
         if (updateError) throw updateError;
 
         if (!updated || updated.length === 0) {
-            throw new Error("EA request status could not be updated.");
+            throw new Error(t("ea_status_update_failed"));
         }
 
         message.textContent = isPending
-            ? "EA request cancelled successfully."
-            : "EA disconnected successfully.";
+                ? t("ea_request_cancelled_successfully")
+                : t("ea_disconnected_successfully");
 
         await loadMyStrategies();
 
@@ -7205,7 +7209,7 @@ async function removeEARequest(assignmentId, currentStatus) {
         console.error("EA REQUEST REMOVE ERROR:", error);
 
         message.textContent =
-            error.message || "Could not complete this action.";
+           error.message || t("ea_action_failed");
 
     }
 }
@@ -7226,12 +7230,11 @@ async function submitSelectedEARequest() {
     const accountId = accountSelect?.value;
 
     if (!productId || !accountId) {
-        message.textContent = "Please select a strategy and MT5 account.";
+        message.textContent = t("ea_select_strategy_and_account");
         return;
     }
 
     button.disabled = true;
-    message.textContent = "Submitting request...";
 
     try {
 
@@ -7239,7 +7242,7 @@ async function submitSelectedEARequest() {
             await db.auth.getUser();
 
         if (authError || !authData.user) {
-            message.textContent = "Please sign in again.";
+            message.textContent = t("mt5_please_sign_in");
             return;
         }
 
@@ -7257,7 +7260,7 @@ async function submitSelectedEARequest() {
 
         if (accountError || !account) {
             message.textContent =
-                "This account is not approved and verified.";
+               t("ea_account_not_approved_verified");
             return;
         }
 
@@ -7270,14 +7273,15 @@ async function submitSelectedEARequest() {
             .maybeSingle();
 
         if (checkError) {
-            message.textContent = "Could not check existing requests.";
+            message.textContent = t("ea_could_not_check_existing_requests");
             return;
         }
 
         if (existing) {
             message.textContent =
-                "You already have a request for this EA on this account. Status: " +
-                existing.assignment_status;
+              t("ea_request_already_exists") + " " +
+              t("ea_status") + ": " +
+            existing.assignment_status;
             return;
         }
 
@@ -7292,7 +7296,7 @@ async function submitSelectedEARequest() {
 
         if (error) throw error;
 
-        message.textContent = "Request submitted successfully.";
+        message.textContent = t("ea_request_submitted_successfully");
 
         await loadMyStrategies();
 
@@ -7302,8 +7306,8 @@ async function submitSelectedEARequest() {
 
         message.textContent =
             error.code === "23505"
-                ? "This EA request already exists for this account."
-                : "Could not submit request. Please try again.";
+                ? t("ea_request_already_exists_for_account")
+                : t("ea_could_not_submit_request");
 
     } finally {
 
@@ -10694,8 +10698,8 @@ async function loadClientDashboardOverview() {
 
             option.value = account.id;
 
-            option.textContent =
-                (account.broker || "Broker") +
+           option.textContent =
+                (account.broker || t("mt5_broker")) +
                 " - #" +
                 (account.account_login || "—");
 
@@ -10714,9 +10718,8 @@ async function loadClientDashboardOverview() {
                 .substring(0, 3)
                 .toUpperCase();
 
-
         brokerName.textContent =
-            (selectedAccount.broker || "Broker") + " - MT5";
+            (selectedAccount.broker || t("mt5_broker")) + " - MT5";
 
 
         const category =
@@ -10752,7 +10755,7 @@ async function loadClientDashboardOverview() {
             selectedAccount.status
                 ? selectedAccount.status.charAt(0).toUpperCase() +
                   selectedAccount.status.slice(1).toLowerCase()
-                : "Pending";
+                : t("ea_pending");
 
 
         // ========================================
@@ -10853,7 +10856,7 @@ async function loadClientDashboardOverview() {
         if (message) {
 
             message.textContent =
-                "Could not load dashboard information.";
+               t("home_could_not_load_dashboard");
 
             message.hidden = false;
 
@@ -11197,14 +11200,10 @@ async function loadClientPerformanceHistory(userId) {
 
             if (periodSelect.value !== "custom") return;
 
-
             // CHECK DATES
             if (!startInput.value || !endInput.value) {
-
-                profitEl.textContent = "Select dates";
-
+                profitEl.textContent = t("performance_select_dates");
                 return;
-
             }
 
 
@@ -11224,7 +11223,7 @@ async function loadClientPerformanceHistory(userId) {
                 start > end
             ) {
 
-                profitEl.textContent = "Invalid dates";
+                profitEl.textContent = t("performance_invalid_dates");
 
                 return;
 
@@ -11263,15 +11262,11 @@ async function loadClientPerformanceHistory(userId) {
 
 
             // CHECK VALIDATION
-            if (
-                profitEl.textContent === "Invalid dates" ||
-                profitEl.textContent === "Select dates"
-            ) {
-
+            if (profitEl.textContent === t("performance_invalid_dates") ||
+                profitEl.textContent === t("performance_select_dates")
+             ) {
                 return;
-
-            }
-
+             }
 
             // UPDATE DROPDOWN LABEL
             customOption.textContent =
