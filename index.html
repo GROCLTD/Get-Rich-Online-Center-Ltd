@@ -5704,31 +5704,30 @@ async function addMT5Account() {
     : brokerSelect.value;
 
     if (!broker) {
-         message.textContent = "Please enter your broker name.";
-         return;
+        message.textContent = t("mt5_enter_broker_name");
+        return;
     }
+   
     const server = document.getElementById("mt5_server").value.trim();
     const accountLogin = document.getElementById("mt5_account_login").value.trim();
     const accountType = document.getElementById("mt5_account_type").value;
     const accountCategory = document.getElementById("mt5_account_category").value;
 
     if (!server || !accountLogin) {
-        message.textContent = "Enter MT5 server and account number.";
+        message.textContent = t("mt5_enter_server_account");
         return;
     }
 
     if (!/^\d+$/.test(accountLogin)) {
-        message.textContent = "Account number must contain digits only.";
+        message.textContent = t("mt5_account_digits_only");
         return;
     }
-
-    message.textContent = "Checking account number...";
 
     const { data: authData, error: authError } =
         await db.auth.getUser();
 
     if (authError || !authData.user) {
-        message.textContent = "Please sign in again.";
+        message.textContent = t("mt5_please_sign_in");
         return;
     }
 
@@ -5742,17 +5741,14 @@ async function addMT5Account() {
 
     if (checkError) {
         console.error(checkError);
-        message.textContent = "Could not verify account number.";
+        message.textContent = t("mt5_verify_account_failed");
         return;
     }
 
     if (existing && existing.length > 0) {
-        message.textContent =
-            "This MT5 account number has already been registered.";
+        message.textContent = t("mt5_account_already_registered");
         return;
     }
-
-    message.textContent = "Submitting account...";
 
     const { error } = await db
         .from("mt5_accounts")
@@ -5774,25 +5770,20 @@ async function addMT5Account() {
             error.message &&
             error.message.includes("MT5_ACCOUNT_LIMIT_REACHED")
         ) {
-            message.textContent =
-                "Account Limit Reached. You have reached the maximum number of MT5 accounts allowed (5). If you wish to add another account, you can delete an account you no longer need and then add the new account you want to use.";
-
+            message.textContent = t("mt5_account_limit_reached");
             return;
         }
 
-        message.textContent =
-            error.code === "23505"
-                ? "This account number is already registered."
-                : "Could not add account. Please try again.";
-
+        message.textContent = error.code === "23505"
+                ? t("mt5_account_already_registered")
+                : t("mt5_could_not_add_account");
         return;
     }
 
     document.getElementById("mt5_server").value = "";
     document.getElementById("mt5_account_login").value = "";
 
-    message.textContent =
-        "MT5 account submitted. Verification is pending.";
+    message.textContent = t("mt5_account_submitted");
 
     await loadMT5Accounts();
 }
@@ -8119,6 +8110,16 @@ const translations = {
         select_mt5_account: "Select MT5 Account",
         request_activation: "Request Activation",
         my_strategy_requests: "My Strategy Requests",
+
+        mt5_enter_broker_name: "Please enter your broker name.",
+        mt5_enter_server_account: "Enter MT5 server and account number.",
+        mt5_account_digits_only: "Account number must contain digits only.",
+        mt5_please_sign_in: "Please sign in again.",
+        mt5_verify_account_failed: "Could not verify account number.",
+        mt5_account_already_registered: "This MT5 account number has already been registered.",
+        mt5_account_limit_reached: "Account Limit Reached. You have reached the maximum number of MT5 accounts allowed (5). If you wish to add another account, you can delete an account you no longer need and then add the new account you want to use.",
+        mt5_could_not_add_account: "Could not add account. Please try again.",
+        mt5_account_submitted: "MT5 account submitted. Verification is pending.",
        
         invalid_email: "Please enter a valid email address.",
         phone_already_exists: "This phone number is already registered.",
@@ -8291,6 +8292,16 @@ const translations = {
         select_mt5_account: "Sélectionner un compte MT5",
         request_activation: "Demander l'activation",
         my_strategy_requests: "Mes demandes d'activation de stratégie",
+
+        mt5_enter_broker_name: "Veuillez saisir le nom de votre courtier.",
+        mt5_enter_server_account: "Saisissez le serveur MT5 et le numéro de compte.",
+        mt5_account_digits_only: "Le numéro de compte doit contenir uniquement des chiffres.",
+        mt5_please_sign_in: "Veuillez vous reconnecter.",
+        mt5_verify_account_failed: "Impossible de vérifier le numéro de compte.",
+        mt5_account_already_registered: "Ce numéro de compte MT5 est déjà enregistré.",
+        mt5_account_limit_reached: "Limite de comptes atteinte. Vous avez atteint le nombre maximum de comptes MT5 autorisés (5). Pour ajouter un autre compte, supprimez un compte dont vous n'avez plus besoin, puis ajoutez le nouveau compte.",
+        mt5_could_not_add_account: "Impossible d'ajouter le compte. Veuillez réessayer.",
+        mt5_account_submitted: "Compte MT5 envoyé. La vérification est en attente.",
        
         invalid_email: "Veuillez saisir une adresse e-mail valide.",
         phone_already_exists: "Ce numéro de téléphone est déjà enregistré.",
@@ -8463,6 +8474,16 @@ const translations = {
         select_mt5_account: "Chagua Akaunti ya MT5",
         request_activation: "Omba Uwezeshaji",
         my_strategy_requests: "Maombi Yangu ya Uwezeshaji wa Mikakati",
+
+        mt5_enter_broker_name: "Tafadhali ingiza jina la broker wako.",
+        mt5_enter_server_account: "Ingiza server ya MT5 na nambari ya akaunti.",
+        mt5_account_digits_only: "Nambari ya akaunti lazima iwe na tarakimu pekee.",
+        mt5_please_sign_in: "Tafadhali ingia tena.",
+        mt5_verify_account_failed: "Imeshindwa kuthibitisha nambari ya akaunti.",
+        mt5_account_already_registered: "Nambari hii ya akaunti ya MT5 tayari imesajiliwa.",
+        mt5_account_limit_reached: "Kikomo cha akaunti kimefikiwa. Umefikia idadi ya juu ya akaunti 5 za MT5 zinazoruhusiwa. Ili kuongeza akaunti nyingine, futa akaunti ambayo huitumii tena kisha uongeze akaunti mpya.",
+        mt5_could_not_add_account: "Imeshindwa kuongeza akaunti. Tafadhali jaribu tena.",
+        mt5_account_submitted: "Akaunti ya MT5 imetumwa. Uthibitishaji unasubiri.",
        
         invalid_email: "Tafadhali weka anwani sahihi ya barua pepe.",
         phone_already_exists: "Nambari hii ya simu tayari imesajiliwa.",
@@ -8635,6 +8656,16 @@ const translations = {
         select_mt5_account: "Hitamo Konti ya MT5",
         request_activation: "Saba Gukoresha EA",
         my_strategy_requests: "Ubusabe Bwo Gukoresha EA",
+
+        mt5_enter_broker_name: "Andika izina rya broker wawe.",
+        mt5_enter_server_account: "Andika server ya MT5 na nimero ya konti.",
+        mt5_account_digits_only: "Nimero ya konti igomba kuba igizwe n'imibare gusa.",
+        mt5_please_sign_in: "Ongera winjire muri konti yawe.",
+        mt5_verify_account_failed: "Ntibyashobotse kugenzura nimero ya konti.",
+        mt5_account_already_registered: "Iyi nimero ya konti ya MT5 isanzwe yaranditswe.",
+        mt5_account_limit_reached: "Umubare ntarengwa wa konti wagezweho. Wageze kuri konti 5 za MT5 zemewe. Kugira ngo wongereho indi konti, banza usibe konti utagikoresha hanyuma wongereho indi nshya.",
+        mt5_could_not_add_account: "Ntibyashobotse kongeraho konti. Ongera ugerageze.",
+        mt5_account_submitted: "Konti ya MT5 yoherejwe. Igenzura riracyategerejwe.",
        
         invalid_email: "Andika aderesi ya imeri yemewe.",
         phone_already_exists: "Iyi nimero ya telefoni isanzwe yanditse muri sisitemu.",
@@ -8807,6 +8838,16 @@ const translations = {
         select_mt5_account: "Seleccionar cuenta MT5",
         request_activation: "Solicitar activación",
         my_strategy_requests: "Mis solicitudes de activación de estrategias",
+
+        mt5_enter_broker_name: "Introduce el nombre de tu broker.",
+        mt5_enter_server_account: "Introduce el servidor MT5 y el número de cuenta.",
+        mt5_account_digits_only: "El número de cuenta debe contener solo dígitos.",
+        mt5_please_sign_in: "Vuelve a iniciar sesión.",
+        mt5_verify_account_failed: "No se pudo verificar el número de cuenta.",
+        mt5_account_already_registered: "Este número de cuenta MT5 ya está registrado.",
+        mt5_account_limit_reached: "Se ha alcanzado el límite de cuentas. Has llegado al máximo permitido de 5 cuentas MT5. Para añadir otra cuenta, elimina una que ya no necesites y después añade la nueva.",
+        mt5_could_not_add_account: "No se pudo añadir la cuenta. Inténtalo de nuevo.",
+        mt5_account_submitted: "Cuenta MT5 enviada. La verificación está pendiente.",
        
         invalid_email: "Por favor, introduce una dirección de correo electrónico válida.",
         phone_already_exists: "Este número de teléfono ya está registrado.",
@@ -8979,6 +9020,16 @@ const translations = {
         select_mt5_account: "اختر حساب MT5",
         request_activation: "طلب التفعيل",
         my_strategy_requests: "طلبات تفعيل استراتيجياتي",
+
+        mt5_enter_broker_name: "يرجى إدخال اسم الوسيط الخاص بك.",
+        mt5_enter_server_account: "أدخل خادم MT5 ورقم الحساب.",
+        mt5_account_digits_only: "يجب أن يحتوي رقم الحساب على أرقام فقط.",
+        mt5_please_sign_in: "يرجى تسجيل الدخول مرة أخرى.",
+        mt5_verify_account_failed: "تعذر التحقق من رقم الحساب.",
+        mt5_account_already_registered: "رقم حساب MT5 هذا مسجل بالفعل.",
+        mt5_account_limit_reached: "تم بلوغ الحد الأقصى للحسابات. لقد وصلت إلى الحد المسموح به وهو 5 حسابات MT5. لإضافة حساب آخر، احذف حسابًا لم تعد بحاجة إليه ثم أضف الحساب الجديد.",
+        mt5_could_not_add_account: "تعذرت إضافة الحساب. يرجى المحاولة مرة أخرى.",
+        mt5_account_submitted: "تم إرسال حساب MT5. التحقق قيد الانتظار.",
        
         invalid_email: "يرجى إدخال عنوان بريد إلكتروني صالح.",
         phone_already_exists: "رقم الهاتف هذا مسجل بالفعل.",
@@ -9151,6 +9202,16 @@ const translations = {
         select_mt5_account: "选择MT5账户",
         request_activation: "申请启用",
         my_strategy_requests: "我的策略启用申请",
+
+        mt5_enter_broker_name: "请输入您的经纪商名称。",
+        mt5_enter_server_account: "请输入 MT5 服务器和账户号码。",
+        mt5_account_digits_only: "账户号码只能包含数字。",
+        mt5_please_sign_in: "请重新登录。",
+        mt5_verify_account_failed: "无法验证账户号码。",
+        mt5_account_already_registered: "此 MT5 账户号码已注册。",
+        mt5_account_limit_reached: "已达到账户数量上限。您最多只能拥有 5 个 MT5 账户。如需添加其他账户，请先删除不再使用的账户，然后添加新账户。",
+        mt5_could_not_add_account: "无法添加账户。请重试。",
+        mt5_account_submitted: "MT5 账户已提交，等待验证。",
        
         invalid_email: "请输入有效的电子邮件地址。",
         phone_already_exists: "此电话号码已注册。",
