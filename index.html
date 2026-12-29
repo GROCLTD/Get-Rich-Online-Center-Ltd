@@ -6836,8 +6836,8 @@ async function loadMyStrategies() {
                 };
 
                 const statusInfo = statusStyles[assignmentStatus] || {
-                    label: String(item.assignment_status || t("ea_unknown")),
-                    color: "#6b7280"
+                      label: t("ea_unknown"),
+                      color: "#6b7280"
                 };
 
                 
@@ -7291,10 +7291,28 @@ async function submitSelectedEARequest() {
         }
 
         if (existing) {
+
+            const existingStatus =
+                String(existing.assignment_status || "").toLowerCase();
+
+            const existingStatusKeys = {
+                pending: "ea_pending",
+                approved: "ea_connected",
+                rejected: "ea_rejected",
+                disconnected: "status_disconnected"
+            };
+
+            const translatedExistingStatus =
+                existingStatusKeys[existingStatus]
+                    ? t(existingStatusKeys[existingStatus])
+                    : existingStatus.charAt(0).toUpperCase() +
+                      existingStatus.slice(1);
+
             message.textContent =
-              t("ea_request_already_exists") + " " +
-              t("ea_status") + ": " +
-            existing.assignment_status;
+                t("ea_request_already_exists") + " " +
+                t("ea_status") + ": " +
+                translatedExistingStatus;
+
             return;
         }
 
