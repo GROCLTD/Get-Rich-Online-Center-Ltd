@@ -1929,9 +1929,7 @@ MY TRADING ACCOUNTS HEADING
     font-size: 15px;
     font-weight: 500;
     text-align: left;
-    overflow-wrap: break-word;
-    word-break: normal;
-    max-width: 100%;
+    overflow-wrap: anywhere;
 }
    
 /* ========================================
@@ -2695,15 +2693,16 @@ ACCOUNT DETAILS
     color: #ffffff !important;
 }
 
+
+
+
+
 #sheet_trading_accounts .mt5-account-row {
-    width: 100%;
-    min-width: 0;
     min-height: 40px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 5px;
-    box-sizing: border-box;
     border-bottom: 1px solid rgba(90, 155, 220, .18);
 }
 
@@ -2711,9 +2710,30 @@ ACCOUNT DETAILS
     display: flex;
     align-items: center;
     gap: 5px;
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
 }
+
+#sheet_trading_accounts .mt5-account-row-label {
+    color: #dce9ff;
+    font-size: 13px;
+    text-align: left;
+    min-width: 0;
+}
+
+#sheet_trading_accounts .mt5-account-row-value {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    flex: 0 1 auto;
+    max-width: 48%;
+    overflow-wrap: anywhere;
+}
+
+
+
+
 
 #sheet_trading_accounts .mt5-account-row-icon {
     width: 25px;
@@ -2728,21 +2748,6 @@ ACCOUNT DETAILS
 #sheet_trading_accounts .mt5-account-row-icon svg {
     width: 25px;
     height: 25px;
-}
-
-#sheet_trading_accounts .mt5-account-row-label {
-    color: #dce9ff !important;
-    font-size: 13px;
-}
-
-#sheet_trading_accounts .mt5-account-row-value {
-    flex: 0 1 52%;
-    min-width: 0;
-    color: #ffffff !important;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: right;
-    overflow-wrap: anywhere;
 }
 
 #sheet_trading_accounts .mt5-value-approved {
