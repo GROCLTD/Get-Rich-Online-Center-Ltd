@@ -6123,8 +6123,25 @@ async function loadMT5Accounts() {
         };
 
         const connectionStatus =
-            String(account.connection_status || "disconnected");
+              String(account.connection_status || "disconnected");
 
+        const translateAccountStatus = value => {
+        const status = String(value || "").toLowerCase();
+
+        const statusKeys = {
+              pending: "ea_pending",
+              approved: "status_approved",
+              rejected: "ea_rejected",
+              verified: "status_verified",
+              connected: "status_connected",
+              disconnected: "status_disconnected"
+        };
+
+           return statusKeys[status]
+           ? t(statusKeys[status])
+           : status.charAt(0).toUpperCase() + status.slice(1);
+        };
+ 
         const lastSync = account.last_sync_at
             ? new Date(account.last_sync_at).toLocaleString()
             : t("mt5_not_synchronized");
@@ -6134,15 +6151,13 @@ async function loadMT5Accounts() {
             createMT5AccountRow(
                 "status",
                 t("mt5_account_status"),
-                accountStatus.charAt(0).toUpperCase() +
-                accountStatus.slice(1)
+                translateAccountStatus(accountStatus)
             ),
 
             createMT5AccountRow(
                 "verification",
                 t("mt5_verification"),
-                verificationStatus.charAt(0).toUpperCase() +
-                verificationStatus.slice(1)
+                translateAccountStatus(verificationStatus)
             ),
 
             createMT5AccountRow(
@@ -6166,8 +6181,7 @@ async function loadMT5Accounts() {
             createMT5AccountRow(
                 "connection",
                 t("mt5_connection"),
-                connectionStatus.charAt(0).toUpperCase() +
-                connectionStatus.slice(1)
+                translateAccountStatus(connectionStatus)
             ),
 
             createMT5AccountRow(
@@ -8136,6 +8150,10 @@ const translations = {
         mt5_verification: "Verification",
         mt5_free_margin: "Free Margin",
         mt5_connection: "Connection",
+        status_approved: "Approved",
+        status_verified: "Verified",
+        status_connected: "Connected",
+        status_disconnected: "Disconnected",
         mt5_last_sync: "Last Sync",
         cancel: "Cancel",
         yes: "Yes",
@@ -8375,6 +8393,10 @@ const translations = {
         mt5_verification: "Vérification",
         mt5_free_margin: "Marge disponible",
         mt5_connection: "Connexion",
+        status_approved: "Approuvé",
+        status_verified: "Vérifié",
+        status_connected: "Connecté",
+        status_disconnected: "Déconnecté",
         mt5_last_sync: "Dernière synchronisation",
         cancel: "Annuler",
         yes: "Oui",
@@ -8614,6 +8636,10 @@ const translations = {
         mt5_verification: "Uthibitishaji",
         mt5_free_margin: "Margin Huru",
         mt5_connection: "Muunganisho",
+        status_approved: "Imeidhinishwa",
+        status_verified: "Imethibitishwa",
+        status_connected: "Imeunganishwa",
+        status_disconnected: "Haijaunganishwa",
         mt5_last_sync: "Usawazishaji wa Mwisho",
         cancel: "Ghairi",
         yes: "Ndiyo",
@@ -8853,6 +8879,10 @@ const translations = {
         mt5_verification: "Igenzura",
         mt5_free_margin: "Margin Isanzuye",
         mt5_connection: "Imikoranire",
+        status_approved: "Yemejwe",
+        status_verified: "Yagenzuwe",
+        status_connected: "Yahujwe",
+        status_disconnected: "Ntabwo ihujwe",
         mt5_last_sync: "Igihe iheruka kuvugururirwa",
         cancel: "Kureka",
         yes: "Yego",
@@ -9092,6 +9122,10 @@ const translations = {
         mt5_verification: "Verificación",
         mt5_free_margin: "Margen libre",
         mt5_connection: "Conexión",
+        status_approved: "Aprobado",
+        status_verified: "Verificado",
+        status_connected: "Conectado",
+        status_disconnected: "Desconectado",
         mt5_last_sync: "Última sincronización",
         cancel: "Cancelar",
         yes: "Sí",
@@ -9331,6 +9365,10 @@ const translations = {
         mt5_verification: "التحقق",
         mt5_free_margin: "الهامش الحر",
         mt5_connection: "الاتصال",
+        status_approved: "تمت الموافقة",
+        status_verified: "تم التحقق",
+        status_connected: "متصل",
+        status_disconnected: "غير متصل",
         mt5_last_sync: "آخر مزامنة",
         cancel: "إلغاء",
         yes: "نعم",
@@ -9570,6 +9608,10 @@ const translations = {
         mt5_verification: "验证状态",
         mt5_free_margin: "可用保证金",
         mt5_connection: "连接状态",
+        status_approved: "已批准",
+        status_verified: "已验证",
+        status_connected: "已连接",
+        status_disconnected: "未连接",
         mt5_last_sync: "上次同步",
         cancel: "取消",
         yes: "是",
@@ -11149,11 +11191,20 @@ async function loadClientDashboardOverview() {
             (selectedAccount.server || "—");
 
 
+        const selectedStatus =
+              String(selectedAccount.status || "pending").toLowerCase();
+
+        const selectedStatusKeys = {
+              pending: "ea_pending",
+              approved: "status_approved",
+              rejected: "ea_rejected"
+        };
+
         accountStatus.textContent =
-            selectedAccount.status
-                ? selectedAccount.status.charAt(0).toUpperCase() +
-                  selectedAccount.status.slice(1).toLowerCase()
-                : t("ea_pending");
+        selectedStatusKeys[selectedStatus]
+        ? t(selectedStatusKeys[selectedStatus])
+        : selectedStatus.charAt(0).toUpperCase() +
+          selectedStatus.slice(1);
 
 
         // ========================================
