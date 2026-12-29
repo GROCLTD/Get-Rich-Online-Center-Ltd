@@ -5966,9 +5966,7 @@ async function loadMT5Accounts() {
 
         const message = document.getElementById("mt5_no_accounts_message");
 
-        if (message) {
-            message.textContent =
-                "No MT5 accounts yet. Add your first MT5 account to get started.";
+        message.textContent = t("mt5_no_accounts_yet");
         }
 
         return;
@@ -6119,7 +6117,7 @@ async function loadMT5Accounts() {
         const money = value => {
 
             if (value === null || value === undefined) {
-                return "Not connected";
+                return t("mt5_not_connected");
             }
 
             return currency + " " + Number(value).toFixed(2);
@@ -6130,7 +6128,7 @@ async function loadMT5Accounts() {
 
         const lastSync = account.last_sync_at
             ? new Date(account.last_sync_at).toLocaleString()
-            : "Not synchronized";
+            : t("mt5_not_synchronized");
 
         details.append(
 
@@ -6394,7 +6392,7 @@ async function deleteMT5Account(accountId) {
                 font-size: 18px;  
                 font-weight: 700;  
             ">  
-                Delete MT5 Account?  
+                 ${t("mt5_delete_account_title")} 
             </h3>  
 
             <p style="  
@@ -6403,7 +6401,7 @@ async function deleteMT5Account(accountId) {
                 line-height: 1.5;  
                 opacity: 0.8;  
             ">  
-                Are you sure you want to delete this MT5 account?  
+                {t("mt5_delete_account_confirm")}
             </p>  
 
             <div style="  
@@ -6421,7 +6419,7 @@ async function deleteMT5Account(accountId) {
                     color: inherit;  
                     font-weight: 600; 
                 ">  
-                    Cancel  
+                    ${t("cancel")}  
                 </button>  
 
                 <button id="mt5_delete_confirm" style="  
@@ -6433,7 +6431,7 @@ async function deleteMT5Account(accountId) {
                     color: #ffffff;  
                     font-weight: 600;  
                 ">  
-                    Yes  
+                    ${t("yes")}  
                 </button>  
 
             </div>  
@@ -6464,7 +6462,7 @@ async function deleteMT5Account(accountId) {
         await db.auth.getUser();
 
     if (authError || !authData.user) {
-        message.textContent = "Please sign in again.";
+        message.textContent = t("mt5_please_sign_in");
         return;
     }
 
@@ -6478,13 +6476,12 @@ async function deleteMT5Account(accountId) {
 
     if (assignmentError) {
         console.error("EA ASSIGNMENT CHECK ERROR:", assignmentError);
-        message.textContent = "Could not check EA assignments.";
+        message.textContent = t("mt5_could_not_check_ea_assignments");
         return;
     }
 
     if (assignments && assignments.length > 0) {
-        message.textContent =
-            "This account has active EA requests. Cancel or disconnect them before removing it.";
+        message.textContent = t("mt5_account_has_active_ea_requests");
         return;
     }
 
@@ -6499,11 +6496,11 @@ async function deleteMT5Account(accountId) {
 
     if (error) {
         console.error(error);
-        message.textContent = "Could not remove this account.";
+        message.textContent = t("mt5_could_not_remove_account");
         return;
     }
 
-    message.textContent = "MT5 account removed successfully.";
+    message.textContent = t("mt5_account_removed_successfully");
 
     await loadMT5Accounts();
 }
@@ -6588,7 +6585,7 @@ async function loadMyStrategies() {
 
         const firstOption = document.createElement("option");
         firstOption.value = "";
-        firstOption.textContent = "Select Strategy";
+        firstOption.textContent = t("ea_select_strategy");
 
         productsList.appendChild(firstOption);
 
@@ -6616,7 +6613,7 @@ async function loadMyStrategies() {
 
         const accountOption = document.createElement("option");
         accountOption.value = "";
-        accountOption.textContent = "Select MT5 Account";
+        accountOption.textContent = t("ea_select_mt5_account");
 
         accountSelect.appendChild(accountOption);
 
@@ -6642,7 +6639,7 @@ async function loadMyStrategies() {
 
             noAccountOption.value = "";
             noAccountOption.textContent =
-                "No approved MT5 account found. Add and verify your account first.";
+                t("ea_no_approved_mt5_account");
 
             noAccountOption.disabled = true;
 
@@ -6812,21 +6809,21 @@ async function loadMyStrategies() {
                 // STATUS COLORS - KEEP EXISTING COLORS
                 const statusStyles = {
                     pending: {
-                        label: "Pending",
+                        label: t("ea_pending"),
                         color: "#d97706"
                     },
                     approved: {
-                        label: "Connected",
+                        label: t("ea_connected"),
                         color: "#16a34a"
                     },
                     rejected: {
-                        label: "Rejected",
+                        label: t("ea_rejected"),
                         color: "#dc2626"
                     }
                 };
 
                 const statusInfo = statusStyles[assignmentStatus] || {
-                    label: String(item.assignment_status || "Unknown"),
+                    label: String(item.assignment_status || t("ea_unknown")),
                     color: "#6b7280"
                 };
 
