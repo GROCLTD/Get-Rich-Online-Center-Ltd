@@ -1548,25 +1548,28 @@ MY TRADING ACCOUNTS HEADING
     box-sizing: border-box;
     margin-top: 20px;
     color: #ffffff !important;
-    flex: 0 1 auto;
 }
 
 /* ========================================
    EA PERFORMANCE STATS
 ======================================== */
 .performance-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    width: fit-content;
+    max-width: 100%;
     gap: 0;
 }
 
 .performance-stat {
+    flex: 0 1 auto;
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 5px;
     padding: 0 10px;
     overflow: hidden;
+    width: fit-content;
 }
 
 .performance-stat:first-child {
@@ -1577,13 +1580,8 @@ MY TRADING ACCOUNTS HEADING
     border-right: 1px solid rgba(128,145,165,.3);
 }
 
-.performance-stat span {
-    font-size: 12px;
-}
-
+.performance-stat span,
 .performance-stat strong {
-    font-size: 14px;
-    font-weight: 700;
     white-space: nowrap;
 }
 
