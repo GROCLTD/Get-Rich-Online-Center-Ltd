@@ -1361,7 +1361,7 @@ footer {
 /* MT5 ACCOUNT CARD */
 .mt5-account-card {
    display: flex;
-   align-items: flex-start;
+   align-items: stretch;
    justify-content: space-between;
    gap: 2px;
    margin: 0;
@@ -1377,6 +1377,7 @@ footer {
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    padding-bottom: 10px;
 }
 
 /* MY MT5 ACCOUNTS TITLE */
@@ -1505,7 +1506,7 @@ MY TRADING ACCOUNTS HEADING
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0;
     flex: 0 1 auto;
     flex-shrink: 1;
@@ -1534,6 +1535,16 @@ MY TRADING ACCOUNTS HEADING
     white-space: nowrap;
     overflow: hidden;
     text-overflow: clip;
+}
+
+.mt5-account-right .dashboard-overview-status {
+    margin-top: auto;
+    margin-left: 0;
+    padding-inline: 5px;
+    align-self: flex-start;
+    white-space: nowrap;
+    width: max-content;
+    max-width: 100%;
 }
 
 
@@ -4310,12 +4321,6 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                         </div>
 
 
-                        <!-- ACCOUNT STATUS -->
-                        <span class="dashboard-overview-status"
-                              id="overview_mt5_status">
-                            —
-                        </span>
-
                     </div>
 
 
@@ -4327,6 +4332,12 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                         <strong id="overview_mt5_balance">
                             —
                         </strong>
+                       
+                      <!-- ACCOUNT STATUS -->
+                        <span class="dashboard-overview-status"
+                              id="overview_mt5_status">
+                            —
+                        </span>
 
                     </div>
 
