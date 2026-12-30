@@ -4594,21 +4594,22 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                      </select>
 
                      <input
-                        type="text"
-                        id="mt5_other_category"
-                        placeholder="Enter account category"
-                        data-i18n-placeholder="enter_account_category"
-                        style="display: none !important;">
+                         type="text"
+                         id="mt5_other_category"
+                         placeholder="Enter account category"
+                         data-i18n-placeholder="enter_account_category"
+                         style="display: none !important;">
 
                      <span class="custom-select-chevron"
                            onclick="showAccountCategorySelect()">
                          <svg viewBox="0 0 20 20" width="20" height="20">
-                            <path d="M5 8 L10 13 L15 8"
-                                  fill="none" stroke="currentColor"
-                                  stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
+                             <path d="M5 8 L10 13 L15 8"
+                                   fill="none" stroke="currentColor"
+                                   stroke-width="2" stroke-linecap="round"
+                                   stroke-linejoin="round"/>
                          </svg>
                      </span>
+
                  </div>
              </div>
 
@@ -5718,13 +5719,15 @@ function toggleOtherCategoryInput() {
     const isOther = categorySelect.value === "other";
 
     if (isOther) {
-        categorySelect.style.setProperty("display", "none", "important");
+        categorySelect.style.setProperty("visibility", "hidden");
+        categorySelect.style.pointerEvents = "none";
 
         otherInput.style.setProperty("display", "block", "important");
-
         otherInput.focus();
+
     } else {
-        categorySelect.style.removeProperty("display");
+        categorySelect.style.removeProperty("visibility");
+        categorySelect.style.removeProperty("pointer-events");
 
         otherInput.style.setProperty("display", "none", "important");
         otherInput.value = "";
@@ -5745,7 +5748,10 @@ function showAccountCategorySelect() {
 
     otherInput.style.setProperty("display", "none", "important");
 
-    categorySelect.style.removeProperty("display");
+    categorySelect.style.removeProperty("visibility");
+    categorySelect.style.removeProperty("pointer-events");
+
+    categorySelect.value = "standard";
 
     categorySelect.focus();
 }
