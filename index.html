@@ -1295,7 +1295,8 @@ footer {
     color: #ffffff !important;
     opacity: .95;
     text-align: center;
-    overflow-wrap: anywhere;
+    white-space: normal;
+    overflow-wrap: break-word;
     margin-bottom: 5px;
 }
 
@@ -1398,13 +1399,16 @@ footer {
 }
 
 /* ========================================
-MY TRADING ACCOUNTS HEADING
+MY TRADING ACCOUNTS/ EA PERFORMANCE HEADING
 ======================================== */
-#sheet_trading_accounts .mt5-accounts-heading {
+#sheet_trading_accounts .mt5-accounts-heading,
+.performance-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 5px;
+    width: 100%;
+    margin-bottom: 10px;
 }
 
 
@@ -1526,20 +1530,6 @@ MY TRADING ACCOUNTS HEADING
    font-size: 15px;
    font-weight: 700;
    white-space: nowrap;
-}
-
-
-
-/* ========================================
-   EA PERFORMANCE HEADER
-======================================== */
-.performance-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    margin-bottom: 12px;
 }
 
 
