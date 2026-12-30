@@ -1355,22 +1355,22 @@ footer {
     border-radius: 5px;
     font-size: 11px;
     font-weight: 700;
-    background: #fef3c7 !important;
+    background: #fef3c7;
 }
 
 /* MT5 ACCOUNT CARD */
 .mt5-account-card {
-   display: flex;
-   align-items: stretch;
-   justify-content: space-between;
-   gap: 2px;
-   margin: 0;
-   padding: 10px 0 0;
-   border-radius: 10px;
-   border: 1px solid transparent;
-   border-top: 1px solid rgba(128,145,165,.18);
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 5px;
+    margin: 0;
+    padding: 10px 0 0;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    border-top: 1px solid rgba(128,145,165,.18);
 }
-
+   
 /* MT5 SELECTOR HEADER */
 .mt5-selector-wrapper {
     display: flex;
@@ -1434,6 +1434,7 @@ MY TRADING ACCOUNTS HEADING
     overflow-wrap: anywhere;
     flex: 1 1 0;
     min-width: 0;
+    max-width: none;
 }
 
 .mt5-account-broker {
@@ -1492,18 +1493,20 @@ MY TRADING ACCOUNTS HEADING
 }
 
 /* STATUS */
-.mt5-account-left .dashboard-overview-status {
-    margin-left: 44px;
+.mt5-account-right .dashboard-overview-status {
+    margin-top: auto;
+    margin-left: 0;
     padding-inline: 5px;
     align-self: flex-start;
-    margin-block: 0;
     white-space: nowrap;
     width: max-content;
+    max-width: 100%;
 }
 
 /* RIGHT SIDE */
 .mt5-account-right {
     display: flex;
+    align-self: stretch;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
