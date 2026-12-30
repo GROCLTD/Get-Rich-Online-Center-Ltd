@@ -5717,21 +5717,24 @@ function toggleOtherCategoryInput() {
 
     const isOther = categorySelect.value === "other";
 
-    categorySelect.style.display = isOther ? "none" : "block";
-
-    otherInput.style.setProperty(
-        "display",
-        isOther ? "block" : "none",
-        "important"
-    );
-
     if (isOther) {
+        categorySelect.style.setProperty("display", "none", "important");
+
+        otherInput.style.setProperty("display", "block", "important");
+
         otherInput.focus();
     } else {
+        categorySelect.style.removeProperty("display");
+
+        otherInput.style.setProperty("display", "none", "important");
         otherInput.value = "";
     }
 }
 
+
+// ========================================
+// SHOW ACCOUNT CATEGORY SELECT
+// ========================================
 function showAccountCategorySelect() {
 
     const categorySelect =
@@ -5740,13 +5743,9 @@ function showAccountCategorySelect() {
     const otherInput =
         document.getElementById("mt5_other_category");
 
-    categorySelect.style.display = "block";
+    otherInput.style.setProperty("display", "none", "important");
 
-    otherInput.style.setProperty(
-        "display",
-        "none",
-        "important"
-    );
+    categorySelect.style.removeProperty("display");
 
     categorySelect.focus();
 }
