@@ -2379,7 +2379,15 @@ MY TRADING ACCOUNTS HEADING
     z-index: 1;
 }
 
+#mt5_other_category_wrapper {
+    width: 100%;
+    margin-top: 8px;
+}
 
+#mt5_other_category {
+    width: 100%;
+    box-sizing: border-box;
+}
 
 /* ========================================
   EXISTING ACCOUNT AND NO ACCOUNT
@@ -4576,42 +4584,40 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                  </div>
 
                  <div>
-                 <label for="mt5_account_category" data-i18n="account_category">
-                        Account Category
-                 </label>
+                     <label for="mt5_account_category" data-i18n="account_category">
+                         Account Category
+                     </label>
 
-                 <div class="custom-select-wrapper">
+                     <div class="custom-select-wrapper">
+                         <select id="mt5_account_category"
+                                 onchange="toggleOtherCategoryInput()">
+                             <option value="standard">Standard</option>
+                             <option value="micro">Micro</option>
+                             <option value="cent">Cent</option>
+                             <option value="zero">Zero</option>
+                             <option value="ecn">ECN</option>
+                             <option value="pro">Pro</option>
+                             <option value="other" data-i18n="other">Other</option>
+                         </select>
 
-                     <select id="mt5_account_category"
-                             onchange="toggleOtherCategoryInput()">
-                         <option value="standard">Standard</option>
-                         <option value="micro">Micro</option>
-                         <option value="cent">Cent</option>
-                         <option value="zero">Zero</option>
-                         <option value="ecn">ECN</option>
-                         <option value="pro">Pro</option>
-                         <option value="other" data-i18n="other">Other</option>
-                     </select>
+                         <span class="custom-select-chevron">
+                             <svg viewBox="0 0 20 20" width="20" height="20">
+                                 <path d="M5 8 L10 13 L15 8"
+                                       fill="none" stroke="currentColor"
+                                       stroke-width="2" stroke-linecap="round"
+                                       stroke-linejoin="round"/>
+                             </svg>
+                         </span>
+                     </div>
 
-                     <input
-                         type="text"
-                         id="mt5_other_category"
-                         placeholder="Enter account category"
-                         data-i18n-placeholder="enter_account_category"
-                         style="display: none !important;">
-
-                     <span class="custom-select-chevron"
-                           onclick="showAccountCategorySelect()">
-                         <svg viewBox="0 0 20 20" width="20" height="20">
-                             <path d="M5 8 L10 13 L15 8"
-                                   fill="none" stroke="currentColor"
-                                   stroke-width="2" stroke-linecap="round"
-                                   stroke-linejoin="round"/>
-                         </svg>
-                     </span>
-
+                     <div id="mt5_other_category_wrapper" style="display:none;">
+                         <input
+                             type="text"
+                             id="mt5_other_category"
+                             placeholder="Enter account category"
+                             data-i18n-placeholder="enter_account_category">
+                     </div>
                  </div>
-             </div>
 
              </div>
 
@@ -5713,47 +5719,21 @@ function toggleOtherCategoryInput() {
     const categorySelect =
         document.getElementById("mt5_account_category");
 
+    const wrapper =
+        document.getElementById("mt5_other_category_wrapper");
+
     const otherInput =
         document.getElementById("mt5_other_category");
 
     const isOther = categorySelect.value === "other";
 
+    wrapper.style.display = isOther ? "block" : "none";
+
     if (isOther) {
-        categorySelect.style.setProperty("visibility", "hidden");
-        categorySelect.style.pointerEvents = "none";
-
-        otherInput.style.setProperty("display", "block", "important");
         otherInput.focus();
-
     } else {
-        categorySelect.style.removeProperty("visibility");
-        categorySelect.style.removeProperty("pointer-events");
-
-        otherInput.style.setProperty("display", "none", "important");
         otherInput.value = "";
     }
-}
-
-
-// ========================================
-// SHOW ACCOUNT CATEGORY SELECT
-// ========================================
-function showAccountCategorySelect() {
-
-    const categorySelect =
-        document.getElementById("mt5_account_category");
-
-    const otherInput =
-        document.getElementById("mt5_other_category");
-
-    otherInput.style.setProperty("display", "none", "important");
-
-    categorySelect.style.removeProperty("visibility");
-    categorySelect.style.removeProperty("pointer-events");
-
-    categorySelect.value = "standard";
-
-    categorySelect.focus();
 }
 
    
