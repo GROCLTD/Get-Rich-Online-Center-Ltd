@@ -1519,15 +1519,16 @@ MY TRADING ACCOUNTS HEADING
    opacity: .7;
 }
 
-.mt5-account-right strong,
-.performance-heading h3 {
-   margin: 0;
-   font-size: 15px;
-   font-weight: 700;
-   white-space: nowrap;
-   
-   flex: 0 1 auto;
-   overflow-wrap: anywhere;
+.mt5-account-right strong {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: clamp(9px, 3.5vw, 15px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
 }
 
 
@@ -1541,6 +1542,13 @@ MY TRADING ACCOUNTS HEADING
     gap: 5px;
     width: 100%;
     margin-bottom: 10px;
+}
+
+.performance-heading h3 {
+   margin: 0;
+   font-size: 15px;
+   font-weight: 700;
+   white-space: nowrap;
 }
 
 /* ========================================
