@@ -1557,7 +1557,7 @@ MY TRADING ACCOUNTS HEADING
     display: flex;
     width: 100%;
     justify-content: space-evenly;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 0;
 }
 
@@ -1568,25 +1568,16 @@ MY TRADING ACCOUNTS HEADING
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: center;
     gap: 5px;
-    padding: 10px;
-    overflow: hidden;
-}
-
-.performance-stat:first-child {
-    padding-left: 0;
-}
-
-.performance-stat:not(:last-child) {
-    border-right: 1px solid rgba(128,145,165,.3);
+    padding: 0 10px;
+    overflow: visible;
 }
 
 .performance-stat strong {
     white-space: nowrap;
 }
-
 
 /* ========================================
    PROFIT VALUES
