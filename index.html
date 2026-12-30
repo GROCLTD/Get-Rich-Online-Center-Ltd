@@ -1405,6 +1405,10 @@ MY TRADING ACCOUNTS HEADING
 .mt5-account-selector {
     width: fit-content;
     max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     padding: 2px;
     margin-bottom: 10px;
     border-radius: 5px;
@@ -1425,7 +1429,7 @@ MY TRADING ACCOUNTS HEADING
    gap: 0;
    padding-right: 10px;
    flex: 0 1 auto;
-   min-width: 0;
+   min-width: 100px;
    overflow-wrap: anywhere;
 }
 
@@ -1495,12 +1499,13 @@ MY TRADING ACCOUNTS HEADING
    flex-direction: column;
    align-items: flex-start;
    justify-content: center;
-   gap: 5px;
-   flex-shrink: 0;
+   gap: 0;
+   flex: 0 1 auto;
    border-left: 1px solid rgba(128,145,165,.25);
-   max-width: 45%;
    padding-left: 10px;
    box-sizing: border-box;
+   min-width: 0;
+   overflow-wrap: anywhere;
 }
 
 .mt5-account-right span {
