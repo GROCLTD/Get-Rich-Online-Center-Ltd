@@ -1515,9 +1515,11 @@ MY TRADING ACCOUNTS HEADING
 }
 
 .mt5-account-right span {
-   font-size: 12px;
-   opacity: .7;
-   white-space: nowrap;
+    font-size: clamp(9px, 2.8vw, 12px);
+    opacity: .7;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 .mt5-account-right strong {
