@@ -1425,14 +1425,14 @@ MY TRADING ACCOUNTS HEADING
    
 /* LEFT SIDE */
 .mt5-account-left {
-   display: flex;
-   flex-direction: column;
-   align-items: flex-start;
-   gap: 0;
-   padding-right: 5px;
-   overflow-wrap: anywhere;
-   flex: 0 1 auto;
-   min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-right: 5px;
+    overflow-wrap: anywhere;
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .mt5-account-broker {
@@ -1446,8 +1446,10 @@ MY TRADING ACCOUNTS HEADING
    display: flex;
    flex-direction: column;
    gap: 0;
-   min-width: 0;
    align-items: flex-start;
+   flex: 1 1 0;
+   min-width: 0;
+   overflow-wrap: anywhere;
 }
 
 .mt5-account-broker strong {
@@ -1500,18 +1502,18 @@ MY TRADING ACCOUNTS HEADING
 
 /* RIGHT SIDE */
 .mt5-account-right {
-   display: flex;
-   flex-direction: column;
-   align-items: flex-start;
-   justify-content: center;
-   gap: 0;
-   flex: 0 1 auto;
-   border-left: 1px solid rgba(128,145,165,.25);
-   padding-inline: 5px;
-   box-sizing: border-box;
-   min-width: 0;
-   overflow-wrap: anywhere;
-   max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    flex: 0 1 auto;
+    flex-shrink: 1;
+    border-left: 1px solid rgba(128,145,165,.25);
+    padding-inline: 5px;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 50%;
 }
 
 .mt5-account-right span {
