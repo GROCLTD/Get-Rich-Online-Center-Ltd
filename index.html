@@ -4597,6 +4597,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                         type="text"
                         id="mt5_other_category"
                         placeholder="Enter account category"
+                        data-i18n-placeholder="enter_account_category"
                         style="display: none !important;">
 
                      <span class="custom-select-chevron"
@@ -5788,7 +5789,7 @@ async function addMT5Account() {
         : categorySelect.value;
 
     if (!accountCategory.trim()) {
-         message.textContent = "Please enter account category.";
+         message.textContent = t("enter_account_category");
          return;
     }
 
@@ -8215,6 +8216,7 @@ const translations = {
         account_type: "Account Type",
         account_category: "Account Category",
         other: "Other",
+        enter_account_category: "Enter account category",
         add_mt5_account: "Add MT5 Account",
         my_strategies: "My Strategies",
         available_expert_advisors: "Available Expert Advisors",
@@ -8460,6 +8462,7 @@ const translations = {
         account_type: "Type de compte",
         account_category: "Catégorie de compte",
         other: "Autre",
+        enter_account_category: "Saisissez la catégorie du compte",
         add_mt5_account: "Ajouter un compte MT5",
         my_strategies: "Mes stratégies",
         available_expert_advisors: "Expert Advisors disponibles",
@@ -8705,6 +8708,7 @@ const translations = {
         account_type: "Aina ya Akaunti",
         account_category: "Kategoria ya Akaunti",
         other: "Nyingine",
+        enter_account_category: "Weka aina ya akaunti",
         add_mt5_account: "Ongeza Akaunti ya MT5",
         my_strategies: "Mikakati Yangu",
         available_expert_advisors: "Expert Advisors Wanaopatikana",
@@ -8949,7 +8953,8 @@ const translations = {
         enter_mt5_account_number: "Injiza nimero ya konti yawe ya MT5",
         account_type: "Ubwoko bwa Konti",
         account_category: "Icyiciro cya Konti",
-        other: "Ikindi",
+        other: "Ikindi cyiciro",
+        enter_account_category: "Andika icyiciro cya konti",
         add_mt5_account: "Ongeraho Konti ya MT5",
         my_strategies: "Ingamba Zanjye",
         available_expert_advisors: "Expert Advisors Zihari",
@@ -9195,6 +9200,7 @@ const translations = {
         account_type: "Tipo de cuenta",
         account_category: "Categoría de cuenta",
         other: "Otro",
+        enter_account_category: "Ingrese la categoría de la cuenta",
         add_mt5_account: "Añadir cuenta MT5",
         my_strategies: "Mis estrategias",
         available_expert_advisors: "Expert Advisors disponibles",
@@ -9440,6 +9446,7 @@ const translations = {
         account_type: "نوع الحساب",
         account_category: "فئة الحساب",
         other: "أخرى",
+        enter_account_category: "أدخل فئة الحساب",
         add_mt5_account: "إضافة حساب MT5",
         my_strategies: "استراتيجياتي",
         available_expert_advisors: "مستشارو الخبراء المتاحون",
@@ -9685,6 +9692,7 @@ const translations = {
         account_type: "账户类型",
         account_category: "账户类别",
         other: "其他",
+        enter_account_category: "输入账户类别",
         add_mt5_account: "添加MT5账户",
         my_strategies: "我的策略",
         available_expert_advisors: "可用的EA交易顾问",
