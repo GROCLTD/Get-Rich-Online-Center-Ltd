@@ -11328,8 +11328,7 @@ async function loadClientDashboardOverview() {
                 .toUpperCase();
 
         brokerName.textContent =
-            (selectedAccount.broker || t("mt5_broker")) + " - MT5";
-
+        selectedAccount?.broker || "—";
 
         const category =
             (selectedAccount.account_category || "")
