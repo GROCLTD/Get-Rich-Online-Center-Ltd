@@ -1357,7 +1357,6 @@ footer {
    width: max-content;
    max-width: 100%;
    display: inline-block;
-   padding-inline: 10px;
    border-radius: 4px;
    font-size: 12px;
    font-weight: 700;
@@ -2921,24 +2920,6 @@ ACCOUNT DETAILS
 }
 
 
-#sheet_strategies #ea_strategy_selector::before {
-    content: "Expert Advisor";
-    display: block;
-    margin: 10px 0 5px;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: left;
-}
-
-#sheet_strategies #ea_account_selector::before {
-    content: "MT5 Account";
-    display: block;
-    margin: 10px 0 5px;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: left;
-}
-
 #sheet_strategies #ea_account_selector p {
     margin: 0 0 10px;
     font-size: 13px;
@@ -2988,7 +2969,14 @@ ACCOUNT DETAILS
 }
 
 
-
+#sheet_strategies #ea_strategy_selector > label,
+#sheet_strategies #ea_account_selector > label {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
 
 /* ========================================
    STRATEGY SECTION HEADINGS
@@ -4811,10 +4799,15 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
            </p>
 
            <div id="ea_strategy_selector">
+
+               <label data-i18n="expert_advisor">
+                   Expert Advisor
+               </label>
+
                <div class="custom-select-wrapper">
                    <select id="ea_strategy_select">
                        <option value="" data-i18n="select_strategy">
-                               Select Strategy
+                           Select Strategy
                        </option>
                    </select>
 
@@ -4828,15 +4821,19 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                    </span>
                </div>
            </div>
-          
+
            <div id="ea_selected_strategy"></div>
 
            <div id="ea_account_selector">
-               <div class="custom-select-wrapper">
 
+               <label data-i18n="mt5_account">
+                   MT5 Account
+               </label>
+
+               <div class="custom-select-wrapper">
                    <select id="ea_selected_account">
                        <option value="" data-i18n="select_mt5_account">
-                               Select MT5 Account
+                Select MT5 Account
                        </option>
                    </select>
 
@@ -4848,7 +4845,6 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                                  stroke-linejoin="round"/>
                        </svg>
                    </span>
-
                </div>
            </div>
 
