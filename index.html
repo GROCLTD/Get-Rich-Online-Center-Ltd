@@ -1402,9 +1402,10 @@ MY TRADING ACCOUNTS HEADING
 
 /* MT5 ACCOUNT SELECTOR */
 .mt5-account-selector {
-    width: auto;
+    width: max-content;
     min-width: 0;
-    max-width: 150px;
+    max-width: min(150px, 45vw);
+    flex-shrink: 1;
     padding: 2px;
     border-radius: 5px;
     border: 1px solid #164e63 !important;
@@ -1413,6 +1414,7 @@ MY TRADING ACCOUNTS HEADING
     font-size: 13px;
     font-weight: 600;
     outline: none;
+    box-sizing: border-box;
 }
 
    
@@ -1649,9 +1651,10 @@ MY TRADING ACCOUNTS HEADING
    EA PERIOD SELECTOR
 ======================================== */
 .performance-period-selector {
-    width: auto;
+    width: max-content;
     min-width: 0;
-    max-width: 150px;
+    max-width: min(150px, 45vw);
+    flex-shrink: 1;
     padding: 2px;
     border: 1px solid rgba(128,145,165,.25);
     border-radius: 5px;
@@ -1660,7 +1663,9 @@ MY TRADING ACCOUNTS HEADING
     font-size: 12px;
     font-weight: 600;
     outline: none;
+    box-sizing: border-box;
 }
+   
 
 /* CUSTOM PERIOD BOX */
 .performance-custom-period {
