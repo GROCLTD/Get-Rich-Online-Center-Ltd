@@ -25,10 +25,6 @@ body {
     background: Canvas;
     color-scheme: light dark;
 }
-
-#overview_mt5_account_card[hidden] {
-    display: none !important;
-}
    
 /* HOME FIRST SECTION */
 .home-section:first-of-type {
@@ -11326,16 +11322,28 @@ async function loadClientDashboardOverview() {
 
             selector.hidden = true;
 
-            accountCard.hidden = true;
+            accountCard.hidden = false;
 
             emptyMessage.hidden = false;
+
+            brokerIcon.textContent = "MT5";
+            brokerName.textContent = "—";
+            accountType.textContent = "—";
+            accountInfo.textContent = "#— · —";
+            accountStatus.textContent = "—";
+            balanceValue.textContent = "—";
+
+            accountStatus.classList.remove(
+                "status-pending",
+                "status-approved",
+                "status-rejected"
+            );
 
             if (message) {
                 message.hidden = true;
             }
 
             await loadClientPerformanceAccountStats(userId);
-
             await loadClientPerformanceHistory(userId);
 
             return;
