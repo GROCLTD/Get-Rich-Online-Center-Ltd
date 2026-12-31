@@ -11322,28 +11322,16 @@ async function loadClientDashboardOverview() {
 
             selector.hidden = true;
 
-            accountCard.hidden = false;
+            accountCard.hidden = true;
 
             emptyMessage.hidden = false;
-
-            brokerIcon.textContent = "MT5";
-            brokerName.textContent = "—";
-            accountType.textContent = "—";
-            accountInfo.textContent = "#— · —";
-            accountStatus.textContent = "—";
-            balanceValue.textContent = "—";
-
-            accountStatus.classList.remove(
-                "status-pending",
-                "status-approved",
-                "status-rejected"
-            );
 
             if (message) {
                 message.hidden = true;
             }
 
             await loadClientPerformanceAccountStats(userId);
+
             await loadClientPerformanceHistory(userId);
 
             return;
