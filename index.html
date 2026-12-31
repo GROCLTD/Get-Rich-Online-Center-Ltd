@@ -1402,7 +1402,7 @@ MY TRADING ACCOUNTS HEADING
 
 /* MT5 ACCOUNT SELECTOR */
 .mt5-account-selector {
-    width: max-content;
+    width: auto;
     min-width: 0;
     max-width: min(150px, 45vw);
     flex-shrink: 1;
@@ -1651,7 +1651,7 @@ MY TRADING ACCOUNTS HEADING
    EA PERIOD SELECTOR
 ======================================== */
 .performance-period-selector {
-    width: max-content;
+    width: auto;
     min-width: 0;
     max-width: min(150px, 45vw);
     flex-shrink: 1;
@@ -11091,6 +11091,56 @@ async function loadClientPerformanceAccountStats(userId) {
 }
 
 
+
+// ========================================
+// FIT SELECT TO SELECTED OPTION
+// ========================================
+function fitSelectToSelectedOption(select) {
+
+    if (!select) return;
+
+    const updateWidth = () => {
+
+        const option = select.options[select.selectedIndex];
+
+        if (!option) return;
+
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        const style = getComputedStyle(select);
+
+        context.font = style.font;
+
+        const textWidth =
+            context.measureText(option.textContent.trim()).width;
+
+        const extraWidth =
+            parseFloat(style.paddingLeft) +
+            parseFloat(style.paddingRight) +
+            parseFloat(style.borderLeftWidth) +
+            parseFloat(style.borderRightWidth) +
+            30;
+
+        const maxWidth = parseFloat(style.maxWidth);
+
+        const requiredWidth = textWidth + extraWidth;
+
+        select.style.width =
+            Math.min(requiredWidth, maxWidth || requiredWidth) + "px";
+    };
+
+    updateWidth();
+
+    if (select.dataset.widthBound !== "true") {
+
+        select.addEventListener("change", updateWidth);
+
+        select.dataset.widthBound = "true";
+    }
+}
+
+   
 // ========================================
 // LOAD CLIENT DASHBOARD OVERVIEW
 // ========================================
@@ -11333,6 +11383,8 @@ async function loadClientDashboardOverview() {
         });
 
         selector.value = selectedAccount.id;
+
+        fitSelectToSelectedOption(selector);
 
 
         // ========================================
@@ -11589,6 +11641,8 @@ async function loadClientPerformanceHistory(userId) {
         localStorage.getItem(periodStorageKey);
 
     periodSelect.value = savedPeriod || "today";
+
+    fitSelectToSelectedOption(periodSelect);
 
 
     // RESTORE CUSTOM DATES
