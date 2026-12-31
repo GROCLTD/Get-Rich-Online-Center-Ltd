@@ -1349,37 +1349,6 @@ footer {
     opacity: .72;
 }
 
-/* STATUS */
-.dashboard-overview-status {
-   margin-top: auto;
-   align-self: flex-start;
-   white-space: nowrap;
-   width: max-content;
-   max-width: 100%;
-   display: inline-block;
-   border-radius: 4px;
-   font-size: 12px;
-   font-weight: 700;
-   box-sizing: border-box;
-}
-   
-/* PENDING */
-.dashboard-overview-status.status-pending {
-    background: #fef3c7 !important;
-    color: #92400e !important;
-}
-
-/* APPROVED */
-.dashboard-overview-status.status-approved {
-    background: #dcfce7 !important;
-    color: #166534 !important;
-}
-
-/* REJECTED */
-.dashboard-overview-status.status-rejected {
-    background: #fee2e2 !important;
-    color: #991b1b !important;
-}
 
 /* MT5 ACCOUNT CARD */
 .mt5-account-card {
@@ -1549,17 +1518,41 @@ MY TRADING ACCOUNTS HEADING
     text-overflow: clip;
 }
 
-.mt5-account-right .dashboard-overview-status {
-    margin-top: auto;
-    margin-left: 0;
-    padding-inline: 5px;
-    align-self: flex-start;
-    white-space: nowrap;
-    width: max-content;
-    max-width: 100%;
+
+/* STATUS */
+.dashboard-overview-status {
+   margin-top: auto;
+   align-self: stretch;
+   white-space: nowrap;
+   width: max-content;
+   max-width: 100%;
+   display: inline-block;
+   border-radius: 4px;
+   font-size: 12px;
+   padding-inline: 10px;
+   font-weight: 700;
+   box-sizing: border-box;
+}
+   
+/* PENDING */
+.dashboard-overview-status.status-pending {
+    background: #fef3c7 !important;
+    color: #92400e !important;
 }
 
+/* APPROVED */
+.dashboard-overview-status.status-approved {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
 
+/* REJECTED */
+.dashboard-overview-status.status-rejected {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+   
 /* ========================================
    EA PERFORMANCE HEADER
 ======================================== */
