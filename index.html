@@ -6631,7 +6631,18 @@ async function deleteMT5Account(accountId) {
 
     message.textContent = t("mt5_account_removed_successfully");
 
+    // CLEAR DELETED ACCOUNT IF IT WAS SELECTED
+    const storageKey =
+        "selectedMT5Account_" + authData.user.id;
+
+    if (localStorage.getItem(storageKey) === accountId) {
+        localStorage.removeItem(storageKey);
+    }
+
+    // RELOAD ACCOUNTS AND HOME OVERVIEW
     await loadMT5Accounts();
+
+    await loadClientDashboardOverview();
 }
 
 
