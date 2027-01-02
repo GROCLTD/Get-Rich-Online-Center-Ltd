@@ -2322,41 +2322,6 @@ MY TRADING ACCOUNTS HEADING
     border-right: 1px solid rgba(255,255,255,.25);
 }
 
-@keyframes buttonSpinner {
-    to {
-        transform: rotate(360deg);
-    }
-}
-   
-/* ========================================
-   PERFORMANCE LIVE SKELETON
-======================================== */
-.performance-live-skeleton {
-    display: inline-block;
-    min-width: 55px;
-    color: transparent !important;
-    background: linear-gradient(
-        90deg,
-        #e5e7eb 25%,
-        #f8fafc 50%,
-        #e5e7eb 75%
-    );
-    background-size: 200% 100%;
-    border-radius: 4px;
-    animation: performanceSkeleton 1.4s ease infinite;
-    user-select: none;
-}
-
-@keyframes performanceSkeleton {
-    0% {
-        background-position: 200% 0;
-    }
-
-    100% {
-        background-position: -200% 0;
-    }
-}
-
 
 /* ========================================
    MT5 SECURITY CARD
@@ -3220,6 +3185,63 @@ ACCOUNT DETAILS
     align-items: center;
     justify-content: center;
     pointer-events: none;
+}
+
+
+
+/* ========================================
+   GLOBAL CARD-LEVEL SKELETON LOADING
+======================================== */
+[data-live-card] {
+    position: relative;
+}
+
+[data-live-card][data-live-loading="true"] {
+    overflow: hidden;
+    isolation: isolate;
+    pointer-events: none;
+    min-height: 110px;
+}
+
+[data-live-card][data-live-loading="true"] > * {
+    visibility: hidden !important;
+}
+
+[data-live-card][data-live-loading="true"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 90;
+    border-radius: inherit;
+    background:
+        linear-gradient(rgba(148,163,184,.28), rgba(148,163,184,.28)) 6% 18% / 48% 12px,
+        linear-gradient(rgba(148,163,184,.24), rgba(148,163,184,.24)) 6% 43% / 86% 16px,
+        linear-gradient(rgba(148,163,184,.22), rgba(148,163,184,.22)) 6% 67% / 58% 12px,
+        linear-gradient(rgba(148,163,184,.20), rgba(148,163,184,.20)) 6% 87% / 36% 12px,
+        rgba(100,116,139,.12);
+    background-repeat: no-repeat;
+}
+
+[data-live-card][data-live-loading="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 91;
+    border: 1px solid rgba(148,163,184,.12);
+    border-radius: inherit;
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255,255,255,.12) 48%,
+        transparent 72%
+    );
+    background-size: 220% 100%;
+    animation: globalCardShimmer 1.45s ease-in-out infinite;
+}
+
+@keyframes globalCardShimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -20% 0; }
 }
 
 
@@ -5901,6 +5923,95 @@ const LiveData = (() => {
     const activeLoads = new Map();
     const channels = new Map();
 
+    const cardLoadStates = new WeakMap();
+
+    // RESOLVE CARD ELEMENTS
+    function resolveCards(target) {
+        if (!target) return [];
+
+        if (typeof target === "string") {
+            return [...document.querySelectorAll(target)];
+        }
+
+        if (target instanceof Element) return [target];
+
+        if (Array.isArray(target)) return target.filter(Boolean);
+
+        return [];
+    }
+
+    // START FULL CARD LOADING
+    function beginCardLoad(target, volatile = true) {
+        const cards = resolveCards(target);
+
+        cards.forEach(card => {
+            card.dataset.liveCard = "true";
+
+            if (volatile) {
+                card.dataset.liveVolatile = "true";
+            }
+
+            let state = cardLoadStates.get(card);
+
+            if (!state) {
+                state = { pending: 0, hideTimer: null };
+                cardLoadStates.set(card, state);
+            }
+
+            if (state.hideTimer) {
+                clearTimeout(state.hideTimer);
+                state.hideTimer = null;
+            }
+
+            state.pending++;
+
+            if (
+                card.dataset.liveReady !== "true" ||
+                !navigator.onLine
+            ) {
+                card.dataset.liveLoading = "true";
+                card.setAttribute("aria-busy", "true");
+            }
+        });
+
+        return cards;
+    }
+
+    // FINISH FULL CARD LOADING
+    function finishCardLoad(cards) {
+        cards.forEach(card => {
+            const state = cardLoadStates.get(card);
+
+            if (!state) return;
+
+            state.pending = Math.max(0, state.pending - 1);
+
+            if (state.pending === 0) {
+                state.hideTimer = setTimeout(() => {
+                    state.hideTimer = null;
+
+                    if (state.pending !== 0 || !navigator.onLine) return;
+
+                    card.dataset.liveReady = "true";
+                    delete card.dataset.liveLoading;
+                    card.removeAttribute("aria-busy");
+
+                }, 160);
+            }
+        });
+    }
+
+    // SHOW SKELETON WHEN INTERNET DISCONNECTS
+    window.addEventListener("offline", () => {
+        document.querySelectorAll(
+            '[data-live-card][data-live-volatile="true"]'
+        ).forEach(card => {
+            card.dataset.liveLoading = "true";
+            card.setAttribute("aria-busy", "true");
+        });
+    });
+
+   
     // WAIT UNTIL INTERNET RETURNS
     function waitForNetwork() {
         return new Promise(resolve => {
@@ -5966,6 +6077,11 @@ const LiveData = (() => {
         if (activeLoads.has(key)) {
             return activeLoads.get(key);
         }
+
+        const loadingCards = beginCardLoad(
+            options.card,
+            options.volatile !== false
+        );
 
         const task = (async () => {
 
@@ -6033,6 +6149,7 @@ const LiveData = (() => {
 
             } finally {
 
+                finishCardLoad(loadingCards);
                 activeLoads.delete(key);
 
             }
