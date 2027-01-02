@@ -12216,14 +12216,17 @@ async function loadClientPerformanceHistory(userId) {
 
         try {
 
-            const { data: account, error: accountError } = await db
-                .from("mt5_accounts")
-                .select("account_currency, starting_balance")
-                .eq("id", accountId)
-                .eq("client_id", userId)
-                .maybeSingle();
-
-            if (accountError) throw accountError;
+            const account = await LiveData.run(
+                "performance-starting-balance-" + accountId,
+                {
+                    load: async () => await db
+                        .from("mt5_accounts")
+                        .select("account_currency, starting_balance")
+                        .eq("id", accountId)
+                        .eq("client_id", userId)
+                        .maybeSingle()
+                }
+            );
 
             const currencyCode =
                 (account?.account_currency || "USD").toUpperCase();
