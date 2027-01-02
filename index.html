@@ -11599,9 +11599,28 @@ async function loadClientPerformanceAccountStats(userId) {
         const accountId = localStorage.getItem(storageKey);
 
         if (!accountId) {
+
             balanceEl.textContent = "0.00";
             equityEl.textContent = "0.00";
+
+            balanceEl.classList.remove("performance-live-skeleton");
+            equityEl.classList.remove("performance-live-skeleton");
+
+            balanceEl.dataset.liveLoaded = "true";
+            equityEl.dataset.liveLoaded = "true";
+
             return;
+        }
+
+        // Show skeleton only for first load or account change.
+        if (
+            balanceEl.dataset.accountId !== accountId ||
+            balanceEl.dataset.liveLoaded !== "true"
+        ) {
+
+            balanceEl.classList.add("performance-live-skeleton");
+            equityEl.classList.add("performance-live-skeleton");
+
         }
 
         const account = await LiveData.run(
@@ -11623,10 +11642,18 @@ async function loadClientPerformanceAccountStats(userId) {
         );
 
         if (!account) {
+
             localStorage.removeItem(storageKey);
 
             balanceEl.textContent = "0.00";
             equityEl.textContent = "0.00";
+
+            balanceEl.classList.remove("performance-live-skeleton");
+            equityEl.classList.remove("performance-live-skeleton");
+
+            balanceEl.dataset.liveLoaded = "true";
+            equityEl.dataset.liveLoaded = "true";
+
             return;
         }
 
@@ -11656,16 +11683,26 @@ async function loadClientPerformanceAccountStats(userId) {
 
         balanceEl.textContent =
             currency + " " + formatter(account.balance);
+
         equityEl.textContent =
             currency + " " + formatter(account.equity);
 
-        } catch (error) {
+        balanceEl.classList.remove("performance-live-skeleton");
+        equityEl.classList.remove("performance-live-skeleton");
+
+        balanceEl.dataset.liveLoaded = "true";
+        equityEl.dataset.liveLoaded = "true";
+        balanceEl.dataset.accountId = accountId;
+        equityEl.dataset.accountId = accountId;
+
+    } catch (error) {
 
         console.error("EA PERFORMANCE ACCOUNT ERROR:", error);
 
     }
 }
 
+        
 
 
 // ========================================
@@ -11818,12 +11855,39 @@ async function loadClientDashboardOverview() {
             onChange: () => loadClientDashboardOverview()
         });
 
-        // Refresh trade-based performance when the bridge writes new history.
+        // ========================================
+        // LIVE PERFORMANCE UPDATES
+        // ========================================
+       
+        // MT5 account changes: Balance, Equity and Profit.
+        LiveData.watch({
+            key: "dashboard-performance-accounts-" + userId,
+            table: "mt5_accounts",
+            filter: "client_id=eq." + userId,
+
+            onChange: async () => {
+
+                await loadClientPerformanceAccountStats(userId);
+
+                await loadClientPerformanceHistory(userId);
+
+            }
+        });
+
+
+        // Trade history changes: Profit and Profit %.
         LiveData.watch({
             key: "dashboard-trade-history-" + userId,
             table: "mt5_trade_history",
             filter: "client_id=eq." + userId,
-            onChange: () => loadClientPerformanceHistory(userId)
+
+            onChange: async () => {
+
+                await loadClientPerformanceAccountStats(userId);
+
+                await loadClientPerformanceHistory(userId);
+
+            }
         });
 
 
@@ -12255,6 +12319,20 @@ async function loadClientPerformanceHistory(userId) {
     );
 
 
+    // ========================================
+    // PERFORMANCE LOADING STATE
+    // ========================================
+    if (
+        profitEl.dataset.accountId !== accountId ||
+        profitEl.dataset.liveLoaded !== "true"
+    ) {
+
+        profitEl.classList.add("performance-live-skeleton");
+        percentEl.classList.add("performance-live-skeleton");
+
+    }
+
+   
     // ========================================
     // PERFORMANCE STORAGE KEYS PER ACCOUNT
     // ========================================
@@ -12736,8 +12814,13 @@ async function loadClientPerformanceHistory(userId) {
     if (!accountId) {
 
         profitEl.textContent = currency + " 0.00";
-
         percentEl.textContent = "(0.00%)";
+
+        profitEl.classList.remove("performance-live-skeleton");
+        percentEl.classList.remove("performance-live-skeleton");
+
+        profitEl.dataset.liveLoaded = "true";
+        percentEl.dataset.liveLoaded = "true";
 
         return;
 
@@ -12765,6 +12848,16 @@ async function loadClientPerformanceHistory(userId) {
         );
 
 
+        // REMOVE SKELETON AFTER FRESH DATA ARRIVES
+        profitEl.classList.remove("performance-live-skeleton");
+        percentEl.classList.remove("performance-live-skeleton");
+
+        profitEl.dataset.liveLoaded = "true";
+        percentEl.dataset.liveLoaded = "true";
+
+        profitEl.dataset.accountId = accountId;
+        percentEl.dataset.accountId = accountId;
+       
         // ========================================
         // CALCULATE TOTAL PROFIT
         // ========================================
@@ -12859,7 +12952,10 @@ async function loadClientPerformanceHistory(userId) {
         }
 
 
-    } catch (error) {
+        } catch (error) {
+
+        profitEl.classList.remove("performance-live-skeleton");
+        percentEl.classList.remove("performance-live-skeleton");
 
         console.error(
             "EA PERFORMANCE HISTORY ERROR:",
