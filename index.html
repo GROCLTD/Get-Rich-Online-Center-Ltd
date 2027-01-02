@@ -6646,7 +6646,7 @@ async function loadMT5Accounts() {
         const money = value => {
 
             if (value === null || value === undefined) {
-                return t("mt5_not_connected");
+                return "—";
             }
 
             return currency + " " + Number(value).toFixed(2);
@@ -6674,7 +6674,7 @@ async function loadMT5Accounts() {
  
         const lastSync = account.last_sync_at
             ? new Date(account.last_sync_at).toLocaleString()
-            : t("mt5_not_synchronized");
+            : "—";
 
         details.append(
 
@@ -6692,19 +6692,19 @@ async function loadMT5Accounts() {
 
             createMT5AccountRow(
                 "balance",
-                t("balance"),
+                account.balance != null ? t("balance") : "",
                 money(account.balance)
             ),
 
             createMT5AccountRow(
                 "equity",
-                t("equity"),
+                account.equity != null ? t("equity") : "",
                 money(account.equity)
             ),
 
             createMT5AccountRow(
                 "margin",
-                t("mt5_free_margin"),
+                account.free_margin != null ? t("mt5_free_margin") : "",
                 money(account.free_margin)
             ),
 
@@ -6716,7 +6716,7 @@ async function loadMT5Accounts() {
 
             createMT5AccountRow(
                 "clock",
-                t("mt5_last_sync"),
+                account.last_sync_at ? t("mt5_last_sync") : "",
                 lastSync
             )
 
@@ -8777,8 +8777,6 @@ const translations = {
         mt5_could_not_add_account: "Could not add account. Please try again.",
         mt5_account_submitted: "MT5 account submitted. Verification is pending.",
         mt5_no_accounts_yet: "No MT5 accounts yet. Add your first MT5 account to get started.",
-        mt5_not_connected: "Not connected",
-        mt5_not_synchronized: "Not synchronized",
         mt5_delete_account_title: "Delete MT5 Account?",
         mt5_delete_account_confirm: "Are you sure you want to delete this MT5 account?",
         mt5_delete_account: "Delete Account",
@@ -9026,8 +9024,6 @@ const translations = {
         mt5_could_not_add_account: "Impossible d'ajouter le compte. Veuillez réessayer.",
         mt5_account_submitted: "Compte MT5 envoyé. La vérification est en attente.",
         mt5_no_accounts_yet: "Vous n'avez pas encore de compte MT5. Ajoutez votre premier compte MT5 pour commencer.",
-        mt5_not_connected: "Non connecté",
-        mt5_not_synchronized: "Non synchronisé",
         mt5_delete_account_title: "Supprimer le compte MT5 ?",
         mt5_delete_account_confirm: "Voulez-vous vraiment supprimer ce compte MT5 ?",
         mt5_delete_account: "Supprimer le compte",
@@ -9275,8 +9271,6 @@ const translations = {
         mt5_could_not_add_account: "Imeshindwa kuongeza akaunti. Tafadhali jaribu tena.",
         mt5_account_submitted: "Akaunti ya MT5 imetumwa. Uthibitishaji unasubiri.",
         mt5_no_accounts_yet: "Bado huna akaunti ya MT5. Ongeza akaunti yako ya kwanza ya MT5 ili kuanza.",
-        mt5_not_connected: "Haijaunganishwa",
-        mt5_not_synchronized: "Haijasawazishwa",
         mt5_delete_account_title: "Ufute Akaunti ya MT5?",
         mt5_delete_account_confirm: "Una uhakika unataka kufuta akaunti hii ya MT5?",
         mt5_delete_account: "Futa Akaunti",
@@ -9524,8 +9518,6 @@ const translations = {
         mt5_could_not_add_account: "Ntibyashobotse kongeraho konti. Ongera ugerageze.",
         mt5_account_submitted: "Konti ya MT5 yoherejwe. Igenzura riracyategerejwe.",
         mt5_no_accounts_yet: "Nta konti ya MT5 uragira. Ongeraho konti yawe ya mbere ya MT5 kugira ngo utangire.",
-        mt5_not_connected: "Ntabwo ihujwe",
-        mt5_not_synchronized: "Ntabwo yahujwe n'igihe cya nyuma",
         mt5_delete_account_title: "Urifuza gusiba konti ya MT5?",
         mt5_delete_account_confirm: "Uremeza ko ushaka gusiba iyi konti ya MT5?",
         mt5_delete_account: "Siba Konti",
@@ -9773,8 +9765,6 @@ const translations = {
         mt5_could_not_add_account: "No se pudo añadir la cuenta. Inténtalo de nuevo.",
         mt5_account_submitted: "Cuenta MT5 enviada. La verificación está pendiente.",
         mt5_no_accounts_yet: "Aún no tienes cuentas MT5. Añade tu primera cuenta MT5 para comenzar.",
-        mt5_not_connected: "No conectado",
-        mt5_not_synchronized: "No sincronizado",
         mt5_delete_account_title: "¿Eliminar cuenta MT5?",
         mt5_delete_account_confirm: "¿Estás seguro de que deseas eliminar esta cuenta MT5?",
         mt5_delete_account: "Eliminar cuenta",
@@ -10022,8 +10012,6 @@ const translations = {
         mt5_could_not_add_account: "تعذرت إضافة الحساب. يرجى المحاولة مرة أخرى.",
         mt5_account_submitted: "تم إرسال حساب MT5. التحقق قيد الانتظار.",
         mt5_no_accounts_yet: "ليس لديك حسابات MT5 حتى الآن. أضف حساب MT5 الأول للبدء.",
-        mt5_not_connected: "غير متصل",
-        mt5_not_synchronized: "غير متزامن",
         mt5_delete_account_title: "هل تريد حذف حساب MT5؟",
         mt5_delete_account_confirm: "هل أنت متأكد أنك تريد حذف حساب MT5 هذا؟",
         mt5_delete_account: "حذف الحساب",
@@ -10271,8 +10259,6 @@ const translations = {
         mt5_could_not_add_account: "无法添加账户。请重试。",
         mt5_account_submitted: "MT5 账户已提交，等待验证。",
         mt5_no_accounts_yet: "您还没有 MT5 账户。添加您的第一个 MT5 账户以开始使用。",
-        mt5_not_connected: "未连接",
-        mt5_not_synchronized: "未同步",
         mt5_delete_account_title: "确定删除 MT5 账户吗？",
         mt5_delete_account_confirm: "您确定要删除此 MT5 账户吗？",
         mt5_delete_account: "删除账户",
