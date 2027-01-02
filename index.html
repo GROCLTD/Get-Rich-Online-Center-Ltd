@@ -12653,22 +12653,20 @@ async function loadClientPerformanceHistory(userId) {
     // ========================================
     try {
 
-        const { data, error } = await db
-
-            .from("mt5_trade_history")
-
-            .select("profit, swap, commission")
-
-            .eq("client_id", userId)
-
-            .eq("mt5_account_id", accountId)
-
-            .gte("close_time", startDate.toISOString())
-
-            .lt("close_time", endDate.toISOString());
-
-
-        if (error) throw error;
+        const data = await LiveData.run(
+            "performance-trades-" + accountId + "-" +
+            period + "-" + startDate.toISOString() + "-" +
+            endDate.toISOString(),
+            {
+                load: async () => await db
+                    .from("mt5_trade_history")
+                    .select("profit, swap, commission")
+                    .eq("client_id", userId)
+                    .eq("mt5_account_id", accountId)
+                    .gte("close_time", startDate.toISOString())
+                    .lt("close_time", endDate.toISOString())
+            }
+        );
 
 
         // ========================================
@@ -13614,6 +13612,9 @@ async function logout() {
         return;
     }
 
+    // STOP LIVE SUBSCRIPTIONS AND POLLING
+    await LiveData.stopAll();
+   
     // CLEAR SAVED PAGE
     sessionStorage.removeItem("activePage");
     sessionStorage.removeItem("activeHeader");
