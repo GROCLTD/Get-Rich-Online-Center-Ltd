@@ -1799,9 +1799,9 @@ MY TRADING ACCOUNTS HEADING
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    min-height: 20px;
-    padding: 0 10px;
+    gap: 9px;
+    min-height: 38px;
+    padding: 0 18px;
     border: 0;
     border-radius: 8px;
     background: #0867F5;
@@ -4529,14 +4529,15 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                    </svg>
                </div>
 
-               <h4>No Trading Account Yet</h4>
+               <h4 data-i18n="no_mt5_accounts_yet">No Trading Account Yet</h4>
 
-               <p>Add an MT5 account to start tracking your trading performance.</p>
+               <p data-i18n="performance_empty_description">
+                  Add an MT5 account to start tracking your trading performance.</p>
 
                <button type="button" class="performance-empty-button"
-                       onclick="openMT5AccountForm()"
+                       onclick="openMT5AccountForm()">
                    <span aria-hidden="true">＋</span>
-                   Add MT5 Account
+                   <span data-i18n="add_mt5_account">Add MT5 Account</span>
                </button>
            </div>
            
@@ -8790,6 +8791,7 @@ const translations = {
         home_could_not_load_dashboard: "Could not load dashboard information.",
         performance_select_dates: "Select dates",
         performance_invalid_dates: "Invalid dates",
+        performance_empty_description: "Add an MT5 account to start tracking your trading performance.",
         ea_select_strategy: "Select Strategy",
         ea_select_mt5_account: "Select MT5 Account",
         ea_no_approved_mt5_account: "No approved MT5 account found. Add and verify your account first.",
@@ -9038,6 +9040,7 @@ const translations = {
         home_could_not_load_dashboard: "Impossible de charger les informations du tableau de bord.",
         performance_select_dates: "Sélectionnez les dates",
         performance_invalid_dates: "Dates non valides",
+        performance_empty_description: "Ajoutez un compte MT5 pour commencer à suivre vos performances de trading.",
         ea_select_strategy: "Sélectionner une stratégie",
         ea_select_mt5_account: "Sélectionner un compte MT5",
         ea_no_approved_mt5_account: "Aucun compte MT5 approuvé trouvé. Ajoutez et faites vérifier votre compte d'abord.",
@@ -9286,6 +9289,7 @@ const translations = {
         home_could_not_load_dashboard: "Imeshindikana kupakia taarifa za dashibodi.",
         performance_select_dates: "Chagua tarehe",
         performance_invalid_dates: "Tarehe si sahihi",
+        performance_empty_description: "Ongeza akaunti ya MT5 ili uanze kufuatilia utendaji wako wa biashara.",
         ea_select_strategy: "Chagua Mkakati",
         ea_select_mt5_account: "Chagua Akaunti ya MT5",
         ea_no_approved_mt5_account: "Hakuna akaunti ya MT5 iliyoidhinishwa iliyopatikana. Ongeza akaunti yako na ukamilishe uthibitishaji kwanza.",
@@ -9534,6 +9538,7 @@ const translations = {
         home_could_not_load_dashboard: "Ntibyashobotse gufungura amakuru ya dashboard.",
         performance_select_dates: "Hitamo amatariki",
         performance_invalid_dates: "Amatariki ntiyemewe",
+        performance_empty_description: "Ongeraho konti ya MT5 kugira ngo utangire gukurikirana imikorere y'ubucuruzi bwawe.",
         ea_select_strategy: "Hitamo Strategy",
         ea_select_mt5_account: "Hitamo Konti ya MT5",
         ea_no_approved_mt5_account: "Nta konti ya MT5 yemejwe yabonetse. Banza wongereho konti yawe kandi uyemeze.",
@@ -9782,6 +9787,7 @@ const translations = {
         home_could_not_load_dashboard: "No se pudo cargar la información del panel.",
         performance_select_dates: "Selecciona las fechas",
         performance_invalid_dates: "Fechas no válidas",
+        performance_empty_description: "Añade una cuenta MT5 para empezar a seguir el rendimiento de tus operaciones.",
         ea_select_strategy: "Seleccionar estrategia",
         ea_select_mt5_account: "Seleccionar cuenta MT5",
         ea_no_approved_mt5_account: "No se encontró ninguna cuenta MT5 aprobada. Añade y verifica tu cuenta primero.",
@@ -10030,6 +10036,7 @@ const translations = {
         home_could_not_load_dashboard: "تعذر تحميل معلومات لوحة التحكم.",
         performance_select_dates: "حدد التواريخ",
         performance_invalid_dates: "التواريخ غير صالحة",
+        performance_empty_description: "أضف حساب MT5 لبدء تتبع أداء تداولاتك.",
         ea_select_strategy: "اختر الاستراتيجية",
         ea_select_mt5_account: "اختر حساب MT5",
         ea_no_approved_mt5_account: "لم يتم العثور على حساب MT5 معتمد. أضف حسابك وأكمل التحقق منه أولاً.",
@@ -10278,6 +10285,7 @@ const translations = {
         home_could_not_load_dashboard: "无法加载仪表板信息。",
         performance_select_dates: "选择日期",
         performance_invalid_dates: "日期无效",
+        performance_empty_description: "添加 MT5 账户以开始跟踪您的交易表现。",
         ea_select_strategy: "选择策略",
         ea_select_mt5_account: "选择 MT5 账户",
         ea_no_approved_mt5_account: "未找到已批准的 MT5 账户。请先添加并验证您的账户。",
