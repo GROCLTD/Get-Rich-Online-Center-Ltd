@@ -6010,7 +6010,9 @@ const LiveData = (() => {
     }
 
 
+    // ========================================
     // SUPABASE REALTIME + POLLING FALLBACK
+    // ========================================
     function watch(options) {
 
         const {
@@ -6029,8 +6031,13 @@ const LiveData = (() => {
         let refreshTimer = null;
         let pollTimer = null;
         let stopped = false;
+        let realtimeConnected = false;
 
+        // ========================================
+        // NOTIFY DATA CHANGE
+        // ========================================
         const notifyChange = payload => {
+
             if (stopped || typeof onChange !== "function") return;
 
             if (refreshTimer) {
@@ -6038,14 +6045,51 @@ const LiveData = (() => {
             }
 
             refreshTimer = setTimeout(() => {
-                if (!stopped) onChange(payload || null);
+
+                if (!stopped) {
+                    onChange(payload || null);
+                }
+
             }, 350);
         };
 
+
+        // ========================================
+        // START POLLING FALLBACK
+        // ========================================
+        function startPolling() {
+
+            if (stopped || pollTimer) return;
+
+            pollTimer = setInterval(() => {
+
+                if (!navigator.onLine || stopped) return;
+
+                notifyChange(null);
+
+            }, interval);
+        }
+
+
+        // ========================================
+        // STOP POLLING
+        // ========================================
+        function stopPolling() {
+
+            if (pollTimer) {
+                clearInterval(pollTimer);
+                pollTimer = null;
+            }
+        }
+
+
+        // ========================================
+        // SUPABASE REALTIME
+        // ========================================
         const channel = db
             .channel("live-" + key)
             .on(
-                "postgres_changes",
+            "postgres_changes",
                 {
                     event,
                     schema: "public",
@@ -6055,38 +6099,82 @@ const LiveData = (() => {
                 notifyChange
             )
             .subscribe(status => {
-                if (
+
+                if (stopped) return;
+
+                if (status === "SUBSCRIBED") {
+
+                    realtimeConnected = true;
+
+                    // Realtime is working: stop polling.
+                    stopPolling();
+
+                    console.log(
+                        "Realtime connected:",
+                        key
+                    );
+
+                } else if (
                     status === "CHANNEL_ERROR" ||
                     status === "TIMED_OUT" ||
                     status === "CLOSED"
                 ) {
+
+                    realtimeConnected = false;
+
                     console.warn(
                         "Realtime unavailable; polling fallback active:",
                         key
                     );
+
+                    startPolling();
                 }
+
             });
 
-        pollTimer = setInterval(() => {
-            if (navigator.onLine && !stopped) {
-                notifyChange(null);
-            }
-        }, Math.max(5000, interval));
 
+        // ========================================
+        // HANDLE INTERNET CONNECTION
+        // ========================================
+        const handleOnline = () => {
+
+            if (stopped || realtimeConnected) return;
+
+            startPolling();
+        };
+
+        window.addEventListener("online", handleOnline);
+
+
+        // ========================================
+        // SUBSCRIPTION CONTROL
+        // ========================================
         const entry = {
-            channel,
-            stop: async () => {
-                stopped = true;
-            clearInterval(pollTimer);
 
-                if (refreshTimer) clearTimeout(refreshTimer);
+            channel,
+
+            stop: async () => {
+
+                stopped = true;
+
+                stopPolling();
+
+                if (refreshTimer) {
+                    clearTimeout(refreshTimer);
+                }
+
+                window.removeEventListener(
+                    "online",
+                    handleOnline
+                );
 
                 await db.removeChannel(channel);
             }
+
         };
 
         channels.set(key, entry);
-    
+
         return channel;
     }
 
