@@ -6692,19 +6692,19 @@ async function loadMT5Accounts() {
 
             createMT5AccountRow(
                 "balance",
-                account.balance != null ? t("balance") : "",
+                t("balance"),
                 money(account.balance)
             ),
 
             createMT5AccountRow(
                 "equity",
-                account.equity != null ? t("equity") : "",
+                t("equity"),
                 money(account.equity)
             ),
 
             createMT5AccountRow(
                 "margin",
-                account.free_margin != null ? t("mt5_free_margin") : "",
+                t("mt5_free_margin"),
                 money(account.free_margin)
             ),
 
@@ -6716,7 +6716,7 @@ async function loadMT5Accounts() {
 
             createMT5AccountRow(
                 "clock",
-                account.last_sync_at ? t("mt5_last_sync") : "",
+                t("mt5_last_sync"),
                 lastSync
             )
 
