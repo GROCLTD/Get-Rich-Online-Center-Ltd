@@ -2322,6 +2322,41 @@ MY TRADING ACCOUNTS HEADING
     border-right: 1px solid rgba(255,255,255,.25);
 }
 
+@keyframes buttonSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+   
+/* ========================================
+   PERFORMANCE LIVE SKELETON
+======================================== */
+.performance-live-skeleton {
+    display: inline-block;
+    min-width: 55px;
+    color: transparent !important;
+    background: linear-gradient(
+        90deg,
+        #e5e7eb 25%,
+        #f8fafc 50%,
+        #e5e7eb 75%
+    );
+    background-size: 200% 100%;
+    border-radius: 4px;
+    animation: performanceSkeleton 1.4s ease infinite;
+    user-select: none;
+}
+
+@keyframes performanceSkeleton {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
 
 /* ========================================
    MT5 SECURITY CARD
@@ -12317,8 +12352,7 @@ async function loadClientPerformanceHistory(userId) {
     const accountId = localStorage.getItem(
         "selectedMT5Account_" + userId
     );
-
-
+   
     // ========================================
     // PERFORMANCE LOADING STATE
     // ========================================
