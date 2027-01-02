@@ -6338,37 +6338,63 @@ async function loadMT5Accounts() {
         return;
     }
 
-    const { data: accounts, error } = await db
-        .from("mt5_accounts")
-        .select(`
-            id,
-            broker,
-            server,
-            account_login,
-            account_type,
-            account_category,
-            status,
-            balance,
-            equity,
-            free_margin,
-            account_currency,
-            connection_status,
-            last_sync_at,
-            verification_status,
-            verification_message,
-            verified_at,
-            last_verification_at,
-            created_at
-        `)
-        .eq("client_id", authData.user.id)
-        .is("deleted_at", null)
-        .order("created_at", { ascending: false });
+    // ========================================
+    // AUTOMATIC MT5 ACCOUNT UPDATES
+    // ========================================
+    LiveData.watch({
+        key: "mt5-accounts-" + authData.user.id,
+        table: "mt5_accounts",
+        filter: "client_id=eq." + authData.user.id,
 
-    if (error) {
-        console.error(error);
-        return;
+        onChange: () => {
+        if (window.mt5AccountsRefreshTimer) {
+            clearTimeout(window.mt5AccountsRefreshTimer);
+        }
+
+        window.mt5AccountsRefreshTimer = setTimeout(() => {
+            loadMT5Accounts();
+        }, 300);
     }
+    });
+   
 
+    // ========================================
+    // LOAD MT5 ACCOUNTS WITH LIVE DATA SYSTEM
+    // ========================================1
+    const accounts = await LiveData.run(
+        "mt5-accounts-" + authData.user.id,
+        {
+            load: async () => {
+
+                return await db
+                    .from("mt5_accounts")
+                    .select(`
+                        id,
+                        broker,
+                        server,
+                        account_login,
+                        account_type,
+                        account_category,
+                        status,
+                        balance,
+                        equity,
+                        free_margin,
+                        account_currency,
+                        connection_status,
+                        last_sync_at,
+                        verification_status,
+                        verification_message,
+                        verified_at,
+                        last_verification_at,
+                        created_at
+                    `)
+                    .eq("client_id", authData.user.id)
+                    .is("deleted_at", null)
+                    .order("created_at", { ascending: false });
+
+            }
+        }
+    );
 
     // CLEAR OLD CARDS
     list.replaceChildren();
