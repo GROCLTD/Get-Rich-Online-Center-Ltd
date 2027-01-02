@@ -1758,21 +1758,21 @@ MY TRADING ACCOUNTS HEADING
 }
 
 #performance_empty_state {
-    min-height: 185px;
+    min-height: 100px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 22px 14px;
+    padding: 20px 15px;
     box-sizing: border-box;
 }
 
 .performance-empty-icon {
-    width: 76px;
-    height: 76px;
+    width: 60px;
+    height: 60px;
     color: #258BFF;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .performance-empty-icon svg {
@@ -1783,13 +1783,13 @@ MY TRADING ACCOUNTS HEADING
 
 #performance_empty_state h4 {
     margin: 0 0 5px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
 }
 
 #performance_empty_state p {
-    max-width: 420px;
-    margin: 0 0 14px;
+    max-width: 400px;
+    margin: 0 0 15px;
     font-size: 12px;
     line-height: 1.5;
     opacity: .85;
@@ -1799,11 +1799,11 @@ MY TRADING ACCOUNTS HEADING
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    min-height: 38px;
-    padding: 0 18px;
+    gap: 5px;
+    min-height: 30px;
+    padding: 0 15px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #0867F5;
     color: #ffffff !important;
     font-size: 13px;
@@ -4534,7 +4534,7 @@ body.dashboard-theme-dark #dashboard_bottom_sheet select:-webkit-autofill {
                <p>Add an MT5 account to start tracking your trading performance.</p>
 
                <button type="button" class="performance-empty-button"
-                       onclick="showDashboardMainPage('trading_accounts')">
+                       onclick="openMT5AccountForm()"
                    <span aria-hidden="true">＋</span>
                    Add MT5 Account
                </button>
@@ -7770,6 +7770,26 @@ function showDashboardMainPage(page, button = null, fromHistory = false) {
     }
 }
 
+
+// ========================================
+// OPEN MT5 ACCOUNT FORM
+// ========================================
+function openMT5AccountForm() {
+
+    showDashboardMainPage("trading_accounts");
+
+    const accountForm =
+        document.querySelector("#sheet_trading_accounts .mt5-add-account-card");
+
+    if (accountForm) {
+        accountForm.open = true;
+
+        accountForm.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
 
 
 // ========================================
