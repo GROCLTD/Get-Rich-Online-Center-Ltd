@@ -1758,19 +1758,19 @@ MY TRADING ACCOUNTS HEADING
 }
 
 #performance_empty_state {
-    min-height: 100px;
+    min-height: 50px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 20px 15px;
+    padding: 10px;
     box-sizing: border-box;
 }
 
 .performance-empty-icon {
-    width: 60px;
-    height: 60px;
+    width: 65px;
+    height: 65px;
     color: #258BFF;
     margin-bottom: 10px;
 }
@@ -1800,10 +1800,10 @@ MY TRADING ACCOUNTS HEADING
     align-items: center;
     justify-content: center;
     gap: 5px;
-    min-height: 30px;
-    padding: 0 15px;
+    min-height: 20px;
+    padding: 0 10px;
     border: 0;
-    border-radius: 10px;
+    border-radius: 8px;
     background: #0867F5;
     color: #ffffff !important;
     font-size: 13px;
@@ -5843,6 +5843,223 @@ const db = supabase.createClient(
     SUPABASE_URL,  
     SUPABASE_PUBLISHABLE_KEY  
 );  
+
+
+
+// ========================================
+// REUSABLE LIVE DATA SYSTEM
+// ========================================
+const LiveData = (() => {
+
+    const activeLoads = new Map();
+    const channels = new Map();
+
+    // WAIT UNTIL INTERNET RETURNS
+    function waitForNetwork() {
+        return new Promise(resolve => {
+            if (navigator.onLine) {
+                resolve();
+                return;
+            }
+
+            window.addEventListener("online", resolve, {
+                once: true
+            });
+        });
+    }
+
+
+    // AUTOMATIC RETRY DELAY
+    async function waitBeforeRetry(attempt) {
+
+        if (!navigator.onLine) {
+            await waitForNetwork();
+            return;
+        }
+
+        const delay = Math.min(
+            1000 * Math.pow(2, Math.min(attempt, 5)),
+            30000
+        );
+
+        await new Promise(resolve => {
+
+            let completed = false;
+
+            const finish = () => {
+                if (completed) return;
+
+                completed = true;
+
+                clearTimeout(timer);
+
+                window.removeEventListener(
+                    "online",
+                    finish
+                );
+
+                resolve();
+            };
+
+            const timer = setTimeout(finish, delay);
+
+            window.addEventListener(
+                "online",
+                finish,
+                { once: true }
+            );
+
+        });
+    }
+
+
+    // LOAD DATA WITH AUTOMATIC RETRY
+    async function run(key, options) {
+
+        if (activeLoads.has(key)) {
+            return activeLoads.get(key);
+        }
+
+        const task = (async () => {
+
+            let attempt = 0;
+
+            try {
+
+                if (options.onLoading) {
+                    options.onLoading();
+                }
+
+                while (true) {
+
+                    try {
+
+                        if (!navigator.onLine) {
+                            await waitForNetwork();
+                        }
+
+                        const result = await options.load();
+
+                        if (result?.error) {
+                            throw result.error;
+                        }
+
+                        const data =
+                            result &&
+                            typeof result === "object" &&
+                            Object.prototype.hasOwnProperty.call(
+                                result,
+                                "data"
+                            )
+                                ? result.data
+                                : result;
+
+                        if (options.onSuccess) {
+                            options.onSuccess(data, result);
+                        }
+
+                        return data;
+
+                    } catch (error) {
+
+                        console.error(
+                            "LIVE DATA LOAD ERROR:",
+                            key,
+                            error
+                        );
+
+                        if (options.onError) {
+                            try {
+                                options.onError(error, attempt + 1);
+                            } catch (callbackError) {
+                                console.error(callbackError);
+                            }
+                        }
+
+                        await waitBeforeRetry(attempt);
+
+                        attempt++;
+
+                    }
+
+                }
+
+            } finally {
+
+                activeLoads.delete(key);
+
+            }
+
+        })();
+
+        activeLoads.set(key, task);
+
+        return task;
+    }
+
+
+    // SUPABASE REALTIME SUBSCRIPTION
+    function watch(options) {
+
+        const {
+            key,
+            table,
+            filter,
+            event = "*",
+            onChange
+        } = options;
+
+        if (channels.has(key)) {
+            return channels.get(key);
+        }
+
+        let channel = db
+            .channel("live-" + key)
+            .on(
+                "postgres_changes",
+                {
+                    event: event,
+                    schema: "public",
+                    table: table,
+                    ...(filter ? { filter: filter } : {})
+                },
+                payload => {
+
+                    if (onChange) {
+                        onChange(payload);
+                    }
+
+                }
+            )
+            .subscribe();
+
+        channels.set(key, channel);
+
+        return channel;
+    }
+
+
+    // STOP A REALTIME SUBSCRIPTION
+    async function stopWatch(key) {
+
+        const channel = channels.get(key);
+
+        if (!channel) return;
+
+        await db.removeChannel(channel);
+
+        channels.delete(key);
+    }
+
+
+    return {
+        run,
+        watch,
+        stopWatch
+    };
+
+})();
+
 
 
 // ========================================
