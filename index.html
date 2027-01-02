@@ -5998,7 +5998,7 @@ const LiveData = (() => {
     }
 
 
-    // SUPABASE REALTIME SUBSCRIPTION
+    // SUPABASE REALTIME + POLLING FALLBACK
     function watch(options) {
 
         const {
@@ -6006,35 +6006,75 @@ const LiveData = (() => {
             table,
             filter,
             event = "*",
-            onChange
+            onChange,
+            interval = 15000
         } = options;
 
         if (channels.has(key)) {
-            return channels.get(key);
+            return channels.get(key).channel;
         }
 
-        let channel = db
+        let refreshTimer = null;
+        let pollTimer = null;
+        let stopped = false;
+
+        const notifyChange = payload => {
+            if (stopped || typeof onChange !== "function") return;
+
+            if (refreshTimer) {
+                clearTimeout(refreshTimer);
+            }
+
+            refreshTimer = setTimeout(() => {
+                if (!stopped) onChange(payload || null);
+            }, 350);
+        };
+
+        const channel = db
             .channel("live-" + key)
             .on(
                 "postgres_changes",
                 {
-                    event: event,
+                    event,
                     schema: "public",
-                    table: table,
-                    ...(filter ? { filter: filter } : {})
+                    table,
+                    ...(filter ? { filter } : {})
                 },
-                payload => {
-
-                    if (onChange) {
-                        onChange(payload);
-                    }
-
-                }
+                notifyChange
             )
-            .subscribe();
+            .subscribe(status => {
+                if (
+                    status === "CHANNEL_ERROR" ||
+                    status === "TIMED_OUT" ||
+                    status === "CLOSED"
+                ) {
+                    console.warn(
+                        "Realtime unavailable; polling fallback active:",
+                        key
+                    );
+                }
+            });
 
-        channels.set(key, channel);
+        pollTimer = setInterval(() => {
+            if (navigator.onLine && !stopped) {
+                notifyChange(null);
+            }
+        }, Math.max(5000, interval));
 
+        const entry = {
+            channel,
+            stop: async () => {
+                stopped = true;
+            clearInterval(pollTimer);
+
+                if (refreshTimer) clearTimeout(refreshTimer);
+
+                await db.removeChannel(channel);
+            }
+        };
+
+        channels.set(key, entry);
+    
         return channel;
     }
 
@@ -6042,21 +6082,30 @@ const LiveData = (() => {
     // STOP A REALTIME SUBSCRIPTION
     async function stopWatch(key) {
 
-        const channel = channels.get(key);
+        const entry = channels.get(key);
 
-        if (!channel) return;
+        if (!entry) return;
 
-        await db.removeChannel(channel);
-
+        await entry.stop();
         channels.delete(key);
     }
 
 
+    // STOP ALL SUBSCRIPTIONS
+    async function stopAll() {
+
+        for (const key of [...channels.keys()]) {
+            await stopWatch(key);
+        }
+    }
+
+
     return {
-        run,
-        watch,
-        stopWatch
-    };
+       run,
+       watch,
+       stopWatch,
+       stopAll
+   };
 
 })();
 
@@ -7029,30 +7078,71 @@ async function loadMyStrategies() {
 
         const userId = authData.user.id;
 
-        // LOAD AVAILABLE STRATEGIES
-        const { data: products, error: productsError } = await db
-            .from("ea_products")
-            .select("id, ea_code, ea_name, description")
-            .eq("is_available", true);
+        // ========================================
+        // AUTOMATIC STRATEGY UPDATES
+        // ========================================
+        LiveData.watch({
+            key: "strategies-products-" + userId,
+            table: "ea_products",
+            onChange: () => loadMyStrategies()
+        });
 
-        if (productsError) throw productsError;
+        LiveData.watch({
+            key: "strategies-accounts-" + userId,
+            table: "mt5_accounts",
+            filter: "client_id=eq." + userId,
+            onChange: () => loadMyStrategies()
+        });
 
-        // LOAD CLIENT ACCOUNTS
-        const { data: allAccounts, error: accountsError } = await db
-               .from("mt5_accounts")
-               .select("id, broker, server, account_login, account_type, status, verification_status")
-               .eq("client_id", userId)
-               .is("deleted_at", null);
+        LiveData.watch({
+            key: "strategies-assignments-" + userId,
+            table: "client_ea_assignments",
+            filter: "client_id=eq." + userId,
+            onChange: () => loadMyStrategies()
+        });
 
-               if (accountsError) throw accountsError;
 
-          // LOAD EA REQUESTS
-          const { data: assignments, error: assignmentsError } = await db
-                 .from("client_ea_assignments")
-                 .select("id, mt5_account_id, ea_product_id, assignment_status")
-                 .eq("client_id", userId);
+        // LOAD STRATEGIES, ACCOUNTS AND REQUESTS
+        const [products, allAccounts, assignments] =
+            await Promise.all([
 
-                 if (assignmentsError) throw assignmentsError;
+                LiveData.run("strategy-products-data", {
+                    load: async () => await db
+                        .from("ea_products")
+                        .select("id, ea_code, ea_name, description")
+                        .eq("is_available", true)
+                }),
+
+                LiveData.run("strategy-accounts-" + userId, {
+                    load: async () => await db
+                        .from("mt5_accounts")
+                        .select(`
+                            id,
+                            broker,
+                            server,
+                            account_login,
+                            account_type,
+                            status,
+                            verification_status
+                        `)
+                        .eq("client_id", userId)
+                        .is("deleted_at", null)
+                }),
+
+                LiveData.run("strategy-assignments-" + userId, {
+                    load: async () => await db
+                        .from("client_ea_assignments")
+                        .select(`
+                            id,
+                            mt5_account_id,
+                            ea_product_id,
+                            assignment_status
+                        `)
+                        .eq("client_id", userId)
+                })
+
+            ]);
+
 
            const activeAssignments = (assignments || []).filter(item =>
             ["pending", "approved", "rejected"].includes(
@@ -7846,15 +7936,32 @@ async function loadClientProfile() {
     const user = authData.user;
     const metadata = user.user_metadata || {};
 
-    const { data: profile, error: profileError } = await db
-        .from("profiles")
-        .select("id, full_name, phone, country, created_at")
-        .eq("id", user.id)
-        .maybeSingle();
+    // ========================================
+    // LIVE PROFILE UPDATES
+    // ========================================
+    LiveData.watch({
+        key: "profile-" + user.id,
+        table: "profiles",
+        filter: "id=eq." + user.id,
+        onChange: () => loadClientProfile()
+    });
 
-    if (profileError) {
-        console.error("PROFILE DATABASE ERROR:", profileError);
-    }
+    const profile = await LiveData.run(
+        "profile-data-" + user.id,
+        {
+            load: async () => await db
+                .from("profiles")
+                .select(`
+                    id,
+                    full_name,
+                    phone,
+                    country,
+                    created_at
+                `)
+                .eq("id", user.id)
+                .maybeSingle()
+        }
+    );
 
     const fullName =
         profile?.full_name ||
@@ -11404,15 +11511,23 @@ async function loadClientPerformanceAccountStats(userId) {
             return;
         }
 
-        const { data: account, error } = await db
-            .from("mt5_accounts")
-            .select("id, balance, equity, account_currency")
-            .eq("id", accountId)
-            .eq("client_id", userId)
-            .is("deleted_at", null)
-            .maybeSingle();
-
-        if (error) throw error;
+        const account = await LiveData.run(
+            "performance-account-" + accountId,
+            {
+                load: async () => await db
+                    .from("mt5_accounts")
+                    .select(`
+                        id,
+                        balance,
+                        equity,
+                        account_currency
+                    `)
+                    .eq("id", accountId)
+                    .eq("client_id", userId)
+                    .is("deleted_at", null)
+                    .maybeSingle()
+            }
+        );
 
         if (!account) {
             localStorage.removeItem(storageKey);
@@ -11595,52 +11710,67 @@ async function loadClientDashboardOverview() {
 
         const userId = authData.user.id;
 
+        // Keep dashboard summary and selected account in sync.
+        LiveData.watch({
+            key: "dashboard-mt5-" + userId,
+            table: "mt5_accounts",
+            filter: "client_id=eq." + userId,
+            onChange: () => loadClientDashboardOverview()
+        });
+
+        LiveData.watch({
+            key: "dashboard-ea-assignments-" + userId,
+            table: "client_ea_assignments",
+            filter: "client_id=eq." + userId,
+            onChange: () => loadClientDashboardOverview()
+        });
+
+        // Refresh trade-based performance when the bridge writes new history.
+        LiveData.watch({
+            key: "dashboard-trade-history-" + userId,
+            table: "mt5_trade_history",
+            filter: "client_id=eq." + userId,
+            onChange: () => loadClientPerformanceHistory(userId)
+        });
+
 
         // ========================================
         // FETCH DASHBOARD DATA
         // ========================================
         const [
-            accountsResult,
-            assignmentsResult
+            accounts,
+            assignments
         ] = await Promise.all([
 
-            db.from("mt5_accounts")
-                .select(`
-                    id,
-                    broker,
-                    server,
-                    account_login,
-                    account_type,
-                    account_category,
-                    status,
-                    verification_status,
-                    connection_status,
-                    balance,
-                    equity,
-                    account_currency
-                `)
-                .eq("client_id", userId)
-                .is("deleted_at", null),
+            LiveData.run("overview-accounts-" + userId, {
+                load: async () => await db
+                    .from("mt5_accounts")
+                    .select(`
+                        id,
+                        broker,
+                        server,
+                        account_login,
+                        account_type,
+                        account_category,
+                        status,
+                        verification_status,
+                        connection_status,
+                        balance,
+                        equity,
+                        account_currency
+                    `)
+                    .eq("client_id", userId)
+                    .is("deleted_at", null)
+            }),
 
-            db.from("client_ea_assignments")
-                .select("id, assignment_status")
-                .eq("client_id", userId)
+            LiveData.run("overview-assignments-" + userId, {
+                load: async () => await db
+                    .from("client_ea_assignments")
+                    .select("id, assignment_status")
+                    .eq("client_id", userId)
+            })
 
         ]);
-
-
-        if (accountsResult.error) {
-            throw accountsResult.error;
-        }
-
-        if (assignmentsResult.error) {
-            throw assignmentsResult.error;
-        }
-
-
-        const accounts = accountsResult.data || [];
-
-        const assignments = assignmentsResult.data || [];
 
 
         // ========================================
